@@ -1,0 +1,13 @@
+{
+  "appId": "md.victor.deutsch",
+  "appName": "Deutsch Lernen",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

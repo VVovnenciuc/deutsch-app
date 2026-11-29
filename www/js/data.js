@@ -1,0 +1,89 @@
+// Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS } from '../data/index.js';
+
+export { VERBS, LEVELS };
+
+export const WORDS = [];
+export const WORD = {};
+const ARTS = { der: 'm', die: 'f', das: 'n' };
+
+for (const src of VOCAB_SOURCES) {
+  let topic = 'General';
+  let order = 0;
+  for (const raw of src.text.split('\n')) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith('#')) { topic = line.slice(1).trim(); continue; }
+    const [de, info = '', ro = '', ex = '', exRo = ''] = line.split('|').map((x) => x.trim());
+    if (!de || !ro) continue;
+    const first = de.split(' ')[0];
+    const g = ARTS[first];
+    const w = {
+      id: `${src.pack}:${de}`,
+      level: src.level, pack: src.pack, topic, order: order++,
+      de, info, ro, ex, exRo,
+      gender: g || null,
+      noun: g ? de.slice(first.length + 1) : null,
+      type: g ? 'n' : (/^(er|es) /.test(info) ? 'v' : 'x'),
+    };
+    if (WORD[w.id]) w.id += '#' + order;
+    WORD[w.id] = w;
+    WORDS.push(w);
+  }
+}
+
+// Pluralul afișabil
+export function pluralOf(w) {
+  if (!w.noun || !w.info) return '';
+  if (w.info === '—' || w.info === '-') return 'fără plural';
+  return 'die ' + w.info;
+}
+
+export const LESSONS = [];
+export const LESSON = {};
+export const GITEM = {}; // id -> exercițiu de gramatică
+for (const src of LESSON_SOURCES) {
+  for (const l of src) {
+    LESSONS.push(l); LESSON[l.id] = l;
+    l.exercises.forEach((e, i) => {
+      e.id = `g:${l.id}:${i}`;
+      e.rule = e.rule || l.id;
+      GITEM[e.id] = e;
+    });
+  }
+}
+
+export function ruleTitle(rule) {
+  if (LESSON[rule]) return `${LESSON[rule].level} · ${LESSON[rule].title}`;
+  return ({
+    'gen-art': 'Articolul substantivelor (der/die/das)',
+    'gen-pl': 'Pluralul substantivelor',
+    'gen-conj': 'Conjugarea verbelor la prezent',
+    'vocab': 'Vocabular (tastare)',
+    'ai': 'Exerciții de la profesorul AI',
+  })[rule] || rule;
+}
+
+// Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
+export function clozeOf(w) {
+  if (!w.ex) return null;
+  const base = (w.noun || w.de).replace(/^sich /, '');
+  if (base.includes(' ')) return null;
+  const tokens = w.ex.split(/(\s+|[.,!?;:„“"()])/);
+  const lw = base.toLowerCase();
+  const stem = w.type === 'v' ? lw.replace(/(en|n)$/, '') : lw;
+  if (stem.length < 3) {
+    const idx = tokens.findIndex((t) => t.toLowerCase() === lw);
+    if (idx < 0) return null;
+    return mk(tokens, idx);
+  }
+  let idx = tokens.findIndex((t) => t.toLowerCase() === lw);
+  if (idx < 0) idx = tokens.findIndex((t) => t.length >= stem.length && t.toLowerCase().startsWith(stem));
+  if (idx < 0) return null;
+  return mk(tokens, idx);
+}
+function mk(tokens, idx) {
+  const answer = tokens[idx];
+  const q = tokens.map((t, i) => (i === idx ? '_____' : t)).join('');
+  return { q, answer };
+}

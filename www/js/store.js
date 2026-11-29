@@ -1,0 +1,113 @@
+// Starea aplicației: progres, setări, statistici. Persistă în localStorage.
+const KEY = 'deutsch_state_v1';
+
+const DEFAULTS = {
+  v: 1,
+  cards: {},        // id -> {s,d,due,last,reps,lapses,ivl,known}
+  rules: {},        // ruleId -> {n, err, hist:[1/0...]}
+  lessons: {},      // lessonId -> {best, last, done}
+  days: {},         // 'YYYY-MM-DD' -> {time, rev, newc, ok, bad, steps:{}}
+  mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
+  ai: { chat: [] },
+  settings: {
+    newPerDay: 20,
+    itShare: 25,        // % din cuvintele noi din pachetul IT
+    packs: { daily: true, it: true },
+    typingInReview: 35, // % din repetări puse ca tastare RO→DE
+    autoAudio: true,
+    ttsRate: 0.9,
+    aiProvider: 'claude',
+    aiKey: '',
+    aiModel: '',
+  },
+};
+
+let state = load();
+let saveTimer = null;
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw) return structuredClone(DEFAULTS);
+    return merge(structuredClone(DEFAULTS), JSON.parse(raw));
+  } catch (e) {
+    console.error('load', e);
+    return structuredClone(DEFAULTS);
+  }
+}
+function merge(base, data) {
+  for (const k of Object.keys(data)) {
+    if (data[k] && typeof data[k] === 'object' && !Array.isArray(data[k]) &&
+        base[k] && typeof base[k] === 'object' && !Array.isArray(base[k])) {
+      base[k] = merge(base[k], data[k]);
+    } else base[k] = data[k];
+  }
+  return base;
+}
+export function save(now = false) {
+  clearTimeout(saveTimer);
+  const doSave = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { console.error('save', e); }
+  };
+  if (now) doSave(); else saveTimer = setTimeout(doSave, 400);
+}
+export const S = () => state;
+export const settings = () => state.settings;
+
+export function dayKey(t = Date.now()) {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+export function today() {
+  const k = dayKey();
+  if (!state.days[k]) state.days[k] = { time: 0, rev: 0, newc: 0, ok: 0, bad: 0, steps: {} };
+  return state.days[k];
+}
+
+export function card(id) { return state.cards[id]; }
+export function setCard(id, c) { state.cards[id] = c; save(); }
+
+export function markKnown(id, known = true) {
+  const c = state.cards[id] || {};
+  if (known) c.known = true; else delete c.known;
+  state.cards[id] = c; save();
+}
+
+// Statistici pe reguli (gramatică / exerciții generate)
+export function recordAttempt(rule, ok, info) {
+  if (!rule) return;
+  const r = state.rules[rule] || (state.rules[rule] = { n: 0, err: 0, hist: [] });
+  r.n++; if (!ok) r.err++;
+  r.hist.push(ok ? 1 : 0); if (r.hist.length > 20) r.hist.shift();
+  r.lastT = Date.now();
+  const t = today(); if (ok) t.ok++; else t.bad++;
+  if (!ok && info) {
+    state.mistakes.unshift({ t: Date.now(), rule, ...info });
+    if (state.mistakes.length > 80) state.mistakes.length = 80;
+  }
+  save();
+}
+export function ruleAcc(rule) {
+  const r = state.rules[rule];
+  if (!r || !r.hist.length) return null;
+  return r.hist.reduce((a, b) => a + b, 0) / r.hist.length;
+}
+
+export function addTime(sec) { today().time += sec; save(); }
+
+export function streak() {
+  const active = (k) => { const x = state.days[k]; return x && (x.time >= 60 || x.rev > 0); };
+  let n = 0; const d = new Date();
+  if (!active(dayKey(d.getTime()))) d.setDate(d.getDate() - 1);
+  while (active(dayKey(d.getTime()))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+export function exportData() { return JSON.stringify(state); }
+export function importData(txt) {
+  const data = JSON.parse(txt);
+  if (!data || typeof data !== 'object' || !data.cards) throw new Error('Fișier invalid');
+  state = merge(structuredClone(DEFAULTS), data);
+  save(true);
+}
+export function resetAll() { state = structuredClone(DEFAULTS); save(true); }
