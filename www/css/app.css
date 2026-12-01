@@ -71,6 +71,7 @@ button:disabled { opacity: .55; }
 .flash { position: relative; text-align: center; padding-top: 22px; }
 .flash hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
 .flash .ro { font-size: 22px; font-weight: 600; }
+.flash .ro-front { font-size: 28px; margin: 14px 0 4px; }
 .flash .info { margin-top: 6px; color: var(--muted); }
 .example { margin-top: 12px; background: var(--bg); border-radius: 10px; padding: 10px; text-align: left; }
 .spk { position: absolute; top: 10px; right: 10px; background: var(--bg); border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 20px; }
@@ -163,3 +164,6 @@ s { color: var(--bad); }
 .form label input:not([type=checkbox]), .form label select { margin-top: 4px; color: var(--text); }
 .form label.chk { display: flex; gap: 10px; align-items: center; color: var(--text); font-size: 16px; }
 .form label.chk input { width: 22px; height: 22px; }
+
+.linkbtn { display: block; width: 100%; margin-top: 14px; background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 6px; }
+.linkbtn.armed { color: var(--bad); font-weight: 700; text-decoration: none; border: 1.5px solid var(--bad); border-radius: 10px; }

@@ -123,13 +123,29 @@ function askItem(tok, item, prog) {
           ${item.ex ? `<div class="expl">${esc(item.ex)}</div>` : ''}
         </div>
         <div class="row">
-          ${r.res !== 'ok' && item.t !== 'mc' ? '<button id="right" class="ghost">Am avut dreptate</button>' : ''}
           <button id="cont" class="primary">Continuă →</button>
-        </div>`;
+        </div>
+        ${r.res !== 'ok' && item.t !== 'mc' ? '<button id="right" class="linkbtn">Răspunsul meu era tot corect (ex. sinonim)…</button>' : ''}`;
       if (item.say || r.res !== 'ok') sayAuto(item.say || r.expected);
       $('#cont').onclick = () => done({ res: r.res, given });
       const right = $('#right');
-      if (right) right.onclick = () => done({ res: 'ok', given, override: true });
+      // „Am avut dreptate” cere confirmare (2 atingeri), ca să nu fie apăsat din greșeală.
+      // Nu modifică niciodată cuvântul / răspunsul corect — doar nota acestui răspuns,
+      // și cu prudență: se notează „Greu”, deci cuvântul revine mai curând.
+      if (right) {
+        let armed = false, tm = null;
+        right.onclick = () => {
+          if (!armed) {
+            armed = true;
+            right.classList.add('armed');
+            right.textContent = 'Sigur? Atinge din nou pentru a confirma';
+            tm = setTimeout(() => { armed = false; right.classList.remove('armed'); right.textContent = 'Răspunsul meu era tot corect (ex. sinonim)…'; }, 4000);
+            return;
+          }
+          clearTimeout(tm);
+          done({ res: 'almost', given, override: true });
+        };
+      }
       $('#cont').focus();
       fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
@@ -337,23 +353,30 @@ Cards.tab = 'cards';
 
 function flashcard(tok, w, c, prog) {
   const pv = preview(c);
+  const roDe = (St.settings().reviewDir || 'rode') === 'rode';
+  const front = roDe
+    ? `<div class="ro ro-front">${esc(w.ro)}</div><div class="muted small">${w.noun ? 'substantiv — spune-l cu articol' : w.type === 'v' ? 'verb' : ''}</div>`
+    : wordHTML(w);
+  const back = roDe
+    ? `${wordHTML(w)}${infoHTML(w)}${exampleHTML(w)}`
+    : `<div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}`;
   return screen(tok, `
     ${progressHTML(prog)}
     <div class="card flash" id="fc">
-      <button class="spk say" data-say="${esc(w.de)}">🔊</button>
-      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
-      ${wordHTML(w)}
+      <button class="spk say" data-say="${esc(w.de)}" ${roDe ? 'hidden' : ''}>🔊</button>
+      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)} · ${roDe ? 'RO → DE' : 'DE → RO'}</div>
+      ${front}
       <div id="backside" hidden>
         <hr>
-        <div class="ro">${esc(w.ro)}</div>
-        ${infoHTML(w)}
-        ${exampleHTML(w)}
+        ${back}
       </div>
     </div>
     <div id="act"><button id="show" class="primary wide">Arată răspunsul</button></div>`, (done) => {
-    sayAuto(w.de);
+    if (!roDe) sayAuto(w.de);
     $('#show').onclick = () => {
       $('#backside').hidden = false;
+      const spk = $('.spk'); if (spk) spk.hidden = false;
+      if (roDe) sayAuto(w.de);
       $('#act').innerHTML = `
         <div class="rate">
           <button data-g="1" class="r1">Nu știu<small>${pv[1]}</small></button>
@@ -888,6 +911,7 @@ function Settings() {
       <label>Proporția cuvintelor IT în cele noi <select id="its">${[0, 15, 25, 35, 50].map((v) => `<option value="${v}" ${v === st.itShare ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
       <label class="chk"><input id="pd" type="checkbox" ${st.packs.daily !== false ? 'checked' : ''}> Pachet „Zi cu zi”</label>
       <label class="chk"><input id="pi" type="checkbox" ${st.packs.it !== false ? 'checked' : ''}> Pachet „IT”</label>
+      <label>Direcția la repetare <select id="rdir"><option value="rode" ${(st.reviewDir || 'rode') === 'rode' ? 'selected' : ''}>RO → DE (vezi româna, spui germana)</option><option value="dero" ${st.reviewDir === 'dero' ? 'selected' : ''}>DE → RO</option></select></label>
       <label>Repetări puse ca tastare RO→DE <select id="tir">${[0, 20, 35, 50, 75].map((v) => `<option value="${v}" ${v === st.typingInReview ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
     </div>
     <div class="card form">
@@ -919,6 +943,7 @@ function Settings() {
   $('#its').onchange = (e) => { st.itShare = +e.target.value; St.save(); };
   $('#pd').onchange = (e) => { st.packs.daily = e.target.checked; St.save(); };
   $('#pi').onchange = (e) => { st.packs.it = e.target.checked; St.save(); };
+  $('#rdir').onchange = (e) => { st.reviewDir = e.target.value; St.save(); };
   $('#tir').onchange = (e) => { st.typingInReview = +e.target.value; St.save(); };
   $('#aa').onchange = (e) => { st.autoAudio = e.target.checked; St.save(); };
   $('#rate').onchange = (e) => { st.ttsRate = +e.target.value; St.save(); };

@@ -2,9 +2,10 @@
 
 Aplicație Android pentru învățarea limbii germane, pentru vorbitori de română.
 
-## Ce conține (versiunea 1.0, nivelul A1)
-- **20 de lecții de gramatică A1**, explicate în română, cu tabele, exemple audio și **264 de exerciții** (alegere, tastare, ordinea cuvintelor).
-- **614 cartonașe A1**: 514 pentru viața de zi cu zi și 100 de IT (servere, baze de date, rețele, birou). Fiecare are articol colorat (der/die/das), plural sau formele verbului, propoziție exemplu și pronunție.
+## Ce conține (versiunea 1.1, nivelurile A1 + A2)
+- **41 de lecții de gramatică** (20 A1 + 21 A2), explicate în română, cu tabele, exemple audio și **510 exerciții** (alegere, tastare, ordinea cuvintelor).
+- **1144 de cartonașe**: A1 = 514 zi cu zi + 100 IT; A2 = 425 zi cu zi + 105 IT (baze de date, replicare, backup, incidente, monitorizare, e-mailuri de birou). Fiecare are articol colorat (der/die/das), plural sau formele verbului, propoziție exemplu și pronunție.
+- **Repetarea e RO → DE**: vezi româna și îți amintești germana (se poate schimba în Setări).
 - **Repetare spațiată FSRS-5**: cuvintele pe care nu le știi revin des, cele știute tot mai rar, iar „✓ Știu sigur” le scoate definitiv din repetare. Exercițiile de gramatică se repetă la fel.
 - **Multă tastare**: după fiecare 5 cuvinte noi faci recunoaștere și tastare RO→DE, apoi o recapitulare în context (propoziții cu spațiu liber). Cuvintele mai vechi apar și ele ca tastare la repetare.
 - **Motor adaptiv offline**: urmărește greșelile pe fiecare regulă și cuvânt și generează „Antrenament țintit” (articole, plural, conjugări, regulile slabe, cuvintele care îți scapă).
@@ -37,4 +38,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-A2 → B1 → B2 (lecții + vocabular), apoi cartonașe C1.
+B1 → B2 (lecții + vocabular), apoi cartonașe C1.

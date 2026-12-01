@@ -13,6 +13,7 @@ const DEFAULTS = {
     newPerDay: 20,
     itShare: 25,        // % din cuvintele noi din pachetul IT
     packs: { daily: true, it: true },
+    reviewDir: 'rode',  // repetare: RO→DE (implicit) sau DE→RO
     typingInReview: 35, // % din repetări puse ca tastare RO→DE
     autoAudio: true,
     ttsRate: 0.9,
