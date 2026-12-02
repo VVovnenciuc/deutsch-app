@@ -48,13 +48,33 @@ jobs:
           grep -n "versionCode\|versionName" android/app/build.gradle
 
       - name: Cheie de semnare fixă (ca actualizările să se instaleze peste versiunea veche)
-        run: mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
+        run: |
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file("${rootDir}/../keystore/debug.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          }
+          GRADLE
+          tail -12 android/app/build.gradle
 
       - name: Sincronizare
         run: npx cap sync android
 
       - name: Construire APK
         run: cd android && ./gradlew assembleDebug --no-daemon
+
+      - name: Verificare semnătură (trebuie să fie cheia fixă din repo)
+        run: |
+          APKSIGNER=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)apksigner
+          $APKSIGNER verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | tee certs.txt
+          grep -qi "2051c0c974d2675fea8eead860fd1bd87f6a8acae190195efc1a6b7211628e09" certs.txt || { echo "Semnătură greșită!"; exit 1; }
 
       - name: Redenumire
         run: cp android/app/build/outputs/apk/debug/app-debug.apk DeutschLernen-1.0.${{ github.run_number }}.apk
