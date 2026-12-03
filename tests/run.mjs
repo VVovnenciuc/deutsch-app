@@ -22,6 +22,8 @@ for (const w of WORDS) {
 const dupDe = {}; WORDS.forEach((w) => { const k = w.de.toLowerCase(); (dupDe[k] ||= []).push(w.pack); });
 Object.entries(dupDe).filter(([, v]) => v.length > 1).forEach(([k, v]) => wrn(`cuvânt repetat: ${k} (${v})`));
 const cz = WORDS.filter((w) => clozeOf(w)).length;
+const noEx2 = WORDS.filter((w) => !w.ex2);
+if (noEx2.length) err(`${noEx2.length} cuvinte fără a doua propoziție: ` + noEx2.slice(0, 15).map((w) => w.id).join(', '));
 console.log(`Cuvinte: ${WORDS.length} (IT: ${WORDS.filter((w) => w.pack === 'it').length}), cu exercițiu în context: ${cz}`);
 
 // lecții

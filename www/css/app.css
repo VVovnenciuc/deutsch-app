@@ -167,3 +167,19 @@ s { color: var(--bad); }
 
 .linkbtn { display: block; width: 100%; margin-top: 14px; background: none; border: 0; color: var(--muted); font-size: 13px; text-decoration: underline; padding: 6px; }
 .linkbtn.armed { color: var(--bad); font-weight: 700; text-decoration: none; border: 1.5px solid var(--bad); border-radius: 10px; }
+
+/* antrenament articole */
+.art-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ab { border: 0; border-radius: 14px; padding: 18px 0; font-size: 22px; font-weight: 800; color: #fff; }
+.ab-m { background: var(--m); } .ab-f { background: var(--f); } .ab-n { background: var(--n); }
+.ab-r { border: 0; border-radius: 12px; padding: 12px 4px; font-weight: 700; color: #fff; font-size: 15px; }
+.ab-r small { display: block; font-weight: 400; font-size: 11px; opacity: .9; }
+.ab-r.wide-btn { grid-column: 1 / -1; }
+.art-card .word { margin-top: 18px; }
+/* cartonașe libere */
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg button { border: 0; background: var(--card); padding: 11px; font-weight: 600; }
+.seg button.on { background: var(--primary); color: #fff; }
+.deck { cursor: pointer; min-height: 200px; }
+.tapflip { margin-top: 18px; }
+.big-btn { border: 0; border-radius: 12px; padding: 16px; font-weight: 700; color: #fff; font-size: 17px; }

@@ -40,19 +40,36 @@ function screen(tok, html, setup) {
 }
 
 // ---------------------------------------------------------------- utilitare cuvinte
-function wordHTML(w, big = true) {
+function wordHTML(w, big = true, colored = true) {
+  const cls = big ? 'word' : 'w-sm';
   if (w.noun) {
     const art = w.de.split(' ')[0];
-    return `<span class="${big ? 'word' : 'w-sm'}"><span class="art g-${w.gender}">${art}</span> <span class="g-${w.gender}-t">${esc(w.noun)}</span></span>`;
+    if (!colored) return `<span class="${cls}">${art} ${esc(w.noun)}</span>`;
+    return `<span class="${cls}"><span class="art g-${w.gender}">${art}</span> <span class="g-${w.gender}-t">${esc(w.noun)}</span></span>`;
   }
-  return `<span class="${big ? 'word' : 'w-sm'}">${esc(w.de)}</span>`;
+  return `<span class="${cls}">${esc(w.de)}</span>`;
 }
 function infoHTML(w) {
   if (w.noun) return w.info ? `<div class="info">Plural: <b>${esc(pluralOf(w))}</b></div>` : '';
   return w.info ? `<div class="info">${esc(w.info)}</div>` : '';
 }
 function exampleHTML(w) {
-  return w.ex ? `<div class="example say" data-say="${esc(w.ex)}">🔊 ${esc(w.ex)}<div class="muted">${esc(w.exRo)}</div></div>` : '';
+  const one = (de, ro) => `<div class="example say" data-say="${esc(de)}">🔊 ${esc(de)}<div class="muted">${esc(ro)}</div></div>`;
+  return (w.ex ? one(w.ex, w.exRo) : '') + (w.ex2 ? one(w.ex2, w.ex2Ro) : '');
+}
+// Regulă de gen după terminație (ajutor la articole)
+const GENDER_RULES = [
+  [/(ung|heit|keit|schaft|ion|tät|ik|ei|ur|enz|anz|ie)$/, 'f', 'Terminațiile -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei, -ur, -enz, -anz, -ie → de regulă die'],
+  [/(chen|lein|ment|um|tum)$/, 'n', 'Terminațiile -chen, -lein, -ment, -um, -tum → de regulă das'],
+  [/(ling|ismus|or|ig|ich|ist|ant)$/, 'm', 'Terminațiile -ling, -ismus, -or, -ig, -ich, -ist, -ant → de regulă der'],
+  [/(e)$/, 'f', 'Cuvintele în -e sunt cel mai des feminine (die) — dar există multe excepții (der Junge, das Auge)'],
+];
+function articleHint(w) {
+  const n = (w.noun || '').split(' ').pop().toLowerCase();
+  for (const [re, g, txt] of GENDER_RULES) {
+    if (re.test(n)) return g === w.gender ? `💡 ${txt}.` : `⚠️ Excepție de la regula: ${txt}.`;
+  }
+  return n.length >= 9 ? '💡 La cuvintele compuse, articolul e dat de ULTIMUL cuvânt (die Daten + die Bank → die Datenbank).' : '';
 }
 const packOn = (w) => St.settings().packs[w.pack] !== false;
 const now = () => Date.now();
@@ -331,7 +348,9 @@ function Cards() {
       <button class="tile" id="rev"><span class="tn">${dueV}</span>🔁 Repetare</button>
       <button class="tile" id="new"><span class="tn">${Math.max(0, st.newPerDay - t.newc)}</span>✨ Cuvinte noi</button>
       <button class="tile" id="typ"><span class="tn">⌨️</span>Tastare liberă</button>
-      <button class="tile" id="art"><span class="tn">🎨</span>Articole · plural · verbe</button>
+      <button class="tile" id="art"><span class="tn">${articleTodo()}</span>🎨 der · die · das</button>
+      <button class="tile" id="deck"><span class="tn">🃏</span>Cartonașe libere</button>
+      <button class="tile" id="gen"><span class="tn">🧩</span>Plural · verbe</button>
     </div>
     <button class="step" id="list"><span class="ic">📚</span><span class="st"><b>Lista cuvintelor</b><span class="muted">Caută, ascultă, marchează „Știu sigur”</span></span><span class="chev">›</span></button>
     <h3 class="sec">Progres vocabular</h3>
@@ -346,7 +365,9 @@ function Cards() {
   $('#rev').onclick = () => go(VocabReview);
   $('#new').onclick = () => go(NewWords, 0);
   $('#typ').onclick = () => go(TypingPractice);
-  $('#art').onclick = () => go(GenPractice);
+  $('#art').onclick = () => go(ArticleTrainer);
+  $('#deck').onclick = () => go(DeckSetup);
+  $('#gen').onclick = () => go(GenPractice);
   $('#list').onclick = () => go(WordList);
 }
 Cards.tab = 'cards';
@@ -356,10 +377,10 @@ function flashcard(tok, w, c, prog) {
   const roDe = (St.settings().reviewDir || 'rode') === 'rode';
   const front = roDe
     ? `<div class="ro ro-front">${esc(w.ro)}</div><div class="muted small">${w.noun ? 'substantiv — spune-l cu articol' : w.type === 'v' ? 'verb' : ''}</div>`
-    : wordHTML(w);
+    : wordHTML(w, true, false);
   const back = roDe
     ? `${wordHTML(w)}${infoHTML(w)}${exampleHTML(w)}`
-    : `<div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}`;
+    : `${wordHTML(w)}<div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}`;
   return screen(tok, `
     ${progressHTML(prog)}
     <div class="card flash" id="fc">
@@ -596,6 +617,207 @@ function wordSheet(w, onChange) {
   const kn = $('#kn', ov); if (kn) kn.onclick = () => { St.markKnown(w.id); close(); };
   const un = $('#unk', ov); if (un) un.onclick = () => { St.markKnown(w.id, false); close(); };
 }
+
+
+// ---------------------------------------------------------------- ANTRENAMENT ARTICOLE (der/die/das)
+const artId = (w) => 'art:' + w.id;
+// substantive folosite doar la plural — „die” aici e articol de plural, nu gen
+const PLURAL_ONLY = /^(Eltern|Geschwister|Leute|Ferien|Kosten|Nebenkosten|Daten|Möbel|Lebensmittel|Unterlagen|Kenntnisse|Öffnungszeiten|Schmerzen|Kopfschmerzen|Bauchschmerzen|Nudeln|Nachrichten|Zinsen|Gebühren|Personalien|Spesen|Sozialversicherungsbeiträge)$/;
+function articleNouns() {
+  const avail = LEVELS.filter((l) => l.vocab).map((l) => l.id);
+  return WORDS.filter((w) => w.noun && packOn(w) && avail.includes(w.level) && !PLURAL_ONLY.test(w.noun));
+}
+function articleTodo() {
+  const c = St.S().cards; const t = St.today();
+  const fresh = articleNouns().filter((w) => !c[artId(w)]).length;
+  return dueArticles().length + Math.min(fresh, Math.max(0, (St.settings().artPerDay ?? 20) - (t.artNew || 0)));
+}
+function dueArticles() {
+  const c = St.S().cards; const t = now();
+  return articleNouns().filter((w) => { const x = c[artId(w)]; return x && x.reps && !x.known && x.due <= t; });
+}
+async function ArticleTrainer() {
+  setTitle('der · die · das');
+  const tok = navToken; const st = St.settings(); const t = St.today();
+  const c = St.S().cards;
+  const due = shuffle(dueArticles()).slice(0, 60);
+  const fresh = articleNouns().filter((w) => !c[artId(w)])
+    .sort((a, b) => (c[b.id]?.reps ? 1 : 0) - (c[a.id]?.reps ? 1 : 0) || LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || a.order - b.order);
+  const newCount = Math.max(0, (st.artPerDay ?? 20) - (t.artNew || 0));
+  let queue = shuffle([...due, ...fresh.slice(0, newCount)]);
+  if (!queue.length) {
+    view.innerHTML = `<div class="card center"><div class="big-emoji">🎉</div><p>Nimic de repetat la articole acum.</p>
+      ${fresh.length ? '<button id="more" class="primary wide">+ Încă 20 de substantive</button>' : ''}</div>`;
+    const m = $('#more'); if (m) m.onclick = () => { t.artNew = (t.artNew || 0) - 20; St.save(); stack.pop(); go(ArticleTrainer); };
+    return;
+  }
+  const sum = { total: 0, ok: 0, almost: 0, wrong: 0, mist: [] };
+  const seenFirst = new Set(); const reps = new Map();
+  let i = 0; const total = queue.length;
+  while (queue.length) {
+    const w = queue.shift();
+    const first = !seenFirst.has(w.id); seenFirst.add(w.id);
+    const r = await articleCard(tok, w, { i: i++, n: total, label: first ? 'Articole' : 'Articole · din nou' });
+    const cc = St.card(artId(w));
+    if (first) {
+      if (!cc) t.artNew = (t.artNew || 0) + 1;
+      sum.total++; sum[r.correct ? (r.g >= 3 ? 'ok' : 'almost') : 'wrong']++;
+      if (!r.correct) sum.mist.push({ it: { q: `${w.noun} (${w.ro})`, a: [w.de], say: w.de }, given: r.chosen + ' ' + w.noun });
+      St.recordAttempt('gen-art', r.correct, r.correct ? null : { q: `${w.noun} (${w.ro})`, given: r.chosen, exp: w.de.split(' ')[0] });
+    }
+    St.setCard(artId(w), schedule(cc, r.g));
+    const rep = (reps.get(w.id) || 0);
+    if (r.g === 1 && rep < 2) { reps.set(w.id, rep + 1); queue.splice(Math.min(queue.length, r.guessed ? 6 : 3), 0, w); }
+  }
+  St.save();
+  await finishWithEnd(tok, sum, { title: 'Articole exersate', againItems: false, note: 'Cuvintele marcate „Am ghicit” sau „Nu cunosc” revin curând.' });
+}
+function articleCard(tok, w, prog) {
+  return screen(tok, `
+    ${progressHTML(prog)}
+    <div class="card flash art-card">
+      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      <div class="word" id="aw">___ ${esc(w.noun)}</div>
+      <div class="muted">${esc(w.ro)}</div>
+      <div id="afb"></div>
+    </div>
+    <div id="aact" class="art-btns">
+      <button class="ab ab-m" data-a="der">der</button>
+      <button class="ab ab-f" data-a="die">die</button>
+      <button class="ab ab-n" data-a="das">das</button>
+    </div>`, (done) => {
+    const right = w.de.split(' ')[0];
+    $$('.ab').forEach((b) => b.onclick = () => {
+      const chosen = b.dataset.a; const correct = chosen === right;
+      $('#aw').outerHTML = wordHTML(w);
+      say(w.de);
+      $('#afb').innerHTML = `<div class="fb ${correct ? 'ok' : 'wrong'}"><div class="fb-h">${correct ? '✅ Corect!' : `❌ Greșit — ai ales „${chosen}”`}</div>
+        ${articleHint(w) ? `<div class="expl">${articleHint(w)}</div>` : ''}</div>${infoHTML(w)}${exampleHTML(w)}`;
+      if (correct) {
+        $('#aact').innerHTML = `
+          <button class="ab-r r3" data-g="4">✓ Știu<small>nu repeta curând</small></button>
+          <button class="ab-r r2" data-g="1" data-guess="1">🎲 Am ghicit<small>repetă</small></button>
+          <button class="ab-r r1" data-g="1">✗ Nu cunosc<small>repetă</small></button>`;
+      } else {
+        $('#aact').innerHTML = `<button class="ab-r primary wide-btn" data-g="1">Continuă → (revine curând)</button>`;
+      }
+      $$('.ab-r').forEach((x) => x.onclick = () => done({ correct, chosen, g: +x.dataset.g, guessed: !!x.dataset.guess }));
+    });
+  });
+}
+ArticleTrainer.tab = 'cards';
+
+// ---------------------------------------------------------------- CARTONAȘE LIBERE (deck)
+function DeckSetup() {
+  setTitle('Cartonașe libere');
+  const st = St.settings(); const c = St.S().cards;
+  const d = st.deck || (st.deck = { level: 'A1', pack: 'all', topic: 'all', set: 'all', dir: 'dero', count: 20, shuffle: true });
+  const levels = [...new Set(WORDS.map((w) => w.level))];
+  const pool = () => WORDS.filter((w) => (d.level === 'all' || w.level === d.level) && (d.pack === 'all' || w.pack === d.pack));
+  const topics = () => [...new Set(pool().map((w) => w.topic))];
+  const filtered = () => pool().filter((w) => (d.topic === 'all' || w.topic === d.topic) && (
+    d.set === 'all' ? !c[w.id]?.known :
+    d.set === 'new' ? !(c[w.id]?.reps || c[w.id]?.known) :
+    d.set === 'learning' ? (c[w.id]?.reps && !c[w.id]?.known) :
+    d.set === 'hard' ? ((c[w.id]?.lapses || 0) >= 1 && !c[w.id]?.known) :
+    d.set === 'known' ? c[w.id]?.known : true));
+  const render = () => {
+    if (d.topic !== 'all' && !topics().includes(d.topic)) d.topic = 'all';
+    view.innerHTML = `
+      <div class="card form">
+        <div class="seg" id="dir">
+          <button data-v="dero" class="${d.dir === 'dero' ? 'on' : ''}">DE → RO</button>
+          <button data-v="rode" class="${d.dir === 'rode' ? 'on' : ''}">RO → DE</button>
+        </div>
+        <label>Nivel <select id="lv"><option value="all">Toate</option>${levels.map((l) => `<option ${l === d.level ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label>Pachet <select id="pk"><option value="all">Toate</option><option value="daily" ${d.pack === 'daily' ? 'selected' : ''}>Zi cu zi</option><option value="it" ${d.pack === 'it' ? 'selected' : ''}>IT</option></select></label>
+        <label>Temă <select id="tp"><option value="all">Toate temele</option>${topics().map((t) => `<option ${t === d.topic ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        <label>Ce cuvinte <select id="set">
+          <option value="all" ${d.set === 'all' ? 'selected' : ''}>Toate (fără cele „știute sigur”)</option>
+          <option value="new" ${d.set === 'new' ? 'selected' : ''}>Doar cele încă neînvățate</option>
+          <option value="learning" ${d.set === 'learning' ? 'selected' : ''}>Doar cele în învățare</option>
+          <option value="hard" ${d.set === 'hard' ? 'selected' : ''}>Cele pe care le-am greșit</option>
+          <option value="known" ${d.set === 'known' ? 'selected' : ''}>Cele „știute sigur”</option></select></label>
+        <label>Câte <select id="cnt">${[10, 20, 50, 100, 0].map((n) => `<option value="${n}" ${n === d.count ? 'selected' : ''}>${n || 'Toate'}</option>`).join('')}</select></label>
+        <label class="chk"><input id="shf" type="checkbox" ${d.shuffle ? 'checked' : ''}> Ordine aleatorie</label>
+        <div class="muted small">${filtered().length} cuvinte disponibile</div>
+        <button id="go" class="primary wide">▶ Începe</button>
+      </div>
+      <p class="muted small">Aici exersezi liber, fără să schimbi programul de repetare. „✓ Știu sigur” scoate totuși cuvântul din repetări.</p>`;
+    $$('#dir button').forEach((b) => b.onclick = () => { d.dir = b.dataset.v; St.save(); render(); });
+    $('#lv').onchange = (e) => { d.level = e.target.value; St.save(); render(); };
+    $('#pk').onchange = (e) => { d.pack = e.target.value; St.save(); render(); };
+    $('#tp').onchange = (e) => { d.topic = e.target.value; St.save(); render(); };
+    $('#set').onchange = (e) => { d.set = e.target.value; St.save(); render(); };
+    $('#cnt').onchange = (e) => { d.count = +e.target.value; St.save(); };
+    $('#shf').onchange = (e) => { d.shuffle = e.target.checked; St.save(); };
+    $('#go').onclick = () => {
+      let list = filtered();
+      if (!list.length) return;
+      if (d.shuffle) list = shuffle(list);
+      if (d.count) list = list.slice(0, d.count);
+      go(DeckRun, list.map((w) => w.id));
+    };
+  };
+  render();
+}
+DeckSetup.tab = 'cards';
+
+async function DeckRun(ids) {
+  setTitle('Cartonașe libere');
+  const tok = navToken; const d = St.settings().deck;
+  const queue = ids.map((id) => WORD[id]).filter(Boolean);
+  const total = queue.length; let knownN = 0, again = 0;
+  const missed = new Set(); const reps = new Map();
+  while (queue.length) {
+    const w = queue[0];
+    const r = await deckCard(tok, w, { i: total - queue.length, n: total, label: `Cartonașe · ${d.dir === 'dero' ? 'DE → RO' : 'RO → DE'}` });
+    if (r === 'flip') { d.dir = d.dir === 'dero' ? 'rode' : 'dero'; St.save(); continue; }
+    queue.shift();
+    if (r === 'no') { again++; missed.add(w.id); const k = (reps.get(w.id) || 0); if (k < 3) { reps.set(w.id, k + 1); queue.splice(Math.min(queue.length, 4), 0, w); } }
+    else { knownN++; if (r === 'sure') St.markKnown(w.id); }
+  }
+  const sum = { total, ok: total - missed.size, almost: 0, wrong: missed.size, mist: [...missed].map((id) => ({ it: { q: WORD[id].ro, a: [WORD[id].de], say: WORD[id].de }, given: '' })) };
+  await finishWithEnd(tok, sum, { title: 'Cartonașe terminate', againItems: false, note: again ? `Ai întors de ${again} ori „Nu știu”. Cuvintele de mai jos merită repetate.` : 'Le-ai știut pe toate!' });
+}
+function deckCard(tok, w, prog) {
+  const roDe = St.settings().deck.dir === 'rode';
+  const front = roDe
+    ? `<div class="ro ro-front">${esc(w.ro)}</div><div class="muted small">${w.noun ? 'substantiv — cu articol' : w.type === 'v' ? 'verb' : ''}</div>`
+    : `${wordHTML(w, true, false)}`;
+  return screen(tok, `
+    ${progressHTML(prog)}
+    <div class="row-sb"><span></span><button id="flipdir" class="ghost small">⇄ ${roDe ? 'RO → DE' : 'DE → RO'}</button></div>
+    <div class="card flash deck" id="fc">
+      <button class="spk say" data-say="${esc(w.de)}" ${roDe ? 'hidden' : ''}>🔊</button>
+      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      ${front}
+      <div id="backside" hidden><hr>
+        ${roDe ? wordHTML(w) : wordHTML(w) + `<div class="ro">${esc(w.ro)}</div>`}
+        ${infoHTML(w)}${exampleHTML(w)}
+      </div>
+      <div id="tapflip" class="muted small tapflip">atinge cartonașul ca să-l întorci</div>
+    </div>
+    <div id="act"><button id="show" class="primary wide">Întoarce</button></div>`, (done) => {
+    if (!roDe) sayAuto(w.de);
+    const reveal = () => {
+      if (!$('#backside').hidden) return;
+      $('#backside').hidden = false; $('#tapflip').remove();
+      const front = $('#fc > .word'); if (front) front.remove();
+      const spk = $('.spk'); if (spk) spk.hidden = false;
+      if (roDe) sayAuto(w.de);
+      $('#act').innerHTML = `<div class="row">
+          <button id="no" class="r1 big-btn">✗ Nu știu</button>
+          <button id="yes" class="r3 big-btn">✓ Știu</button></div>
+        <button id="sure" class="ghost wide">✓✓ Știu sigur — scoate din repetări</button>`;
+      $('#no').onclick = () => done('no'); $('#yes').onclick = () => done('yes'); $('#sure').onclick = () => done('sure');
+    };
+    $('#show').onclick = reveal;
+    $('#fc').onclick = (e) => { if (!e.target.closest('.say')) reveal(); };
+    $('#flipdir').onclick = () => done('flip');
+  });
+}
+DeckRun.tab = 'cards';
 
 // ---------------------------------------------------------------- LECȚII
 function Lessons() {

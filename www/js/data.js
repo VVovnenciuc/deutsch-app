@@ -1,5 +1,5 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES } from '../data/index.js';
 
 export { VERBS, LEVELS };
 
@@ -14,14 +14,14 @@ for (const src of VOCAB_SOURCES) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith('#')) { topic = line.slice(1).trim(); continue; }
-    const [de, info = '', ro = '', ex = '', exRo = ''] = line.split('|').map((x) => x.trim());
+    const [de, info = '', ro = '', ex = '', exRo = '', ex2 = '', ex2Ro = ''] = line.split('|').map((x) => x.trim());
     if (!de || !ro) continue;
     const first = de.split(' ')[0];
     const g = ARTS[first];
     const w = {
       id: `${src.pack}:${de}`,
       level: src.level, pack: src.pack, topic, order: order++,
-      de, info, ro, ex, exRo,
+      de, info, ro, ex, exRo, ex2, ex2Ro,
       gender: g || null,
       noun: g ? de.slice(first.length + 1) : null,
       type: g ? 'n' : (/^(er|es) /.test(info) ? 'v' : 'x'),
@@ -29,6 +29,17 @@ for (const src of VOCAB_SOURCES) {
     if (WORD[w.id]) w.id += '#' + order;
     WORD[w.id] = w;
     WORDS.push(w);
+  }
+}
+
+// A doua propoziție exemplu pentru cuvintele mai vechi (fișiere separate: germană|exemplu|traducere)
+for (const src of (EX2_SOURCES || [])) {
+  for (const raw of src.text.split('\n')) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const [de, ex2 = '', ex2Ro = ''] = line.split('|').map((x) => x.trim());
+    const w = WORD[`${src.pack}:${de}`];
+    if (w && !w.ex2 && ex2) { w.ex2 = ex2; w.ex2Ro = ex2Ro; }
   }
 }
 
