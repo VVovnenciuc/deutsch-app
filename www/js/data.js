@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS } from '../data/index.js';
 
-export { VERBS, LEVELS };
+export { VERBS, LEVELS, CHAPTERS };
 
 export const WORDS = [];
 export const WORD = {};
@@ -72,7 +72,7 @@ export function ruleTitle(rule) {
     'gen-conj': 'Conjugarea verbelor la prezent',
     'vocab': 'Vocabular (tastare)',
     'ai': 'Exerciții de la profesorul AI',
-  })[rule] || rule;
+  })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}` : rule);
 }
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
@@ -98,3 +98,15 @@ function mk(tokens, idx) {
   const q = tokens.map((t, i) => (i === idx ? '_____' : t)).join('');
   return { q, answer };
 }
+
+// Capitole: cuvintele fiecărui capitol + indexul capitolului pentru fiecare cuvânt
+export const CHAPTER = {};
+export const WORD_CH = {};
+CHAPTERS.forEach((ch, i) => {
+  ch.idx = i;
+  CHAPTER[ch.id] = ch;
+  ch.words = WORDS.filter((w) => w.level === ch.level && ch.topics.includes(w.topic));
+  ch.words.forEach((w) => { if (WORD_CH[w.id] === undefined) WORD_CH[w.id] = i; });
+});
+export const LESSON_CH = {};
+CHAPTERS.forEach((ch) => ch.lessons.forEach((id) => { LESSON_CH[id] = ch.id; }));

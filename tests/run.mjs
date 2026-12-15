@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -38,6 +38,20 @@ for (const l of LESSONS) {
   });
 }
 console.log(`Lecții: ${LESSONS.length}, exerciții gramatică: ${Object.keys(GITEM).length}`);
+
+// capitole
+const lessonUse = {};
+for (const ch of CHAPTERS) {
+  for (const id of ch.lessons) { if (!LESSONS.find((l) => l.id === id)) err(`capitol ${ch.id}: lecție inexistentă ${id}`); lessonUse[id] = (lessonUse[id] || 0) + 1; }
+  const topicsHere = new Set(WORDS.filter((w) => w.level === ch.level).map((w) => w.topic));
+  for (const tp of ch.topics) if (!topicsHere.has(tp)) wrn(`capitol ${ch.id}: temă fără cuvinte „${tp}”`);
+  if (!ch.phrases.length) err('capitol fără fraze ' + ch.id);
+  for (const p of ch.phrases) if (!p.ro) err('frază fără traducere ' + p.de);
+}
+for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: ' + l.id); else if (lessonUse[l.id] > 1) err('lecție în mai multe capitole: ' + l.id);
+const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
+if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
+console.log(`Capitole: ${CHAPTERS.length}`);
 
 // verbe
 for (const v of VERBS) if (v.f.length !== 6) err('verb cu forme greșite ' + v.inf);

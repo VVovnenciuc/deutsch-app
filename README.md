@@ -2,12 +2,14 @@
 
 Aplicație Android pentru învățarea limbii germane, pentru vorbitori de română.
 
-## Ce conține (versiunea 1.2, nivelurile A1 + A2 + B1)
-- **61 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1), explicate în română, cu tabele, exemple audio și **713 exerciții**.
-- **1402 cartonașe**: A1 = 514 zi cu zi + 100 IT; A2 = 425 + 105; B1 = 189 + 69 (prima parte). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
+## Ce conține (versiunea 1.3, nivelurile A1 + A2 + B1)
+- **27 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
+- **61 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1) cu **713 exerciții**.
+- **1933 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 789 (zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
+- **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).
-- **der · die · das**: antrenament separat pentru articole — 3 butoane, apoi „Știu” / „Am ghicit” / „Nu cunosc”.
-- **Cartonașe libere**: alegi nivel, pachet, temă; comutator DE → RO / RO → DE; culoarea articolului apare după întoarcere.
+- **der · die · das**: antrenament separat pentru articole.
+- **Cartonașe libere** cu comutator DE → RO / RO → DE.
 - **Repetare spațiată FSRS-5**: cuvintele pe care nu le știi revin des, cele știute tot mai rar, iar „✓ Știu sigur” le scoate definitiv din repetare. Exercițiile de gramatică se repetă la fel.
 - **Multă tastare**: după fiecare 5 cuvinte noi faci recunoaștere și tastare RO→DE, apoi o recapitulare în context (propoziții cu spațiu liber). Cuvintele mai vechi apar și ele ca tastare la repetare.
 - **Motor adaptiv offline**: urmărește greșelile pe fiecare regulă și cuvânt și generează „Antrenament țintit” (articole, plural, conjugări, regulile slabe, cuvintele care îți scapă).
@@ -40,4 +42,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Restul vocabularului B1, apoi B2 (lecții + vocabular) și cartonașe C1.
+Nivelul B2 (capitole, lecții, vocabular până la ~3.500), apoi cartonașe C1.

@@ -9,6 +9,13 @@ import vocabItA2 from './vocab_it_a2.js';
 import vocabB1 from './vocab_b1.js';
 import vocabB1b from './vocab_b1b.js';
 import vocabItB1 from './vocab_it_b1.js';
+import vocabB1c from './vocab_b1c.js';
+import vocabB1d from './vocab_b1d.js';
+import vocabB1e from './vocab_b1e.js';
+import vocabItB1b from './vocab_it_b1b.js';
+import vocabB1f from './vocab_b1f.js';
+import vocabB1g from './vocab_b1g.js';
+import vocabItB1c from './vocab_it_b1c.js';
 import grammarA1 from './grammar_a1.js';
 import grammarA1b from './grammar_a1b.js';
 import grammarA2 from './grammar_a2.js';
@@ -16,13 +23,15 @@ import grammarA2b from './grammar_a2b.js';
 import grammarB1 from './grammar_b1.js';
 import grammarB1b from './grammar_b1b.js';
 import verbs from './verbs.js';
+import chapters from './chapters.js';
 import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b];
 export const VERBS = verbs;
+export const CHAPTERS = chapters;
 export const EX2_SOURCES = [ex2A1, ex2A2, ex2It];
 
 // lessons/vocab: true = conținut disponibil în această versiune

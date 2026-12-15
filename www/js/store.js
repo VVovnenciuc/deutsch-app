@@ -6,6 +6,7 @@ const DEFAULTS = {
   cards: {},        // id -> {s,d,due,last,reps,lapses,ivl,known}
   rules: {},        // ruleId -> {n, err, hist:[1/0...]}
   lessons: {},      // lessonId -> {best, last, done}
+  chapters: {},     // chapterId -> {best, last} (test de capitol)
   days: {},         // 'YYYY-MM-DD' -> {time, rev, newc, ok, bad, steps:{}}
   mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
   ai: { chat: [] },

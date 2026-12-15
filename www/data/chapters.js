@@ -1,0 +1,288 @@
+// Capitole tematice (structură ca în manualele Menschen / Netzwerk neu / Schritte):
+// fiecare capitol = temă + obiective + vocabular (teme din pachete) + gramatică (lecții) + fraze utile (Redemittel).
+// topics: numele temelor din fișierele de vocabular (zi cu zi și IT) ale aceluiași nivel.
+const P = (text) => text.trim().split('\n').map((l) => { const [de, ro] = l.split('|'); return { de: de.trim(), ro: (ro || '').trim() }; });
+
+export default [
+// ------------------------------------------------------------------ A1
+{ id: 'k-a1-1', level: 'A1', title: 'Hallo! — Prezentarea', icon: '👋',
+  goals: ['să saluți și să te prezinți', 'să spui de unde ești și unde locuiești', 'să pui întrebări simple'],
+  topics: ['Salutări și politețe', 'Date personale', 'Verbe de bază'], lessons: ['a1-01', 'a1-02', 'a1-03', 'a1-07'],
+  phrases: P(`
+Guten Tag, ich heiße Victor.|Bună ziua, mă numesc Victor.
+Ich komme aus Moldau.|Sunt din Moldova.
+Ich wohne in Iași.|Locuiesc în Iași.
+Wie heißen Sie?|Cum vă numiți?
+Woher kommst du?|De unde ești?
+Freut mich!|Îmi pare bine!
+Wie bitte?|Poftim? (n-am înțeles)
+Können Sie das bitte wiederholen?|Puteți repeta, vă rog?
+Wie schreibt man das?|Cum se scrie asta?
+Ich spreche ein bisschen Deutsch.|Vorbesc puțină germană.`) },
+{ id: 'k-a1-2', level: 'A1', title: 'Familie și prieteni', icon: '👨‍👩‍👧',
+  goals: ['să vorbești despre familie', 'să spui vârsta', 'să folosești numerele'],
+  topics: ['Persoane și familie', 'Numere și cantități'], lessons: ['a1-04', 'a1-13'],
+  phrases: P(`
+Das ist mein Bruder.|Acesta e fratele meu.
+Ich bin verheiratet und habe zwei Kinder.|Sunt căsătorit și am doi copii.
+Wie alt bist du?|Câți ani ai?
+Ich bin 40 Jahre alt.|Am 40 de ani.
+Hast du Geschwister?|Ai frați?
+Meine Eltern wohnen in Bălți.|Părinții mei locuiesc în Bălți.
+Wie ist deine Telefonnummer?|Care e numărul tău de telefon?`) },
+{ id: 'k-a1-3', level: 'A1', title: 'Acasă', icon: '🏠',
+  goals: ['să descrii locuința', 'să numești obiectele', 'să spui ce nu ai (kein / nicht)'],
+  topics: ['Casa și locuința', 'Culori', 'Adjective uzuale'], lessons: ['a1-05', 'a1-06', 'a1-08'],
+  phrases: P(`
+Die Wohnung hat drei Zimmer.|Apartamentul are trei camere.
+Die Küche ist klein, aber schön.|Bucătăria e mică, dar frumoasă.
+Wie viel kostet die Miete?|Cât costă chiria?
+Ich suche eine Wohnung.|Caut un apartament.
+Das ist kein Problem.|Nu e nicio problemă.
+Die Heizung funktioniert nicht.|Încălzirea nu funcționează.`) },
+{ id: 'k-a1-4', level: 'A1', title: 'Mâncare și cumpărături', icon: '🛒',
+  goals: ['să cumperi alimente', 'să comanzi la restaurant', 'să întrebi de preț'],
+  topics: ['Mâncare și băutură', 'Cumpărături și bani', 'Îmbrăcăminte'], lessons: ['a1-09'],
+  phrases: P(`
+Ich hätte gern ein Kilo Äpfel.|Aș dori un kilogram de mere.
+Was kostet das?|Cât costă?
+Kann ich mit Karte zahlen?|Pot plăti cu cardul?
+Die Speisekarte, bitte.|Meniul, vă rog.
+Ich nehme eine Suppe und ein Wasser.|Iau o supă și o apă.
+Zahlen, bitte!|Nota, vă rog!
+Zusammen oder getrennt?|Împreună sau separat?
+Haben Sie das in Größe M?|Aveți asta în mărimea M?`) },
+{ id: 'k-a1-5', level: 'A1', title: 'Ziua mea și timpul', icon: '⏰',
+  goals: ['să spui ora', 'să descrii programul zilnic', 'să faci o programare'],
+  topics: ['Timp: ore, zile, luni'], lessons: ['a1-14', 'a1-12', 'a1-10'],
+  phrases: P(`
+Wie spät ist es?|Cât e ceasul?
+Es ist halb acht.|E șapte și jumătate.
+Ich stehe um sechs Uhr auf.|Mă trezesc la ora șase.
+Hast du am Freitag Zeit?|Ai timp vineri?
+Ich möchte einen Termin machen.|Aș vrea să fac o programare.
+Passt Ihnen Montag um zehn?|Vă convine luni la zece?
+Am Wochenende habe ich frei.|În weekend am liber.`) },
+{ id: 'k-a1-6', level: 'A1', title: 'Timp liber', icon: '⚽',
+  goals: ['să vorbești despre hobby-uri', 'să spui ce poți / vrei / trebuie', 'să faci o invitație'],
+  topics: ['Timp liber și hobby'], lessons: ['a1-11', 'a1-20'],
+  phrases: P(`
+Was machst du gern in der Freizeit?|Ce-ți place să faci în timpul liber?
+Ich lese gern und fahre Fahrrad.|Îmi place să citesc și să merg cu bicicleta.
+Hast du Lust auf Kino?|Ai chef de cinema?
+Gute Idee!|Bună idee!
+Leider kann ich nicht.|Din păcate nu pot.
+Wann treffen wir uns?|Când ne întâlnim?`) },
+{ id: 'k-a1-7', level: 'A1', title: 'Orașul și drumul', icon: '🚌',
+  goals: ['să întrebi de drum', 'să folosești transportul', 'să dai indicații'],
+  topics: ['Oraș și transport'], lessons: ['a1-15', 'a1-16', 'a1-17'],
+  phrases: P(`
+Entschuldigung, wo ist der Bahnhof?|Scuzați, unde e gara?
+Gehen Sie geradeaus und dann links.|Mergeți drept înainte, apoi la stânga.
+Wie komme ich zum Zentrum?|Cum ajung în centru?
+Ist das weit?|E departe?
+Eine Fahrkarte nach Berlin, bitte.|Un bilet până la Berlin, vă rog.
+Von welchem Gleis fährt der Zug?|De la ce linie pleacă trenul?
+Muss ich umsteigen?|Trebuie să schimb?`) },
+{ id: 'k-a1-8', level: 'A1', title: 'Sănătate', icon: '🩺',
+  goals: ['să spui ce te doare', 'să mergi la doctor', 'să dai sfaturi simple'],
+  topics: ['Corp și sănătate'], lessons: ['a1-18'],
+  phrases: P(`
+Mir geht es nicht gut.|Nu mă simt bine.
+Ich habe Kopfschmerzen.|Mă doare capul.
+Mein Bauch tut weh.|Mă doare burta.
+Ich brauche einen Termin beim Arzt.|Am nevoie de o programare la doctor.
+Gute Besserung!|Însănătoșire grabnică!
+Ich bin heute krank.|Azi sunt bolnav.`) },
+{ id: 'k-a1-9', level: 'A1', title: 'Muncă și IT', icon: '💻',
+  goals: ['să spui ce lucrezi', 'să povestești ce ai făcut (Perfekt)', 'vocabular IT de bază'],
+  topics: ['Muncă și școală', 'Cuvinte de legătură', 'Calculator și hardware', 'Software și fișiere', 'Verbe IT', 'Internet și comunicare', 'Securitate și acces', 'Baze de date și servere', 'La birou IT'],
+  lessons: ['a1-19'],
+  phrases: P(`
+Was sind Sie von Beruf?|Ce profesie aveți?
+Ich arbeite als Datenbankadministrator.|Lucrez ca administrator de baze de date.
+Ich arbeite bei einer IT-Firma.|Lucrez la o firmă de IT.
+Der Server funktioniert nicht.|Serverul nu funcționează.
+Ich habe das Passwort vergessen.|Am uitat parola.
+Kannst du mir helfen?|Mă poți ajuta?
+Ich schicke dir die Datei per E-Mail.|Îți trimit fișierul pe e-mail.`) },
+// ------------------------------------------------------------------ A2
+{ id: 'k-a2-1', level: 'A2', title: 'Biografie și experiențe', icon: '📖',
+  goals: ['să povestești despre trecut', 'să spui date și evenimente', 'să vorbești despre școală și studii'],
+  topics: ['Educație și învățare', 'Relații și sentimente'], lessons: ['a2-01', 'a2-21', 'a2-17'],
+  phrases: P(`
+Ich bin 1985 in Bălți geboren.|M-am născut în 1985 în Bălți.
+Als Kind habe ich viel Fußball gespielt.|Copil fiind, jucam mult fotbal.
+Nach der Schule habe ich Informatik studiert.|După școală am studiat informatica.
+Das war eine tolle Zeit.|A fost o perioadă grozavă.
+Ich erinnere mich gut daran.|Îmi amintesc bine.
+Seit 2026 wohne ich in Iași.|Din 2026 locuiesc în Iași.`) },
+{ id: 'k-a2-2', level: 'A2', title: 'Locuință și vecini', icon: '🛋️',
+  goals: ['să descrii unde e ceva', 'să rezolvi probleme în locuință', 'să vorbești cu vecinii'],
+  topics: ['Locuință și gospodărie'], lessons: ['a2-03', 'a2-04'],
+  phrases: P(`
+Der Schlüssel liegt auf dem Tisch.|Cheia e pe masă.
+Wohin soll ich das Sofa stellen?|Unde să pun canapeaua?
+Die Dusche ist kaputt. Können Sie sie reparieren?|Dușul e stricat. Îl puteți repara?
+Entschuldigung, die Musik ist zu laut.|Scuzați, muzica e prea tare.
+Sind die Nebenkosten inklusive?|Utilitățile sunt incluse?
+Wann kann ich die Wohnung besichtigen?|Când pot vedea apartamentul?`) },
+{ id: 'k-a2-3', level: 'A2', title: 'Sănătate și corp', icon: '💊',
+  goals: ['să descrii simptome', 'să vorbești la telefon cu cabinetul', 'să ceri politicos'],
+  topics: ['Sănătate și corp'], lessons: ['a2-05', 'a2-12'],
+  phrases: P(`
+Ich fühle mich seit gestern schlecht.|Mă simt rău de ieri.
+Ich habe Fieber und Husten.|Am febră și tușesc.
+Könnte ich heute noch einen Termin bekommen?|Aș putea primi încă azi o programare?
+Ich brauche eine Krankmeldung.|Am nevoie de concediu medical.
+Wie oft soll ich die Tabletten nehmen?|Cât de des să iau pastilele?
+Du solltest dich ausruhen.|Ar trebui să te odihnești.`) },
+{ id: 'k-a2-4', level: 'A2', title: 'Cumpărături și mâncare', icon: '🍲',
+  goals: ['să descrii lucruri (adjective)', 'să compari produse', 'să reclami o problemă'],
+  topics: ['Mâncare, gătit, restaurant', 'Cumpărături și servicii'], lessons: ['a2-06', 'a2-07', 'a2-08'],
+  phrases: P(`
+Ich suche eine warme Jacke.|Caut o geacă groasă.
+Haben Sie die Hose eine Nummer größer?|Aveți pantalonii cu o mărime mai mare?
+Das ist mir zu teuer.|E prea scump pentru mine.
+Was können Sie empfehlen?|Ce ne recomandați?
+Das Essen war sehr lecker.|Mâncarea a fost foarte gustoasă.
+Ich möchte das umtauschen.|Aș vrea să schimb asta.
+Die Suppe ist leider kalt.|Din păcate, supa e rece.`) },
+{ id: 'k-a2-5', level: 'A2', title: 'Călătorii și transport', icon: '✈️',
+  goals: ['să rezervi un hotel', 'să te descurci în călătorie', 'să vorbești despre vreme'],
+  topics: ['Călătorii și vacanță', 'Transport și mașină', 'Natură și vreme'], lessons: ['a2-10', 'a2-16'],
+  phrases: P(`
+Ich möchte ein Doppelzimmer für drei Nächte reservieren.|Aș vrea să rezerv o cameră dublă pentru trei nopți.
+Ist das Frühstück inklusive?|Micul dejun e inclus?
+Der Zug hat Verspätung.|Trenul are întârziere.
+Ich habe meinen Anschluss verpasst.|Am pierdut legătura.
+Wie wird das Wetter morgen?|Cum va fi vremea mâine?
+Können Sie mir sagen, wo die Haltestelle ist?|Îmi puteți spune unde e stația?`) },
+{ id: 'k-a2-6', level: 'A2', title: 'Muncă și carieră', icon: '💼',
+  goals: ['să vorbești despre job și sarcini', 'să motivezi (weil / dass)', 'vocabular IT pentru DBA'],
+  topics: ['Muncă și carieră', 'Baze de date', 'Sisteme și infrastructură', 'Incidente și suport', 'Comunicare la birou IT'],
+  lessons: ['a2-09', 'a2-02', 'a2-20'],
+  phrases: P(`
+Ich bin für die Datenbanken zuständig.|Răspund de bazele de date.
+Ich arbeite seit zehn Jahren in der IT.|Lucrez de zece ani în IT.
+Ich habe heute viel zu tun.|Am mult de lucru azi.
+Der Server ist ausgefallen, weil die Festplatte voll war.|Serverul a căzut pentru că discul era plin.
+Ich gebe dir Bescheid, wenn ich fertig bin.|Te anunț când termin.
+Können wir das morgen besprechen?|Putem discuta asta mâine?`) },
+{ id: 'k-a2-7', level: 'A2', title: 'Comunicare și media', icon: '📱',
+  goals: ['să-ți spui părerea simplu', 'să vorbești la telefon', 'să explici și să rogi'],
+  topics: ['Comunicare și media'], lessons: ['a2-13', 'a2-15', 'a2-18'],
+  phrases: P(`
+Ich bin der Meinung, dass …|Sunt de părere că …
+Kann ich bitte mit Frau Weber sprechen?|Pot vorbi, vă rog, cu doamna Weber?
+Ich rufe wegen der Rechnung an.|Sun în legătură cu factura.
+Können Sie mir das bitte erklären?|Îmi puteți explica asta, vă rog?
+Ich warte auf Ihre Antwort.|Aștept răspunsul dumneavoastră.
+Vergiss nicht, mich anzurufen!|Nu uita să mă suni!`) },
+{ id: 'k-a2-8', level: 'A2', title: 'Bani, bancă și oficii', icon: '🏦',
+  goals: ['să deschizi un cont', 'să completezi formulare', 'să te descurci la autorități'],
+  topics: ['Bani, bancă și oficii'], lessons: ['a2-14', 'a2-19'],
+  phrases: P(`
+Ich möchte ein Konto eröffnen.|Aș vrea să deschid un cont.
+Welche Unterlagen brauche ich?|De ce acte am nevoie?
+Wo muss ich unterschreiben?|Unde trebuie să semnez?
+Ich muss meine Wohnung anmelden.|Trebuie să-mi declar domiciliul.
+Bis wann ist die Frist?|Până când e termenul?
+Wie hoch ist die Gebühr?|Cât e taxa?`) },
+{ id: 'k-a2-9', level: 'A2', title: 'Timp liber și cultură', icon: '🎭',
+  goals: ['să faci planuri', 'să argumentezi simplu (deshalb, trotzdem)', 'să vorbești despre evenimente'],
+  topics: ['Timp liber și cultură', 'Verbe A2 frecvente', 'Adjective și adverbe A2'], lessons: ['a2-11'],
+  phrases: P(`
+Was hast du am Wochenende vor?|Ce planuri ai pentru weekend?
+Ich gehe heute Abend ins Konzert.|Diseară merg la concert.
+Es regnet, trotzdem gehen wir spazieren.|Plouă, totuși ne plimbăm.
+Ich habe keine Zeit, deshalb komme ich nicht.|N-am timp, de aceea nu vin.
+Das klingt spannend!|Sună interesant!
+Wie war das Konzert?|Cum a fost concertul?`) },
+// ------------------------------------------------------------------ B1
+{ id: 'k-b1-1', level: 'B1', title: 'Povești și amintiri', icon: '🕰️',
+  goals: ['să povestești în scris (Präteritum)', 'să ordonezi evenimente în trecut', 'să exprimi sentimente'],
+  topics: ['Sentimente și relații', 'Povești și amintiri'], lessons: ['b1-01', 'b1-02'],
+  phrases: P(`
+Damals wohnte ich noch bei meinen Eltern.|Pe atunci încă locuiam cu părinții.
+Plötzlich passierte etwas Unerwartetes.|Deodată s-a întâmplat ceva neașteptat.
+Nachdem ich das gemerkt hatte, rief ich sofort an.|După ce am observat asta, am sunat imediat.
+Ich werde diesen Tag nie vergessen.|Nu voi uita niciodată ziua asta.
+Das hat mich sehr beeindruckt.|Asta m-a impresionat foarte mult.`) },
+{ id: 'k-b1-2', level: 'B1', title: 'Lumea muncii', icon: '🏢',
+  goals: ['să scrii e-mailuri formale', 'să vorbești la interviu', 'să negociezi condiții'],
+  topics: ['Muncă și companie', 'Comunicare profesională', 'Candidatură și interviu'], lessons: ['b1-19', 'b1-12', 'b1-13'],
+  phrases: P(`
+Ich interessiere mich für die ausgeschriebene Stelle.|Mă interesează postul anunțat.
+Zu meinen Stärken gehört die Teamfähigkeit.|Printre punctele mele forte e lucrul în echipă.
+Ich verfüge über zehn Jahre Berufserfahrung.|Am zece ani de experiență profesională.
+Wie sieht ein typischer Arbeitstag aus?|Cum arată o zi tipică de lucru?
+Ich würde gern über das Gehalt sprechen.|Aș vrea să discutăm despre salariu.
+Für Rückfragen stehe ich Ihnen gern zur Verfügung.|Pentru întrebări vă stau cu plăcere la dispoziție.`) },
+{ id: 'k-b1-3', level: 'B1', title: 'Tehnică și procese', icon: '⚙️',
+  goals: ['să descrii procese (pasiv)', 'să explici o procedură tehnică', 'vocabular IT B1'],
+  topics: ['Tehnică și internet', 'Arhitectură și baze de date', 'Procese și management IT', 'Securitate și conformitate'],
+  lessons: ['b1-03', 'b1-04'],
+  phrases: P(`
+Zuerst wird ein Backup erstellt.|Mai întâi se face un backup.
+Danach wird das Update eingespielt.|Apoi se aplică actualizarea.
+Das System wurde erfolgreich migriert.|Sistemul a fost migrat cu succes.
+Die Ursache muss noch analysiert werden.|Cauza trebuie încă analizată.
+Wir halten Sie auf dem Laufenden.|Vă ținem la curent.`) },
+{ id: 'k-b1-4', level: 'B1', title: 'Oameni și viața de zi cu zi', icon: '🤝',
+  goals: ['să descrii persoane și lucruri (propoziții relative)', 'să vorbești despre obiceiuri', 'să rezolvi conflicte'],
+  topics: ['Viața cotidiană'], lessons: ['b1-05', 'b1-06'],
+  phrases: P(`
+Das ist der Kollege, mit dem ich das Projekt mache.|E colegul cu care fac proiectul.
+Ich kenne jemanden, der dir helfen kann.|Cunosc pe cineva care te poate ajuta.
+Lass uns einen Kompromiss finden.|Hai să găsim un compromis.
+Ich verstehe deinen Standpunkt.|Îți înțeleg punctul de vedere.
+Das ist alles, was ich weiß.|Asta e tot ce știu.`) },
+{ id: 'k-b1-5', level: 'B1', title: 'Formare și planuri', icon: '🎓',
+  goals: ['să vorbești despre scopuri (um … zu, damit)', 'să exprimi regrete (hätte … sollen)', 'formare și cursuri'],
+  topics: ['Educație și formare'], lessons: ['b1-07', 'b1-09'],
+  phrases: P(`
+Ich mache den Kurs, um meine Chancen zu verbessern.|Fac cursul ca să-mi îmbunătățesc șansele.
+Ich lerne Deutsch, damit ich in Deutschland arbeiten kann.|Învăț germana ca să pot lucra în Germania.
+Wenn ich mehr Zeit gehabt hätte, hätte ich mehr gelernt.|Dacă aș fi avut mai mult timp, aș fi învățat mai mult.
+Ich habe vor, eine Zertifizierung zu machen.|Am de gând să fac o certificare.
+Mein Ziel ist es, B2 zu erreichen.|Scopul meu e să ating B2.`) },
+{ id: 'k-b1-6', level: 'B1', title: 'Sănătate și echilibru', icon: '🧘',
+  goals: ['să vorbești despre stil de viață', 'să legi acțiuni în timp (bevor, nachdem, während)', 'să dai sfaturi'],
+  topics: ['Sănătate și viață'], lessons: ['b1-08', 'b1-15'],
+  phrases: P(`
+Ich versuche, mich gesünder zu ernähren.|Încerc să mă hrănesc mai sănătos.
+Bevor ich zur Arbeit gehe, jogge ich.|Înainte să merg la muncă, alerg.
+Während ich arbeite, mache ich regelmäßig Pausen.|În timp ce lucrez, fac pauze regulat.
+Ich lasse mich beim Arzt untersuchen.|Merg la control la doctor.
+Stress kann krank machen.|Stresul te poate îmbolnăvi.`) },
+{ id: 'k-b1-7', level: 'B1', title: 'Societate și media', icon: '📰',
+  goals: ['să-ți exprimi și argumentezi opinia', 'să redai ce a spus altcineva', 'să compari pro și contra'],
+  topics: ['Societate și media', 'Comunicare și limbă'], lessons: ['b1-16', 'b1-20', 'b1-10'],
+  phrases: P(`
+Meiner Meinung nach hat das mehr Vorteile als Nachteile.|După părerea mea, are mai multe avantaje decât dezavantaje.
+Einerseits …, andererseits …|Pe de o parte …, pe de altă parte …
+Laut einer Studie …|Conform unui studiu …
+Das sehe ich ganz anders.|Văd lucrurile cu totul altfel.
+Da muss ich dir recht geben.|Aici trebuie să-ți dau dreptate.
+Zusammenfassend kann man sagen, dass …|În concluzie, se poate spune că …`) },
+{ id: 'k-b1-8', level: 'B1', title: 'Bani și administrație', icon: '📑',
+  goals: ['să te descurci cu contracte și facturi', 'să faci o reclamație', 'să înțelegi scrisori oficiale'],
+  topics: ['Bani, contracte, administrație', 'Consum și servicii'], lessons: ['b1-11', 'b1-14'],
+  phrases: P(`
+Ich möchte mich über die Rechnung beschweren.|Aș vrea să fac o reclamație în legătură cu factura.
+Wegen eines Fehlers wurde der Betrag doppelt abgebucht.|Din cauza unei erori, suma a fost retrasă de două ori.
+Ich bitte um eine schriftliche Bestätigung.|Vă rog o confirmare în scris.
+Ich möchte den Vertrag fristgerecht kündigen.|Aș vrea să reziliez contractul în termen.
+Bitte überweisen Sie den Betrag auf mein Konto.|Vă rog transferați suma în contul meu.`) },
+{ id: 'k-b1-9', level: 'B1', title: 'Oraș, natură și mediu', icon: '🌍',
+  goals: ['să vorbești despre mediu și climă', 'să descrii orașul și cartierul', 'să folosești particule în conversație'],
+  topics: ['Locuință, oraș, mediu', 'Natură și climă', 'Călătorii și mobilitate', 'Cultură și timp liber', 'Verbe B1', 'Adjective și conectori B1'],
+  lessons: ['b1-17', 'b1-18'],
+  phrases: P(`
+Ich wohne in einem ruhigen Stadtteil.|Locuiesc într-un cartier liniștit.
+Wir trennen den Müll und sparen Energie.|Separăm gunoiul și economisim energie.
+Was kann jeder für die Umwelt tun?|Ce poate face fiecare pentru mediu?
+Das ist halt so.|Așa stau lucrurile.
+Komm doch mal vorbei!|Mai treci pe la noi!`) },
+];
