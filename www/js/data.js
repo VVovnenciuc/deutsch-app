@@ -14,12 +14,16 @@ for (const src of VOCAB_SOURCES) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith('#')) { topic = line.slice(1).trim(); continue; }
-    const [de, info = '', ro = '', ex = '', exRo = '', ex2 = '', ex2Ro = ''] = line.split('|').map((x) => x.trim());
+    let [de, info = '', ro = '', ex = '', exRo = '', ex2 = '', ex2Ro = ''] = line.split('|').map((x) => x.trim());
     if (!de || !ro) continue;
+    // „der Haushalt (Budget)” → cuvântul + o notă de sens (nota nu se tastează)
+    const sense = de.match(/^(.*?)\s*\(([^)]+)\)$/);
+    const fullDe = de;
+    if (sense) de = sense[1];
     const first = de.split(' ')[0];
     const g = ARTS[first];
     const w = {
-      id: `${src.pack}:${de}`,
+      id: `${src.pack}:${fullDe}`,
       level: src.level, pack: src.pack, topic, order: order++,
       de, info, ro, ex, exRo, ex2, ex2Ro,
       gender: g || null,

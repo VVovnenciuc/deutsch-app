@@ -285,4 +285,98 @@ Wir trennen den Müll und sparen Energie.|Separăm gunoiul și economisim energi
 Was kann jeder für die Umwelt tun?|Ce poate face fiecare pentru mediu?
 Das ist halt so.|Așa stau lucrurile.
 Komm doch mal vorbei!|Mai treci pe la noi!`) },
+// ------------------------------------------------------------------ B2
+{ id: 'k-b2-1', level: 'B2', title: 'Lumea muncii modernă', icon: '🧑‍💻',
+  goals: ['să discuți despre carieră și schimbări la locul de muncă', 'să scrii în stil formal (nominalizare)', 'să folosești expresii verbale fixe'],
+  topics: ['Muncă și carieră B2'], lessons: ['b2-05', 'b2-06'],
+  phrases: P(`
+Ich verfüge über umfangreiche Erfahrung im Bereich Datenbanken.|Am o experiență vastă în domeniul bazelor de date.
+Die Arbeitsbedingungen haben sich deutlich verbessert.|Condițiile de muncă s-au îmbunătățit considerabil.
+Wir sollten eine Entscheidung treffen.|Ar trebui să luăm o decizie.
+Die Firma stellt uns die nötigen Ressourcen zur Verfügung.|Firma ne pune la dispoziție resursele necesare.
+Die Work-Life-Balance spielt eine große Rolle.|Echilibrul muncă-viață joacă un rol important.
+Ich strebe eine Führungsposition an.|Aspir la o poziție de conducere.`) },
+{ id: 'k-b2-2', level: 'B2', title: 'Comunicare și argumentare', icon: '🗣️',
+  goals: ['să participi la o discuție și să negociezi', 'să structurezi un text cu conectori', 'să exprimi concesie și opoziție'],
+  topics: ['Comunicare și argumentare'], lessons: ['b2-16', 'b2-08', 'b2-14'],
+  phrases: P(`
+Dafür spricht, dass …|În favoarea acestui lucru vorbește faptul că …
+Dagegen lässt sich einwenden, dass …|Împotriva acestui lucru se poate obiecta că …
+Da habe ich gewisse Bedenken.|Aici am anumite rezerve.
+Könnten wir uns darauf einigen, dass …?|Am putea cădea de acord că …?
+Ich verstehe Ihren Standpunkt, allerdings …|Vă înțeleg punctul de vedere, totuși …
+Lassen Sie mich das kurz zusammenfassen.|Permiteți-mi să rezum pe scurt.`) },
+{ id: 'k-b2-3', level: 'B2', title: 'Economie și finanțe', icon: '📈',
+  goals: ['să vorbești despre economie, firme și consum', 'să folosești prepoziții formale cu genitiv', 'alternative la pasiv'],
+  topics: ['Economie și finanțe'], lessons: ['b2-09', 'b2-03'],
+  phrases: P(`
+Aufgrund der hohen Inflation steigen die Preise.|Din cauza inflației ridicate, prețurile cresc.
+Angesichts der Kosten müssen wir sparen.|Având în vedere costurile, trebuie să economisim.
+Der Umsatz ist im Vergleich zum Vorjahr gestiegen.|Cifra de afaceri a crescut față de anul trecut.
+Das lässt sich nicht so einfach lösen.|Asta nu se poate rezolva atât de simplu.
+Die Investition hat sich gelohnt.|Investiția a meritat.`) },
+{ id: 'k-b2-4', level: 'B2', title: 'Știință și tehnologie', icon: '🔬',
+  goals: ['să descrii procese tehnice în stil formal', 'să înțelegi atribute extinse', 'vocabular IT avansat: cloud, DevOps, securitate'],
+  topics: ['Știință și tehnologie', 'Arhitectură și cloud', 'DevOps și automatizare', 'Securitate avansată', 'Management IT'],
+  lessons: ['b2-04', 'b2-12'],
+  phrases: P(`
+Die von uns entwickelte Lösung ist skalierbar.|Soluția dezvoltată de noi e scalabilă.
+Die Daten werden verschlüsselt übertragen.|Datele sunt transmise criptat.
+Das System scheint überlastet zu sein.|Sistemul pare supraîncărcat.
+Wir haben die Ursache anhand der Protokolle ermittelt.|Am stabilit cauza pe baza log-urilor.
+Die Infrastruktur wird vollständig automatisiert.|Infrastructura e complet automatizată.`) },
+{ id: 'k-b2-5', level: 'B2', title: 'Societate și politică', icon: '🏛️',
+  goals: ['să redai afirmațiile altora (vorbire indirectă)', 'să exprimi presupuneri și zvonuri', 'să discuți teme sociale'],
+  topics: ['Societate și politică'], lessons: ['b2-02', 'b2-11'],
+  phrases: P(`
+Laut Medienberichten soll die Regierung neue Gesetze planen.|Potrivit presei, guvernul ar plănui legi noi.
+Der Minister sagte, man werde das Problem lösen.|Ministrul a spus că problema va fi rezolvată.
+Das dürfte viele Menschen betreffen.|Asta probabil îi va afecta pe mulți oameni.
+Es ist umstritten, ob diese Maßnahme wirkt.|E controversat dacă măsura funcționează.
+Die Gesellschaft steht vor großen Herausforderungen.|Societatea se confruntă cu mari provocări.`) },
+{ id: 'k-b2-6', level: 'B2', title: 'Mediu și sustenabilitate', icon: '♻️',
+  goals: ['să discuți despre climă și energie', 'să exprimi mod, consecință și condiție', 'să compari cu nuanțe'],
+  topics: ['Mediu și sustenabilitate'], lessons: ['b2-07', 'b2-15'],
+  phrases: P(`
+Man kann Energie sparen, indem man …|Poți economisi energie prin faptul că …
+Der Klimawandel wird immer spürbarer.|Schimbările climatice se simt tot mai tare.
+Je mehr wir recyceln, desto weniger Müll entsteht.|Cu cât reciclăm mai mult, cu atât apare mai puțin gunoi.
+Sofern alle mitmachen, lässt sich viel erreichen.|Dacă participă toți, se poate realiza mult.
+Das ist einer der wichtigsten Aspekte.|E unul dintre cele mai importante aspecte.`) },
+{ id: 'k-b2-7', level: 'B2', title: 'Sănătate și psihologie', icon: '🧠',
+  goals: ['să vorbești despre stres, sănătate mintală și prevenție', 'adjective și substantive cu prepoziție', 'să dai sfaturi nuanțate'],
+  topics: ['Sănătate și psihologie'], lessons: ['b2-10'],
+  phrases: P(`
+Ich bin mit meiner Work-Life-Balance nicht zufrieden.|Nu sunt mulțumit de echilibrul meu muncă-viață.
+Stress hat einen großen Einfluss auf die Gesundheit.|Stresul are o mare influență asupra sănătății.
+Es wäre sinnvoll, regelmäßig Pausen zu machen.|Ar fi util să faci pauze regulat.
+Er leidet unter Schlafstörungen.|Suferă de tulburări de somn.
+Prävention ist besser als Behandlung.|Prevenția e mai bună decât tratamentul.`) },
+{ id: 'k-b2-8', level: 'B2', title: 'Educație și cercetare', icon: '🎓',
+  goals: ['să vorbești despre formare continuă și studii', 'propoziții relative cu wer/was/dessen', 'trimiteri coerente în text'],
+  topics: ['Educație și cercetare'], lessons: ['b2-13', 'b2-19'],
+  phrases: P(`
+Wer sich weiterbildet, hat bessere Chancen.|Cine se perfecționează are șanse mai bune.
+Lebenslanges Lernen ist heute unverzichtbar.|Învățarea pe tot parcursul vieții e indispensabilă azi.
+Die Studie, deren Ergebnisse überraschen, wurde veröffentlicht.|Studiul, ale cărui rezultate surprind, a fost publicat.
+Dabei hat sich gezeigt, dass …|Cu această ocazie s-a dovedit că …
+Ich habe mich für eine Zertifizierung entschieden.|M-am decis pentru o certificare.`) },
+{ id: 'k-b2-9', level: 'B2', title: 'Media și cultură', icon: '🎬',
+  goals: ['să discuți despre media, artă și cultură', 'comparații ireale (als ob)', 'să eviți capcanele de vocabular'],
+  topics: ['Media și cultură'], lessons: ['b2-01', 'b2-20'],
+  phrases: P(`
+Der Film hat mich tief beeindruckt.|Filmul m-a impresionat profund.
+Es wirkt, als ob die Medien übertreiben würden.|Pare că media ar exagera.
+Ich finde es bedenklich, dass …|Mi se pare îngrijorător că …
+Die Ausstellung ist absolut sehenswert.|Expoziția merită neapărat văzută.
+Soziale Medien beeinflussen unsere Meinung.|Rețelele sociale ne influențează părerea.`) },
+{ id: 'k-b2-10', level: 'B2', title: 'Drept, administrație și scriere formală', icon: '⚖️',
+  goals: ['să scrii reclamații și scrisori oficiale', 'să înțelegi documente juridice simple', 'verbe cu prefixe și sensuri'],
+  topics: ['Drept și administrație', 'Verbe B2', 'Adjective și conectori B2'], lessons: ['b2-17', 'b2-18'],
+  phrases: P(`
+Ich wende mich an Sie, weil …|Mă adresez dumneavoastră deoarece …
+Bezug nehmend auf Ihr Schreiben vom 3. Mai …|Cu referire la scrisoarea dumneavoastră din 3 mai …
+Ich lege hiermit Widerspruch ein.|Prin prezenta depun contestație.
+Gemäß Paragraf 5 des Vertrags …|Conform paragrafului 5 din contract …
+Ich bitte um eine schriftliche Stellungnahme.|Vă rog să vă exprimați poziția în scris.`) },
 ];

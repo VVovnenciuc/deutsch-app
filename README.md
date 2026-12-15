@@ -2,10 +2,10 @@
 
 Aplicație Android pentru învățarea limbii germane, pentru vorbitori de română.
 
-## Ce conține (versiunea 1.3, nivelurile A1 + A2 + B1)
-- **27 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
-- **61 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1) cu **713 exerciții**.
-- **1933 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 789 (zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
+## Ce conține (versiunea 1.4, nivelurile A1 – B2)
+- **37 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
+- **81 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1 + 20 B2) cu **896 de exerciții**.
+- **2260 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 789 · B2 327 (prima tranșă; zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
 - **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).
 - **der · die · das**: antrenament separat pentru articole.
