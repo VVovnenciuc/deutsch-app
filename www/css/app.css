@@ -196,3 +196,15 @@ s { color: var(--bad); }
 .mode.on { border-color: var(--primary); }
 .rem { margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
 .rem input { width: 22px; height: 22px; flex: 0 0 22px; }
+
+/* Citire și ascultare */
+.tx p { margin: .5em 0; line-height: 1.6; font-size: 1.05rem; }
+.tx .sent { cursor: pointer; border-radius: 4px; }
+.tx .sent:active { background: rgba(37, 99, 235, .15); }
+.tx-ro p { margin: .4em 0; color: var(--muted, #666); line-height: 1.5; }
+.playbar { margin: .4em 0; }
+.ctx { margin-top: .6em; font-size: .95rem; }
+.ctx summary { cursor: pointer; color: var(--muted, #666); }
+.ctx .tx p { font-size: .95rem; }
+.qlist { padding-left: 1.2em; margin: .3em 0; }
+.qlist li { margin: .35em 0; }

@@ -54,6 +54,10 @@ import grammarB2 from './grammar_b2.js';
 import grammarB2b from './grammar_b2b.js';
 import verbs from './verbs.js';
 import chapters from './chapters.js';
+import textsA1 from './texts_a1.js';
+import textsA2 from './texts_a2.js';
+import textsB1 from './texts_b1.js';
+import textsB2 from './texts_b2.js';
 import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
@@ -62,6 +66,7 @@ export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, v
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b];
 export const VERBS = verbs;
 export const CHAPTERS = chapters;
+export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2];
 export const EX2_SOURCES = [ex2A1, ex2A2, ex2It];
 
 // lessons/vocab: true = conținut disponibil în această versiune

@@ -79,3 +79,31 @@ export function check(input, answers) {
 }
 
 export function grade(res) { return res === 'ok' ? 3 : res === 'almost' ? 2 : 1; }
+
+// Dictare: compară propoziția cuvânt cu cuvânt (aliniere tip Levenshtein pe cuvinte).
+// Greșelile doar de literă mare/mică sau umlaut (ae/oe/ue) contează „mici”.
+export function dictCheck(input, expected) {
+  const A = norm(input).split(' ').filter(Boolean), B = norm(expected).split(' ').filter(Boolean);
+  const flat = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const soft = (a, b) => a.toLowerCase() === b.toLowerCase() || deUml(a).toLowerCase() === deUml(b).toLowerCase() || flat(deUml(a)) === flat(deUml(b)) || flat(a) === flat(b);
+  const m = A.length, n = B.length;
+  const D = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (i === 0 ? j : j === 0 ? i : 0)));
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const c = A[i - 1] === B[j - 1] ? 0 : soft(A[i - 1], B[j - 1]) ? 0.5 : 1;
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + c);
+  }
+  const errs = []; let minor = 0, major = 0;
+  for (let i = m, j = n; i > 0 || j > 0;) {
+    if (i > 0 && j > 0) {
+      const c = A[i - 1] === B[j - 1] ? 0 : soft(A[i - 1], B[j - 1]) ? 0.5 : 1;
+      if (D[i][j] === D[i - 1][j - 1] + c) {
+        if (c) { errs.unshift(`„${A[i - 1]}” → „${B[j - 1]}”`); c < 1 ? minor++ : major++; }
+        i--; j--; continue;
+      }
+    }
+    if (j > 0 && (i === 0 || D[i][j] === D[i][j - 1] + 1)) { errs.unshift(`lipsește „${B[j - 1]}”`); major++; j--; }
+    else { errs.unshift(`în plus „${A[i - 1]}”`); major++; i--; }
+  }
+  const res = !errs.length ? 'ok' : major === 0 || (major === 1 && n >= 6) ? 'almost' : 'wrong';
+  return { res, expected, why: errs.length ? `Greșeli (${errs.length}): ${errs.slice(0, 6).join(', ')}${errs.length > 6 ? '…' : ''}` : '' };
+}

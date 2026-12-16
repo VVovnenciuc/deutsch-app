@@ -1,9 +1,9 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
-const { check } = await import('../www/js/check.js');
+const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
 const St = await import('../www/js/store.js');
 
@@ -52,6 +52,34 @@ for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: 
 const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
 if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
 console.log(`Capitole: ${CHAPTERS.length}`);
+
+// texte de citit / ascultat
+const txIds = new Set();
+for (const t of TEXTS) {
+  if (txIds.has(t.id)) err('text duplicat ' + t.id); txIds.add(t.id);
+  if (!CHAPTER[t.ch]) err('text cu capitol inexistent ' + t.id);
+  else if (CHAPTER[t.ch].level !== t.level) err('text cu nivel diferit de capitol ' + t.id);
+  if (!t.de || !t.ro || !t.title || !t.kind) err('text incomplet ' + t.id);
+  if (t.de.split('\n').length !== t.ro.split('\n').length) wrn('paragrafe DE/RO diferite ' + t.id);
+  if (t.de.length > 3900) err('text prea lung pentru TTS ' + t.id);
+  if (t.q.length < 4) err('prea puține întrebări ' + t.id);
+  for (const q of t.q) {
+    if (q[0] === 'tf' && typeof q[3] !== 'boolean') err('tf fără boolean ' + t.id + ': ' + q[1]);
+    if (q[0] === 'mc' && (!Array.isArray(q[3]) || q[3].length < 3 || new Set(q[3]).size !== q[3].length)) err('mc greșit ' + t.id + ': ' + q[1]);
+    if (!q[2]) err('întrebare fără traducere ' + t.id);
+  }
+  const body = ' ' + norm(t.de) + ' ';
+  for (const d of t.dict) {
+    if (!body.includes(' ' + norm(d) + ' ')) err(`dictare care nu apare în text ${t.id}: ${d}`);
+    if (dictCheck(d, d).res !== 'ok') err('dictCheck identic ≠ ok ' + d);
+  }
+  const tfs = t.q.filter((q) => q[0] === 'tf'); if (tfs.length && tfs.every((q) => q[3]) ) wrn('toate R/F sunt „richtig” ' + t.id);
+}
+const chNoText = CHAPTERS.filter((c) => !TEXTS.some((t) => t.ch === c.id));
+if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).join(', '));
+const dc = [['Ich wohne in Iasi', 'Ich wohne in Iași.', 'almost'], ['ich heiße victor', 'Ich heiße Victor.', 'almost'], ['Ich heiße', 'Ich heiße Victor.', 'wrong'], ['Ich heisse Victor!', 'Ich heiße Victor.', 'almost'], ['Das Konto kostet fünf Euro im Monat', 'Das Konto kostet fünf Euro im Monat.', 'ok']];
+for (const [i, a, exp] of dc) { const r = dictCheck(i, a).res; if (r !== exp) err(`dictCheck("${i}") = ${r}, așteptat ${exp}`); }
+console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
 
 // verbe
 for (const v of VERBS) if (v.f.length !== 6) err('verb cu forme greșite ' + v.inf);

@@ -5,6 +5,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 ## Ce conține (versiunea 1.4, nivelurile A1 – B2)
 - **37 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
 - **81 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1 + 20 B2) cu **896 de exerciții**.
+- **37 de texte de citit și ascultat** (câte unul pe capitol, ca la Goethe / telc: e-mailuri, anunțuri, dialoguri, articole, scrisori formale), cu **180 de întrebări** (richtig/falsch, alegere multiplă) și **111 propoziții de dictare**. Fiecare text: 📖 citire (atingi o propoziție ca s-o auzi, traducere la cerere), 🎧 ascultare fără text (întrebările înainte, textul la final), ✍️ dictare cu corectare cuvânt cu cuvânt.
 - **3542 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 877 · B2 1521 (zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
 - **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).
@@ -42,4 +43,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Nivelul B2 (capitole, lecții, vocabular până la ~3.500), apoi cartonașe C1.
+Simulare examen Goethe (A1–B2) + test de plasare, scriere corectată de AI, capcane RO→DE, cultură DE/AT/CH, pronunție; apoi cartonașe C1.

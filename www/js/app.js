@@ -1,8 +1,8 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
-import { check, grade } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH } from './data.js';
-import { speak, onBackButton, openVoiceInstall, isNative } from './native.js';
+import { check, grade, dictCheck } from './check.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT } from './data.js';
+import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 
@@ -30,7 +30,7 @@ function draw() {
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === (top.fn.tab || stack[0].fn.tab)));
   top.fn(...top.args);
 }
-function back() { if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
+function back() { stopSpeech(); if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
 function setTitle(t) { $('#title').textContent = t; }
 function screen(tok, html, setup) {
   if (tok !== navToken) return new Promise(() => {}); // ecran părăsit
@@ -132,13 +132,14 @@ function askItem(tok, item, prog) {
       ${item.tag ? `<div class="tag">${esc(item.tag)}</div>` : ''}
       <div class="q">${item.q}</div>
       ${item.ro ? `<div class="muted q-ro">${esc(item.ro)}</div>` : ''}
+      ${item.ctx ? `<details class="ctx"><summary>📄 Vezi textul</summary>${item.ctx}</details>` : ''}
       <div id="ans"></div>
       <div id="fb"></div>
     </div>`, (done) => {
     const ans = $('#ans'); const fb = $('#fb');
     let finished = false;
     item._hinted = false;
-    if (item.sayFirst) sayAuto(item.sayFirst);
+    if (item.sayFirst) (item.forceSay ? say : sayAuto)(item.sayFirst);
 
     const finish = (given, r) => {
       if (finished) return; finished = true;
@@ -234,7 +235,7 @@ function askItem(tok, item, prog) {
         if (finished) return;
         const given = skip ? '' : inp.value;
         if (!skip && !given.trim()) { inp.focus(); return; }
-        const r = skip ? { res: 'wrong', expected: item.a[0] } : check(given, item.a);
+        const r = skip ? { res: 'wrong', expected: item.a[0] } : item.checker ? item.checker(given) : check(given, item.a);
         if (item._hinted && r.res === 'ok') r.res = 'almost', r.why = 'Corect, cu indiciu.';
         inp.disabled = true; $('#chk').disabled = true; $('#skip').disabled = true;
         inp.blur();
@@ -309,12 +310,14 @@ function Home() {
   const unseen = unseenWords().length;
   const nl = nextLesson();
   const weak = weakRules();
+  const nt = nextText();
   const mins = Math.round(t.time / 60);
   const steps = [
     { k: 'rev', ic: '🔁', t: 'Repetă cuvintele', s: dueV ? `${dueV} de repetat` : 'Nimic de repetat acum', done: dueV === 0, run: () => go(VocabReview) },
     { k: 'new', ic: '✨', t: 'Cuvinte noi + tastare', s: unseen ? `${t.newc}/${st.newPerDay} azi` : 'Ai parcurs tot vocabularul disponibil', done: newLeft === 0 || !unseen, run: () => go(NewWords, 0) },
     { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => nl && go(Lesson, nl.id) },
     { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
+    { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => nt && go(TextView, nt.id) },
     { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat', done: !!t.steps.targeted, run: () => go(Targeted, null) },
     { k: 'ai', ic: '🧑‍🏫', t: 'Profesorul AI', s: AI.configured() ? 'Conversație, corectare, exerciții noi' : 'Opțional — setează cheia în Setări', done: !!t.steps.ai, run: () => root(Teacher) },
   ];
@@ -908,9 +911,11 @@ function Lessons() {
       }).join('');
     }).join('')}
     ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
-    <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>`;
+    <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
+    <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
   $('#allgram').onclick = () => go(GrammarList);
+  $('#alltx').onclick = () => go(TextList);
 }
 Lessons.tab = 'lessons';
 
@@ -933,7 +938,8 @@ function Chapter(id) {
     <h3 class="sec">3 · Fraze utile <span class="muted small">${ch.phrases.length}</span></h3>
     <div class="card">${ch.phrases.map((p) => `<div class="phrase say" data-say="${esc(p.de)}">🔊 <b>${esc(p.de)}</b><div class="muted">${esc(p.ro)}</div></div>`).join('')}
       <button id="cph" class="primary wide">💬 Exersează frazele</button></div>
-    <h3 class="sec">4 · Test de capitol</h3>
+    ${ch.texts.length ? `<h3 class="sec">4 · Citire și ascultare</h3>${ch.texts.map(textStepHTML).join('')}` : ''}
+    <h3 class="sec">${ch.texts.length ? 5 : 4} · Test de capitol</h3>
     <div class="card"><p class="muted small">Vocabular + gramatică + fraze din acest capitol.${s.test ? ` Cel mai bun rezultat: <b>${Math.round(s.test.best * 100)}%</b>.` : ''}</p>
       <button id="ctest" class="primary wide">🏁 Începe testul</button></div>`;
   $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
@@ -942,6 +948,7 @@ function Chapter(id) {
   $$('[data-l]').forEach((b) => b.onclick = () => go(Lesson, b.dataset.l));
   $('#cph').onclick = () => go(PhrasePractice, id);
   $('#ctest').onclick = () => go(ChapterTest, id);
+  $$('[data-tx]').forEach((b) => b.onclick = () => go(TextView, b.dataset.tx));
 }
 Chapter.tab = 'lessons';
 
@@ -1001,6 +1008,112 @@ async function ChapterTest(id) {
   await finishWithEnd(tok, sum, { title: `Test: ${ch.title}`, note: score >= 0.8 ? 'Capitol stăpânit! 🎉' : 'Repetă vocabularul și lecțiile capitolului, apoi refă testul.' });
 }
 ChapterTest.tab = 'lessons';
+
+// ---------------------------------------------------------------- CITIRE ȘI ASCULTARE
+function txStat(id) { return (St.S().texts || {})[id] || {}; }
+function txSave(id, mode, score) {
+  const all = St.S().texts || (St.S().texts = {});
+  const r = all[id] || (all[id] = {});
+  r[mode] = Math.max(r[mode] || 0, score); r.t = Date.now();
+  St.today().steps.text = 1; St.save();
+}
+function nextText() {
+  const lv = currentLevel(); const max = LEVEL_ORDER.indexOf(lv);
+  return TEXTS.find((t) => LEVEL_ORDER.indexOf(t.level) <= max && !Object.keys(txStat(t.id)).some((k) => k !== 't'))
+    || null;
+}
+const pctTag = (v, ic) => (v === undefined ? '' : `${ic} ${Math.round(v * 100)}%`);
+function textStepHTML(t) {
+  const s = txStat(t.id); const any = s.read !== undefined || s.listen !== undefined || s.dict !== undefined;
+  return `<button class="step ${any ? 'done' : ''}" data-tx="${t.id}"><span class="ic">${any ? '✅' : '📰'}</span>
+    <span class="st"><b>${esc(t.title)}</b><span class="muted">${esc(t.kind)}${any ? ' · ' + [pctTag(s.read, '📖'), pctTag(s.listen, '🎧'), pctTag(s.dict, '✍️')].filter(Boolean).join(' ') : ''}</span></span><span class="chev">›</span></button>`;
+}
+function TextList() {
+  setTitle('Citire și ascultare');
+  view.innerHTML = `<p class="muted small">Texte ca la examenele Goethe / telc: e-mailuri, anunțuri, dialoguri, articole. Fiecare text se poate <b>citi</b>, <b>asculta</b> (fără să-l vezi) sau folosi pentru <b>dictare</b>.</p>
+    ${LEVEL_ORDER.filter((l) => TEXTS.some((t) => t.level === l)).map((l) => `<h3 class="sec">${l}</h3>${TEXTS.filter((t) => t.level === l).map(textStepHTML).join('')}`).join('')}`;
+  $$('[data-tx]').forEach((b) => b.onclick = () => go(TextView, b.dataset.tx));
+}
+TextList.tab = 'lessons';
+
+function sentences(p) { return p.match(/[^.!?]+[.!?]+["“”»]*\s*|[^.!?]+$/g) || [p]; }
+function textBodyHTML(t, withRo) {
+  const paras = t.de.split('\n');
+  return `<div class="tx">${paras.map((p) => `<p>${sentences(p).map((x) => `<span class="sent say" data-say="${esc(x.trim())}">${esc(x)}</span>`).join('')}</p>`).join('')}</div>
+    ${withRo ? `<div class="tx-ro" hidden>${t.ro.split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}`;
+}
+function playBarHTML(t) {
+  return `<div class="row playbar"><button class="primary say" data-say="${esc(t.de)}">▶ Ascultă</button>
+    <button class="ghost say" data-say="${esc(t.de)}" data-rate="0.65">🐢 Încet</button><button class="ghost" id="stop">⏹</button></div>`;
+}
+function TextView(id) {
+  const t = TEXT[id]; const s = txStat(id);
+  setTitle(`${t.level} · ${t.kind}`);
+  view.innerHTML = `<div class="card"><div class="tag">${esc(t.kind)} · ${t.level}${CHAPTER[t.ch] ? ' · ' + esc(CHAPTER[t.ch].title) : ''}</div>
+      <h2>${esc(t.title)}</h2>
+      <p class="muted small">${t.q.length} întrebări · ${t.dict.length} propoziții de dictare</p></div>
+    <button class="step" id="m-read"><span class="ic">📖</span><span class="st"><b>Citește</b><span class="muted">textul + traducere la cerere, apoi întrebări${s.read !== undefined ? ` · cel mai bun ${Math.round(s.read * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <button class="step" id="m-listen"><span class="ic">🎧</span><span class="st"><b>Ascultă</b><span class="muted">fără text, ca la examen; textul apare la final${s.listen !== undefined ? ` · cel mai bun ${Math.round(s.listen * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <button class="step" id="m-dict"><span class="ic">✍️</span><span class="st"><b>Dictare</b><span class="muted">asculți propoziția și o scrii${s.dict !== undefined ? ` · cel mai bun ${Math.round(s.dict * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <p class="muted small">Sfat: întâi 🎧 Ascultă (înțelegere globală), apoi 📖 Citește (detalii și cuvinte noi), la final ✍️ Dictare.</p>`;
+  $('#m-read').onclick = () => go(TextRead, id);
+  $('#m-listen').onclick = () => go(TextListen, id);
+  $('#m-dict').onclick = () => go(TextDictation, id);
+}
+TextView.tab = 'lessons';
+
+function textQuestions(t, withCtx) {
+  const ctx = withCtx ? textBodyHTML(t, false) : '';
+  return t.q.map(([type, de, ro, x]) => type === 'tf'
+    ? { t: 'mc', rule: 'tx:' + t.id, fixedOrder: true, tag: t.title, q: `<span class="muted small">Richtig oder falsch?</span><br>${esc(de)}`, ro, opts: ['richtig', 'falsch'], a: [x ? 'richtig' : 'falsch'], ctx }
+    : { t: 'mc', rule: 'tx:' + t.id, tag: t.title, q: esc(de), ro, opts: x, a: [x[0]], ctx });
+}
+function bindTextScreen(done) {
+  const st = $('#stop'); if (st) st.onclick = () => stopSpeech();
+  const tr = $('#tr'); if (tr) tr.onclick = () => { const r = $('.tx-ro'); r.hidden = !r.hidden; tr.textContent = r.hidden ? '🇷🇴 Arată traducerea' : '🇷🇴 Ascunde traducerea'; };
+  $('#go').onclick = () => { stopSpeech(); done(); };
+}
+async function textQuiz(tok, t, mode, withCtx) {
+  const sum = await runSession(tok, textQuestions(t, withCtx), { label: mode === 'read' ? '📖 Citire' : '🎧 Ascultare' });
+  const score = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
+  txSave(t.id, mode, score);
+  return { sum, score };
+}
+async function TextRead(id) {
+  const t = TEXT[id]; setTitle(`📖 ${t.title}`); const tok = navToken;
+  await screen(tok, `<div class="card"><div class="tag">${esc(t.kind)}</div><h2>${esc(t.title)}</h2>
+      <p class="muted small">Atinge o propoziție ca s-o auzi.</p>${playBarHTML(t)}${textBodyHTML(t, true)}
+      <button id="tr" class="linkbtn">🇷🇴 Arată traducerea</button></div>
+    <button id="go" class="primary wide">Răspunde la întrebări →</button>`, bindTextScreen);
+  const { sum } = await textQuiz(tok, t, 'read', true);
+  await finishWithEnd(tok, sum, { title: `📖 ${t.title}` });
+}
+TextRead.tab = 'lessons';
+async function TextListen(id) {
+  const t = TEXT[id]; setTitle(`🎧 ${t.title}`); const tok = navToken;
+  await screen(tok, `<div class="card center"><div class="big-emoji">🎧</div><h2>${esc(t.kind)}</h2>
+      <p>Ascultă textul de 1–2 ori, fără să-l citești. Citește întâi întrebările — așa se face și la examen.</p>${playBarHTML(t)}</div>
+    <div class="card"><h3>Întrebările</h3><ol class="qlist">${t.q.map(([type, de]) => `<li>${type === 'tf' ? '<span class="muted small">R/F:</span> ' : ''}${esc(de)}</li>`).join('')}</ol></div>
+    <button id="go" class="primary wide">Am ascultat → răspund</button>`, bindTextScreen);
+  const { sum } = await textQuiz(tok, t, 'listen', false);
+  await screen(tok, `<div class="card"><h3>Textul ascultat</h3>${playBarHTML(t)}${textBodyHTML(t, true)}<button id="tr" class="linkbtn">🇷🇴 Arată traducerea</button></div>
+    <button id="go" class="primary wide">Vezi rezultatul →</button>`, bindTextScreen);
+  await finishWithEnd(tok, sum, { title: `🎧 ${t.title}` });
+}
+TextListen.tab = 'lessons';
+async function TextDictation(id) {
+  const t = TEXT[id]; setTitle(`✍️ ${t.title}`); const tok = navToken;
+  const items = t.dict.map((x) => ({
+    t: 'type', rule: 'tx:' + t.id, tag: 'Dictare', a: [x], say: x, sayFirst: x, forceSay: true,
+    q: `Ascultă și scrie propoziția:<div class="row playbar"><button class="primary say" data-say="${esc(x)}">▶ Redă</button><button class="ghost say" data-say="${esc(x)}" data-rate="0.6">🐢 Încet</button></div>`,
+    hint: x.split(' ').map((w, i) => (i === 0 ? w : w[0] + '…')).join(' '),
+    checker: (g) => dictCheck(g, x),
+  }));
+  const sum = await runSession(tok, items, { label: '✍️ Dictare' });
+  txSave(id, 'dict', (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
+  await finishWithEnd(tok, sum, { title: `✍️ Dictare: ${t.title}`, note: 'Majusculele contează în germană: toate substantivele se scriu cu literă mare.' });
+}
+TextDictation.tab = 'lessons';
 
 function GrammarList() {
   setTitle('Toate lecțiile de gramatică');
@@ -1091,6 +1204,7 @@ function itemsForRule(rule, n) {
   if (rule === 'gen-pl') return Gen.pluralItems(n);
   if (rule === 'gen-conj') return Gen.conjItems(n, unlockedLevels());
   if (rule === 'vocab') return shuffle(leechWords()).slice(0, n).map((w) => Gen.vocabTypingItem(w));
+  if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
   return [];
 }
 
@@ -1384,7 +1498,7 @@ function Settings() {
 // ---------------------------------------------------------------- pornire
 document.addEventListener('click', (e) => {
   const el = e.target.closest('.say');
-  if (el && !el.closest('.lesson')) { e.stopPropagation(); say(el.dataset.say || el.textContent); }
+  if (el && !el.closest('.lesson')) { e.stopPropagation(); const t = el.dataset.say || el.textContent; if (el.dataset.rate) speak(t, +el.dataset.rate); else say(t); }
 }, true);
 
 let lastAct = Date.now();

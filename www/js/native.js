@@ -25,6 +25,10 @@ export async function speak(text, rate = 0.9) {
   } catch (e) { console.warn('TTS', e); }
 }
 
+export async function stopSpeech() {
+  try { if (TTS) await TTS.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+}
+
 export async function openVoiceInstall() {
   if (TTS) { try { await TTS.openInstall(); } catch (e) { console.warn(e); } }
 }
