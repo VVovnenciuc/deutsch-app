@@ -208,3 +208,12 @@ s { color: var(--bad); }
 .ctx .tx p { font-size: .95rem; }
 .qlist { padding-left: 1.2em; margin: .3em 0; }
 .qlist li { margin: .35em 0; }
+
+/* Examen */
+#examclock { position: fixed; top: 10px; right: 56px; z-index: 50; background: rgba(255,255,255,.95); color: #1e3a5f; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+#examclock.late { background: #fee2e2; color: #b91c1c; }
+.row-line { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; align-items: baseline; flex-wrap: wrap; }
+.okc { color: #15803d; } .badc { color: #b91c1c; }
+.pre { white-space: pre-wrap; line-height: 1.5; }
+#wr { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 10px; border-radius: 10px; border: 1px solid #d1d5db; margin-top: 6px; }
+label.chk { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }

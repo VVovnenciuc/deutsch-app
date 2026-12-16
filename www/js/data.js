@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS } from '../data/index.js';
 
-export { VERBS, LEVELS, CHAPTERS, TEXTS };
+export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS };
 
 export const WORDS = [];
 export const WORD = {};
@@ -77,7 +77,8 @@ export function ruleTitle(rule) {
     'vocab': 'Vocabular (tastare)',
     'ai': 'Exerciții de la profesorul AI',
   })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}`
-    : rule.startsWith('tx:') && TEXT[rule.slice(3)] ? `Text · ${TEXT[rule.slice(3)].title}` : rule);
+    : rule.startsWith('tx:') && TEXT[rule.slice(3)] ? `Text · ${TEXT[rule.slice(3)].title}`
+    : rule.startsWith('ex:') ? `Examen · ${rule.slice(3)}` : rule);
 }
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)

@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -79,6 +79,19 @@ const chNoText = CHAPTERS.filter((c) => !TEXTS.some((t) => t.ch === c.id));
 if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).join(', '));
 const dc = [['Ich wohne in Iasi', 'Ich wohne in Iași.', 'almost'], ['ich heiße victor', 'Ich heiße Victor.', 'almost'], ['Ich heiße', 'Ich heiße Victor.', 'wrong'], ['Ich heisse Victor!', 'Ich heiße Victor.', 'almost'], ['Das Konto kostet fünf Euro im Monat', 'Das Konto kostet fünf Euro im Monat.', 'ok']];
 for (const [i, a, exp] of dc) { const r = dictCheck(i, a).res; if (r !== exp) err(`dictCheck("${i}") = ${r}, așteptat ${exp}`); }
+// examene
+for (const [lv, X] of Object.entries(EXAMS)) {
+  if (!X.mins || !X.plays || !X.lesen?.length || !X.hoeren?.length || !X.schreiben?.model) err('examen incomplet ' + lv);
+  for (const t of [...X.lesen, ...X.hoeren]) {
+    if (TEXTS.some((x) => x.id === t.id)) err('id examen duplicat cu text ' + t.id);
+    if (!t.de || !t.ro || t.q.length < 3) err('text examen incomplet ' + t.id);
+    for (const q of t.q) if ((q[0] === 'tf' && typeof q[3] !== 'boolean') || (q[0] === 'mc' && (q[3].length < 3 || new Set(q[3]).size !== q[3].length)) || !q[2]) err('întrebare examen greșită ' + t.id + ': ' + q[1]);
+  }
+  const gp = Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]]?.level === lv && (e.t === 'mc' || e.t === 'type'));
+  if (gp.length < 20) err(`prea puține exerciții de gramatică pentru examen ${lv}: ${gp.length}`);
+  const W = X.schreiben; const mw = W.model.split(/\s+/).length;
+  if (mw < W.words[0] * 0.8 || mw > W.words[1] * 1.3) wrn(`text model ${lv}: ${mw} cuvinte (cerut ${W.words})`);
+}
 console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
 
 // verbe
