@@ -10,6 +10,7 @@ const DEFAULTS = {
   days: {},         // 'YYYY-MM-DD' -> {time, rev, newc, ok, bad, steps:{}}
   mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
   ai: { chat: [] },
+  game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
   settings: {
     newPerDay: 20,
     itShare: 25,        // % din cuvintele noi din pachetul IT
@@ -98,12 +99,50 @@ export function ruleAcc(rule) {
 
 export function addTime(sec) { today().time += sec; save(); }
 
+export const isActive = (x) => !!x && ((x.xp || 0) >= 10 || x.time >= 60 || x.rev > 0 || x.frozen);
 export function streak() {
-  const active = (k) => { const x = state.days[k]; return x && (x.time >= 60 || x.rev > 0); };
+  const active = (k) => isActive(state.days[k]);
   let n = 0; const d = new Date();
   if (!active(dayKey(d.getTime()))) d.setDate(d.getDate() - 1);
   while (active(dayKey(d.getTime()))) { n++; d.setDate(d.getDate() - 1); }
   return n;
+}
+
+// ---------------------------------------------------------------- puncte (XP), serie, protecții
+let xpListener = null;
+export function onXP(fn) { xpListener = fn; }
+export function addXP(n, why = '') {
+  n = Math.round(n); if (!n) return;
+  const t = today(); const was = isActive(t);
+  t.xp = (t.xp || 0) + n; state.game.xp += n;
+  let froze = false;
+  if (!was && isActive(t)) { // ziua a devenit activă → poate câștigi o protecție
+    const s = streak();
+    if (s > 0 && s % 7 === 0 && state.game.freezeMark !== dayKey() && state.game.freezes < 2) { state.game.freezes++; state.game.freezeMark = dayKey(); froze = true; }
+  }
+  save();
+  if (xpListener) xpListener(n, why, froze);
+}
+// bonus o singură dată pe zi pentru aceeași activitate (anti-„farmare”)
+export function bonusOnce(key, n, why) {
+  const t = today(); t.bonus = t.bonus || {};
+  if (t.bonus[key]) return 0;
+  t.bonus[key] = 1; addXP(n, why); return n;
+}
+// la pornire: zilele ratate (max. 2) sunt acoperite de protecții, dacă ai destule
+export function applyFreezes() {
+  const d = new Date(); d.setDate(d.getDate() - 1);
+  const missed = [];
+  while (!isActive(state.days[dayKey(d.getTime())]) && missed.length <= 2) { missed.push(dayKey(d.getTime())); d.setDate(d.getDate() - 1); }
+  if (!missed.length || missed.length > state.game.freezes || !isActive(state.days[dayKey(d.getTime())])) return 0;
+  for (const k of missed) state.days[k] = { ...(state.days[k] || { time: 0, rev: 0, newc: 0, ok: 0, bad: 0, steps: {} }), frozen: 1 };
+  state.game.freezes -= missed.length; save(true);
+  return missed.length;
+}
+export function levelOf(xp) {
+  let n = 1; while (xp >= 50 * n * (n + 1)) n++;
+  const base = 50 * (n - 1) * n;
+  return { n, cur: xp - base, need: 100 * n };
 }
 
 export function exportData() { return JSON.stringify(state); }

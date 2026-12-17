@@ -2,7 +2,7 @@ import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
 import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
-import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
+import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
@@ -304,6 +304,7 @@ async function runSession(tok, items, { label = '', onFirst, exam = false } = {}
     done++;
     if (q.tries === 0) {
       sum[r.res]++;
+      if (r.res !== 'wrong') { sum.xp = (sum.xp || 0) + 1; St.addXP(1); }
       if (r.res === 'wrong') sum.mist.push({ it: q.it, given: r.given });
       St.recordAttempt(q.it.rule, r.res !== 'wrong',
         r.res === 'wrong' ? { q: strip(q.it.q), given: r.given || '(gol)', exp: q.it.a[0] } : null);
@@ -323,6 +324,7 @@ function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true } =
       <h2>${esc(title)}</h2>
       <div class="score">${pct}%</div>
       <div class="muted">✅ ${sum.ok} · 🟡 ${sum.almost} · ❌ ${sum.wrong} din ${sum.total}</div>
+      ${sum.xp ? `<div class="xpwin">⭐ +${sum.xp} puncte</div>` : ''}
       ${note ? `<p>${note}</p>` : ''}
     </div>
     ${sum.mist.length ? `<div class="card"><h3>De reținut</h3>${sum.mist.map((m) => `
@@ -339,6 +341,11 @@ function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true } =
 
 async function finishWithEnd(tok, sum, opts) {
   let s = sum;
+  if (sum.total >= 5) {
+    const pct = (sum.ok + sum.almost * 0.5) / sum.total;
+    let b = 5; if (pct >= 1) { b += 5; St.S().game.perfect++; }
+    St.addXP(b, pct >= 1 ? 'sesiune perfectă' : ''); sum.xp = (sum.xp || 0) + b;
+  }
   for (;;) {
     const r = await endScreen(tok, s, opts);
     if (r === 'again') { s = await runSession(tok, s.mist.map((m) => m.it), { label: 'Greșeli' }); continue; }
@@ -378,14 +385,16 @@ function Home() {
   const doneN = blocks.filter((b) => b.done).length;
   const next = blocks.find((b) => !b.done);
   const started = mins > 2;
+  if (!next && started) St.bonusOnce('session', 25, 'sesiunea zilei terminată 🎉');
   const sk = skillProfile().filter((x) => x.v !== null).sort((a, b) => a.v - b.v)[0];
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
-        <div><div class="muted">Serie</div><div class="hero-n">🔥 ${St.streak()} zile</div></div>
-        <div><div class="muted">Azi</div><div class="hero-n">⏱ ${mins} / ${goal} min</div></div>
+        <div><div class="muted">Serie${St.S().game.freezes ? ` · 🧊${St.S().game.freezes}` : ''}</div><div class="hero-n">🔥 ${St.streak()} ${St.streak() === 1 ? 'zi' : 'zile'}</div></div>
+        <div class="right"><div class="muted">Azi · ⏱ ${mins} min</div><div class="hero-n">⭐ ${t.xp || 0} / ${xpGoal()}</div></div>
       </div>
-      <div class="bar"><div style="width:${Math.min(100, Math.round(mins / goal * 100))}%"></div></div>
+      <div class="bar"><div style="width:${Math.min(100, Math.round((t.xp || 0) / xpGoal() * 100))}%"></div></div>
+      ${!St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
       ${next ? `<button id="go" class="primary wide big">▶ ${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
     : `<div class="center"><p>🎉 Sesiunea de azi e gata!</p><button id="more" class="primary wide">+ Încă puțin: următoarea lecție</button></div>`}
       <div class="chips goal">${GOALS.map((g) => `<button class="chip ${g === goal ? 'on' : ''}" data-g="${g}">${g} min</button>`).join('')}</div>
@@ -637,6 +646,7 @@ async function NewWords(extra, chapterId) {
       onFirst: (it, res) => { grades[it.wid] = grade(res); },
     });
     for (const w of batch) { St.setCard(w.id, schedule(null, grades[w.id] || 1)); t.newc++; }
+    St.addXP(2 * batch.length, 'cuvinte noi');
     learned.push(...batch);
     St.save();
   }
@@ -701,7 +711,7 @@ async function VocabReview() {
     queue.shift();
     const h = { w, before: { ...c }, g: null };
     hist.push(h); t.rev++;
-    applyGrade(h, g);
+    applyGrade(h, g); if (g !== 1) St.addXP(1);
   }
   St.save();
   const sum = { total: 0, ok: 0, almost: 0, wrong: 0, mist: [] }; const seenMist = new Set();
@@ -1161,6 +1171,7 @@ async function ChapterTest(id) {
   const all = St.S().chapters || (St.S().chapters = {});
   const prev = all[id] || {};
   all[id] = { best: Math.max(prev.best || 0, score), last: score, t: Date.now() };
+  if (score >= 0.8) St.bonusOnce('ch:' + id, 30, 'test de capitol trecut');
   St.save();
   await finishWithEnd(tok, sum, { title: `Test: ${ch.title}`, note: score >= 0.8 ? 'Capitol stăpânit! 🎉' : 'Repetă vocabularul și lecțiile capitolului, apoi refă testul.' });
 }
@@ -1172,6 +1183,7 @@ function txSave(id, mode, score) {
   const all = St.S().texts || (St.S().texts = {});
   const r = all[id] || (all[id] = {});
   r[mode] = Math.max(r[mode] || 0, score); r.t = Date.now();
+  St.bonusOnce('tx:' + id + mode, 10, 'text terminat');
   St.today().steps.text = 1; St.save();
 }
 function nextText() {
@@ -1386,6 +1398,7 @@ async function ExamRun(level) {
   const vals = Object.values(sec); const total = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
   const pass = vals.every((v) => v >= 60);
   (St.S().exams || (St.S().exams = [])).push({ level, date: Date.now(), sec, total, pass, mins });
+  St.bonusOnce('exam:' + level, pass ? 70 : 40, pass ? 'examen promovat' : 'examen terminat');
   St.today().steps.text = 1; St.save();
   await screen(tok, `<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
       <h2>${pass ? 'Promovat!' : 'Încă nu — dar ești pe drum'}</h2><div class="score">${total}%</div>
@@ -1461,7 +1474,7 @@ async function aiGradeWriting(tok, level, W, text) {
 
 // ---------------------------------------------------------------- SCRIERE
 function wrStat(id) { return (St.S().writing || {})[id] || {}; }
-function wrSave(id, patch) { const all = St.S().writing || (St.S().writing = {}); all[id] = { ...(all[id] || {}), ...patch }; St.save(); }
+function wrSave(id, patch) { if (patch.last !== undefined) St.bonusOnce('wr:' + id, 20, 'text scris'); const all = St.S().writing || (St.S().writing = {}); all[id] = { ...(all[id] || {}), ...patch }; St.save(); }
 function writeStepHTML(w) {
   const s = wrStat(w.id);
   return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-wr="${w.id}"><span class="ic">${s.best !== undefined ? '✅' : '✍️'}</span>
@@ -2096,6 +2109,7 @@ async function LessonEx(id) {
   const score = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
   const prev = St.S().lessons[id] || {};
   St.S().lessons[id] = { best: Math.max(prev.best || 0, score), last: score, done: prev.done || score >= 0.7, t: Date.now() };
+  if (score >= 0.7) St.bonusOnce('les:' + id, score >= 0.9 ? 25 : 15, 'lecție terminată');
   St.today().steps.lesson = id;
   St.save();
   await finishWithEnd(tok, sum, {
@@ -2396,7 +2410,7 @@ function levelProgress() {
   });
 }
 function streakBest() {
-  const ks = Object.keys(St.S().days).filter((k) => { const x = St.S().days[k]; return x.time >= 60 || x.rev > 0; }).sort();
+  const ks = Object.keys(St.S().days).filter((k) => St.isActive(St.S().days[k])).sort();
   let best = 0, cur = 0, prev = null;
   for (const k of ks) { const d = new Date(k + 'T12:00:00'); cur = prev && (d - prev) / 864e5 < 1.5 ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }
   return best;
@@ -2435,6 +2449,7 @@ function Stats() {
       <div class="tile"><span class="tn">${learned.length}</span>cuvinte învățate</div>
       <div class="tile"><span class="tn">${currentLevel()}</span>nivelul la care lucrezi</div>
     </div>
+    <button class="step" id="rw"><span class="ic">🏅</span><span class="st"><b>Puncte și insigne</b><span class="muted">Nivelul ${St.levelOf(s.game.xp).n} · ⭐ ${s.game.xp} · ${Object.keys(s.game.badges).length} insigne · 🧊 ${s.game.freezes}</span></span><span class="chev">›</span></button>
     <div class="card"><h3>Profilul abilităților</h3>
       ${withData.length >= 2 ? `<p class="small">💪 Cel mai bine: <b>${withData[0].name}</b> (${pct(withData[0].v)}) · 🎯 De lucrat: <b>${withData[withData.length - 1].name}</b> (${pct(withData[withData.length - 1].v)})</p>` : '<p class="muted small">Profilul se completează pe măsură ce faci exerciții, texte și scriere.</p>'}
       ${sk.map((x) => `<div class="skill" data-sk="${x.k}"><div class="row-sb"><span>${x.ic} ${x.name}</span><b>${pct(x.v)}</b></div>
@@ -2470,6 +2485,7 @@ function Stats() {
       ${s.mistakes.slice(0, 15).map((m) => `<div class="mist"><div class="muted small">${esc(ruleTitle(m.rule))}</div><div>${esc(m.q)}</div><div><s>${esc(m.given)}</s> → <b>${esc(m.exp)}</b></div></div>`).join('') || '<p class="muted">Nicio greșeală încă.</p>'}
     </details>`;
   $('#tg').onclick = () => go(Targeted, null);
+  $('#rw').onclick = () => go(Rewards);
   const ai = $('#ai'); if (ai) ai.onclick = () => { root(Teacher); action('analyze'); };
   $$('.rule').forEach((r) => r.onclick = () => go(Targeted, r.dataset.r));
   $$('.skill').forEach((el) => el.onclick = () => sk.find((x) => x.k === el.dataset.sk).go());
@@ -2513,7 +2529,14 @@ function Settings() {
       <p class="muted small">Cheia rămâne doar pe telefon (în datele aplicației).</p>
     </div>
     <div class="card form">
+      <h3>Reamintire zilnică</h3>
+      ${isNative ? `<label class="chk"><input id="rem" type="checkbox" ${st.remind ? 'checked' : ''}> Trimite-mi o notificare dacă n-am învățat azi</label>
+      <label>Ora <select id="remh">${[7, 8, 9, 12, 13, 17, 18, 19, 20, 21, 22].map((h) => `<option value="${h}" ${h === (st.remindHour ?? 19) ? 'selected' : ''}>${h}:00</option>`).join('')}</select></label>
+      <p class="muted small" id="remres"></p>` : '<p class="muted small">Disponibil în aplicația Android.</p>'}
+    </div>
+    <div class="card form">
       <h3>Backup progres</h3>
+      <p class="muted small">Backup-ul include tot: cuvintele, lecțiile, statisticile, ⭐ ${St.S().game.xp} puncte, seria, protecțiile 🧊 și insignele.</p>
       <div class="row"><button id="exp" class="ghost">⬆ Exportă</button><button id="imp" class="ghost">⬇ Importă</button></div>
       <textarea id="bk" rows="4" placeholder="Aici apare / se lipește backup-ul (text JSON)"></textarea>
       <div id="bkres" class="muted small"></div>
@@ -2551,9 +2574,121 @@ function Settings() {
     const t = $('#bk').value.trim();
     if (!t) { $('#bkres').textContent = 'Lipește întâi backup-ul în câmpul de mai sus.'; return; }
     if (!confirm('Înlocuiești progresul actual cu cel din backup?')) return;
-    try { St.importData(t); $('#bkres').textContent = '✅ Progres importat.'; } catch (e) { $('#bkres').textContent = '❌ ' + e.message; }
+    try { St.importData(t); updateHud(); $('#bkres').textContent = `✅ Progres importat (⭐ ${St.S().game.xp} puncte, 🔥 serie ${St.streak()}).`; } catch (e) { $('#bkres').textContent = '❌ ' + e.message; }
   };
+  const rem = $('#rem');
+  if (rem) {
+    rem.onchange = async () => {
+      if (rem.checked && !(await reminderPermission())) { rem.checked = false; $('#remres').textContent = '❌ Permite notificările pentru aplicație în setările telefonului.'; return; }
+      st.remind = rem.checked; St.save();
+      if (st.remind) { rescheduleReminders(); $('#remres').textContent = `✅ Reamintire zilnică la ${st.remindHour ?? 19}:00 (doar în zilele în care n-ai învățat încă).`; }
+      else { scheduleReminders({ off: true }); $('#remres').textContent = 'Reamintirile sunt oprite.'; }
+    };
+    $('#remh').onchange = (e) => { st.remindHour = +e.target.value; St.save(); rescheduleReminders(); };
+  }
   $('#reset').onclick = () => { if (confirm('Sigur ștergi TOT progresul? Nu se poate anula.') && confirm('Ultima confirmare: ștergi tot?')) { St.resetAll(); root(Home); } };
+}
+
+// ---------------------------------------------------------------- PUNCTE, SERIE, INSIGNE
+const xpGoal = () => (St.settings().dailyGoal || 60) * 2;
+const LV_NAMES = { A1: '🥉', A2: '🥉', B1: '🥈', B2: '🥈', C1: '🥇' };
+function badgeDefs() {
+  const s = St.S(); const g = s.game;
+  const words = Gen.learnedWords().length; const best = streakBest();
+  const les = LESSONS.filter((l) => s.lessons[l.id]?.done).length;
+  const tx = Object.keys(s.texts || {}).length; const wr = Object.values(s.writing || {}).filter((w) => w.last !== undefined).length;
+  const lp = Object.fromEntries(levelProgress().map((l) => [l.lv, l.tot]));
+  const L = [
+    ['first', '🌱', 'Primul pas', 'Termină prima lecție', les >= 1],
+    ['les10', '📘', 'Gramatician', '10 lecții terminate', les >= 10],
+    ['les50', '📗', 'Gramatician avansat', '50 de lecții terminate', les >= 50],
+    ['w100', '📚', '100 de cuvinte', 'Învață 100 de cuvinte', words >= 100],
+    ['w500', '📚', '500 de cuvinte', 'Învață 500 de cuvinte', words >= 500],
+    ['w1000', '📚', '1.000 de cuvinte', 'Învață 1.000 de cuvinte', words >= 1000],
+    ['w2500', '🏛️', '2.500 de cuvinte', 'Învață 2.500 de cuvinte', words >= 2500],
+    ['s3', '🔥', '3 zile la rând', 'O serie de 3 zile', best >= 3],
+    ['s7', '🔥', 'O săptămână', 'O serie de 7 zile', best >= 7],
+    ['s30', '🔥', 'O lună', 'O serie de 30 de zile', best >= 30],
+    ['s100', '💎', '100 de zile', 'O serie de 100 de zile', best >= 100],
+    ['xp1k', '⭐', '1.000 de puncte', 'Adună 1.000 de puncte', g.xp >= 1000],
+    ['xp5k', '🌟', '5.000 de puncte', 'Adună 5.000 de puncte', g.xp >= 5000],
+    ['xp20k', '💫', '20.000 de puncte', 'Adună 20.000 de puncte', g.xp >= 20000],
+    ['perfect', '💯', 'Perfect', 'O sesiune fără nicio greșeală', g.perfect >= 1],
+    ['perfect10', '💯', 'Perfecționist', '10 sesiuni perfecte', g.perfect >= 10],
+    ['tx10', '📰', 'Cititor', '10 texte citite sau ascultate', tx >= 10],
+    ['wr5', '📝', 'Autor', '5 texte scrise', wr >= 5],
+    ['irv50', '🔤', 'Stăpânul verbelor', '50 de verbe neregulate stăpânite', irvStats().mastered >= 50],
+    ['exam', '🎓', 'Examen promovat', 'Promovează o simulare de examen', (s.exams || []).some((e) => e.pass)],
+    ...LEVEL_ORDER.map((lv) => ['lv' + lv, LV_NAMES[lv], `Nivelul ${lv}`, `Termină 80% din nivelul ${lv}`, (lp[lv] || 0) >= 0.8]),
+  ];
+  return L.map(([id, ic, name, how, ok]) => ({ id, ic, name, how, ok }));
+}
+function checkBadges(silent) {
+  const g = St.S().game; const fresh = [];
+  for (const b of badgeDefs()) if (b.ok && !g.badges[b.id]) { g.badges[b.id] = Date.now(); fresh.push(b); }
+  if (fresh.length) { St.save(); if (!silent) setTimeout(() => toast(`🏅 Insignă nouă: ${fresh.map((b) => b.ic + ' ' + b.name).join(', ')}`), 1600); }
+}
+function updateHud() {
+  const h = $('#hud'); if (!h) return;
+  h.innerHTML = `🔥${St.streak()} <b>⭐${St.S().game.xp}</b>`;
+}
+let badgeTimer;
+St.onXP((n, why, froze) => {
+  updateHud();
+  const h = $('#hud'); if (h) { h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); }
+  if (n >= 5 && why) toast(`⭐ +${n} · ${why}`);
+  if (froze) setTimeout(() => toast('🧊 Ai câștigat o protecție de serie!'), 1800);
+  const t = St.today();
+  if ((t.xp || 0) >= xpGoal() && !(t.bonus || {}).goal) setTimeout(() => St.bonusOnce('goal', 10, '🎯 obiectivul zilei atins!'), 1200);
+  clearTimeout(badgeTimer); badgeTimer = setTimeout(() => checkBadges(), 2500);
+  rescheduleReminders();
+});
+function weekXP(off) {
+  let x = 0; for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - off * 7 - i); x += St.S().days[St.dayKey(d.getTime())]?.xp || 0; } return x;
+}
+function Rewards() {
+  setTitle('Puncte și insigne');
+  checkBadges(true);
+  const g = St.S().game; const lv = St.levelOf(g.xp); const t = St.today();
+  const days = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const x = St.S().days[St.dayKey(d.getTime())] || {}; days.push({ d, xp: x.xp || 0, fr: x.frozen }); }
+  const maxX = Math.max(xpGoal(), ...days.map((d) => d.xp));
+  const w0 = weekXP(0), w1 = weekXP(1);
+  const bs = badgeDefs(); const got = bs.filter((b) => g.badges[b.id]).length;
+  view.innerHTML = `
+    <div class="card center"><div class="lvbadge">${lv.n}</div><h2>Nivelul ${lv.n}</h2>
+      <div class="bar"><div style="width:${Math.round(100 * lv.cur / lv.need)}%"></div></div>
+      <div class="muted small">${lv.cur} / ${lv.need} puncte până la nivelul ${lv.n + 1} · total ⭐ ${g.xp}</div></div>
+    <div class="tiles stiles">
+      <div class="tile"><span class="tn">⭐ ${t.xp || 0}</span>azi · obiectiv ${xpGoal()}</div>
+      <div class="tile"><span class="tn">🔥 ${St.streak()}</span>zile la rând · record ${streakBest()}</div>
+      <div class="tile"><span class="tn">🧊 ${g.freezes}/2</span>protecții de serie</div>
+      <div class="tile"><span class="tn">🏅 ${got}/${bs.length}</span>insigne</div>
+    </div>
+    <div class="card"><h3>Ultimele 7 zile</h3>
+      <div class="chart small">${days.map((d) => `<div class="col"><div class="colbar ${d.xp >= xpGoal() ? '' : 'mid'}" style="height:${Math.round(100 * d.xp / maxX)}%"><span>${d.fr ? '🧊' : d.xp}</span></div><div class="muted small">${d.d.toLocaleDateString('ro-RO', { weekday: 'short' })}</div></div>`).join('')}</div>
+      <p><b>Întrecerea cu tine însuți:</b> săptămâna aceasta ⭐ ${w0} · săptămâna trecută ⭐ ${w1} ${w0 > w1 ? '— 🏆 ai depășit-o!' : w1 ? `— mai ai ${w1 - w0 + 1} ca s-o depășești` : ''}</p></div>
+    <div class="card"><h3>Insigne</h3><div class="badges">${bs.map((b) => `<div class="bdg ${g.badges[b.id] ? 'on' : ''}"><span>${b.ic}</span><b>${esc(b.name)}</b><small>${esc(b.how)}</small></div>`).join('')}</div></div>
+    <details class="card"><summary><b>Cum câștigi puncte</b></summary>
+      <ul class="small">
+        <li>⭐ +1 pentru fiecare răspuns corect și fiecare cuvânt repetat</li>
+        <li>⭐ +2 pentru fiecare cuvânt nou</li>
+        <li>⭐ +5 la finalul unei sesiuni (+5 dacă e perfectă)</li>
+        <li>⭐ +15 pentru o lecție terminată (+25 cu peste 90%)</li>
+        <li>⭐ +10 pentru un text citit, ascultat sau dictat · +20 pentru un text scris</li>
+        <li>⭐ +30 pentru un test de capitol trecut · +40 pentru un examen (+70 promovat)</li>
+        <li>⭐ +25 când termini sesiunea zilei · +10 când atingi obiectivul zilei</li>
+      </ul>
+      <p class="small muted">Bonusurile pentru aceeași lecție, același text sau același test se primesc o singură dată pe zi.</p>
+      <p class="small"><b>Seria 🔥</b> crește în fiecare zi în care aduni cel puțin 10 puncte. La fiecare 7 zile de serie primești o <b>protecție 🧊</b> (maximum 2). Dacă ratezi o zi, protecția se folosește automat și seria nu se pierde.</p>
+    </details>`;
+}
+Rewards.tab = 'stats';
+
+// ---- reamintiri zilnice (notificări locale)
+function rescheduleReminders() {
+  const st = St.settings(); if (!st.remind) return;
+  clearTimeout(rescheduleReminders.t);
+  rescheduleReminders.t = setTimeout(() => scheduleReminders({ hour: st.remindHour ?? 19, streak: St.streak(), doneToday: St.isActive(St.today()) }), 1500);
 }
 
 // ---------------------------------------------------------------- pornire
@@ -2571,6 +2706,15 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 $('#back').onclick = back;
 $('#gear').onclick = () => go(Settings);
+$('#hud').onclick = () => go(Rewards);
+if (!St.S().game.init) { // puncte inițiale din istoricul existent
+  const s0 = St.S();
+  s0.game.xp = Object.values(s0.days).reduce((a, d) => a + (d.ok || 0) + (d.rev || 0) + 2 * (d.newc || 0), 0)
+    + 15 * Object.values(s0.lessons).filter((l) => l.done).length + 10 * Object.keys(s0.texts || {}).length + 20 * Object.keys(s0.writing || {}).length + 40 * (s0.exams || []).length;
+  s0.game.init = 1; St.save(true); checkBadges(true);
+}
+{ const fz = St.applyFreezes(); if (fz) setTimeout(() => toast(`🧊 ${fz === 1 ? 'O protecție de serie a fost folosită' : 'Două protecții de serie au fost folosite'} — seria ta continuă!`), 800); }
+updateHud(); rescheduleReminders();
 for (const f of [GrammarList, TenseHub, TenseView, TensePractice, IrregHub, IrregPractice, TextList, WritingList, ExamHub, TrapHub, PronHub, CultureHub, GrammarReview, Targeted]) f.tab = 'cards';
 const TABS = { home: Home, cards: Cards, lessons: Lessons, ai: Teacher, stats: Stats };
 $$('#nav button').forEach((b) => b.onclick = () => root(TABS[b.dataset.tab]));

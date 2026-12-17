@@ -39,3 +39,32 @@ export function onBackButton(handler) {
     if (!handler()) App.exitApp();
   });
 }
+
+// ---- reamintiri zilnice: notificări locale (doar în aplicația Android)
+const LN = isNative ? registerPlugin('LocalNotifications') : null;
+export async function reminderPermission() {
+  if (!LN) return false;
+  try {
+    let p = await LN.checkPermissions();
+    if (p.display !== 'granted') p = await LN.requestPermissions();
+    return p.display === 'granted';
+  } catch (e) { console.error('notif', e); return false; }
+}
+export async function scheduleReminders({ hour = 19, streak = 0, doneToday = false, off = false } = {}) {
+  if (!LN) return;
+  try {
+    const ids = [1, 2, 3, 4, 5, 6, 7].map((id) => ({ id }));
+    await LN.cancel({ notifications: ids });
+    if (off) return;
+    const now = new Date(); const list = [];
+    for (let i = 0; i < 7; i++) {
+      const at = new Date(now); at.setDate(now.getDate() + i); at.setHours(hour, 0, 0, 0);
+      if (at <= now || (i === 0 && doneToday)) continue;
+      const s = i === 0 ? streak : 0;
+      list.push({ id: i + 1, title: s ? `🔥 Seria ta de ${s} ${s === 1 ? 'zi' : 'zile'} te așteaptă` : '🇩🇪 E timpul pentru germană',
+        body: s ? 'Câteva minute azi și seria continuă. Hai!' : 'O sesiune scurtă azi — 10 minute ajung ca să nu pierzi ritmul.',
+        schedule: { at, allowWhileIdle: true } });
+    }
+    if (list.length) await LN.schedule({ notifications: list });
+  } catch (e) { console.error('notif', e); }
+}
