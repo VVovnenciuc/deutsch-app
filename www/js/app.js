@@ -361,10 +361,13 @@ function Home() {
     { k: 'new', ic: '✨', t: 'Cuvinte noi + tastare', s: unseen ? `${t.newc}/${st.newPerDay} azi` : 'Ai parcurs tot vocabularul disponibil', done: newLeft === 0 || !unseen, run: () => go(NewWords, 0) },
     { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => nl && go(Lesson, nl.id) },
     { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
+    { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat', done: !!t.steps.targeted, run: () => go(Targeted, null) },
     { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => nt && go(TextView, nt.id) },
     { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–B2` : 'Află-ți nivelul · simulare Goethe A1–B2', done: false, run: () => go(ExamHub) },
     { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
-    { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat', done: !!t.steps.targeted, run: () => go(Targeted, null) },
+    { k: 'traps', ic: '🪤', extra: true, t: 'Capcane RO→DE', s: `Falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`, done: false, run: () => go(TrapHub) },
+    { k: 'pron', ic: '🗣️', extra: true, t: 'Pronunție', s: `${PRON.length} lecții · test de auz cu perechi minimale`, done: false, run: () => go(PronHub) },
+    { k: 'cult', ic: '🇩🇪', extra: true, t: 'Cultură DE · AT · CH', s: `${CULTURE.length} teme practice + cuvinte regionale`, done: false, run: () => go(CultureHub) },
     { k: 'ai', ic: '🧑‍🏫', t: 'Profesorul AI', s: AI.configured() ? 'Conversație, corectare, exerciții noi' : 'Opțional — setează cheia în Setări', done: !!t.steps.ai, run: () => root(Teacher) },
   ];
   const next = steps.find((s) => !s.done && !s.extra);
