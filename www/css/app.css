@@ -254,9 +254,9 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 .pairs .pair { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 4px 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line, #e5e7eb); }
 .pairs .say { font-weight: 600; cursor: pointer; }
 .lesson span.say { color: var(--primary, #2563eb); border-bottom: 1px dashed currentColor; cursor: pointer; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); text-align: left; font-size: 16px; }
-.tile .big-emoji { font-size: 28px; margin: 0; }
+.gtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.gtile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); text-align: left; font-size: 16px; }
+.gtile .big-emoji { font-size: 28px; margin: 0; }
 .ctab { width: 100%; border-collapse: collapse; font-size: 15px; }
 .ctab th, .ctab td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
 .ctab th { font-size: 14px; color: var(--muted); }
@@ -274,3 +274,15 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 #vq { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; margin: 6px 0 10px; box-sizing: border-box; }
 .vgrp .row { display: flex; flex-wrap: nowrap; gap: 8px; }
 .vgrp .row button { flex: 0 0 auto; width: auto; padding: 6px 12px; font-size: 14px; }
+
+.skill, .lvp { padding: 6px 0 8px; cursor: pointer; }
+.bar .none { width: 0; }
+.chart.small { height: 100px; }
+.colbar.alt { background: #0f766e; }
+.colbar.bad { background: #ef4444; } .colbar.mid { background: #f59e0b; }
+.heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0; }
+.heat i, .heatleg i { display: block; aspect-ratio: 1; border-radius: 4px; background: #e5e7eb; }
+.heatleg { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+.heatleg i { width: 12px; height: 12px; display: inline-block; }
+.heat .h1, .heatleg .h1 { background: #bfdbfe; } .heat .h2, .heatleg .h2 { background: #60a5fa; } .heat .h3, .heatleg .h3 { background: #2563eb; } .heat .h4, .heatleg .h4 { background: #1e3a8a; }
+details.card summary { cursor: pointer; padding: 2px 0; }

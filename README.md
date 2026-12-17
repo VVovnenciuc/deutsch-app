@@ -13,6 +13,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 - **Simulare examen Goethe-Zertifikat A1 / A2 / B1 / B2 / C1**: Lesen, Hören (ascultare limitată, ca la examen), Sprachbausteine și Schreiben, cu cronometru, fără feedback pe parcurs, rezultat pe module (promovat ≥ 60%) și istoric. Schreiben e corectat de AI (dacă ai cheie) sau prin autoevaluare cu text model.
 - **Scriere**: 37 de sarcini (câte una pe capitol, cu text model) + scriere liberă. Profesorul AI notează ca la Goethe (sarcină, coerență, vocabular, gramatică), explică fiecare greșeală, propune formulări mai bune și dă textul corectat; greșelile intră pe categorii în „Antrenament țintit”. Ciorna se salvează automat. Fără cheie AI: autoevaluare cu textul model.
 - **Capcane RO→DE**: 51 de falși prieteni (Magazin ≠ magazin, Termin ≠ termen, Gift ≠ cadou…) cu listă și exerciții, plus 15 lecții scurte despre greșelile tipice ale vorbitorilor de română (verbul pe locul 2 / la final, seit–vor–für–in, wenn–als–wann–ob, wissen–kennen–können, cazuri și prepoziții, negația, halb acht, politețea…) cu 117 exerciții.
+- **Statistici (Progres)**: profilul abilităților (vocabular, gramatică, verbe, articole, citire, ascultare, dictare, scriere, auz, capcane) cu cel mai bun / cel mai slab punct, progres pe niveluri A1–C1, calendarul ultimelor 5 săptămâni, acuratețea pe săptămâni, prognoza repetărilor, istoricul examenelor, regulile și greșelile.
 - **Glisare înainte/înapoi** la cuvinte noi, repetare și cartonașe libere: revii la cuvântul anterior (și îți poți schimba răspunsul), apoi te întorci la cel curent. Funcționează și cu butoanele ‹ ›.
 - Tastatura de caractere speciale are și **é** (das Café); „Cafe” e acceptat ca răspuns corect.
 - **Cultură DE · AT · CH**: 12 teme practice (Anmeldung și acte, locuința și Hausordnung, cultura de la birou, medicul și numerele de urgență, masa și bacșișul, sărbători, transport, Austria, Elveția, stilul de comunicare, bani și taxe, școala și recunoașterea diplomelor) cu 65 de întrebări + 25 de cuvinte regionale (Paradeiser, Velo, Grüezi…) cu quiz.
@@ -54,4 +55,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Recapitulare generală și statistici detaliate pe abilități.
+Idei: mod de examen oral (Sprechen) cu AI, export al progresului ca PDF.

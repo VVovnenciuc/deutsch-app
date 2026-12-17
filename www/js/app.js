@@ -1833,9 +1833,9 @@ function GrammarList(lvArg) {
   const ord = orderedLessons();
   view.innerHTML = `
     ${nl ? `<button class="step" id="cont"><span class="ic">▶</span><span class="st"><b>Continuă de unde ai rămas</b><span class="muted">${nl.level} · ${esc(nl.title)}</span></span><span class="chev">›</span></button>` : ''}
-    <div class="tiles">
-      <button class="tile" id="tenses"><span class="big-emoji">⏱️</span><b>Timpurile verbale</b><span class="muted small">reguli de formare · tabele · exerciții</span></button>
-      <button class="tile" id="irv"><span class="big-emoji">🔤</span><b>Verbe neregulate</b><span class="muted small">${ivs.mastered}/${IRREG.length} stăpânite${ivs.due ? ` · ${ivs.due} de repetat` : ''}</span></button>
+    <div class="gtiles">
+      <button class="gtile" id="tenses"><span class="big-emoji">⏱️</span><b>Timpurile verbale</b><span class="muted small">reguli de formare · tabele · exerciții</span></button>
+      <button class="gtile" id="irv"><span class="big-emoji">🔤</span><b>Verbe neregulate</b><span class="muted small">${ivs.mastered}/${IRREG.length} stăpânite${ivs.due ? ` · ${ivs.due} de repetat` : ''}</span></button>
     </div>
     <button class="step" id="grev"><span class="ic">🧩</span><span class="st"><b>Repetă gramatica</b><span class="muted">${dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum'}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Lecții</h3>
@@ -2325,46 +2325,139 @@ async function AiSession(items) {
 }
 
 // ---------------------------------------------------------------- STATISTICI
+function aggAcc(match) {
+  let ok = 0, n = 0;
+  for (const [r, x] of Object.entries(St.S().rules)) if (match(r)) { ok += x.hist.reduce((a, b) => a + b, 0); n += x.hist.length; }
+  return n ? ok / n : null;
+}
+const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const pct = (x) => (x === null || x === undefined ? '—' : Math.round(x * 100) + '%');
+function skillProfile() {
+  const s = St.S(); const c = s.cards;
+  const learned = Gen.learnedWords();
+  const cs = learned.map((w) => c[w.id]).filter(Boolean);
+  const reps = cs.reduce((a, x) => a + (x.reps || 0), 0), lapses = cs.reduce((a, x) => a + (x.lapses || 0), 0);
+  const solid = cs.filter((x) => x.known || (x.s || 0) >= 21).length;
+  const retention = reps ? Math.max(0, 1 - lapses / reps) : null;
+  const vocab = learned.length ? (retention === null ? solid / learned.length : 0.6 * retention + 0.4 * (solid / learned.length)) : null;
+  const tx = Object.values(s.texts || {});
+  const exams = s.exams || [];
+  const exSec = (k) => exams.slice(-3).map((e) => e.sec?.[k]).filter((v) => typeof v === 'number').map((v) => v / 100);
+  const read = avg([...tx.map((t) => t.read).filter((v) => v !== undefined), ...exSec('lesen')]);
+  const listen = avg([...tx.map((t) => t.listen).filter((v) => v !== undefined), ...exSec('hoeren')]);
+  const dict = avg(tx.map((t) => t.dict).filter((v) => v !== undefined));
+  const wr = Object.values(s.writing || {}).filter((w) => typeof w.last === 'number');
+  const write = avg([...wr.map((w) => w.last / 100), ...exSec('schreiben')]);
+  const lesDone = LESSONS.filter((l) => s.lessons[l.id]?.done).length;
+  const gram = aggAcc((r) => !!LESSON[r]) ?? avg(Object.values(s.lessons).map((l) => l.best));
+  const iv = irvStats();
+  const verbs = aggAcc((r) => r === 'iv' || r.startsWith('tp:') || r === 'gen-conj');
+  return [
+    { k: 'vocab', ic: '📚', name: 'Vocabular', v: vocab, d: `${learned.length} învățate · ${solid} solide${retention !== null ? ` · rețineri ${pct(retention)}` : ''}`, go: () => go(VocabReview) },
+    { k: 'gram', ic: '🧩', name: 'Gramatică', v: gram, d: `${lesDone}/${LESSONS.length} lecții`, go: () => go(GrammarList) },
+    { k: 'verbs', ic: '🔤', name: 'Verbe și timpuri', v: verbs, d: `${iv.mastered}/${IRREG.length} verbe neregulate stăpânite`, go: () => go(IrregHub) },
+    { k: 'art', ic: '🎨', name: 'Articole der/die/das', v: aggAcc((r) => r === 'gen-art'), d: 'acuratețe recentă', go: () => go(ArticleTrainer) },
+    { k: 'read', ic: '📖', name: 'Citire', v: read, d: `${tx.filter((t) => t.read !== undefined).length} texte citite`, go: () => go(TextList) },
+    { k: 'listen', ic: '🎧', name: 'Ascultare', v: listen, d: `${tx.filter((t) => t.listen !== undefined).length} texte ascultate`, go: () => go(TextList) },
+    { k: 'dict', ic: '✍️', name: 'Dictare', v: dict, d: `${tx.filter((t) => t.dict !== undefined).length} dictări`, go: () => go(TextList) },
+    { k: 'write', ic: '📝', name: 'Scriere', v: write, d: `${wr.length} texte evaluate`, go: () => go(WritingList) },
+    { k: 'pron', ic: '🗣️', name: 'Auz și pronunție', v: aggAcc((r) => r === 'mp' || r.startsWith('pr:')), d: 'perechi minimale', go: () => go(PronHub) },
+    { k: 'trap', ic: '🪤', name: 'Capcane RO→DE', v: aggAcc((r) => r === 'ff' || r.startsWith('tr:')), d: 'falși prieteni și greșeli tipice', go: () => go(TrapHub) },
+  ];
+}
+function levelProgress() {
+  const s = St.S(); const lset = new Set(Gen.learnedWords().map((w) => w.id));
+  return LEVEL_ORDER.map((lv) => {
+    const ws = WORDS.filter((w) => w.level === lv); const ls = LESSONS.filter((l) => l.level === lv);
+    const ts = TEXTS.filter((t) => t.level === lv); const chs = CHAPTERS.filter((c) => c.level === lv);
+    const parts = [
+      ['📚', ws.filter((w) => lset.has(w.id)).length, ws.length], ['📘', ls.filter((l) => s.lessons[l.id]?.done).length, ls.length],
+      ['📰', ts.filter((t) => Object.keys(txStat(t.id)).some((k) => k !== 't')).length, ts.length], ['🏁', chs.filter((c) => (s.chapters?.[c.id]?.best || 0) >= 0.8).length, chs.length],
+    ].filter((p) => p[2]);
+    const w = [0.45, 0.3, 0.1, 0.15];
+    const tot = parts.reduce((a, p, i) => a + w[i] * (p[1] / p[2]), 0) / parts.reduce((a, p, i) => a + w[i], 0);
+    return { lv, parts, tot };
+  });
+}
+function streakBest() {
+  const ks = Object.keys(St.S().days).filter((k) => { const x = St.S().days[k]; return x.time >= 60 || x.rev > 0; }).sort();
+  let best = 0, cur = 0, prev = null;
+  for (const k of ks) { const d = new Date(k + 'T12:00:00'); cur = prev && (d - prev) / 864e5 < 1.5 ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }
+  return best;
+}
+const barCls = (v) => (v === null ? 'none' : v < 0.6 ? 'bad' : v < 0.85 ? 'mid' : '');
 function Stats() {
   setTitle('Progres');
   const s = St.S(); const c = s.cards;
-  const days = [];
-  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = St.dayKey(d.getTime()); days.push({ k, d, x: s.days[k] || { time: 0, rev: 0, ok: 0, bad: 0 } }); }
+  const day = (i) => { const d = new Date(); d.setDate(d.getDate() - i); const k = St.dayKey(d.getTime()); return { k, d, x: s.days[k] || { time: 0, rev: 0, ok: 0, bad: 0 } }; };
+  const days = []; for (let i = 6; i >= 0; i--) days.push(day(i));
   const maxT = Math.max(30, ...days.map((d) => d.x.time / 60));
   const learned = Gen.learnedWords();
-  const known = learned.filter((w) => c[w.id]?.known).length;
+  const allDays = Object.values(s.days);
+  const totalMin = Math.round(allDays.reduce((a, d) => a + (d.time || 0), 0) / 60);
+  const activeDays = allDays.filter((d) => d.time >= 60).length;
   const week = days.reduce((a, d) => ({ t: a.t + d.x.time, ok: a.ok + (d.x.ok || 0), bad: a.bad + (d.x.bad || 0), nw: a.nw + (d.x.newc || 0) }), { t: 0, ok: 0, bad: 0, nw: 0 });
   const acc = week.ok + week.bad ? Math.round(100 * week.ok / (week.ok + week.bad)) : null;
-  const rules = Object.entries(s.rules).filter(([r]) => r !== 'ai').map(([rule, r]) => ({ rule, acc: r.hist.reduce((a, b) => a + b, 0) / Math.max(1, r.hist.length), n: r.n }))
-    .sort((a, b) => a.acc - b.acc);
+  // săptămâni: acuratețe
+  const weeks = [3, 2, 1, 0].map((w) => { let ok = 0, bad = 0, t = 0; for (let i = 0; i < 7; i++) { const x = day(w * 7 + i).x; ok += x.ok || 0; bad += x.bad || 0; t += x.time || 0; } return { w, a: ok + bad ? ok / (ok + bad) : null, t }; });
+  // calendar 5 săptămâni
+  const cal = []; for (let i = 34; i >= 0; i--) cal.push(day(i));
+  const heat = (m) => (m <= 0 ? 0 : m < 10 ? 1 : m < 30 ? 2 : m < 60 ? 3 : 4);
+  // prognoza repetărilor
+  const now = Date.now(); const fc = Array.from({ length: 7 }, () => 0);
+  for (const [id, cd] of Object.entries(c)) { if (!WORD[id] || cd.known || !cd.due) continue; const i = Math.max(0, Math.floor((cd.due - now) / 864e5) + 1); if (i < 7) fc[i]++; }
+  const maxF = Math.max(5, ...fc);
+  const sk = skillProfile(); const withData = sk.filter((x) => x.v !== null).sort((a, b) => b.v - a.v);
+  const lp = levelProgress();
+  const rules = Object.entries(s.rules).filter(([r]) => r !== 'ai').map(([rule, r]) => ({ rule, acc: r.hist.reduce((a, b) => a + b, 0) / Math.max(1, r.hist.length), n: r.n })).sort((a, b) => a.acc - b.acc);
   const weak = weakRules();
+  const exams = (s.exams || []).slice(-6).reverse();
   view.innerHTML = `
-    <div class="tiles">
-      <div class="tile"><span class="tn">🔥 ${St.streak()}</span>zile la rând</div>
+    <div class="tiles stiles">
+      <div class="tile"><span class="tn">🔥 ${St.streak()}</span>zile la rând · record ${streakBest()}</div>
+      <div class="tile"><span class="tn">${totalMin >= 120 ? Math.round(totalMin / 6) / 10 + ' h' : totalMin + ' min'}</span>timp total · ${activeDays} zile active</div>
       <div class="tile"><span class="tn">${learned.length}</span>cuvinte învățate</div>
-      <div class="tile"><span class="tn">${known}</span>știute sigur</div>
-      <div class="tile"><span class="tn">${LESSONS.filter((l) => s.lessons[l.id]?.done).length}/${LESSONS.length}</span>lecții</div>
+      <div class="tile"><span class="tn">${currentLevel()}</span>nivelul la care lucrezi</div>
     </div>
+    <div class="card"><h3>Profilul abilităților</h3>
+      ${withData.length >= 2 ? `<p class="small">💪 Cel mai bine: <b>${withData[0].name}</b> (${pct(withData[0].v)}) · 🎯 De lucrat: <b>${withData[withData.length - 1].name}</b> (${pct(withData[withData.length - 1].v)})</p>` : '<p class="muted small">Profilul se completează pe măsură ce faci exerciții, texte și scriere.</p>'}
+      ${sk.map((x) => `<div class="skill" data-sk="${x.k}"><div class="row-sb"><span>${x.ic} ${x.name}</span><b>${pct(x.v)}</b></div>
+        <div class="bar"><div class="${barCls(x.v)}" style="width:${x.v === null ? 0 : Math.round(x.v * 100)}%"></div></div><div class="muted small">${x.v === null ? 'încă fără date' : esc(x.d)}</div></div>`).join('')}
+      <p class="muted small">Atinge o abilitate ca s-o exersezi. Procentele reflectă rezultatele recente.</p></div>
+    <div class="card"><h3>Progres pe niveluri</h3>
+      ${lp.map((l) => `<div class="lvp"><div class="row-sb"><b>${l.lv}</b><span>${Math.round(l.tot * 100)}%${l.tot >= 0.8 ? ' ✅' : ''}</span></div>
+        <div class="bar"><div class="${l.tot >= 0.8 ? '' : 'mid'}" style="width:${Math.round(l.tot * 100)}%"></div></div>
+        <div class="muted small">${l.parts.map(([ic, a, b]) => `${ic} ${a}/${b}`).join(' · ')}</div></div>`).join('')}
+      <p class="muted small">📚 cuvinte · 📘 lecții · 📰 texte · 🏁 teste de capitol trecute (≥ 80%)</p></div>
     <div class="card"><h3>Ultimele 7 zile (minute)</h3>
       <div class="chart">${days.map((d) => `<div class="col"><div class="colbar" style="height:${Math.round(100 * (d.x.time / 60) / maxT)}%"><span>${Math.round(d.x.time / 60)}</span></div><div class="muted small">${d.d.toLocaleDateString('ro-RO', { weekday: 'short' })}</div></div>`).join('')}</div>
-    </div>
+      <h4>Ultimele 5 săptămâni</h4>
+      <div class="heat">${cal.map((d) => `<i class="h${heat(d.x.time / 60)}" title="${d.k}: ${Math.round(d.x.time / 60)} min"></i>`).join('')}</div>
+      <div class="muted small heatleg">mai puțin <i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i> mai mult</div></div>
+    <div class="card"><h3>Acuratețea pe săptămâni</h3>
+      <div class="chart small">${weeks.map((w) => `<div class="col"><div class="colbar ${barCls(w.a)}" style="height:${w.a === null ? 0 : Math.round(w.a * 100)}%"><span>${pct(w.a)}</span></div><div class="muted small">${w.w === 0 ? 'acum' : `−${w.w} săpt.`}</div></div>`).join('')}</div></div>
+    <div class="card"><h3>Repetări în următoarele 7 zile</h3>
+      <div class="chart small">${fc.map((n, i) => { const d = new Date(now + i * 864e5); return `<div class="col"><div class="colbar alt" style="height:${Math.round(100 * n / maxF)}%"><span>${n}</span></div><div class="muted small">${i === 0 ? 'azi' : d.toLocaleDateString('ro-RO', { weekday: 'short' })}</div></div>`; }).join('')}</div>
+      <p class="muted small">Câte cuvinte îți vor cere repetare — planifică-ți timpul.</p></div>
     <div class="card"><h3>Raportul săptămânii</h3>
       <p>Timp: <b>${Math.round(week.t / 60)} min</b> · cuvinte noi: <b>${week.nw}</b> · exerciții corecte: <b>${acc !== null ? acc + '%' : '—'}</b></p>
       ${weak.length ? `<p>De lucrat: ${weak.slice(0, 3).map((w) => `<b>${esc(ruleTitle(w.rule))}</b> (${Math.round(w.acc * 100)}%)`).join(', ')}.</p>` : '<p>Nu ai puncte slabe clare — continuă așa!</p>'}
       ${leechWords().length ? `<p>Cuvinte care îți scapă: ${leechWords().slice(0, 10).map((w) => `<span class="say tapw" data-say="${esc(w.de)}">${esc(w.de)}</span>`).join(', ')}</p>` : ''}
       <div class="row"><button id="tg" class="primary">🎯 Antrenament țintit</button>${AI.configured() ? '<button id="ai" class="ghost">🧑‍🏫 Analiză AI</button>' : ''}</div>
     </div>
-    <div class="card"><h3>Stăpânirea regulilor</h3>
+    ${exams.length ? `<div class="card"><h3>Simulări de examen</h3>${exams.map((e) => `<div class="row-line"><span>${e.level} · ${new Date(e.date).toLocaleDateString('ro-RO')}</span><b class="${e.pass ? 'okc' : 'badc'}">${e.total}% ${e.pass ? '✅' : '❌'}</b></div>`).join('')}</div>` : ''}
+    <details class="card"><summary><b>Stăpânirea regulilor</b> <span class="muted small">(${rules.length})</span></summary>
       ${rules.length ? rules.map((r) => `<div class="rule" data-r="${esc(r.rule)}"><div class="row-sb"><span>${esc(ruleTitle(r.rule))}</span><b>${Math.round(r.acc * 100)}%</b></div>
-        <div class="bar"><div class="${r.acc < 0.6 ? 'bad' : r.acc < 0.85 ? 'mid' : ''}" style="width:${Math.round(r.acc * 100)}%"></div></div></div>`).join('') : '<p class="muted">Apare după primele exerciții.</p>'}
-      ${rules.length ? '<p class="muted small">Atinge o regulă ca să o exersezi.</p>' : ''}
-    </div>
-    <div class="card"><h3>Greșeli recente</h3>
-      ${s.mistakes.slice(0, 12).map((m) => `<div class="mist"><div class="muted small">${esc(ruleTitle(m.rule))}</div><div>${esc(m.q)}</div><div><s>${esc(m.given)}</s> → <b>${esc(m.exp)}</b></div></div>`).join('') || '<p class="muted">Nicio greșeală încă.</p>'}
-    </div>`;
+        <div class="bar"><div class="${r.acc < 0.6 ? 'bad' : r.acc < 0.85 ? 'mid' : ''}" style="width:${Math.round(r.acc * 100)}%"></div></div></div>`).join('') + '<p class="muted small">Atinge o regulă ca să o exersezi.</p>' : '<p class="muted">Apare după primele exerciții.</p>'}
+    </details>
+    <details class="card"><summary><b>Greșeli recente</b></summary>
+      ${s.mistakes.slice(0, 15).map((m) => `<div class="mist"><div class="muted small">${esc(ruleTitle(m.rule))}</div><div>${esc(m.q)}</div><div><s>${esc(m.given)}</s> → <b>${esc(m.exp)}</b></div></div>`).join('') || '<p class="muted">Nicio greșeală încă.</p>'}
+    </details>`;
   $('#tg').onclick = () => go(Targeted, null);
   const ai = $('#ai'); if (ai) ai.onclick = () => { root(Teacher); action('analyze'); };
   $$('.rule').forEach((r) => r.onclick = () => go(Targeted, r.dataset.r));
+  $$('.skill').forEach((el) => el.onclick = () => sk.find((x) => x.k === el.dataset.sk).go());
+  $$('.tapw').forEach((el) => el.onclick = () => say(el.dataset.say));
 }
 Stats.tab = 'stats';
 
