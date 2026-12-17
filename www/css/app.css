@@ -286,3 +286,12 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 .heatleg i { width: 12px; height: 12px; display: inline-block; }
 .heat .h1, .heatleg .h1 { background: #bfdbfe; } .heat .h2, .heatleg .h2 { background: #60a5fa; } .heat .h3, .heatleg .h3 { background: #2563eb; } .heat .h4, .heatleg .h4 { background: #1e3a8a; }
 details.card summary { cursor: pointer; padding: 2px 0; }
+.step.next { border: 2px solid var(--primary); box-shadow: 0 2px 8px rgba(37,99,235,.18); }
+button.big { font-size: 18px; padding: 15px; }
+button.big .small { font-weight: 400; opacity: .9; }
+.chips.goal { justify-content: center; margin: 10px 0 0; }
+.chips.goal .chip { padding: 6px 11px; font-size: 14px; }
+.quick2 { gap: 8px; margin-top: 12px; }
+.quick2 button { flex: 1; padding: 10px 4px; font-size: 14px; }
+.path .step.chap { position: relative; }
+button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9; margin-top: 2px; }

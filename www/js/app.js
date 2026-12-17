@@ -347,61 +347,68 @@ async function finishWithEnd(tok, sum, opts) {
 }
 
 // ---------------------------------------------------------------- AZI
+const GOALS = [15, 30, 60, 90];
+function sessionBlocks() {
+  const st = St.settings(); const t = St.today();
+  const goal = st.dailyGoal || 60;
+  const dueV = dueWords().length, dueG = dueGrammar().length;
+  const newLeft = Math.max(0, st.newPerDay - t.newc); const unseen = unseenWords().length;
+  const nl = nextLesson(); const nt = nextText();
+  const mist = openMistakes((r) => /^(wr|dc):/.test(r)).length; const weak = weakRules();
+  const wNext = WRITING.find((w) => w.level === currentLevel() && wrStat(w.id).best === undefined) || WRITING.find((w) => wrStat(w.id).best === undefined);
+  const lesToday = !!t.steps.lesson || !nl;
+  const blocks = [
+    { k: 'rev', ic: '🔁', t: 'Repetă', s: dueV || dueG ? [dueV ? `${dueV} cuvinte` : '', dueG ? `${dueG} exerciții de gramatică` : ''].filter(Boolean).join(' + ') : 'nimic de repetat acum',
+      done: !dueV && !dueG, run: () => go(dueV ? VocabReview : GrammarReview) },
+    { k: 'new', ic: '✨', t: 'Învață ceva nou', s: [newLeft && unseen ? `${newLeft} cuvinte noi` : '', goal >= 30 && !lesToday ? `lecția „${nl.title}”` : ''].filter(Boolean).join(' + ') || 'gata pentru azi',
+      done: !(newLeft && unseen) && (goal < 30 || lesToday), run: () => (newLeft && unseen ? go(NewWords, 0) : go(Lesson, nl.id)) },
+    { k: 'in', ic: '📰', t: 'Înțelege', s: nt ? `${nt.level} · ${nt.title} — citește sau ascultă` : 'alege un text', min: 60,
+      done: !!t.steps.text, run: () => (nt ? go(TextView, nt.id) : go(TextList)) },
+    { k: 'out', ic: '✍️', t: 'Exprimă-te', s: weak.length || mist ? `antrenament țintit${mist ? ` · ${mist} greșeli de recuperat` : ''}` : wNext ? `scriere: ${wNext.title}` : 'antrenament țintit', min: 30,
+      done: !!t.steps.targeted || !!t.steps.write, run: () => (weak.length || mist || !wNext ? go(Targeted, null) : go(WritingTask, wNext.id)) },
+  ];
+  return blocks.filter((b) => !b.min || goal >= b.min);
+}
 function Home() {
   setTitle('Deutsch Lernen');
   const st = St.settings(); const t = St.today();
-  const dueV = dueWords().length, dueG = dueGrammar().length;
-  const newLeft = Math.max(0, st.newPerDay - t.newc);
-  const unseen = unseenWords().length;
-  const nl = nextLesson();
-  const weak = weakRules();
-  const nt = nextText();
-  const lastExam = (St.S().exams || []).slice(-1)[0];
+  const goal = st.dailyGoal || 60;
   const mins = Math.round(t.time / 60);
-  const steps = [
-    { k: 'rev', ic: '🔁', t: 'Repetă cuvintele', s: dueV ? `${dueV} de repetat` : 'Nimic de repetat acum', done: dueV === 0, run: () => go(VocabReview) },
-    { k: 'new', ic: '✨', t: 'Cuvinte noi + tastare', s: unseen ? `${t.newc}/${st.newPerDay} azi` : 'Ai parcurs tot vocabularul disponibil', done: newLeft === 0 || !unseen, run: () => go(NewWords, 0) },
-    { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => go(GrammarList) },
-    { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
-    { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: (weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat') + (openMistakes((r) => /^(wr|dc):/.test(r)).length ? ` · ${openMistakes((r) => /^(wr|dc):/.test(r)).length} greșeli din scriere/dictare` : ''), done: !!t.steps.targeted, run: () => go(Targeted, null) },
-    { k: 'irv', ic: '🔤', extra: true, t: 'Verbe neregulate', s: (() => { const x = irvStats(); return `${x.mastered}/${IRREG.length} stăpânite${x.due ? ` · ${x.due} de repetat` : ''} · timpurile verbale`; })(), done: !!t.steps.irv, run: () => go(IrregHub) },
-    { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => go(TextList) },
-    { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–C1` : 'Află-ți nivelul · simulare Goethe A1–C1', done: false, run: () => go(ExamHub) },
-    { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
-    { k: 'traps', ic: '🪤', extra: true, t: 'Capcane RO→DE', s: `Falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`, done: false, run: () => go(TrapHub) },
-    { k: 'pron', ic: '🗣️', extra: true, t: 'Pronunție', s: `${PRON.length} lecții · test de auz cu perechi minimale`, done: false, run: () => go(PronHub) },
-    { k: 'cult', ic: '🇩🇪', extra: true, t: 'Cultură DE · AT · CH', s: `${CULTURE.length} teme practice + cuvinte regionale`, done: false, run: () => go(CultureHub) },
-    { k: 'ai', ic: '🧑‍🏫', t: 'Profesorul AI', s: AI.configured() ? 'Conversație, corectare, exerciții noi' : 'Opțional — setează cheia în Setări', done: !!t.steps.ai, run: () => root(Teacher) },
-  ];
-  const next = steps.find((s) => !s.done && !s.extra);
+  const blocks = sessionBlocks();
+  const doneN = blocks.filter((b) => b.done).length;
+  const next = blocks.find((b) => !b.done);
+  const started = mins > 2;
+  const sk = skillProfile().filter((x) => x.v !== null).sort((a, b) => a.v - b.v)[0];
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
         <div><div class="muted">Serie</div><div class="hero-n">🔥 ${St.streak()} zile</div></div>
-        <div><div class="muted">Azi</div><div class="hero-n">⏱ ${mins} / 90 min</div></div>
+        <div><div class="muted">Azi</div><div class="hero-n">⏱ ${mins} / ${goal} min</div></div>
       </div>
-      <div class="bar"><div style="width:${Math.min(100, Math.round(mins / 90 * 100))}%"></div></div>
-      ${next ? `<button id="cont" class="primary wide">▶ Continuă: ${esc(next.t)}</button>` : `<div class="center">🎉 Planul de azi e gata! <button id="more" class="primary wide">+ Încă o lecție / 10 cuvinte</button></div>`}
+      <div class="bar"><div style="width:${Math.min(100, Math.round(mins / goal * 100))}%"></div></div>
+      ${next ? `<button id="go" class="primary wide big">▶ ${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
+    : `<div class="center"><p>🎉 Sesiunea de azi e gata!</p><button id="more" class="primary wide">+ Încă puțin: următoarea lecție</button></div>`}
+      <div class="chips goal">${GOALS.map((g) => `<button class="chip ${g === goal ? 'on' : ''}" data-g="${g}">${g} min</button>`).join('')}</div>
     </div>
-    <h3 class="sec">Planul de azi</h3>
-    ${steps.map((s, i) => `
-      <button class="step ${s.done ? 'done' : ''}" data-i="${i}">
-        <span class="ic">${s.done ? '✅' : s.ic}</span>
-        <span class="st"><b>${esc(s.t)}</b><span class="muted">${esc(s.s)}</span></span>
-        <span class="chev">›</span>
-      </button>`).join('')}
-  `;
-  $$('.step').forEach((b) => b.onclick = () => steps[+b.dataset.i].run());
-  if (next) $('#cont').onclick = () => next.run();
+    <h3 class="sec">Sesiunea de azi <span class="muted small">${doneN}/${blocks.length}</span></h3>
+    ${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
+      <span class="st"><b>${i + 1}. ${esc(b.t)}</b><span class="muted">${esc(b.s)}</span></span><span class="chev">›</span></button>`).join('')}
+    ${sk && sk.v < 0.8 ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Punctul tău slab: ${esc(sk.name)}</b><span class="muted">${Math.round(sk.v * 100)}% — atinge ca să exersezi</span></span><span class="chev">›</span></button>` : ''}
+    <p class="muted small center">Restul exercițiilor: 🗺️ Curs (capitolele) · 💪 Antrenament (pe abilități)</p>`;
+  $$('[data-b]').forEach((el) => el.onclick = () => blocks[+el.dataset.b].run());
+  if (next) $('#go').onclick = () => next.run();
   else $('#more').onclick = () => { const l = nextLesson(); if (l) go(Lesson, l.id); else go(NewWords, 10); };
+  $$('[data-g]').forEach((b) => b.onclick = () => { st.dailyGoal = +b.dataset.g; St.save(); Home(); });
+  const w = $('#weak'); if (w) w.onclick = () => sk.go();
 }
 Home.tab = 'home';
 
-// ---------------------------------------------------------------- CARTONAȘE
+// ---------------------------------------------------------------- ANTRENAMENT
+function practiceRow(id, ic, t, s) { return `<button class="step" id="${id}"><span class="ic">${ic}</span><span class="st"><b>${t}</b><span class="muted">${s}</span></span><span class="chev">›</span></button>`; }
 function Cards() {
-  setTitle('Cartonașe');
+  setTitle('Antrenament');
   const c = St.S().cards;
-  const dueV = dueWords().length;
+  const dueV = dueWords().length, dueG = dueGrammar().length;
   const t = St.today(); const st = St.settings();
   const lv = LEVELS.filter((l) => l.vocab).map((l) => {
     const ws = WORDS.filter((w) => w.level === l.id && packOn(w));
@@ -409,32 +416,44 @@ function Cards() {
     const learning = ws.filter((w) => c[w.id]?.reps && !c[w.id]?.known).length;
     return { id: l.id, total: ws.length, known, learning };
   });
+  const iv = irvStats(); const lastExam = (St.S().exams || []).slice(-1)[0];
+  const weak = weakRules(); const mist = openMistakes((r) => /^(wr|dc):/.test(r)).length;
   view.innerHTML = `
+    <h3 class="sec">📚 Vocabular</h3>
     <div class="tiles">
       <button class="tile" id="rev"><span class="tn">${dueV}</span>🔁 Repetare</button>
       <button class="tile" id="new"><span class="tn">${Math.max(0, st.newPerDay - t.newc)}</span>✨ Cuvinte noi</button>
       <button class="tile" id="typ"><span class="tn">⌨️</span>Tastare liberă</button>
       <button class="tile" id="art"><span class="tn">${articleTodo()}</span>🎨 der · die · das</button>
       <button class="tile" id="deck"><span class="tn">🃏</span>Cartonașe libere</button>
-      <button class="tile" id="gen"><span class="tn">🧩</span>Plural · verbe</button>
+      <button class="tile" id="gen"><span class="tn">🧩</span>Plural · conjugare</button>
     </div>
-    <button class="step" id="list"><span class="ic">📚</span><span class="st"><b>Lista cuvintelor</b><span class="muted">Caută, ascultă, marchează „Știu sigur”</span></span><span class="chev">›</span></button>
-    <h3 class="sec">Progres vocabular</h3>
-    ${lv.map((l) => `
-      <div class="card">
-        <div class="row-sb"><b>${l.id}</b><span class="muted">${l.known + l.learning}/${l.total}</span></div>
+    ${practiceRow('list', '📋', 'Lista cuvintelor', 'caută, ascultă, marchează „Știu sigur”')}
+    <details class="card"><summary><b>Progres vocabular pe niveluri</b></summary>
+    ${lv.map((l) => `<div class="lvp"><div class="row-sb"><b>${l.id}</b><span class="muted">${l.known + l.learning}/${l.total}</span></div>
         <div class="bar2"><div class="b-known" style="width:${100 * l.known / Math.max(1, l.total)}%"></div><div class="b-learn" style="width:${100 * l.learning / Math.max(1, l.total)}%"></div></div>
-        <div class="muted small">✓ știute sigur: ${l.known} · în învățare: ${l.learning}</div>
-      </div>`).join('')}
-    ${LEVELS.filter((l) => !l.vocab).map((l) => `<div class="card muted">${l.id} — vocabular în curând</div>`).join('')}
-  `;
-  $('#rev').onclick = () => go(VocabReview);
-  $('#new').onclick = () => go(NewWords, 0);
-  $('#typ').onclick = () => go(TypingPractice);
-  $('#art').onclick = () => go(ArticleTrainer);
-  $('#deck').onclick = () => go(DeckSetup);
-  $('#gen').onclick = () => go(GenPractice);
-  $('#list').onclick = () => go(WordList);
+        <div class="muted small">✓ știute sigur: ${l.known} · în învățare: ${l.learning}</div></div>`).join('')}</details>
+    <h3 class="sec">🧩 Gramatică</h3>
+    ${practiceRow('allgram', '📘', 'Lecții de gramatică', `${LESSONS.filter((l) => St.S().lessons[l.id]?.done).length}/${LESSONS.length} făcute · alege orice lecție`)}
+    ${practiceRow('grev', '🔁', 'Repetă gramatica', dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum')}
+    ${practiceRow('tenses', '⏱️', 'Timpurile verbale', 'reguli de formare · tabele · exerciții')}
+    ${practiceRow('irv', '🔤', 'Verbe neregulate', `${iv.mastered}/${IRREG.length} stăpânite${iv.due ? ` · ${iv.due} de repetat` : ''}`)}
+    <h3 class="sec">👂 Înțelegere</h3>
+    ${practiceRow('alltx', '📰', 'Citire și ascultare', `${TEXTS.length} texte · întrebări · dictare`)}
+    ${practiceRow('pron', '🗣️', 'Pronunție și auz', `${PRON.length} lecții · perechi minimale`)}
+    <h3 class="sec">✍️ Exprimare</h3>
+    ${practiceRow('allwr', '📝', 'Scriere', `${WRITING.length} sarcini + scriere liberă${AI.configured() ? ' · corectare AI' : ''}`)}
+    ${practiceRow('tchr', '🧑‍🏫', 'Conversație cu Profesorul AI', AI.configured() ? 'IT sau zi cu zi, cu corectură' : 'necesită cheie API (Setări)')}
+    <h3 class="sec">🎯 Puncte slabe</h3>
+    ${practiceRow('tgt', '🎯', 'Antrenament țintit', weak.length ? `${esc(ruleTitle(weak[0].rule))}${mist ? ` · ${mist} greșeli din scriere/dictare` : ''}` : 'exerciții alese după greșelile tale')}
+    ${practiceRow('traps', '🪤', 'Capcane RO→DE', `falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`)}
+    <h3 class="sec">🎓 Examen și cultură</h3>
+    ${practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Goethe A1–C1 · află-ți nivelul')}
+    ${practiceRow('cult', '🇩🇪', 'Cultură DE · AT · CH', `${CULTURE.length} teme practice + cuvinte regionale`)}`;
+  const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(ArticleTrainer), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList),
+    allgram: () => go(GrammarList), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
+    allwr: () => go(WritingList), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
+  for (const [id, fn] of Object.entries(on)) $('#' + id).onclick = fn;
 }
 Cards.tab = 'cards';
 
@@ -1020,39 +1039,36 @@ function chStats(ch) {
   const test = St.S().chapters?.[ch.id];
   return { words: words.length, learned, les: les.length, lesDone, test };
 }
-function Lessons() {
-  setTitle('Capitole');
+function chPct(ch) { const s = chStats(ch); return (s.words ? s.learned / s.words : 1) * 0.5 + (s.les ? s.lesDone / s.les : 1) * 0.3 + (s.test ? s.test.best : 0) * 0.2; }
+function Lessons(lvArg) {
+  setTitle('Curs');
+  const st = St.settings();
+  const levels = LEVELS.filter((l) => CHAPTERS.some((c) => c.level === l.id));
+  const nextCh = CHAPTERS.find((c) => LEVEL_ORDER.indexOf(c.level) >= startIdx() && chPct(c) < 0.8) || CHAPTERS.find((c) => chPct(c) < 0.8);
+  let lv = lvArg || st.courseLevel || nextCh?.level || levels[0].id;
+  const L = levels.find((l) => l.id === lv) || levels[0];
+  const chs = CHAPTERS.filter((c) => c.level === L.id);
+  const lvPct = chs.reduce((a, c) => a + chPct(c), 0) / Math.max(1, chs.length);
   view.innerHTML = `
-    <p class="muted small">Ca în manualele de germană: fiecare capitol are o temă, vocabularul ei, gramatica, fraze utile și un test.</p>
-    ${LEVELS.filter((l) => l.lessons || CHAPTERS.some((c) => c.level === l.id)).map((lv) => {
-      const chs = CHAPTERS.filter((c) => c.level === lv.id);
-      return `<h3 class="sec">${lv.id} — ${esc(lv.name)}</h3>` + chs.map((ch, i) => {
-        const s = chStats(ch);
-        const pct = Math.round(100 * ((s.words ? s.learned / s.words : 1) * 0.5 + (s.les ? s.lesDone / s.les : 1) * 0.3 + (s.test ? s.test.best : 0) * 0.2));
-        return `<button class="step chap" data-id="${ch.id}">
-          <span class="ic">${ch.icon || i + 1}</span>
+    ${nextCh ? `<button class="step next" id="cont"><span class="ic">▶</span><span class="st"><b>Continuă cursul</b><span class="muted">${nextCh.level} · ${esc(nextCh.title)}</span></span><span class="chev">›</span></button>` : ''}
+    <div class="chips lvchips">${levels.map((l) => `<button class="chip ${l.id === L.id ? 'on' : ''}" data-lv="${l.id}">${l.id}</button>`).join('')}</div>
+    <div class="card"><div class="row-sb"><b>${L.id} — ${esc(L.name)}</b><span>${Math.round(lvPct * 100)}%</span></div><div class="bar"><div style="width:${Math.round(lvPct * 100)}%"></div></div>
+      <p class="muted small">Ca în manuale: fiecare capitol are vocabularul temei, gramatica, fraze utile, un text, o temă de scriere și un test.</p></div>
+    <div class="path">${chs.map((ch, i) => {
+      const s = chStats(ch); const pct = chPct(ch); const done = pct >= 0.8;
+      return `<button class="step chap ${done ? 'done' : ''} ${ch === nextCh ? 'next' : ''}" data-id="${ch.id}">
+          <span class="ic">${done ? '✅' : ch.icon || i + 1}</span>
           <span class="st"><b>${i + 1}. ${esc(ch.title)}</b>
-            <span class="muted">📚 ${s.learned}/${s.words} · 📘 ${s.lesDone}/${s.les}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
-            <span class="bar thin"><span style="width:${pct}%"></span></span></span>
+            <span class="muted">📚 ${s.learned}/${s.words}${s.les ? ` · 📘 ${s.lesDone}/${s.les}` : ''}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
+            <span class="bar thin"><span style="width:${Math.round(pct * 100)}%"></span></span></span>
           <span class="chev">›</span></button>`;
-      }).join('');
     }).join('')}
-    ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
-    <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Gramatică</b><span class="muted">toate lecțiile · timpurile verbale · verbe neregulate</span></span><span class="chev">›</span></button>
-    <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–C1 · află-ți nivelul</span></span><span class="chev">›</span></button>
-    <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
-    <button class="step" id="pron"><span class="ic">🗣️</span><span class="st"><b>Pronunție</b><span class="muted">${PRON.length} lecții · perechi minimale · accent și intonație</span></span><span class="chev">›</span></button>
-    <button class="step" id="cult"><span class="ic">🇩🇪</span><span class="st"><b>Cultură DE · AT · CH</b><span class="muted">${CULTURE.length} teme practice + cuvinte regionale</span></span><span class="chev">›</span></button>
-    <button class="step" id="allwr"><span class="ic">✍️</span><span class="st"><b>Scriere</b><span class="muted">${WRITING.length} sarcini + scriere liberă · corectare AI</span></span><span class="chev">›</span></button>
-    <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
+    ${EXAMS[L.id] ? `<button class="step" id="lvexam"><span class="ic">🎓</span><span class="st"><b>Examenul de nivel ${L.id}</b><span class="muted">simulare Goethe-Zertifikat ${L.id}</span></span><span class="chev">›</span></button>` : ''}</div>
+    <p class="muted small center">Exersarea pe abilități (gramatică, verbe, texte, scriere, examen) e în 💪 Antrenament.</p>`;
+  if (nextCh) $('#cont').onclick = () => go(Chapter, nextCh.id);
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
-  $('#allgram').onclick = () => go(GrammarList);
-  $('#alltx').onclick = () => go(TextList);
-  $('#exams').onclick = () => go(ExamHub);
-  $('#allwr').onclick = () => go(WritingList);
-  $('#traps').onclick = () => go(TrapHub);
-  $('#cult').onclick = () => go(CultureHub);
-  $('#pron').onclick = () => go(PronHub);
+  $$('[data-lv]').forEach((b) => b.onclick = () => { st.courseLevel = b.dataset.lv; St.save(); Lessons(b.dataset.lv); });
+  const ex = $('#lvexam'); if (ex) ex.onclick = () => go(ExamRun, L.id);
 }
 Lessons.tab = 'lessons';
 
@@ -2555,6 +2571,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 $('#back').onclick = back;
 $('#gear').onclick = () => go(Settings);
+for (const f of [GrammarList, TenseHub, TenseView, TensePractice, IrregHub, IrregPractice, TextList, WritingList, ExamHub, TrapHub, PronHub, CultureHub, GrammarReview, Targeted]) f.tab = 'cards';
 const TABS = { home: Home, cards: Cards, lessons: Lessons, ai: Teacher, stats: Stats };
 $$('#nav button').forEach((b) => b.onclick = () => root(TABS[b.dataset.tab]));
 onBackButton(() => {
