@@ -73,6 +73,7 @@ import textsA1 from './texts_a1.js';
 import textsA2 from './texts_a2.js';
 import textsB1 from './texts_b1.js';
 import textsB2 from './texts_b2.js';
+import textsC1 from './texts_c1.js';
 import exams from './exams.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
@@ -86,7 +87,7 @@ export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, v
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b];
 export const VERBS = verbs;
 export const CHAPTERS = chapters;
-export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2];
+export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
 export const EXAMS = exams;
 export const WRITING = writing;
 export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };

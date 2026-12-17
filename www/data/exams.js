@@ -272,4 +272,91 @@ Mit freundlichen Grüßen
 Daniel Weber`,
   },
 },
+C1: {
+  mins: 90, plays: 1,
+  lesen: [
+    { id: 'x-c1-l1', kind: 'Wissenschaftsartikel', title: 'Warum wir an Falschmeldungen glauben',
+      de: `Falschmeldungen verbreiten sich in sozialen Netzwerken nachweislich schneller als korrekte Nachrichten. Eine viel zitierte Untersuchung kam zu dem Ergebnis, dass erfundene Geschichten im Durchschnitt deutlich mehr Menschen erreichen als wahre. Verantwortlich dafür sind weniger automatisierte Programme als vielmehr die Nutzer selbst.
+Psychologen erklären dieses Phänomen mit mehreren Mechanismen. Zum einen wirken Falschmeldungen häufig überraschend und lösen starke Emotionen wie Empörung oder Angst aus – beides fördert die Bereitschaft, Inhalte zu teilen. Zum anderen neigen Menschen dazu, Informationen eher zu glauben, wenn sie ihre bestehenden Überzeugungen bestätigen. Fachleute sprechen vom Bestätigungsfehler.
+Bemerkenswert ist zudem der sogenannte Wahrheitseffekt: Eine Behauptung erscheint uns umso glaubwürdiger, je häufiger wir ihr begegnen – selbst dann, wenn sie zuvor ausdrücklich widerlegt wurde. Richtigstellungen können daher unbeabsichtigt dazu beitragen, einen Irrtum zu verfestigen, wenn sie die falsche Aussage wiederholen.
+Was hilft? Studien deuten darauf hin, dass bereits ein kurzer Moment des Innehaltens die Wahrscheinlichkeit verringert, Falsches weiterzuleiten. Wer sich vor dem Teilen fragt, ob eine Nachricht zutreffend ist, teilt nachweislich seltener Unsinn.`,
+      ro: `Știrile false se răspândesc dovedit mai repede în rețelele sociale decât știrile corecte. Un studiu mult citat a ajuns la concluzia că poveștile inventate ajung în medie la mult mai mulți oameni decât cele adevărate. Responsabili sunt mai puțin programele automate și mai mult utilizatorii înșiși.
+Psihologii explică fenomenul prin mai multe mecanisme. Pe de o parte, știrile false par adesea surprinzătoare și declanșează emoții puternice precum indignarea sau frica – ambele cresc disponibilitatea de a distribui conținutul. Pe de altă parte, oamenii tind să creadă mai ușor informațiile care le confirmă convingerile existente. Specialiștii vorbesc de eroarea de confirmare.
+Remarcabil este și așa-numitul efect de adevăr: o afirmație ni se pare cu atât mai credibilă cu cât o întâlnim mai des – chiar și atunci când a fost infirmată explicit înainte. Corecturile pot de aceea contribui neintenționat la consolidarea unei erori, dacă repetă afirmația falsă.
+Ce ajută? Studiile sugerează că deja un scurt moment de oprire reduce probabilitatea de a transmite mai departe ceva fals. Cine se întreabă înainte de a distribui dacă o știre e corectă distribuie dovedit mai rar prostii.`,
+      q: [
+        ['mc', 'Wer ist laut Text hauptsächlich für die Verbreitung von Falschmeldungen verantwortlich?', 'Cine e în principal responsabil pentru răspândirea știrilor false?', ['die Nutzer selbst', 'automatisierte Programme', 'Journalisten']],
+        ['mc', 'Welche Gefühle fördern laut Text das Teilen?', 'Ce sentimente favorizează distribuirea?', ['Empörung und Angst', 'Langeweile und Müdigkeit', 'Zufriedenheit']],
+        ['tf', 'Menschen glauben eher Informationen, die ihren Überzeugungen widersprechen.', 'Oamenii cred mai ușor informațiile care le contrazic convingerile.', false],
+        ['mc', 'Was besagt der Wahrheitseffekt?', 'Ce spune efectul de adevăr?', ['Häufig Gehörtes wirkt glaubwürdiger.', 'Wahre Nachrichten verbreiten sich schneller.', 'Widerlegte Aussagen werden sofort vergessen.']],
+        ['tf', 'Richtigstellungen können einen Irrtum unbeabsichtigt verfestigen.', 'Corecturile pot consolida neintenționat o eroare.', true],
+        ['mc', 'Was hilft laut Studien gegen das Weiterleiten von Falschem?', 'Ce ajută, conform studiilor, împotriva transmiterii de informații false?', ['ein kurzer Moment des Innehaltens', 'das Löschen aller Apps', 'mehr Werbung']],
+      ] },
+    { id: 'x-c1-l2', kind: 'Stellungnahmen', title: 'Ein bedingungsloses Grundeinkommen?',
+      de: `Prof. Elena Moretti, Ökonomin: Ein bedingungsloses Grundeinkommen klingt verlockend, wäre aber kaum finanzierbar. Selbst bei einem bescheidenen Betrag müssten die Steuern drastisch steigen. Sinnvoller fände ich es, bestehende Sozialleistungen zu vereinfachen und zielgenauer zu gestalten.
+Jonas Berg, Sozialarbeiter: In meiner Arbeit erlebe ich täglich, wie demütigend Anträge und Kontrollen für Betroffene sind. Ein Grundeinkommen würde Menschen die Angst nehmen und ihnen erlauben, sich weiterzubilden oder ehrenamtlich zu engagieren. Die Befürchtung, dann wolle niemand mehr arbeiten, halte ich für unbegründet.
+Dr. Amina Haddad, Arbeitsmarktforscherin: Die bisherigen Pilotprojekte, etwa in Finnland, liefern gemischte Ergebnisse. Die Teilnehmenden fühlten sich gesünder und weniger gestresst, ihre Beschäftigung stieg aber nur geringfügig. Bevor man ein solches System landesweit einführt, bräuchte es größere und längere Studien.`,
+      ro: `Prof. Elena Moretti, economistă: Un venit de bază necondiționat sună tentant, dar ar fi greu de finanțat. Chiar și la o sumă modestă, impozitele ar trebui să crească drastic. Mai rezonabil mi s-ar părea să simplificăm prestațiile sociale existente și să le facem mai bine țintite.
+Jonas Berg, asistent social: În munca mea văd zilnic cât de umilitoare sunt cererile și controalele pentru cei afectați. Un venit de bază le-ar lua oamenilor frica și le-ar permite să se perfecționeze sau să facă voluntariat. Temerea că atunci nimeni n-ar mai vrea să muncească o consider neîntemeiată.
+Dr. Amina Haddad, cercetătoare a pieței muncii: Proiectele-pilot de până acum, de exemplu în Finlanda, dau rezultate mixte. Participanții s-au simțit mai sănătoși și mai puțin stresați, dar gradul lor de ocupare a crescut doar puțin. Înainte de a introduce un astfel de sistem la nivel național, ar fi nevoie de studii mai mari și mai lungi.`,
+      q: [
+        ['mc', 'Wer hält das Grundeinkommen für kaum finanzierbar?', 'Cine consideră venitul de bază greu de finanțat?', ['Prof. Moretti', 'Jonas Berg', 'Dr. Haddad']],
+        ['mc', 'Welche Erfahrung beschreibt Jonas Berg?', 'Ce experiență descrie Jonas Berg?', ['Anträge und Kontrollen sind für Betroffene demütigend.', 'Viele Menschen wollen nicht arbeiten.', 'Sozialleistungen sind zu hoch.']],
+        ['tf', 'In Finnland stieg die Beschäftigung der Teilnehmenden stark an.', 'În Finlanda gradul de ocupare al participanților a crescut puternic.', false],
+        ['mc', 'Was fordert Dr. Haddad?', 'Ce cere dr. Haddad?', ['größere und längere Studien', 'die sofortige Einführung', 'ein Verbot der Pilotprojekte']],
+        ['tf', 'Prof. Moretti schlägt vor, bestehende Leistungen zu vereinfachen.', 'Prof. Moretti propune simplificarea prestațiilor existente.', true],
+      ] },
+  ],
+  hoeren: [
+    { id: 'x-c1-h1', kind: 'Podiumsdiskussion', title: 'Tempolimit auf der Autobahn',
+      de: `Moderator: Deutschland ist eines der wenigen Länder ohne generelles Tempolimit auf Autobahnen. Frau Nowak, Sie fordern seit Jahren eine Begrenzung auf 130 Kilometer pro Stunde. Warum?
+Frau Nowak: Aus drei Gründen. Erstens würde es den Ausstoß von Treibhausgasen spürbar senken, und zwar sofort und praktisch ohne Kosten. Zweitens zeigen Daten aus anderen Ländern, dass es weniger schwere Unfälle gibt. Und drittens fließt der Verkehr gleichmäßiger, was Staus reduziert.
+Moderator: Herr Keller, Sie vertreten einen Automobilclub und sehen das anders.
+Herr Keller: Ich bestreite nicht, dass ein Tempolimit einen gewissen Effekt hätte. Aber er wird oft überschätzt. Ein großer Teil der Autobahnen hat bereits Geschwindigkeitsbeschränkungen, und auf den übrigen Abschnitten fahren die meisten ohnehin nicht schneller als 130. Ich setze eher auf intelligente Verkehrssteuerung, die die Geschwindigkeit je nach Wetter und Verkehrslage anpasst.
+Frau Nowak: Das eine schließt das andere ja nicht aus.
+Herr Keller: Richtig. Nur sollten wir die Debatte nicht so führen, als hinge der Klimaschutz allein an dieser Frage.`,
+      ro: `Moderatorul: Germania e una dintre puținele țări fără limită generală de viteză pe autostrăzi. Doamnă Nowak, cereți de ani buni o limită de 130 de kilometri pe oră. De ce?
+Doamna Nowak: Din trei motive. Unu, ar reduce simțitor emisiile de gaze cu efect de seră, imediat și practic fără costuri. Doi, datele din alte țări arată că există mai puține accidente grave. Și trei, traficul curge mai uniform, ceea ce reduce ambuteiajele.
+Moderatorul: Domnule Keller, reprezentați un club auto și vedeți lucrurile altfel.
+Domnul Keller: Nu contest că o limită de viteză ar avea un anumit efect. Dar e adesea supraestimat. O mare parte din autostrăzi au deja limite de viteză, iar pe restul porțiunilor majoritatea oricum nu merg mai repede de 130. Eu mizez mai degrabă pe o dirijare inteligentă a traficului, care adaptează viteza după vreme și trafic.
+Doamna Nowak: Una nu o exclude pe cealaltă.
+Domnul Keller: Corect. Doar că n-ar trebui să purtăm dezbaterea ca și cum protecția climei ar depinde numai de această întrebare.`,
+      q: [
+        ['mc', 'Welches Argument nennt Frau Nowak nicht?', 'Ce argument NU menționează doamna Nowak?', ['niedrigere Benzinpreise', 'weniger schwere Unfälle', 'weniger Treibhausgase']],
+        ['tf', 'Herr Keller bestreitet jeden Effekt eines Tempolimits.', 'Domnul Keller contestă orice efect al unei limite de viteză.', false],
+        ['mc', 'Worauf setzt Herr Keller?', 'Pe ce mizează domnul Keller?', ['auf intelligente Verkehrssteuerung', 'auf höhere Steuern', 'auf mehr Autobahnen']],
+        ['tf', 'Am Ende stimmen beide überein, dass sich die Maßnahmen nicht ausschließen.', 'La final amândoi sunt de acord că măsurile nu se exclud.', true],
+        ['mc', 'Wovor warnt Herr Keller?', 'De ce avertizează domnul Keller?', ['den Klimaschutz auf diese Frage zu reduzieren', 'zu schnell zu fahren', 'zu viele Autos zu bauen']],
+      ] },
+    { id: 'x-c1-h2', kind: 'Vortrag', title: 'Mehrsprachigkeit im Gehirn',
+      de: `Liebe Zuhörerinnen und Zuhörer, lange Zeit herrschte die Annahme, Kinder, die mit mehreren Sprachen aufwachsen, seien überfordert und würden keine der Sprachen richtig beherrschen. Diese Befürchtung hat sich als unbegründet erwiesen.
+Die Forschung der letzten Jahrzehnte zeigt vielmehr, dass das Gehirn erstaunlich gut mit mehreren Sprachen umgehen kann. Zwar verfügen mehrsprachige Kinder in jeder einzelnen Sprache anfangs manchmal über einen etwas kleineren Wortschatz, ihr Gesamtwortschatz ist jedoch in der Regel größer. Das gelegentliche Mischen von Sprachen ist dabei kein Zeichen von Verwirrung, sondern eine normale Strategie.
+Besonders interessant sind Befunde zum Alter. Mehrere Studien deuten darauf hin, dass lebenslange Mehrsprachigkeit die ersten Symptome einer Demenz um einige Jahre hinauszögern kann. Die Erklärung: Wer ständig zwischen Sprachen wechselt, trainiert jene Bereiche des Gehirns, die für Aufmerksamkeit und Kontrolle zuständig sind.
+Und für alle, die erst als Erwachsene eine neue Sprache lernen: Es ist nie zu spät. Auch im späteren Leben profitiert das Gehirn nachweislich davon.`,
+      ro: `Dragi ascultătoare și ascultători, multă vreme a dominat presupunerea că copiii care cresc cu mai multe limbi sunt suprasolicitați și nu vor stăpâni corect niciuna. Această temere s-a dovedit neîntemeiată.
+Cercetarea ultimelor decenii arată dimpotrivă că creierul se descurcă surprinzător de bine cu mai multe limbi. Ce-i drept, copiii multilingvi au uneori la început un vocabular ceva mai mic în fiecare limbă luată separat, dar vocabularul lor total e de regulă mai mare. Amestecarea ocazională a limbilor nu e un semn de confuzie, ci o strategie normală.
+Deosebit de interesante sunt descoperirile legate de vârstă. Mai multe studii sugerează că multilingvismul de-a lungul vieții poate întârzia cu câțiva ani primele simptome ale demenței. Explicația: cine schimbă permanent între limbi antrenează acele zone ale creierului responsabile de atenție și control.
+Și pentru toți cei care învață o limbă nouă abia ca adulți: nu e niciodată prea târziu. Și la vârste mai înaintate creierul profită dovedit de asta.`,
+      q: [
+        ['tf', 'Die frühere Annahme über mehrsprachige Kinder hat sich bestätigt.', 'Presupunerea de altădată despre copiii multilingvi s-a confirmat.', false],
+        ['mc', 'Wie ist der Gesamtwortschatz mehrsprachiger Kinder?', 'Cum e vocabularul total al copiilor multilingvi?', ['in der Regel größer', 'deutlich kleiner', 'genau gleich']],
+        ['mc', 'Wie wird das Mischen von Sprachen bewertet?', 'Cum e evaluată amestecarea limbilor?', ['als normale Strategie', 'als Zeichen von Verwirrung', 'als Sprachstörung']],
+        ['mc', 'Was kann lebenslange Mehrsprachigkeit laut Studien bewirken?', 'Ce poate produce multilingvismul de-a lungul vieții?', ['erste Demenzsymptome hinauszögern', 'die Intelligenz verdoppeln', 'Schlafstörungen verursachen']],
+        ['tf', 'Laut Rednerin lohnt sich Sprachenlernen auch für Erwachsene.', 'Potrivit vorbitoarei, învățarea limbilor merită și pentru adulți.', true],
+      ] },
+  ],
+  schreiben: {
+    de: 'Sie haben in einer Zeitschrift einen Artikel mit dem Titel „Künstliche Intelligenz macht Fremdsprachenlernen überflüssig" gelesen. Schreiben Sie einen Leserbrief, in dem Sie sich mit dieser These auseinandersetzen.',
+    ro: 'Ai citit într-o revistă un articol intitulat „Inteligența artificială face inutilă învățarea limbilor străine”. Scrie o scrisoare a cititorului în care analizezi această teză.',
+    points: ['Bezug auf den Artikel und Ihre Hauptthese', 'Argumente, die für die These sprechen könnten', 'Gegenargumente mit Beispielen', 'abwägende Schlussfolgerung', 'gehobener, sachlicher Stil mit passenden Konnektoren'],
+    words: [200, 250],
+    model: `Sehr geehrte Redaktion,
+mit Interesse habe ich Ihren Artikel „Künstliche Intelligenz macht Fremdsprachenlernen überflüssig" gelesen. So anregend die These auch ist, halte ich sie doch für verkürzt.
+Zweifellos haben Übersetzungsprogramme enorme Fortschritte gemacht. Wer im Urlaub eine Speisekarte verstehen oder eine einfache E-Mail verfassen möchte, kommt heute auch ohne Sprachkenntnisse erstaunlich weit. Insofern ist nachvollziehbar, dass manche den Aufwand des Lernens infrage stellen.
+Gleichwohl lässt der Artikel Wesentliches außer Acht. Sprache ist weit mehr als ein Mittel zur Informationsübertragung. Wer eine Sprache beherrscht, versteht Anspielungen, Humor und unausgesprochene Erwartungen – Dinge, die keine Software zuverlässig erfasst. Hinzu kommt, dass Vertrauen in Verhandlungen oder Freundschaften kaum über ein Gerät entsteht. Nicht zuletzt belegen zahlreiche Studien, dass Sprachenlernen das Gedächtnis trainiert und den Horizont erweitert.
+Meines Erachtens wird KI das Sprachenlernen nicht ersetzen, sondern verändern. Sie kann als geduldiger Übungspartner dienen und Fehler erklären. Die eigentliche Arbeit – zuhören, sprechen, sich auf eine andere Kultur einlassen – bleibt jedoch uns überlassen.
+Mit freundlichen Grüßen
+Ana Petrović`,
+  },
+},
 };

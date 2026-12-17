@@ -366,7 +366,7 @@ function Home() {
     { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: (weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat') + (openMistakes((r) => /^(wr|dc):/.test(r)).length ? ` · ${openMistakes((r) => /^(wr|dc):/.test(r)).length} greșeli din scriere/dictare` : ''), done: !!t.steps.targeted, run: () => go(Targeted, null) },
     { k: 'irv', ic: '🔤', extra: true, t: 'Verbe neregulate', s: (() => { const x = irvStats(); return `${x.mastered}/${IRREG.length} stăpânite${x.due ? ` · ${x.due} de repetat` : ''} · timpurile verbale`; })(), done: !!t.steps.irv, run: () => go(IrregHub) },
     { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => go(TextList) },
-    { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–B2` : 'Află-ți nivelul · simulare Goethe A1–B2', done: false, run: () => go(ExamHub) },
+    { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–C1` : 'Află-ți nivelul · simulare Goethe A1–C1', done: false, run: () => go(ExamHub) },
     { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
     { k: 'traps', ic: '🪤', extra: true, t: 'Capcane RO→DE', s: `Falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`, done: false, run: () => go(TrapHub) },
     { k: 'pron', ic: '🗣️', extra: true, t: 'Pronunție', s: `${PRON.length} lecții · test de auz cu perechi minimale`, done: false, run: () => go(PronHub) },
@@ -1039,7 +1039,7 @@ function Lessons() {
     }).join('')}
     ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
     <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Gramatică</b><span class="muted">toate lecțiile · timpurile verbale · verbe neregulate</span></span><span class="chev">›</span></button>
-    <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
+    <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–C1 · află-ți nivelul</span></span><span class="chev">›</span></button>
     <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
     <button class="step" id="pron"><span class="ic">🗣️</span><span class="st"><b>Pronunție</b><span class="muted">${PRON.length} lecții · perechi minimale · accent și intonație</span></span><span class="chev">›</span></button>
     <button class="step" id="cult"><span class="ic">🇩🇪</span><span class="st"><b>Cultură DE · AT · CH</b><span class="muted">${CULTURE.length} teme practice + cuvinte regionale</span></span><span class="chev">›</span></button>
@@ -1304,7 +1304,7 @@ function grammarPool(level) {
   return Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]] && LESSON[e.id.split(':')[1]].level === level && (e.t === 'mc' || e.t === 'type'));
 }
 function examGrammarItems(level, n) {
-  return shuffle(grammarPool(level)).slice(0, n).map((e) => ({ ...e, exam: true, tag: 'Sprachbausteine' }));
+  return shuffle(grammarPool(level === 'C1' ? 'B2' : level)).slice(0, n).map((e) => ({ ...e, exam: true, tag: 'Sprachbausteine' }));
 }
 function examVocabItems(level, n) {
   return shuffle(WORDS.filter((w) => w.level === level && w.pack === 'daily')).slice(0, n).map((w) => ({ ...mcDeItem(w), exam: true, tag: 'Wortschatz', rule: 'ex:' + level }));
