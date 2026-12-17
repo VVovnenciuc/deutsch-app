@@ -7,6 +7,7 @@ import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
 import * as Lex from './lexicon.js';
+import TABLES from '../data/tables.js';
 const { IRREG } = C;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -446,6 +447,7 @@ function Cards() {
     <h3 class="sec">🧩 Gramatică</h3>
     ${practiceRow('allgram', '📘', 'Lecții de gramatică', `${LESSONS.filter((l) => St.S().lessons[l.id]?.done).length}/${LESSONS.length} făcute · alege orice lecție`)}
     ${practiceRow('grev', '🔁', 'Repetă gramatica', dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum')}
+    ${practiceRow('gtab', '📋', 'Tabele de gramatică', 'cazuri, articole, adjective, pronume, prepoziții, verbe cu prepoziție')}
     ${practiceRow('tenses', '⏱️', 'Timpurile verbale', 'reguli de formare · tabele · exerciții')}
     ${practiceRow('irv', '🔤', 'Verbe neregulate', `${iv.mastered}/${IRREG.length} stăpânite${iv.due ? ` · ${iv.due} de repetat` : ''}`)}
     <h3 class="sec">👂 Înțelegere</h3>
@@ -461,7 +463,7 @@ function Cards() {
     ${practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Goethe A1–C1 · află-ți nivelul')}
     ${practiceRow('cult', '🇩🇪', 'Cultură DE · AT · CH', `${CULTURE.length} teme practice + cuvinte regionale`)}`;
   const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(ArticleTrainer), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList),
-    allgram: () => go(GrammarList), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
+    allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
     allwr: () => go(WritingList), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
   for (const [id, fn] of Object.entries(on)) $('#' + id).onclick = fn;
 }
@@ -1963,6 +1965,7 @@ function GrammarList(lvArg) {
       <button class="gtile" id="tenses"><span class="big-emoji">⏱️</span><b>Timpurile verbale</b><span class="muted small">reguli de formare · tabele · exerciții</span></button>
       <button class="gtile" id="irv"><span class="big-emoji">🔤</span><b>Verbe neregulate</b><span class="muted small">${ivs.mastered}/${IRREG.length} stăpânite${ivs.due ? ` · ${ivs.due} de repetat` : ''}</span></button>
     </div>
+    <button class="step" id="gtabs"><span class="ic">📋</span><span class="st"><b>Tabele de gramatică</b><span class="muted">consultare rapidă: cazuri, adjective, pronume, prepoziții</span></span><span class="chev">›</span></button>
     <button class="step" id="grev"><span class="ic">🧩</span><span class="st"><b>Repetă gramatica</b><span class="muted">${dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum'}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Lecții</h3>
     <div class="chips lvchips">${[...levels, 'all'].map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l === 'all' ? 'Toate' : l}</button>`).join('')}</div>
@@ -1975,6 +1978,7 @@ function GrammarList(lvArg) {
   $('#tenses').onclick = () => go(TenseHub);
   $('#irv').onclick = () => go(IrregHub);
   $('#grev').onclick = () => go(GrammarReview);
+  $('#gtabs').onclick = () => go(GrammarTables);
   $$('[data-lv]').forEach((b) => b.onclick = () => { st.gramLevel = b.dataset.lv; St.save(); GrammarList(b.dataset.lv); });
   $$('[data-les]').forEach((b) => b.onclick = () => go(Lesson, b.dataset.les));
 }
@@ -2686,6 +2690,71 @@ function Settings() {
   $('#reset').onclick = () => { if (confirm('Sigur ștergi TOT progresul? Nu se poate anula.') && confirm('Ultima confirmare: ștergi tot?')) { St.resetAll(); root(Home); } };
 }
 
+// ---------------------------------------------------------------- TABELE + CĂUTARE
+function cellHTML(c) {
+  if (c.startsWith('!')) return `<b class="hi">${c.slice(1)}</b>`;
+  return c.replace(/!(\S+)/g, '<b class="hi">$1</b>');
+}
+function tableHTML(t) {
+  return `<table class="ctab gtab"><tr>${t.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr>
+    ${t.rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'say' : 'muted'}" data-say="${esc(strip(c.replace(/!/g, '')).replace(/\([^)]*\)/g, ''))}">${cellHTML(c)}</td>`).join('')}</tr>`).join('')}</table>
+    ${t.note ? `<div class="tip small">${t.note}</div>` : ''}`;
+}
+function GrammarTables(open) {
+  setTitle('Tabele de gramatică');
+  view.innerHTML = `<p class="muted small">Consultare rapidă. Atinge o formă ca s-o auzi. Timpurile verbale și verbele neregulate au paginile lor.</p>
+    <div class="row"><button class="ghost" id="tn">⏱️ Timpurile verbale</button><button class="ghost" id="iv">🔤 Verbe neregulate</button></div>
+    ${TABLES.map((t) => `<details class="card" id="t-${t.id}" ${open === t.id ? 'open' : ''}><summary><b>${esc(t.title)}</b></summary>${tableHTML(t)}</details>`).join('')}`;
+  bindSay();
+  $('#tn').onclick = () => go(TenseHub); $('#iv').onclick = () => go(IrregHub);
+  if (open) setTimeout(() => $('#t-' + open)?.scrollIntoView({ block: 'start' }), 50);
+}
+GrammarTables.tab = 'cards';
+
+const fold = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+function searchAll(q) {
+  const f = fold(q.trim()); if (f.length < 2) return null;
+  const hit = (s) => fold(s).includes(f);
+  const words = new Set();
+  for (const w of Lex.lookup(q.trim())) if (w.id) words.add(w);
+  for (const w of WORDS) { if (words.size > 40) break; if (hit(w.de) || hit(w.ro)) words.add(w); }
+  const lexSet = new Set(Lex.lookup(q.trim()));
+  const score = (w) => (lexSet.has(w) || fold(w.noun || w.de) === f ? 0 : fold(w.ro).split(/[^a-z]+/).includes(f) ? 1 : fold(w.noun || w.de).startsWith(f) ? 2 : 3);
+  const ws = [...words].sort((a, b) => score(a) - score(b) || LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level)).slice(0, 30);
+  const verbs = C.IRREG.filter((v) => [v.inf, v.er, v.prt, v.perf, v.ro].some(hit)).slice(0, 10);
+  const lessons = LESSONS.filter((l) => hit(l.title) || hit(l.sub || '')).slice(0, 10);
+  const tables = TABLES.filter((t) => hit(t.title) || hit(t.kw));
+  const texts = [...TEXTS, ...myTexts().map((t) => ({ ...t, my: true }))].filter((t) => hit(t.title) || hit(t.de)).slice(0, 10).map((t) => {
+    const i = fold(t.de).indexOf(f); const snip = i >= 0 ? (i > 30 ? '…' : '') + t.de.slice(Math.max(0, i - 30), i + f.length + 40).replace(/\n/g, ' ') + '…' : '';
+    return { t, snip };
+  });
+  return { ws, verbs, lessons, tables, texts };
+}
+function Search(q0 = '') {
+  setTitle('Caută');
+  view.innerHTML = `<input id="sq" type="search" placeholder="Cuvânt în germană sau română… (ex.: fuhr, Häuser, casă)" value="${esc(q0)}" autocapitalize="off" spellcheck="false">
+    <div id="sres"><p class="muted small">Caută în vocabular (și forme ca <i>fuhr, Häuser, gegessen</i>), verbe neregulate, lecții, tabele și texte.</p></div>`;
+  const inp = $('#sq'); let tm;
+  const run = () => {
+    const r = searchAll(inp.value); const box = $('#sres');
+    if (!r) { box.innerHTML = '<p class="muted small">Scrie cel puțin 2 litere.</p>'; return; }
+    const n = r.ws.length + r.verbs.length + r.lessons.length + r.tables.length + r.texts.length;
+    box.innerHTML = !n ? '<div class="card muted">Nimic găsit.</div>' : `
+      ${r.ws.length ? `<h3 class="sec">📚 Cuvinte</h3>${r.ws.map((w, i) => `<button class="step" data-sw="${i}"><span class="ic">${w.level}</span><span class="st"><b>${esc(w.de)}</b><span class="muted">${esc(w.ro)}${w.noun && pluralOf(w) ? ' · ' + esc(pluralOf(w)) : ''}</span></span><span class="chev">›</span></button>`).join('')}` : ''}
+      ${r.verbs.length ? `<h3 class="sec">🔤 Verbe neregulate</h3>${r.verbs.map((v) => `<div class="card vline say" data-say="${esc(v.inf + ', ' + v.er + ', ' + v.prt + ', ' + v.perf)}"><b>${esc(v.inf)}</b> – ${esc(v.er)} – <b>${esc(v.prt)}</b> – <b>${esc(v.perf)}</b><div class="muted small">${esc(v.ro)} · ${v.level}</div></div>`).join('')}` : ''}
+      ${r.tables.length ? `<h3 class="sec">📋 Tabele</h3>${r.tables.map((t) => `<button class="step" data-st="${t.id}"><span class="ic">📋</span><span class="st"><b>${esc(t.title)}</b></span><span class="chev">›</span></button>`).join('')}` : ''}
+      ${r.lessons.length ? `<h3 class="sec">📘 Lecții</h3>${r.lessons.map((l) => `<button class="step" data-sl="${l.id}"><span class="ic">${l.level}</span><span class="st"><b>${esc(l.title)}</b><span class="muted">${esc(l.sub || '')}</span></span><span class="chev">›</span></button>`).join('')}` : ''}
+      ${r.texts.length ? `<h3 class="sec">📰 Texte</h3>${r.texts.map(({ t, snip }) => `<button class="step" data-sx="${t.id}" data-my="${t.my ? 1 : ''}"><span class="ic">${t.my ? '📋' : t.level}</span><span class="st"><b>${esc(t.title)}</b><span class="muted">${esc(snip)}</span></span><span class="chev">›</span></button>`).join('')}` : ''}`;
+    $$('[data-sw]', box).forEach((b) => b.onclick = () => wordSheet(r.ws[+b.dataset.sw], run));
+    $$('[data-st]', box).forEach((b) => b.onclick = () => go(GrammarTables, b.dataset.st));
+    $$('[data-sl]', box).forEach((b) => b.onclick = () => go(Lesson, b.dataset.sl));
+    $$('[data-sx]', box).forEach((b) => b.onclick = () => (b.dataset.my ? go(MyTextRead, b.dataset.sx) : go(TextView, b.dataset.sx)));
+  };
+  inp.oninput = () => { clearTimeout(tm); tm = setTimeout(run, 250); };
+  if (q0) run(); else setTimeout(() => inp.focus(), 50);
+}
+Search.tab = 'cards';
+
 // ---------------------------------------------------------------- PUNCTE, SERIE, INSIGNE
 const xpGoal = () => (St.settings().dailyGoal || 60) * 2;
 const LV_NAMES = { A1: '🥉', A2: '🥉', B1: '🥈', B2: '🥈', C1: '🥇' };
@@ -2804,6 +2873,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 $('#back').onclick = back;
 $('#gear').onclick = () => go(Settings);
 $('#hud').onclick = () => go(Rewards);
+$('#srch').onclick = () => go(Search);
 if (!St.S().game.init) { // puncte inițiale din istoricul existent
   const s0 = St.S();
   s0.game.xp = Object.values(s0.days).reduce((a, d) => a + (d.ok || 0) + (d.rev || 0) + 2 * (d.newc || 0), 0)
