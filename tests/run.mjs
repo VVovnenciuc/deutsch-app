@@ -87,7 +87,7 @@ for (const [lv, X] of Object.entries(EXAMS)) {
     if (!t.de || !t.ro || t.q.length < 3) err('text examen incomplet ' + t.id);
     for (const q of t.q) if ((q[0] === 'tf' && typeof q[3] !== 'boolean') || (q[0] === 'mc' && (q[3].length < 3 || new Set(q[3]).size !== q[3].length)) || !q[2]) err('întrebare examen greșită ' + t.id + ': ' + q[1]);
   }
-  const gp = Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]]?.level === (lv === 'C1' ? 'B2' : lv) && (e.t === 'mc' || e.t === 'type'));
+  const gp = Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]]?.level === lv && (e.t === 'mc' || e.t === 'type'));
   if (gp.length < 20) err(`prea puține exerciții de gramatică pentru examen ${lv}: ${gp.length}`);
   const W = X.schreiben; const mw = W.model.split(/\s+/).length;
   if (mw < W.words[0] * 0.8 || mw > W.words[1] * 1.3) wrn(`text model ${lv}: ${mw} cuvinte (cerut ${W.words})`);

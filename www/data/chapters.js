@@ -382,7 +382,7 @@ Ich bitte um eine schriftliche Stellungnahme.|Vă rog să vă exprimați poziți
 // ---------------- C1 (doar vocabular + fraze utile)
 { id: 'k-c1-1', level: 'C1', title: 'Muncă, conducere și negociere', icon: '💼',
   goals: ['să vorbești despre stiluri de conducere și cultura organizațională', 'să negociezi condiții de lucru', 'vocabularul pieței muncii'],
-  topics: ['Muncă și management C1'], lessons: [],
+  topics: ['Muncă și management C1'], lessons: ['c1-01'],
   phrases: P(`
 Ich möchte zu bedenken geben, dass …|Aș vrea să atrag atenția că …
 Lassen Sie uns zunächst die Rahmenbedingungen klären.|Să clarificăm mai întâi condițiile-cadru.
@@ -391,7 +391,7 @@ Das kommt für uns nicht in Frage.|Asta nu intră în discuție pentru noi.
 Können wir uns auf einen Kompromiss einigen?|Putem cădea de acord asupra unui compromis?`) },
 { id: 'k-c1-2', level: 'C1', title: 'Știință și cercetare', icon: '🔬',
   goals: ['să prezinți rezultatele unui studiu', 'să discuți metode și limite', 'vocabular academic'],
-  topics: ['Știință și cercetare C1'], lessons: [],
+  topics: ['Știință și cercetare C1'], lessons: ['c1-02'],
   phrases: P(`
 Die Studie kommt zu dem Ergebnis, dass …|Studiul ajunge la concluzia că …
 Aus den Daten lässt sich ableiten, dass …|Din date se poate deduce că …
@@ -400,7 +400,7 @@ Dies deutet darauf hin, dass …|Acest lucru indică faptul că …
 Weitere Untersuchungen sind erforderlich.|Sunt necesare cercetări suplimentare.`) },
 { id: 'k-c1-3', level: 'C1', title: 'Societate și schimbare', icon: '🏙️',
   goals: ['să discuți schimbările sociale', 'să argumentezi despre egalitate și participare', 'să exprimi poziții nuanțate'],
-  topics: ['Societate și schimbare C1'], lessons: [],
+  topics: ['Societate și schimbare C1'], lessons: ['c1-03'],
   phrases: P(`
 Einerseits …, andererseits darf man nicht vergessen, dass …|Pe de o parte …, pe de altă parte nu trebuie uitat că …
 Man muss hier differenzieren.|Aici trebuie făcute distincții.
@@ -409,7 +409,7 @@ Es ist nicht von der Hand zu weisen, dass …|Nu se poate nega că …
 Unterm Strich lässt sich sagen, dass …|În final se poate spune că …`) },
 { id: 'k-c1-4', level: 'C1', title: 'Economie globală', icon: '🌍',
   goals: ['să înțelegi știri economice', 'să discuți comerțul internațional', 'vocabularul companiilor și finanțelor'],
-  topics: ['Economie globală C1'], lessons: [],
+  topics: ['Economie globală C1'], lessons: ['c1-04'],
   phrases: P(`
 Die Zahlen sprechen eine deutliche Sprache.|Cifrele vorbesc de la sine.
 Die Entwicklung ist auf mehrere Faktoren zurückzuführen.|Evoluția se datorează mai multor factori.
@@ -418,7 +418,7 @@ Es bleibt abzuwarten, wie sich der Markt entwickelt.|Rămâne de văzut cum va e
 Langfristig dürfte sich das auszahlen.|Pe termen lung, probabil că va merita.`) },
 { id: 'k-c1-5', level: 'C1', title: 'Limbă, retorică și media', icon: '🎙️',
   goals: ['să analizezi stilul și registrul unui text', 'să dezbați civilizat', 'să evaluezi critic sursele media'],
-  topics: ['Limbă, comunicare și media C1'], lessons: [],
+  topics: ['Limbă, comunicare și media C1'], lessons: ['c1-05'],
   phrases: P(`
 Wenn ich Sie richtig verstanden habe, meinen Sie …|Dacă v-am înțeles bine, vreți să spuneți …
 Darf ich hier kurz einhaken?|Pot să intervin puțin aici?
@@ -427,7 +427,7 @@ Da muss ich Ihnen widersprechen.|Aici trebuie să vă contrazic.
 Lassen Sie mich das an einem Beispiel verdeutlichen.|Permiteți-mi să ilustrez asta printr-un exemplu.`) },
 { id: 'k-c1-6', level: 'C1', title: 'Psihologie și sănătate', icon: '🧠',
   goals: ['să discuți despre sănătatea mintală fără tabuuri', 'să înțelegi texte despre sistemul de sănătate', 'să argumentezi în dezbateri etice medicale'],
-  topics: ['Psihologie și sănătate C1'], lessons: [],
+  topics: ['Psihologie și sănătate C1'], lessons: ['c1-06'],
   phrases: P(`
 Es ist wissenschaftlich belegt, dass …|E dovedit științific că …
 Das lässt sich nicht pauschal beantworten.|La asta nu se poate răspunde în general.
@@ -436,7 +436,7 @@ Man sollte das nicht verharmlosen.|N-ar trebui minimalizat.
 Entscheidend ist, wie früh man Hilfe sucht.|Decisiv e cât de devreme ceri ajutor.`) },
 { id: 'k-c1-7', level: 'C1', title: 'Mediu și viitor', icon: '🌍',
   goals: ['să discuți scenarii de viitor', 'să înțelegi rapoarte despre climă și energie', 'să compari soluții ecologice'],
-  topics: ['Mediu și viitor C1'], lessons: [],
+  topics: ['Mediu și viitor C1'], lessons: ['c1-07'],
   phrases: P(`
 Wenn wir so weitermachen wie bisher, …|Dacă o ținem tot așa ca până acum, …
 Langfristig führt kein Weg daran vorbei.|Pe termen lung nu există altă cale.
@@ -445,7 +445,7 @@ Die Kosten des Nichthandelns sind höher.|Costurile inacțiunii sunt mai mari.
 Es kommt auf jeden Einzelnen an.|Contează fiecare dintre noi.`) },
 { id: 'k-c1-8', level: 'C1', title: 'Drept, politică și etică', icon: '⚖️',
   goals: ['să înțelegi știri politice și juridice', 'să argumentezi pe teme etice', 'să descrii sistemul politic din țările germanofone'],
-  topics: ['Drept, politică și etică C1'], lessons: [],
+  topics: ['Drept, politică și etică C1'], lessons: ['c1-08'],
   phrases: P(`
 Aus rechtlicher Sicht ist das problematisch.|Din punct de vedere juridic, asta e problematic.
 Das ist eine Frage der Abwägung.|E o chestiune de cântărire.
@@ -454,7 +454,7 @@ Darüber lässt sich trefflich streiten.|Despre asta se poate discuta mult.
 Letztlich geht es um die Frage, ob …|În cele din urmă e vorba de întrebarea dacă …`) },
 { id: 'k-c1-9', level: 'C1', title: 'IT la nivel C1', icon: '🛡️',
   goals: ['să explici arhitecturi și planuri de continuitate', 'să discuți conformitatea (GDPR) și securitatea', 'să scrii o analiză post-incident'],
-  topics: ['IT C1: arhitectură și operare'], lessons: [],
+  topics: ['IT C1: arhitectură și operare'], lessons: ['c1-09'],
   phrases: P(`
 Nach aktuellem Kenntnisstand …|Conform informațiilor actuale …
 Die Ursache konnte eingegrenzt werden.|Cauza a putut fi delimitată.
@@ -463,7 +463,7 @@ Um ein erneutes Auftreten zu verhindern, …|Pentru a preveni reapariția, …
 Das Risiko schätzen wir als gering ein.|Estimăm riscul ca fiind scăzut.`) },
 { id: 'k-c1-10', level: 'C1', title: 'Verbe, construcții și conectori', icon: '🔗',
   goals: ['să folosești construcții verb-substantiv (in Frage stellen)', 'să legi ideile cu conectori formali', 'să scrii texte argumentative fluente'],
-  topics: ['Verbe și construcții C1', 'Conectori C1'], lessons: [],
+  topics: ['Verbe și construcții C1', 'Conectori C1'], lessons: ['c1-10'],
   phrases: P(`
 Zunächst möchte ich darauf eingehen, …|Mai întâi aș vrea să abordez …
 Hinzu kommt, dass …|La aceasta se adaugă faptul că …
@@ -472,7 +472,7 @@ Nicht zuletzt sollte man bedenken, dass …|Nu în ultimul rând trebuie avut î
 Alles in allem überwiegen die Vorteile.|Per total, avantajele predomină.`) },
 { id: 'k-c1-11', level: 'C1', title: 'Cultură, literatură și artă', icon: '🎭',
   goals: ['să vorbești despre cărți, filme și spectacole', 'să scrii o recenzie', 'să interpretezi un text literar'],
-  topics: ['Cultură și artă C1'], lessons: [],
+  topics: ['Cultură și artă C1'], lessons: ['c1-11'],
   phrases: P(`
 Was mich besonders beeindruckt hat, war …|Ce m-a impresionat în mod deosebit a fost …
 Die Inszenierung wirkt auf mich etwas überladen.|Montarea mi se pare puțin încărcată.
@@ -481,7 +481,7 @@ Es lohnt sich, das Buch ein zweites Mal zu lesen.|Merită să citești cartea a 
 Alles in allem kann ich den Film nur empfehlen.|Per total, nu pot decât să recomand filmul.`) },
 { id: 'k-c1-12', level: 'C1', title: 'Istorie și memorie', icon: '🏛️',
   goals: ['să povestești evenimente istorice', 'să discuți despre cultura memoriei', 'să înțelegi texte despre istoria Germaniei și Austriei'],
-  topics: ['Istorie și memorie C1'], lessons: [],
+  topics: ['Istorie și memorie C1'], lessons: ['c1-12'],
   phrases: P(`
 Damals ahnte noch niemand, dass …|Pe atunci nimeni nu bănuia că …
 Dieses Ereignis hat das Land nachhaltig geprägt.|Acest eveniment a marcat durabil țara.
@@ -490,7 +490,7 @@ Man darf die Geschichte nicht vergessen.|Nu trebuie să uităm istoria.
 Die Folgen sind bis heute spürbar.|Consecințele se simt și astăzi.`) },
 { id: 'k-c1-13', level: 'C1', title: 'Educație și învățare', icon: '🎓',
   goals: ['să compari sisteme de învățământ', 'să discuți despre reforme educaționale', 'să descrii parcursul tău educațional'],
-  topics: ['Educație și învățare C1'], lessons: [],
+  topics: ['Educație și învățare C1'], lessons: ['c1-13'],
   phrases: P(`
 Im Vergleich zu anderen Ländern …|În comparație cu alte țări …
 Das hängt stark vom Elternhaus ab.|Asta depinde mult de familie.
@@ -499,7 +499,7 @@ Studien zeigen eindeutig, dass …|Studiile arată clar că …
 Lernen hört nach der Schule nicht auf.|Învățatul nu se oprește după școală.`) },
 { id: 'k-c1-14', level: 'C1', title: 'Expresii idiomatice', icon: '🐷',
   goals: ['să înțelegi expresiile idiomatice frecvente', 'să le folosești natural în conversație', 'să nu le traduci cuvânt cu cuvânt'],
-  topics: ['Expresii idiomatice C1'], lessons: [],
+  topics: ['Expresii idiomatice C1'], lessons: ['c1-14'],
   phrases: P(`
 Wie sagt man so schön: …|Cum se spune frumos: …
 Das ist nicht wörtlich gemeint.|Nu e spus la propriu.
@@ -508,7 +508,7 @@ Auf Rumänisch würde man sagen …|În română s-ar spune …
 Das ist eine typisch österreichische Redewendung.|E o expresie tipic austriacă.`) },
 { id: 'k-c1-15', level: 'C1', title: 'IT C1: date, IA și management', icon: '🤖',
   goals: ['să discuți arhitecturi de date și performanță', 'să argumentezi despre IA și datele de antrenare', 'să scrii o evaluare tehnică pentru management'],
-  topics: ['IT C1: date, IA și management'], lessons: [],
+  topics: ['IT C1: date, IA și management'], lessons: ['c1-15'],
   phrases: P(`
 Aus technischer Sicht spricht vieles dafür, …|Din punct de vedere tehnic, multe pledează pentru …
 Der Engpass liegt eindeutig bei …|Blocajul e clar la …

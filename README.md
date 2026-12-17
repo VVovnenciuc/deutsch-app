@@ -4,7 +4,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 
 ## Ce conține (versiunea 1.4, nivelurile A1 – B2)
 - **37 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
-- **81 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1 + 20 B2) cu **896 de exerciții**.
+- **96 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1 + 20 B2 + 15 C1) cu **1051 de exerciții**.
 - **Gramatică** (pagina „Lecția de gramatică”): continui de unde ai rămas sau alegi orice lecție, pe niveluri.
 - **Timpurile verbale**: 11 fișe (Präsens, Perfekt, Präteritum, Plusquamperfekt, Futur I/II, Konjunktiv II prezent/trecut, Konjunktiv I, Imperativ, Pasiv) — când se folosesc, cum se formează, tabele generate automat, capcane, cuvinte-semnal, lecții legate și exerciții generate pentru fiecare timp.
 - **182 de verbe neregulate** (+ 29 regulate pentru exerciții), grupate pe tipare de alternanță (ei–ie–ie, i–a–u, a–u–a…), cu listă completă (pe grupuri sau A–Z, căutare, filtrare pe nivel) și exersare cu repetare spațiată (Präteritum, Perfekt cu hat/ist, prezentul la er).
@@ -54,4 +54,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Lecții de gramatică C1 (stil nominal, Konjunktiv I în presă, structuri avansate).
+Recapitulare generală și statistici detaliate pe abilități.

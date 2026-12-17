@@ -1304,7 +1304,7 @@ function grammarPool(level) {
   return Object.values(GITEM).filter((e) => LESSON[e.id.split(':')[1]] && LESSON[e.id.split(':')[1]].level === level && (e.t === 'mc' || e.t === 'type'));
 }
 function examGrammarItems(level, n) {
-  return shuffle(grammarPool(level === 'C1' ? 'B2' : level)).slice(0, n).map((e) => ({ ...e, exam: true, tag: 'Sprachbausteine' }));
+  return shuffle(grammarPool(grammarPool(level).length >= n ? level : 'B2')).slice(0, n).map((e) => ({ ...e, exam: true, tag: 'Sprachbausteine' }));
 }
 function examVocabItems(level, n) {
   return shuffle(WORDS.filter((w) => w.level === level && w.pack === 'daily')).slice(0, n).map((w) => ({ ...mcDeItem(w), exam: true, tag: 'Wortschatz', rule: 'ex:' + level }));

@@ -67,6 +67,8 @@ import grammarB1 from './grammar_b1.js';
 import grammarB1b from './grammar_b1b.js';
 import grammarB2 from './grammar_b2.js';
 import grammarB2b from './grammar_b2b.js';
+import grammarC1 from './grammar_c1.js';
+import grammarC1b from './grammar_c1b.js';
 import verbs from './verbs.js';
 import chapters from './chapters.js';
 import textsA1 from './texts_a1.js';
@@ -84,7 +86,7 @@ import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
 
 export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w, vocabC1a, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabItC1, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabItC1b];
-export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b];
+export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 export const VERBS = verbs;
 export const CHAPTERS = chapters;
 export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
@@ -99,5 +101,5 @@ export const LEVELS = [
   { id: 'A2', name: 'Elementar', lessons: true, vocab: true },
   { id: 'B1', name: 'Intermediar', lessons: true, vocab: true },
   { id: 'B2', name: 'Intermediar avansat', lessons: true, vocab: true },
-  { id: 'C1', name: 'Avansat (vocabular)', lessons: false, vocab: true },
+  { id: 'C1', name: 'Avansat', lessons: true, vocab: true },
 ];
