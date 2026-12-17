@@ -249,3 +249,6 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 .rgcells { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 2px; }
 .rgc { font-size: .9rem; line-height: 1.25; cursor: pointer; }
 .rgc.diff { color: var(--primary, #2563eb); font-weight: 600; }
+.pairs .pair { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 4px 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line, #e5e7eb); }
+.pairs .say { font-weight: 600; cursor: pointer; }
+.lesson span.say { color: var(--primary, #2563eb); border-bottom: 1px dashed currentColor; cursor: pointer; }

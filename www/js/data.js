@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON } from '../data/index.js';
 
-export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL };
+export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
 
 export const WORDS = [];
 export const WORD = {};
@@ -82,6 +82,8 @@ export function ruleTitle(rule) {
     : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}`
     : rule === 'ff' ? 'Falși prieteni'
     : rule === 'rg' ? 'Cuvinte DE · AT · CH'
+    : rule === 'mp' ? 'Perechi minimale (auz)'
+    : rule.startsWith('pr:') && PRONL[rule.slice(3)] ? `Pronunție · ${PRONL[rule.slice(3)].title}`
     : rule.startsWith('cu:') && CULT[rule.slice(3)] ? `Cultură · ${CULT[rule.slice(3)].title}`
     : rule.startsWith('tr:') && TRAP[rule.slice(3)] ? `Capcană · ${TRAP[rule.slice(3)].title}` : rule);
 }
@@ -139,3 +141,7 @@ TRAP_LESSONS.forEach((l) => { TRAP[l.id] = l; l.exercises.forEach((e, i) => { e.
 // Cultură DE/AT/CH
 export const CULT = {};
 CULTURE.forEach((c) => { CULT[c.id] = c; c.quiz.forEach((e, i) => { e.id = `${c.id}:${i}`; e.rule = 'cu:' + c.id; }); });
+
+// Pronunție
+export const PRONL = {};
+PRON.forEach((l) => { PRONL[l.id] = l; l.exercises.forEach((e, i) => { e.id = `${l.id}:${i}`; e.rule = 'pr:' + l.id; }); });

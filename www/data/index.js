@@ -62,6 +62,7 @@ import exams from './exams.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
 import { CULTURE, REGIONAL } from './culture.js';
+import { PRON } from './pronunciation.js';
 import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
@@ -73,7 +74,7 @@ export const CHAPTERS = chapters;
 export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2];
 export const EXAMS = exams;
 export const WRITING = writing;
-export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL };
+export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
 export const EX2_SOURCES = [ex2A1, ex2A2, ex2It];
 
 // lessons/vocab: true = conținut disponibil în această versiune

@@ -1,7 +1,7 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
@@ -1035,6 +1035,7 @@ function Lessons() {
     <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
     <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
     <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
+    <button class="step" id="pron"><span class="ic">🗣️</span><span class="st"><b>Pronunție</b><span class="muted">${PRON.length} lecții · perechi minimale · accent și intonație</span></span><span class="chev">›</span></button>
     <button class="step" id="cult"><span class="ic">🇩🇪</span><span class="st"><b>Cultură DE · AT · CH</b><span class="muted">${CULTURE.length} teme practice + cuvinte regionale</span></span><span class="chev">›</span></button>
     <button class="step" id="allwr"><span class="ic">✍️</span><span class="st"><b>Scriere</b><span class="muted">${WRITING.length} sarcini + scriere liberă · corectare AI</span></span><span class="chev">›</span></button>
     <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
@@ -1045,6 +1046,7 @@ function Lessons() {
   $('#allwr').onclick = () => go(WritingList);
   $('#traps').onclick = () => go(TrapHub);
   $('#cult').onclick = () => go(CultureHub);
+  $('#pron').onclick = () => go(PronHub);
 }
 Lessons.tab = 'lessons';
 
@@ -1741,6 +1743,56 @@ async function CultureQuiz(id) {
 CultureQuiz.tab = 'lessons';
 
 
+// ---------------------------------------------------------------- PRONUNȚIE
+function prStat(id) { return (St.S().pron || {})[id] || {}; }
+function prSave(id, sc) { const all = St.S().pron || (St.S().pron = {}); all[id] = { best: Math.max(all[id]?.best || 0, sc), last: sc, t: Date.now() }; St.save(); }
+function pairItem(p, rule) {
+  const k = Math.random() < 0.5 ? 0 : 1; const w = p[k];
+  const opts = [`${p[0]} (${p[2]})`, `${p[1]} (${p[3]})`];
+  return { t: 'mc', rule, tag: '🎧 Pereche minimală', fixedOrder: true, sayFirst: w, forceSay: true,
+    q: `Ce cuvânt auzi?<div class="row playbar"><button class="primary say" data-say="${esc(w)}">▶ Din nou</button><button class="ghost say" data-say="${esc(w)}" data-rate="0.6">🐢 Încet</button></div>`,
+    opts, a: [opts[k]], ex: `${p[0]} = ${p[2]} · ${p[1]} = ${p[3]}` };
+}
+function allPairs() { return PRON.flatMap((l) => l.pairs.map((p) => ({ p, id: l.id }))); }
+function pronItems(l) { return [...l.pairs.map((p) => pairItem(p, 'pr:' + l.id)), ...l.exercises.map((e) => ({ ...e, tag: l.title }))]; }
+function PronHub() {
+  setTitle('🗣️ Pronunție');
+  const mp = prStat('mp');
+  view.innerHTML = `<p class="muted small">Sunetele grele pentru vorbitorii de română. Atinge orice cuvânt subliniat ca să-l auzi, repetă cu voce tare, apoi testează-ți urechea pe perechi minimale (cuvinte care diferă printr-un singur sunet).</p>
+    <button class="step ${mp.best !== undefined ? 'done' : ''}" id="mp"><span class="ic">${mp.best !== undefined ? '✅' : '🎧'}</span><span class="st"><b>Test de auz: ${allPairs().length} perechi minimale</b><span class="muted">15 aleatorii · schon/schön, Staat/Stadt, Haus/aus…${mp.best !== undefined ? ` · cel mai bun ${Math.round(mp.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <h3 class="sec">Lecții</h3>
+    ${PRON.map((l) => { const s = prStat(l.id); return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-pr="${l.id}"><span class="ic">${s.best !== undefined ? '✅' : '🗣️'}</span><span class="st"><b>${esc(l.title)}</b><span class="muted">${esc(l.sub)}${s.best !== undefined ? ` · ${Math.round(s.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}
+    <p class="muted small">Sfat: dacă vocea sună robotic, instalează vocea germană de calitate înaltă din Setări → Voce.</p>`;
+  $('#mp').onclick = () => go(PairsPractice);
+  $$('[data-pr]').forEach((b) => b.onclick = () => go(PronLesson, b.dataset.pr));
+}
+PronHub.tab = 'lessons';
+function PronLesson(id) {
+  const l = PRONL[id];
+  setTitle(`🗣️ ${l.title}`);
+  view.innerHTML = `<div class="lesson">${l.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}
+      ${l.pairs.length ? `<section class="card"><h2>Perechi minimale</h2><div class="pairs">${l.pairs.map((p) => `<div class="pair"><span class="say" data-say="${esc(p[0])}">🔊 ${esc(p[0])}</span><span class="muted small">${esc(p[2])}</span><span class="say" data-say="${esc(p[1])}">🔊 ${esc(p[1])}</span><span class="muted small">${esc(p[3])}</span></div>`).join('')}</div></section>` : ''}</div>
+    <div class="sticky"><button id="start" class="primary wide">🎧 Exerciții (${l.pairs.length + l.exercises.length})</button></div>`;
+  $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0].replace(/^🔊 /, '')); });
+  $('#start').onclick = () => go(PronEx, id);
+}
+PronLesson.tab = 'lessons';
+async function PronEx(id) {
+  const l = PRONL[id]; setTitle(`Exerciții · ${l.title}`); const tok = navToken;
+  const sum = await runSession(tok, pronItems(l), { label: '🗣️ ' + l.title });
+  prSave(id, (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
+  await finishWithEnd(tok, sum, { title: l.title });
+}
+PronEx.tab = 'lessons';
+async function PairsPractice() {
+  setTitle('🎧 Test de auz'); const tok = navToken;
+  const sum = await runSession(tok, shuffle(allPairs()).slice(0, 15).map(({ p }) => pairItem(p, 'mp')), { label: '🎧 Perechi minimale' });
+  prSave('mp', (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
+  await finishWithEnd(tok, sum, { title: 'Test de auz' });
+}
+PairsPractice.tab = 'lessons';
+
+
 function GrammarList() {
   setTitle('Toate lecțiile de gramatică');
   const ls = St.S().lessons;
@@ -1833,6 +1885,8 @@ function itemsForRule(rule, n) {
   if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
   if (rule === 'ff') return friendItems(n);
   if (rule === 'rg') return regionalItems(n);
+  if (rule === 'mp') return shuffle(allPairs()).slice(0, n).map(({ p }) => pairItem(p, 'mp'));
+  if (rule.startsWith('pr:') && PRONL[rule.slice(3)]) return shuffle(pronItems(PRONL[rule.slice(3)])).slice(0, n);
   if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('wr:')) {
