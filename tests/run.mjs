@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -104,6 +104,22 @@ for (const w of WRITING) {
 const chNoW = CHAPTERS.filter((c) => !WRITING.some((w) => w.ch === c.id));
 if (chNoW.length) err('capitole fără sarcină de scriere: ' + chNoW.map((c) => c.id).join(', '));
 console.log(`Sarcini de scriere: ${WRITING.length}`);
+// capcane
+const ffSeen = new Set();
+for (const f of FRIENDS) {
+  if (ffSeen.has(f.de)) err('fals prieten duplicat ' + f.de); ffSeen.add(f.de);
+  if (!f.right || !f.wrong || !f.instead?.length || !f.ex || !f.exRo || !['RO', 'EN'].includes(f.src)) err('fals prieten incomplet ' + f.de);
+  if (f.instead.includes(f.de)) err('instead = de ' + f.de);
+}
+for (const l of TRAP_LESSONS) {
+  if (!l.sections?.length || l.exercises.length < 6) err('capcană incompletă ' + l.id);
+  for (const e of l.exercises) {
+    if (e.t === 'mc' && !e.opts.includes(e.a[0])) err(`capcană ${l.id}: răspuns lipsă din opțiuni: ${e.q}`);
+    if (e.t === 'mc' && new Set(e.opts).size !== e.opts.length) err(`capcană ${l.id}: opțiuni duplicate: ${e.q}`);
+    if (e.t === 'type' && check(e.a[0], e.a).res !== 'ok') err(`capcană ${l.id}: răspuns care nu trece check: ${e.q}`);
+  }
+}
+console.log(`Capcane: ${FRIENDS.length} falși prieteni, ${TRAP_LESSONS.length} lecții, ${TRAP_LESSONS.reduce((n, l) => n + l.exercises.length, 0)} exerciții`);
 console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
 
 // verbe

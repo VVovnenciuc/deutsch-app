@@ -222,3 +222,7 @@ label.chk { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
 details.card summary { cursor: pointer; font-weight: 600; }
 label.chk { justify-content: flex-start; text-align: left; color: inherit; font-size: 1rem; }
 label.chk input { width: auto; flex: none; margin: 4px 0 0; }
+#src.seg { grid-template-columns: 1fr 1fr 1fr; margin-bottom: 10px; }
+.ff .big { font-size: 1.25rem; }
+.ff div { margin: 4px 0; }
+.ex-line { font-style: italic; margin-top: 6px !important; }

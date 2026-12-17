@@ -1,7 +1,7 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP } from './data.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
@@ -923,6 +923,7 @@ function Lessons() {
     ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
     <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
     <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
+    <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
     <button class="step" id="allwr"><span class="ic">✍️</span><span class="st"><b>Scriere</b><span class="muted">${WRITING.length} sarcini + scriere liberă · corectare AI</span></span><span class="chev">›</span></button>
     <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
@@ -930,6 +931,7 @@ function Lessons() {
   $('#alltx').onclick = () => go(TextList);
   $('#exams').onclick = () => go(ExamHub);
   $('#allwr').onclick = () => go(WritingList);
+  $('#traps').onclick = () => go(TrapHub);
 }
 Lessons.tab = 'lessons';
 
@@ -1481,6 +1483,77 @@ async function Placement() {
 }
 Placement.tab = 'lessons';
 
+// ---------------------------------------------------------------- CAPCANE RO→DE
+function trStat(id) { return (St.S().traps || {})[id] || {}; }
+function TrapHub() {
+  setTitle('🪤 Capcane RO→DE');
+  const ff = trStat('ff');
+  view.innerHTML = `<p class="muted small">Greșelile pe care le fac aproape toți vorbitorii de română (și de engleză) când învață germana. Scurt, la obiect, cu exerciții.</p>
+    <h3 class="sec">Falși prieteni</h3>
+    <button class="step" id="fflist"><span class="ic">🎭</span><span class="st"><b>${FRIENDS.length} falși prieteni</b><span class="muted">Magazin ≠ magazin, Gift ≠ cadou, also ≠ also…</span></span><span class="chev">›</span></button>
+    <button class="step ${ff.best !== undefined ? 'done' : ''}" id="ffgo"><span class="ic">${ff.best !== undefined ? '✅' : '🎯'}</span><span class="st"><b>Exersează falșii prieteni</b><span class="muted">12 întrebări aleatorii${ff.best !== undefined ? ` · cel mai bun ${Math.round(ff.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <h3 class="sec">Greșeli tipice</h3>
+    ${TRAP_LESSONS.map((l) => { const s = trStat(l.id); return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-tr="${l.id}"><span class="ic">${s.best !== undefined ? '✅' : '🪤'}</span><span class="st"><b>${esc(l.title)}</b><span class="muted">${esc(l.sub)}${s.best !== undefined ? ` · ${Math.round(s.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}`;
+  $('#fflist').onclick = () => go(FriendsList);
+  $('#ffgo').onclick = () => go(FriendsPractice);
+  $$('[data-tr]').forEach((b) => b.onclick = () => go(TrapLesson, b.dataset.tr));
+}
+TrapHub.tab = 'lessons';
+
+function FriendsList() {
+  setTitle('🎭 Falși prieteni');
+  const card = (f) => `<div class="card ff"><div class="row-line"><b class="say big" data-say="${esc(f.de)}">${esc(f.de)}</b><span class="tag">seamănă cu ${f.src === 'EN' ? 'engleza' : 'româna'}</span></div>
+      <div>✅ <b>${esc(f.right)}</b></div>
+      <div class="muted">❌ nu „${esc(f.wrong)}” → pentru asta: <b>${esc(f.instead.join(' / '))}</b></div>
+      <div class="ex-line say" data-say="${esc(f.ex)}">${esc(f.ex)} <span class="muted">— ${esc(f.exRo)}</span></div></div>`;
+  view.innerHTML = `<div class="seg" id="src"><button data-s="all" class="on">Toți</button><button data-s="RO">Ca în română</button><button data-s="EN">Ca în engleză</button></div><div id="fl"></div>
+    <button id="go" class="primary wide">🎯 Exersează</button>`;
+  const draw = (s) => { $('#fl').innerHTML = FRIENDS.filter((f) => s === 'all' || f.src === s).map(card).join(''); };
+  $$('#src button').forEach((b) => b.onclick = () => { $$('#src button').forEach((x) => x.classList.toggle('on', x === b)); draw(b.dataset.s); });
+  draw('all');
+  $('#go').onclick = () => go(FriendsPractice);
+}
+FriendsList.tab = 'lessons';
+
+function friendItems(n) {
+  return shuffle(FRIENDS).slice(0, n).map((f, i) => {
+    if (i % 2 === 0) {
+      const others = shuffle(FRIENDS.filter((x) => x !== f)).slice(0, 2).map((x) => x.right);
+      return { t: 'mc', rule: 'ff', tag: 'Fals prieten', q: `Ce înseamnă <span class="big">${esc(f.de)}</span>?`, opts: [f.right, f.wrong, ...others], a: [f.right], say: f.de,
+        ex: `${f.ex} — ${f.exRo}. „${f.wrong}” = ${f.instead.join(' / ')}.` };
+    }
+    return { t: 'type', rule: 'ff', tag: 'Fals prieten', q: `Cum spui în germană <span class="big">„${esc(f.wrong.replace(/ \(.*\)$/, ''))}”</span>?<br><span class="muted small">Atenție: nu „${esc(f.de)}” (= ${esc(f.right)})</span>`,
+      a: f.instead, say: f.instead[0], hint: f.instead[0].split(' ').map((w, k) => (k === 0 && /^(der|die|das)$/.test(w) ? w : w[0] + '…')).join(' ') };
+  });
+}
+async function FriendsPractice() {
+  setTitle('🎯 Falși prieteni'); const tok = navToken;
+  const sum = await runSession(tok, friendItems(12), { label: '🎭 Falși prieteni' });
+  const all = St.S().traps || (St.S().traps = {}); const sc = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
+  all.ff = { best: Math.max(all.ff?.best || 0, sc), last: sc, t: Date.now() }; St.save();
+  await finishWithEnd(tok, sum, { title: 'Falși prieteni' });
+}
+FriendsPractice.tab = 'lessons';
+
+function TrapLesson(id) {
+  const l = TRAP[id];
+  setTitle(`🪤 ${l.title}`);
+  view.innerHTML = `<div class="lesson">${l.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}</div>
+    <div class="sticky"><button id="start" class="primary wide">✍️ Exerciții (${l.exercises.length})</button></div>`;
+  $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0]); });
+  $('#start').onclick = () => go(TrapEx, id);
+}
+TrapLesson.tab = 'lessons';
+async function TrapEx(id) {
+  const l = TRAP[id]; setTitle(`Exerciții · ${l.title}`); const tok = navToken;
+  const sum = await runSession(tok, l.exercises.map((e) => ({ ...e, tag: l.title })), { label: '🪤 ' + l.title });
+  const all = St.S().traps || (St.S().traps = {}); const sc = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
+  all[id] = { best: Math.max(all[id]?.best || 0, sc), last: sc, t: Date.now() }; St.save();
+  await finishWithEnd(tok, sum, { title: l.title });
+}
+TrapEx.tab = 'lessons';
+
+
 function GrammarList() {
   setTitle('Toate lecțiile de gramatică');
   const ls = St.S().lessons;
@@ -1571,6 +1644,8 @@ function itemsForRule(rule, n) {
   if (rule === 'gen-conj') return Gen.conjItems(n, unlockedLevels());
   if (rule === 'vocab') return shuffle(leechWords()).slice(0, n).map((w) => Gen.vocabTypingItem(w));
   if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
+  if (rule === 'ff') return friendItems(n);
+  if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('wr:')) {
     const seen = new Set();
     return St.S().mistakes.filter((m) => m.rule === rule && m.exp && !seen.has(m.given) && seen.add(m.given)).slice(0, n)

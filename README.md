@@ -9,6 +9,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 - **3542 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 877 · B2 1521 (zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
 - **Simulare examen Goethe-Zertifikat A1 / A2 / B1 / B2**: Lesen, Hören (ascultare limitată, ca la examen), Sprachbausteine și Schreiben, cu cronometru, fără feedback pe parcurs, rezultat pe module (promovat ≥ 60%) și istoric. Schreiben e corectat de AI (dacă ai cheie) sau prin autoevaluare cu text model.
 - **Scriere**: 37 de sarcini (câte una pe capitol, cu text model) + scriere liberă. Profesorul AI notează ca la Goethe (sarcină, coerență, vocabular, gramatică), explică fiecare greșeală, propune formulări mai bune și dă textul corectat; greșelile intră pe categorii în „Antrenament țintit”. Ciorna se salvează automat. Fără cheie AI: autoevaluare cu textul model.
+- **Capcane RO→DE**: 51 de falși prieteni (Magazin ≠ magazin, Termin ≠ termen, Gift ≠ cadou…) cu listă și exerciții, plus 15 lecții scurte despre greșelile tipice ale vorbitorilor de română (verbul pe locul 2 / la final, seit–vor–für–in, wenn–als–wann–ob, wissen–kennen–können, cazuri și prepoziții, negația, halb acht, politețea…) cu 117 exerciții.
 - **Test de plasare** (A1→B2, se oprește singur) care poate seta nivelul de la care încep lecțiile și cuvintele noi (modificabil în Setări).
 - **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).
@@ -46,4 +47,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Capcane RO→DE, cultură DE/AT/CH, pronunție; apoi cartonașe C1.
+Cultură DE/AT/CH, pronunție; apoi cartonașe C1.

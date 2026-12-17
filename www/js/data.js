@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS } from '../data/index.js';
 
-export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING };
+export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS };
 
 export const WORDS = [];
 export const WORD = {};
@@ -79,7 +79,9 @@ export function ruleTitle(rule) {
   })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}`
     : rule.startsWith('tx:') && TEXT[rule.slice(3)] ? `Text · ${TEXT[rule.slice(3)].title}`
     : rule.startsWith('ex:') ? `Examen · ${rule.slice(3)}`
-    : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}` : rule);
+    : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}`
+    : rule === 'ff' ? 'Falși prieteni'
+    : rule.startsWith('tr:') && TRAP[rule.slice(3)] ? `Capcană · ${TRAP[rule.slice(3)].title}` : rule);
 }
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
@@ -127,3 +129,7 @@ CHAPTERS.forEach((ch) => { ch.texts = ch.texts || []; });
 export const WRITE = {};
 WRITING.forEach((w) => { WRITE[w.id] = w; const ch = CHAPTER[w.ch]; if (ch) (ch.writing || (ch.writing = [])).push(w); });
 CHAPTERS.forEach((ch) => { ch.writing = ch.writing || []; });
+
+// Capcane RO→DE
+export const TRAP = {};
+TRAP_LESSONS.forEach((l) => { TRAP[l.id] = l; l.exercises.forEach((e, i) => { e.id = `${l.id}:${i}`; e.rule = 'tr:' + l.id; }); });
