@@ -1,0 +1,40 @@
+// Vocabular C1 — Istorie și memorie
+export default { level: 'C1', pack: 'daily', text: `
+#Istorie și memorie C1
+die Geschichtsschreibung|—|istoriografia|Die Geschichtsschreibung ist nie ganz neutral.|Istoriografia nu e niciodată complet neutră.|Frauen kamen in der Geschichtsschreibung lange kaum vor.|Femeile au lipsit mult timp din istoriografie.
+der Zeitzeuge|Zeitzeugen|martorul epocii|Zeitzeugen erzählen von ihrer Kindheit im Krieg.|Martorii epocii povestesc despre copilăria lor în război.|Es gibt immer weniger Zeitzeugen.|Sunt tot mai puțini martori ai epocii.
+die Erinnerungskultur|—|cultura memoriei|Die deutsche Erinnerungskultur gilt als vorbildlich.|Cultura memoriei din Germania e considerată exemplară.|Gedenkstätten sind Teil der Erinnerungskultur.|Memorialele fac parte din cultura memoriei.
+die Vergangenheitsbewältigung|—|asumarea trecutului|Die Vergangenheitsbewältigung dauerte Jahrzehnte.|Asumarea trecutului a durat decenii.|Jedes Land geht anders mit Vergangenheitsbewältigung um.|Fiecare țară își asumă altfel trecutul.
+die Aufarbeitung|—|clarificarea (analiza critică a trecutului)|Die Aufarbeitung der Diktatur ist noch nicht abgeschlossen.|Analiza critică a dictaturii nu s-a încheiat.|Archive spielen eine wichtige Rolle bei der Aufarbeitung.|Arhivele joacă un rol important în clarificarea trecutului.
+die Gedenkstätte|Gedenkstätten|memorialul (locul de comemorare)|Die Schulklasse besucht eine Gedenkstätte.|Clasa vizitează un memorial.|Die Gedenkstätte erinnert an die Opfer.|Memorialul amintește de victime.
+gedenken|er gedenkt · hat gedacht|a comemora (+ Genitiv)|Wir gedenken der Opfer des Krieges.|Comemorăm victimele războiului.|Am 9. November gedenkt man des Mauerfalls.|Pe 9 noiembrie se comemorează căderea Zidului.
+das Gedenken|—|comemorarea (memoria)|Zum Gedenken an die Opfer wurde ein Denkmal errichtet.|În memoria victimelor s-a ridicat un monument.|Eine Minute des stillen Gedenkens.|Un minut de reculegere.
+die Diktatur|Diktaturen|dictatura|Das Land war jahrzehntelang eine Diktatur.|Țara a fost decenii la rând o dictatură.|Nach dem Ende der Diktatur kam die Demokratie.|După sfârșitul dictaturii a venit democrația.
+das Regime|Regime|regimul (politic)|Das Regime unterdrückte jede Opposition.|Regimul a reprimat orice opoziție.|Viele flohen vor dem Regime ins Ausland.|Mulți au fugit de regim în străinătate.
+die Unterdrückung|—|oprimarea (reprimarea)|Die Unterdrückung der Minderheiten wurde dokumentiert.|Oprimarea minorităților a fost documentată.|Gegen die Unterdrückung regte sich Widerstand.|Împotriva oprimării a apărut rezistență.
+der Widerstand|—|rezistența (opoziția)|Der Widerstand gegen die Besatzung war mutig.|Rezistența împotriva ocupației a fost curajoasă.|Der Plan stößt auf Widerstand.|Planul întâmpină opoziție.
+die Besatzung|Besatzungen|ocupația / echipajul|Nach dem Krieg war das Land in Besatzungszonen geteilt.|După război țara a fost împărțită în zone de ocupație.|Die Besatzung des Schiffes wurde gerettet.|Echipajul navei a fost salvat.
+die Teilung|Teilungen|împărțirea (divizarea)|Die Teilung Deutschlands dauerte über 40 Jahre.|Divizarea Germaniei a durat peste 40 de ani.|Die Teilung der Stadt trennte viele Familien.|Împărțirea orașului a despărțit multe familii.
+die Wiedervereinigung|—|reunificarea|Die Wiedervereinigung erfolgte am 3. Oktober 1990.|Reunificarea a avut loc pe 3 octombrie 1990.|Nach der Wiedervereinigung zogen viele in den Westen.|După reunificare mulți s-au mutat în vest.
+die Wende|—|cotitura (în Germania: 1989)|Nach der Wende änderte sich ihr Leben völlig.|După 1989 viața ei s-a schimbat complet.|Die Wende kam für viele überraschend.|Schimbarea a venit surprinzător pentru mulți.
+der Mauerfall|—|căderea Zidului (Berlinului)|Den Mauerfall erlebte sie als Studentin.|Căderea Zidului a trăit-o ca studentă.|Zum Jahrestag des Mauerfalls gibt es ein Konzert.|La aniversarea căderii Zidului e un concert.
+der Kalte Krieg|—|Războiul Rece|Im Kalten Krieg standen sich zwei Blöcke gegenüber.|În Războiul Rece se confruntau două blocuri.|Der Kalte Krieg endete 1991.|Războiul Rece s-a încheiat în 1991.
+die Reformation|—|Reforma (protestantă)|Die Reformation begann 1517.|Reforma a început în 1517.|Die Reformation veränderte Europa grundlegend.|Reforma a schimbat fundamental Europa.
+die Industrialisierung|—|industrializarea|Die Industrialisierung veränderte die Städte.|Industrializarea a schimbat orașele.|Mit der Industrialisierung entstand die Arbeiterbewegung.|Odată cu industrializarea a apărut mișcarea muncitorească.
+das Kaiserreich|Kaiserreiche|imperiul|Das Deutsche Kaiserreich wurde 1871 gegründet.|Imperiul German a fost fondat în 1871.|Die Habsburger regierten ein großes Kaiserreich.|Habsburgii au condus un imperiu mare.
+die Monarchie|Monarchien|monarhia|Österreich war bis 1918 eine Monarchie.|Austria a fost monarhie până în 1918.|In einigen europäischen Ländern gibt es noch eine Monarchie.|În unele țări europene mai există monarhie.
+die Republik|Republiken|republica|1918 wurde die Republik ausgerufen.|În 1918 a fost proclamată republica.|Die Weimarer Republik scheiterte nach 14 Jahren.|Republica de la Weimar a eșuat după 14 ani.
+der Umsturz|Umstürze|răsturnarea (lovitura de stat)|Der Umsturz kam über Nacht.|Răsturnarea a venit peste noapte.|Die Armee plante einen Umsturz.|Armata plănuia o lovitură de stat.
+die Revolution|Revolutionen|revoluția|Die Französische Revolution begann 1789.|Revoluția Franceză a început în 1789.|Das Smartphone hat eine Revolution ausgelöst.|Smartphone-ul a declanșat o revoluție.
+der Aufstand|Aufstände|revolta (răscoala)|Der Aufstand wurde blutig niedergeschlagen.|Revolta a fost înăbușită în sânge.|Am 17. Juni 1953 kam es zum Aufstand in der DDR.|Pe 17 iunie 1953 a avut loc revolta din RDG.
+die Vertreibung|Vertreibungen|expulzarea (alungarea)|Nach dem Krieg kam es zur Vertreibung von Millionen.|După război milioane de oameni au fost expulzați.|Die Vertreibung prägte ganze Familien.|Expulzarea a marcat familii întregi.
+der Gastarbeiter|Gastarbeiter|muncitorul străin (anii '60)|In den 60er-Jahren kamen viele Gastarbeiter aus Italien und der Türkei.|În anii '60 au venit mulți muncitori străini din Italia și Turcia.|Die Gastarbeiter blieben oft für immer.|Muncitorii străini au rămas adesea pentru totdeauna.
+das Wirtschaftswunder|—|miracolul economic|Das Wirtschaftswunder brachte Wohlstand.|Miracolul economic a adus bunăstare.|Während des Wirtschaftswunders gab es kaum Arbeitslosigkeit.|În timpul miracolului economic aproape nu exista șomaj.
+der Wiederaufbau|—|reconstrucția|Der Wiederaufbau der Frauenkirche dauerte elf Jahre.|Reconstrucția Frauenkirche a durat unsprezece ani.|Nach dem Erdbeben begann der Wiederaufbau.|După cutremur a început reconstrucția.
+die Nachkriegszeit|—|perioada postbelică|In der Nachkriegszeit fehlte es an allem.|În perioada postbelică lipsea totul.|Der Film spielt in der Nachkriegszeit in Wien.|Filmul se petrece în Viena postbelică.
+die Überlieferung|Überlieferungen|tradiția (transmisă) / sursa istorică|Nach der Überlieferung wurde die Burg im 12. Jahrhundert gebaut.|Potrivit tradiției, cetatea a fost construită în secolul al XII-lea.|Mündliche Überlieferungen sind schwer zu überprüfen.|Tradițiile orale sunt greu de verificat.
+überliefert||transmis (din vechime)|Der Brauch ist seit Jahrhunderten überliefert.|Obiceiul e transmis de secole.|Nur wenige Texte sind vollständig überliefert.|Puține texte s-au păstrat integral.
+das Zeitdokument|Zeitdokumente|documentul de epocă|Das Tagebuch ist ein wertvolles Zeitdokument.|Jurnalul e un document de epocă valoros.|Die Fotos sind ein einzigartiges Zeitdokument.|Fotografiile sunt un document de epocă unic.
+die Kolonialzeit|—|epoca colonială|Die Kolonialzeit hat Spuren hinterlassen.|Epoca colonială a lăsat urme.|Das Museum zeigt Objekte aus der Kolonialzeit.|Muzeul expune obiecte din epoca colonială.
+die Rückgabe|Rückgaben|restituirea|Die Rückgabe der Kunstwerke wird verhandelt.|Restituirea operelor de artă e negociată.|Die Rückgabe des Leihwagens erfolgt am Flughafen.|Mașina închiriată se returnează la aeroport.
+`};

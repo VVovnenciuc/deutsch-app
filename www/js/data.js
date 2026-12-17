@@ -21,7 +21,8 @@ for (const src of VOCAB_SOURCES) {
     const fullDe = de;
     if (sense) de = sense[1];
     const first = de.split(' ')[0];
-    const g = ARTS[first];
+    // idiomurile cu verb („die Daumen drücken”) nu sunt substantive
+    const g = !/^(er|es) /.test(info) && /\p{Lu}/u.test(de.slice(first.length)) ? ARTS[first] : null;
     const w = {
       id: `${src.pack}:${fullDe}`,
       level: src.level, pack: src.pack, topic, order: order++,

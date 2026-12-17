@@ -359,4 +359,47 @@ Um ein erneutes Auftreten zu verhindern, haben wir folgende Maßnahmen ergriffen
 Zunächst möchte ich auf die Vorteile eingehen. Wer im Homeoffice arbeitet, spart sich den Arbeitsweg und kann Beruf und Familie besser vereinbaren. Viele Beschäftigte nehmen dafür sogar ein etwas geringeres Gehalt in Kauf. Auch Unternehmen ziehen das Modell zunehmend in Betracht, weil es Bürokosten senkt.
 Gleichwohl darf man die Schattenseiten nicht außer Acht lassen. Der fehlende persönliche Austausch kann eine schwächere Bindung an das Team zur Folge haben. Hinzu kommt, dass die Grenze zwischen Arbeit und Freizeit verschwimmt, was manche Mitarbeitende zusätzlich unter Druck setzt.
 Ungeachtet dieser Probleme halte ich das Homeoffice für einen Gewinn – vorausgesetzt, es wird klug organisiert. Feste Präsenztage und klare Regeln zur Erreichbarkeit können vielen Nachteilen entgegenwirken. Mithin kommt es weniger auf den Ort an als darauf, dass Führungskräfte Verantwortung tragen und die Bedürfnisse ihrer Teams zur Sprache bringen dürfen.` },
+{ id: 'w-c1-11', ch: 'k-c1-11', level: 'C1', title: 'Eine Rezension', words: [180, 220],
+  de: 'Schreiben Sie eine Rezension zu einem Buch, Film oder Theaterstück, das Sie kürzlich gesehen oder gelesen haben, für das Kulturmagazin einer Zeitung.',
+  ro: 'Scrie o recenzie despre o carte, un film sau o piesă de teatru văzută sau citită recent, pentru pagina culturală a unui ziar.',
+  points: ['kurze Einordnung (Autor/Regie, Genre)', 'Inhalt ohne das Ende zu verraten', 'Stärken und Schwächen', 'Empfehlung'],
+  model: `„Die Stunde der Fähre“ ist der zweite Roman der norwegischen Autorin Ingrid Solberg und zweifellos einer der bemerkenswertesten Titel dieses Herbstes.
+Schauplatz ist eine kleine Insel vor der Küste, deren Bewohner nur einmal täglich per Fähre mit dem Festland verbunden sind. Als die Gemeinde beschließt, die Verbindung einzustellen, gerät das Leben der Lehrerin Marit aus den Fugen. Mehr soll hier nicht verraten werden.
+Besonders überzeugend ist die Erzählperspektive: Solberg wechselt kapitelweise zwischen mehreren Figuren, sodass sich das Bild der Insel nach und nach zusammensetzt. Die Sprache ist knapp, fast karg, und gerade dadurch eindringlich. Das Meer zieht sich als Leitmotiv durch den gesamten Text.
+Etwas schwächer ist der Mittelteil, in dem sich manche Szenen wiederholen und die Handlung an Spannung verliert. Auch die Nebenfiguren bleiben teilweise blass.
+Alles in allem ist der Roman jedoch eine lohnende Lektüre für alle, die leise, vielschichtige Geschichten mögen. Wer schnelle Action erwartet, wird enttäuscht sein – wer sich auf den Rhythmus einlässt, wird reich belohnt.` },
+{ id: 'w-c1-12', ch: 'k-c1-12', level: 'C1', title: 'Erinnern im Unterricht', words: [180, 220],
+  de: 'Verfassen Sie einen Essay: „Sollten Gedenkstättenbesuche für alle Schülerinnen und Schüler verpflichtend sein?"',
+  ro: 'Scrie un eseu: „Ar trebui ca vizitele la memoriale să fie obligatorii pentru toți elevii?”',
+  points: ['Einleitung (Zeitzeugen sterben)', 'Argumente dafür', 'Argumente dagegen', 'eigene Position'],
+  model: `Die Generation der Zeitzeugen wird immer kleiner. Damit stellt sich die Frage, wie junge Menschen künftig einen Zugang zur Geschichte finden sollen. Einige Politiker fordern daher verpflichtende Besuche von Gedenkstätten.
+Dafür spricht, dass ein authentischer Ort eine ganz andere Wirkung entfaltet als ein Schulbuch. Wer die Baracken eines ehemaligen Lagers betritt, begreift das Ausmaß des Leids unmittelbarer. Zudem würden auf diese Weise alle Jugendlichen erreicht – unabhängig davon, ob ihre Familien sich für Geschichte interessieren.
+Andererseits warnen Pädagogen davor, Betroffenheit zu verordnen. Ein Besuch, der unvorbereitet und unter Zeitdruck stattfindet, kann Abwehr statt Nachdenken auslösen. Entscheidend ist nicht der Besuch an sich, sondern seine Vor- und Nachbereitung.
+Meines Erachtens sollte jede Schule solche Besuche anbieten und gründlich begleiten. Eine reine Pflicht ohne pädagogisches Konzept halte ich dagegen für wenig sinnvoll. Erinnerungskultur lebt davon, dass Menschen Fragen stellen – und dafür braucht es Zeit, Gespräche und Lehrkräfte, die selbst überzeugt sind.` },
+{ id: 'w-c1-13', ch: 'k-c1-13', level: 'C1', title: 'Gleiche Chancen für alle?', words: [180, 220],
+  de: 'Verfassen Sie einen Essay: „Wie lässt sich erreichen, dass der Bildungserfolg weniger von der Herkunft abhängt?"',
+  ro: 'Scrie un eseu: „Cum se poate face ca succesul școlar să depindă mai puțin de origine?”',
+  points: ['Problem beschreiben', 'zwei bis drei konkrete Maßnahmen', 'mögliche Einwände (Kosten, Personal)', 'Fazit'],
+  model: `Zahlreiche Studien belegen, dass Kinder aus Akademikerfamilien deutlich häufiger studieren als Kinder, deren Eltern keinen Abschluss haben. Bildung wird gewissermaßen vererbt – ein Befund, der mit dem Anspruch auf Chancengleichheit kaum vereinbar ist.
+Ein erster Ansatz ist die Frühförderung. Je früher Kinder sprachlich gefördert werden, desto geringer sind spätere Rückstände. Kostenlose Kitaplätze mit gut ausgebildetem Personal wären hier ein wichtiger Schritt.
+Zweitens könnte eine spätere Aufteilung auf verschiedene Schulformen helfen. In Ländern wie Finnland lernen Kinder bis zur neunten Klasse gemeinsam, und die Ergebnisse sind trotzdem – oder gerade deshalb – überdurchschnittlich.
+Drittens brauchen Schulen in schwierigen Stadtteilen mehr Mittel: kleinere Klassen, Sozialarbeiter und kostenlose Nachhilfe.
+Natürlich wird eingewandt, dass all dies viel Geld kostet und schon heute Lehrkräfte fehlen. Doch eine Gesellschaft, die Talente ungenutzt lässt, zahlt langfristig einen weit höheren Preis. Bildungsgerechtigkeit ist daher keine Wohltat, sondern eine Investition in die Zukunft.` },
+{ id: 'w-c1-14', ch: 'k-c1-14', level: 'C1', title: 'Ein turbulenter Tag', words: [180, 220],
+  de: 'Erzählen Sie in einem lebendigen Text (z. B. Blogbeitrag) von einem Tag, an dem alles schiefging. Verwenden Sie mindestens sechs Redewendungen aus diesem Kapitel.',
+  ro: 'Povestește într-un text viu (de ex. o postare de blog) o zi în care totul a mers prost. Folosește cel puțin șase expresii idiomatice din capitol.',
+  points: ['Einstieg', 'Verlauf des Tages', 'Höhepunkt', 'Schluss mit Pointe', 'mindestens sechs Redewendungen'],
+  model: `Manche Tage sollte man einfach im Bett verbringen. Der letzte Montag war so einer.
+Schon morgens hatte ich die Nase voll: Der Wecker hatte nicht geklingelt, und der Bus fuhr mir vor der Nase weg. Im Büro wartete die wichtige Präsentation, die ich – zugegeben – etwas auf die lange Bank geschoben hatte.
+Kaum hatte ich angefangen, verlor ich den Faden. Dann trat ich auch noch ins Fettnäpfchen, als ich den neuen Kunden aus Lyon mit dem Namen seines Konkurrenten ansprach. Mein Kollege Tomás, der mir sonst gern unter die Arme greift, goss mit einem schlechten Witz zusätzlich Öl ins Feuer.
+Nach der Sitzung las mir meine Chefin unter vier Augen die Leviten. Ich hätte am liebsten das Handtuch geworfen.
+Doch dann geschah das Unerwartete: Der Kunde rief an und sagte, meine ehrliche Art habe ihn überzeugt – der Vertrag sei so gut wie unter Dach und Fach. Da hatte ich wohl einfach Schwein. Und die Moral der Geschichte? Man sollte den Teufel nicht zu früh an die Wand malen.` },
+{ id: 'w-c1-15', ch: 'k-c1-15', level: 'C1', title: 'KI im Kundenservice', words: [180, 220],
+  de: 'Ihr Unternehmen überlegt, im Kundenservice ein Sprachmodell einzusetzen. Verfassen Sie eine Stellungnahme für die Geschäftsleitung mit Chancen, Risiken und einer Empfehlung.',
+  ro: 'Firma ta se gândește să folosească un model de limbaj în relația cu clienții. Scrie o poziție pentru conducere cu oportunități, riscuri și o recomandare.',
+  points: ['Ausgangslage', 'Chancen', 'Risiken (Datenschutz, Halluzinationen, Kosten)', 'Empfehlung mit nächsten Schritten'],
+  model: `Der Kundenservice erhält derzeit rund 4.000 Anfragen pro Woche, von denen etwa die Hälfte Standardfragen zu Lieferzeiten und Rücksendungen betrifft. Die Wartezeiten sind entsprechend lang.
+Ein Sprachmodell könnte diese Routineanfragen rund um die Uhr beantworten und das Team spürbar entlasten. Die Mitarbeitenden hätten dadurch mehr Zeit für komplexe Fälle, was die Kundenzufriedenheit erhöhen dürfte.
+Allerdings sind mehrere Risiken zu beachten. Erstens verarbeiten wir personenbezogene Daten; eine Datenschutz-Folgenabschätzung ist daher zwingend erforderlich. Zweitens neigen Sprachmodelle zu Halluzinationen, das heißt, sie erfinden gelegentlich falsche Informationen. Drittens entstehen laufende Lizenzkosten und eine gewisse Herstellerabhängigkeit.
+Ich empfehle deshalb, zunächst einen dreimonatigen Pilotversuch durchzuführen. Das Modell sollte nur auf geprüfte Inhalte unserer Wissensdatenbank zugreifen, und bei Unsicherheit muss die Anfrage automatisch an einen Mitarbeiter weitergeleitet werden. Anhand klarer Kennzahlen – Lösungsquote, Fehlerrate, Kosten pro Anfrage – können wir anschließend fundiert entscheiden, ob sich ein dauerhafter Einsatz lohnt.` },
 ];

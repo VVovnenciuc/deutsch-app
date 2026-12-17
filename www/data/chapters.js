@@ -470,4 +470,49 @@ Hinzu kommt, dass …|La aceasta se adaugă faptul că …
 Daraus lässt sich schließen, dass …|De aici se poate trage concluzia că …
 Nicht zuletzt sollte man bedenken, dass …|Nu în ultimul rând trebuie avut în vedere că …
 Alles in allem überwiegen die Vorteile.|Per total, avantajele predomină.`) },
+{ id: 'k-c1-11', level: 'C1', title: 'Cultură, literatură și artă', icon: '🎭',
+  goals: ['să vorbești despre cărți, filme și spectacole', 'să scrii o recenzie', 'să interpretezi un text literar'],
+  topics: ['Cultură și artă C1'], lessons: [],
+  phrases: P(`
+Was mich besonders beeindruckt hat, war …|Ce m-a impresionat în mod deosebit a fost …
+Die Inszenierung wirkt auf mich etwas überladen.|Montarea mi se pare puțin încărcată.
+Der Roman lässt sich auf verschiedene Weise deuten.|Romanul poate fi interpretat în diverse feluri.
+Es lohnt sich, das Buch ein zweites Mal zu lesen.|Merită să citești cartea a doua oară.
+Alles in allem kann ich den Film nur empfehlen.|Per total, nu pot decât să recomand filmul.`) },
+{ id: 'k-c1-12', level: 'C1', title: 'Istorie și memorie', icon: '🏛️',
+  goals: ['să povestești evenimente istorice', 'să discuți despre cultura memoriei', 'să înțelegi texte despre istoria Germaniei și Austriei'],
+  topics: ['Istorie și memorie C1'], lessons: [],
+  phrases: P(`
+Damals ahnte noch niemand, dass …|Pe atunci nimeni nu bănuia că …
+Dieses Ereignis hat das Land nachhaltig geprägt.|Acest eveniment a marcat durabil țara.
+Aus heutiger Sicht ist das kaum vorstellbar.|Din perspectiva de azi, asta e greu de imaginat.
+Man darf die Geschichte nicht vergessen.|Nu trebuie să uităm istoria.
+Die Folgen sind bis heute spürbar.|Consecințele se simt și astăzi.`) },
+{ id: 'k-c1-13', level: 'C1', title: 'Educație și învățare', icon: '🎓',
+  goals: ['să compari sisteme de învățământ', 'să discuți despre reforme educaționale', 'să descrii parcursul tău educațional'],
+  topics: ['Educație și învățare C1'], lessons: [],
+  phrases: P(`
+Im Vergleich zu anderen Ländern …|În comparație cu alte țări …
+Das hängt stark vom Elternhaus ab.|Asta depinde mult de familie.
+Eine Reform ist längst überfällig.|O reformă e de mult necesară.
+Studien zeigen eindeutig, dass …|Studiile arată clar că …
+Lernen hört nach der Schule nicht auf.|Învățatul nu se oprește după școală.`) },
+{ id: 'k-c1-14', level: 'C1', title: 'Expresii idiomatice', icon: '🐷',
+  goals: ['să înțelegi expresiile idiomatice frecvente', 'să le folosești natural în conversație', 'să nu le traduci cuvânt cu cuvânt'],
+  topics: ['Expresii idiomatice C1'], lessons: [],
+  phrases: P(`
+Wie sagt man so schön: …|Cum se spune frumos: …
+Das ist nicht wörtlich gemeint.|Nu e spus la propriu.
+Im übertragenen Sinne bedeutet das …|În sens figurat înseamnă …
+Auf Rumänisch würde man sagen …|În română s-ar spune …
+Das ist eine typisch österreichische Redewendung.|E o expresie tipic austriacă.`) },
+{ id: 'k-c1-15', level: 'C1', title: 'IT C1: date, IA și management', icon: '🤖',
+  goals: ['să discuți arhitecturi de date și performanță', 'să argumentezi despre IA și datele de antrenare', 'să scrii o evaluare tehnică pentru management'],
+  topics: ['IT C1: date, IA și management'], lessons: [],
+  phrases: P(`
+Aus technischer Sicht spricht vieles dafür, …|Din punct de vedere tehnic, multe pledează pentru …
+Der Engpass liegt eindeutig bei …|Blocajul e clar la …
+Kurzfristig ist das die günstigere Lösung, langfristig aber …|Pe termen scurt e soluția mai ieftină, dar pe termen lung …
+Wir sollten die Risiken transparent machen.|Ar trebui să facem riscurile transparente.
+Ich empfehle, zunächst einen Prototyp zu bauen.|Recomand să construim mai întâi un prototip.`) },
 ];
