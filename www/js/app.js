@@ -1,7 +1,7 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT } from './data.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
@@ -1032,6 +1032,7 @@ function Lessons() {
     <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
     <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
     <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
+    <button class="step" id="cult"><span class="ic">🇩🇪</span><span class="st"><b>Cultură DE · AT · CH</b><span class="muted">${CULTURE.length} teme practice + cuvinte regionale</span></span><span class="chev">›</span></button>
     <button class="step" id="allwr"><span class="ic">✍️</span><span class="st"><b>Scriere</b><span class="muted">${WRITING.length} sarcini + scriere liberă · corectare AI</span></span><span class="chev">›</span></button>
     <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
@@ -1040,6 +1041,7 @@ function Lessons() {
   $('#exams').onclick = () => go(ExamHub);
   $('#allwr').onclick = () => go(WritingList);
   $('#traps').onclick = () => go(TrapHub);
+  $('#cult').onclick = () => go(CultureHub);
 }
 Lessons.tab = 'lessons';
 
@@ -1662,6 +1664,80 @@ async function TrapEx(id) {
 TrapEx.tab = 'lessons';
 
 
+// ---------------------------------------------------------------- CULTURĂ DE / AT / CH
+function cuStat(id) { return (St.S().culture || {})[id] || {}; }
+function cuSave(id, sc) { const all = St.S().culture || (St.S().culture = {}); all[id] = { best: Math.max(all[id]?.best || 0, sc), last: sc, t: Date.now() }; St.save(); }
+function CultureHub() {
+  setTitle('🇩🇪🇦🇹🇨🇭 Cultură');
+  const rg = cuStat('rg');
+  view.innerHTML = `<p class="muted small">Ce trebuie să știi ca să trăiești și să lucrezi în Germania, Austria sau Elveția — plus diferențele de vocabular între cele trei țări.</p>
+    <h3 class="sec">Germană, austriacă, elvețiană</h3>
+    <button class="step" id="rglist"><span class="ic">🗺️</span><span class="st"><b>${REGIONAL.length} cuvinte regionale</b><span class="muted">Tomate · Paradeiser · Tomate, Fahrrad · Velo…</span></span><span class="chev">›</span></button>
+    <button class="step ${rg.best !== undefined ? 'done' : ''}" id="rggo"><span class="ic">${rg.best !== undefined ? '✅' : '🎯'}</span><span class="st"><b>Quiz: unde se spune așa?</b><span class="muted">10 întrebări${rg.best !== undefined ? ` · cel mai bun ${Math.round(rg.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    <h3 class="sec">Teme</h3>
+    ${CULTURE.map((c) => { const s = cuStat(c.id); return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-cu="${c.id}"><span class="ic">${s.best !== undefined ? '✅' : c.flag}</span><span class="st"><b>${esc(c.title)}</b><span class="muted">${esc(c.sub)}${s.best !== undefined ? ` · ${Math.round(s.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}`;
+  $('#rglist').onclick = () => go(RegionalList);
+  $('#rggo').onclick = () => go(RegionalQuiz);
+  $$('[data-cu]').forEach((b) => b.onclick = () => go(CultureTopic, b.dataset.cu));
+}
+CultureHub.tab = 'lessons';
+
+function RegionalList() {
+  setTitle('🗺️ DE · AT · CH');
+  const cell = (flag, w, diff) => `<div class="rgc say ${diff ? 'diff' : ''}" data-say="${esc(w)}"><span>${flag}</span> ${esc(w)}</div>`;
+  view.innerHTML = `<div class="card">${REGIONAL.map((r) => `<div class="rgrow"><div class="muted small">${esc(r.ro)}</div>
+      <div class="rgcells">${cell('🇩🇪', r.de, false)}${cell('🇦🇹', r.at, r.at !== r.de)}${cell('🇨🇭', r.ch, r.ch !== r.de)}</div></div>`).join('')}
+    <p class="muted small">Cu albastru: diferit de germana din Germania. Atinge un cuvânt ca să-l auzi. Pentru examene (Goethe, telc) toate variantele standard sunt corecte.</p></div>
+    <button id="go" class="primary wide">🎯 Quiz</button>`;
+  $('#go').onclick = () => go(RegionalQuiz);
+}
+RegionalList.tab = 'lessons';
+
+const COUNTRY = { de: 'Germania', at: 'Austria', ch: 'Elveția' };
+function regionalItems(n) {
+  const items = [];
+  for (const r of shuffle(REGIONAL)) {
+    if (items.length >= n) break;
+    const var_ = ['at', 'ch'].filter((k) => r[k] !== r.de);
+    if (!var_.length) continue;
+    const k = var_[Math.floor(Math.random() * var_.length)];
+    if (Math.random() < 0.5) {
+      const others = shuffle(REGIONAL.filter((x) => x !== r)).slice(0, 2).map((x) => x[k] !== x.de ? x[k] : x.at);
+      items.push({ t: 'mc', rule: 'rg', tag: 'DE · AT · CH', q: `Cum se spune <b>${esc(r.ro)}</b> în <b>${COUNTRY[k]}</b>?`, opts: [...new Set([r[k], r.de, ...others])], a: [r[k]], say: r[k],
+        ex: `🇩🇪 ${r.de} · 🇦🇹 ${r.at} · 🇨🇭 ${r.ch}` });
+    } else {
+      items.push({ t: 'mc', rule: 'rg', tag: 'DE · AT · CH', q: `<span class="big">${esc(r[k])}</span><br>Ce înseamnă în germana din Germania?`, opts: [...new Set([r.de, ...shuffle(REGIONAL.filter((x) => x !== r)).slice(0, 2).map((x) => x.de)])], a: [r.de], say: r[k],
+        ex: `${r[k]} (${COUNTRY[k]}) = ${r.de} = ${r.ro}` });
+    }
+  }
+  return items;
+}
+async function RegionalQuiz() {
+  setTitle('🎯 DE · AT · CH'); const tok = navToken;
+  const sum = await runSession(tok, regionalItems(10), { label: '🗺️ Cuvinte regionale' });
+  cuSave('rg', (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
+  await finishWithEnd(tok, sum, { title: 'Cuvinte regionale' });
+}
+RegionalQuiz.tab = 'lessons';
+
+function CultureTopic(id) {
+  const c = CULT[id];
+  setTitle(`${c.flag} ${c.title}`);
+  view.innerHTML = `<div class="lesson">${c.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}</div>
+    <div class="sticky"><button id="start" class="primary wide">🎯 Quiz (${c.quiz.length})</button></div>`;
+  $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0]); });
+  $('#start').onclick = () => go(CultureQuiz, id);
+}
+CultureTopic.tab = 'lessons';
+async function CultureQuiz(id) {
+  const c = CULT[id]; setTitle(`Quiz · ${c.title}`); const tok = navToken;
+  const sum = await runSession(tok, c.quiz.map((e) => ({ ...e, tag: c.title })), { label: `${c.flag} ${c.title}` });
+  cuSave(id, (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
+  await finishWithEnd(tok, sum, { title: c.title });
+}
+CultureQuiz.tab = 'lessons';
+
+
 function GrammarList() {
   setTitle('Toate lecțiile de gramatică');
   const ls = St.S().lessons;
@@ -1753,6 +1829,8 @@ function itemsForRule(rule, n) {
   if (rule === 'vocab') return shuffle(leechWords()).slice(0, n).map((w) => Gen.vocabTypingItem(w));
   if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
   if (rule === 'ff') return friendItems(n);
+  if (rule === 'rg') return regionalItems(n);
+  if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('wr:')) {
     const seen = new Set();

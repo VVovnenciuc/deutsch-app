@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -119,6 +119,16 @@ for (const l of TRAP_LESSONS) {
     if (e.t === 'type' && check(e.a[0], e.a).res !== 'ok') err(`capcană ${l.id}: răspuns care nu trece check: ${e.q}`);
   }
 }
+for (const c of CULTURE) {
+  if (!c.sections?.length || c.quiz.length < 4 || !c.flag) err('cultură incompletă ' + c.id);
+  for (const e of c.quiz) {
+    if (e.t === 'mc' && (!e.opts.includes(e.a[0]) || new Set(e.opts).size !== e.opts.length)) err(`cultură ${c.id}: opțiuni greșite: ${e.q}`);
+    if (e.t === 'type' && check(e.a[0], e.a).res !== 'ok') err(`cultură ${c.id}: răspuns invalid: ${e.q}`);
+  }
+}
+for (const r of REGIONAL) if (!r.ro || !r.de || !r.at || !r.ch) err('regional incomplet ' + r.ro);
+if (REGIONAL.filter((r) => r.at !== r.de || r.ch !== r.de).length < 15) err('prea puține cuvinte regionale diferite');
+console.log(`Cultură: ${CULTURE.length} teme, ${CULTURE.reduce((n, c) => n + c.quiz.length, 0)} întrebări, ${REGIONAL.length} cuvinte regionale`);
 console.log(`Capcane: ${FRIENDS.length} falși prieteni, ${TRAP_LESSONS.length} lecții, ${TRAP_LESSONS.reduce((n, l) => n + l.exercises.length, 0)} exerciții`);
 console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
 

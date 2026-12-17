@@ -12,6 +12,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 - **Capcane RO→DE**: 51 de falși prieteni (Magazin ≠ magazin, Termin ≠ termen, Gift ≠ cadou…) cu listă și exerciții, plus 15 lecții scurte despre greșelile tipice ale vorbitorilor de română (verbul pe locul 2 / la final, seit–vor–für–in, wenn–als–wann–ob, wissen–kennen–können, cazuri și prepoziții, negația, halb acht, politețea…) cu 117 exerciții.
 - **Glisare înainte/înapoi** la cuvinte noi, repetare și cartonașe libere: revii la cuvântul anterior (și îți poți schimba răspunsul), apoi te întorci la cel curent. Funcționează și cu butoanele ‹ ›.
 - Tastatura de caractere speciale are și **é** (das Café); „Cafe” e acceptat ca răspuns corect.
+- **Cultură DE · AT · CH**: 12 teme practice (Anmeldung și acte, locuința și Hausordnung, cultura de la birou, medicul și numerele de urgență, masa și bacșișul, sărbători, transport, Austria, Elveția, stilul de comunicare, bani și taxe, școala și recunoașterea diplomelor) cu 65 de întrebări + 25 de cuvinte regionale (Paradeiser, Velo, Grüezi…) cu quiz.
 - **Test de plasare** (A1→B2, se oprește singur) care poate seta nivelul de la care încep lecțiile și cuvintele noi (modificabil în Setări).
 - **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).
@@ -49,4 +50,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Cultură DE/AT/CH, pronunție; apoi cartonașe C1.
+Pronunție; apoi cartonașe C1.
