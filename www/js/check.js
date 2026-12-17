@@ -3,6 +3,7 @@
 export function norm(s) {
   return String(s || '')
     .normalize('NFC')
+    .replace(/[éèê]/g, 'e').replace(/[ÉÈÊ]/g, 'E') // Café = Cafe
     .replace(/[„“”"«»‚‘’]/g, '')
     .replace(/[.,!?;:]/g, ' ')
     .replace(/\s+/g, ' ')

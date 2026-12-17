@@ -226,3 +226,19 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 .ff .big { font-size: 1.25rem; }
 .ff div { margin: 4px 0; }
 .ex-line { font-style: italic; margin-top: 6px !important; }
+
+/* Navigare prin glisare */
+.navrow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 10px 0 4px; }
+.navrow button { padding: 8px 12px; }
+.navrow button:disabled { opacity: .35; }
+.flash { transition: transform .12s ease, opacity .12s ease; }
+.flash.out-l { transform: translateX(-40%); opacity: 0; }
+.flash.out-r { transform: translateX(40%); opacity: 0; }
+@keyframes inL { from { transform: translateX(30%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes inR { from { transform: translateX(-30%); opacity: 0; } to { transform: none; opacity: 1; } }
+.flash.in-l { animation: inL .18s ease; }
+.flash.in-r { animation: inR .18s ease; }
+.flash.hist { border: 2px dashed var(--line, #d1d5db); }
+.hist-rate { grid-template-columns: repeat(auto-fit, minmax(60px, 1fr)); }
+.hist-rate button.cur { outline: 3px solid var(--primary, #2563eb); outline-offset: 1px; }
+.r5 { background: #0f766e; color: #fff; }

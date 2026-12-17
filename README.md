@@ -10,6 +10,8 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 - **Simulare examen Goethe-Zertifikat A1 / A2 / B1 / B2**: Lesen, Hören (ascultare limitată, ca la examen), Sprachbausteine și Schreiben, cu cronometru, fără feedback pe parcurs, rezultat pe module (promovat ≥ 60%) și istoric. Schreiben e corectat de AI (dacă ai cheie) sau prin autoevaluare cu text model.
 - **Scriere**: 37 de sarcini (câte una pe capitol, cu text model) + scriere liberă. Profesorul AI notează ca la Goethe (sarcină, coerență, vocabular, gramatică), explică fiecare greșeală, propune formulări mai bune și dă textul corectat; greșelile intră pe categorii în „Antrenament țintit”. Ciorna se salvează automat. Fără cheie AI: autoevaluare cu textul model.
 - **Capcane RO→DE**: 51 de falși prieteni (Magazin ≠ magazin, Termin ≠ termen, Gift ≠ cadou…) cu listă și exerciții, plus 15 lecții scurte despre greșelile tipice ale vorbitorilor de română (verbul pe locul 2 / la final, seit–vor–für–in, wenn–als–wann–ob, wissen–kennen–können, cazuri și prepoziții, negația, halb acht, politețea…) cu 117 exerciții.
+- **Glisare înainte/înapoi** la cuvinte noi, repetare și cartonașe libere: revii la cuvântul anterior (și îți poți schimba răspunsul), apoi te întorci la cel curent. Funcționează și cu butoanele ‹ ›.
+- Tastatura de caractere speciale are și **é** (das Café); „Cafe” e acceptat ca răspuns corect.
 - **Test de plasare** (A1→B2, se oprește singur) care poate seta nivelul de la care încep lecțiile și cuvintele noi (modificabil în Setări).
 - **Cuvinte noi:** după cartonaș alegi exercițiul RO → DE: tastare, alegere multiplă, traducere propoziție sau mix.
 - **Repetarea e RO → DE** (se poate schimba în Setări).

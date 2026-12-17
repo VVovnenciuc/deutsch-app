@@ -36,9 +36,39 @@ function draw() {
 }
 function back() { stopSpeech(); if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
 function setTitle(t) { $('#title').textContent = t; }
+// Glisare stânga/dreapta: ecranul curent setează view._swipe = (dir) => …  ('prev' = glisare spre dreapta, 'next' = spre stânga)
+(() => {
+  let sx = 0, sy = 0, st = 0, skip = false;
+  view.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); skip = !!e.target.closest('input, textarea, select, .chips, .order'); }, { passive: true });
+  view.addEventListener('touchend', (e) => {
+    if (!view._swipe || skip) return;
+    const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.6 * Math.abs(dy) && Date.now() - st < 900) {
+      const dir = dx < 0 ? 'next' : 'prev';
+      const card = $('.flash', view); if (card) card.classList.add(dir === 'next' ? 'out-l' : 'out-r');
+      setTimeout(() => view._swipe && view._swipe(dir), card ? 120 : 0);
+    }
+  }, { passive: true });
+})();
+let slideIn = '';
+function navHTML(canPrev, canNext, nextLabel = 'Următor') {
+  return `<div class="navrow"><button id="nprev" class="ghost small" ${canPrev ? '' : 'disabled'}>‹ Anterior</button>
+    <span class="muted small">glisează ← →</span><button id="nnext" class="ghost small" ${canNext ? '' : 'disabled'}>${nextLabel} ›</button></div>`;
+}
+function bindNav(onPrev, onNext) {
+  const p = $('#nprev'), n = $('#nnext');
+  if (p) p.onclick = () => { if (onPrev) { slideIn = 'in-r'; onPrev(); } };
+  if (n) n.onclick = () => { if (onNext) { slideIn = 'in-l'; onNext(); } };
+  view._swipe = (dir) => {
+    if (dir === 'prev' && onPrev) { slideIn = 'in-r'; onPrev(); } else if (dir === 'next' && onNext) { slideIn = 'in-l'; onNext(); }
+    else { const c = $('.flash', view); if (c) c.classList.remove('out-l', 'out-r'); }
+  };
+}
 function screen(tok, html, setup) {
   if (tok !== navToken) return new Promise(() => {}); // ecran părăsit
+  view._swipe = null;
   view.innerHTML = html;
+  if (slideIn) { const c = $('.flash', view); if (c) c.classList.add(slideIn); slideIn = ''; }
   window.scrollTo(0, 0);
   return new Promise((res) => setup(res));
 }
@@ -135,6 +165,7 @@ function progressHTML(p) {
 function askItem(tok, item, prog) {
   return screen(tok, `
     ${progressHTML(prog)}
+    ${item.canPrev ? navHTML(true, false) : ''}
     <div class="card ex">
       ${item.tag ? `<div class="tag">${esc(item.tag)}</div>` : ''}
       <div class="q">${item.q}</div>
@@ -148,8 +179,10 @@ function askItem(tok, item, prog) {
     item._hinted = false;
     if (item.sayFirst) (item.forceSay ? say : sayAuto)(item.sayFirst);
 
+    if (item.canPrev) bindNav(() => { if (!finished) { finished = true; done({ prev: true }); } }, null);
     const finish = (given, r) => {
       if (finished) return; finished = true;
+      view._swipe = null;
       if (item.exam) { done({ res: r.res, given }); return; }
       const label = r.res === 'ok' ? '✅ Corect!' : r.res === 'almost' ? '🟡 Aproape corect' : '❌ Greșit';
       fb.innerHTML = `
@@ -223,7 +256,7 @@ function askItem(tok, item, prog) {
     } else { // type
       ans.innerHTML = `
         <input id="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Scrie răspunsul…">
-        <div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+        <div class="uml">${['ä', 'ö', 'ü', 'ß', 'é', 'Ä', 'Ö', 'Ü'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
         ${item.hint ? `<div id="hintbox" class="hint" hidden>${esc(item.hint)}</div>` : ''}
         <div class="row">
           ${item.hint ? '<button id="hint" class="ghost">💡 Indiciu</button>' : ''}
@@ -396,7 +429,7 @@ function Cards() {
 }
 Cards.tab = 'cards';
 
-function flashcard(tok, w, c, prog) {
+function flashcard(tok, w, c, prog, canPrev) {
   const pv = preview(c);
   const roDe = (St.settings().reviewDir || 'rode') === 'rode';
   const front = roDe
@@ -416,9 +449,11 @@ function flashcard(tok, w, c, prog) {
         ${back}
       </div>
     </div>
-    <div id="act"><button id="show" class="primary wide">Arată răspunsul</button></div>`, (done) => {
+    <div id="act"><button id="show" class="primary wide">Arată răspunsul</button></div>
+    ${navHTML(canPrev, false)}`, (done) => {
     if (!roDe) sayAuto(w.de);
-    $('#show').onclick = () => {
+    const reveal = () => {
+      if (!$('#backside').hidden) return;
       $('#backside').hidden = false;
       const spk = $('.spk'); if (spk) spk.hidden = false;
       if (roDe) sayAuto(w.de);
@@ -433,10 +468,30 @@ function flashcard(tok, w, c, prog) {
       $$('.rate button').forEach((b) => b.onclick = () => done(+b.dataset.g));
       $('#known').onclick = () => done('known');
     };
+    $('#show').onclick = reveal;
+    bindNav(canPrev ? () => done('prev') : null, () => { reveal(); const c = $('.flash'); if (c) c.classList.remove('out-l'); });
   });
 }
 
-function learnScreen(tok, w, prog) {
+// Cartonaș deja parcurs (din istoric): răspunsul e vizibil și poate fi schimbat
+const GRADE_LABEL = { 1: 'Nu știu', 2: 'Greu', 3: 'Știu', 4: 'Ușor', known: 'Știu sigur', no: 'Nu știu', yes: 'Știu', sure: 'Știu sigur' };
+function historyCard(tok, w, cur, choices, prog, canPrev) {
+  return screen(tok, `
+    ${progressHTML(prog)}
+    <div class="card flash hist">
+      <button class="spk say" data-say="${esc(w.de)}">🔊</button>
+      <div class="lvl muted">↩ Cuvânt anterior · ${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      ${wordHTML(w)}<div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}
+    </div>
+    <div class="card"><div class="muted small">Răspunsul tău: <b>${esc(GRADE_LABEL[cur] || '—')}</b> · îl poți schimba:</div>
+      <div class="rate hist-rate">${choices.map(([v, l, cls]) => `<button data-v="${v}" class="${cls} ${String(v) === String(cur) ? 'cur' : ''}">${l}</button>`).join('')}</div></div>
+    ${navHTML(canPrev, true, 'Înainte')}`, (done) => {
+    $$('.hist-rate button').forEach((b) => b.onclick = () => { const v = b.dataset.v; done({ change: /^\d$/.test(v) ? +v : v }); });
+    bindNav(canPrev ? () => done({ nav: 'prev' }) : null, () => done({ nav: 'next' }));
+  });
+}
+
+function learnScreen(tok, w, prog, canPrev) {
   return screen(tok, `
     ${progressHTML(prog)}
     <div class="card flash">
@@ -451,10 +506,12 @@ function learnScreen(tok, w, prog) {
     <div class="row">
       <button id="known" class="ghost">✓ Știu deja</button>
       <button id="next" class="primary">Am reținut →</button>
-    </div>`, (done) => {
+    </div>
+    ${navHTML(canPrev, true)}`, (done) => {
     sayAuto(w.de);
     $('#next').onclick = () => done('next');
     $('#known').onclick = () => done('known');
+    bindNav(canPrev ? () => done('prev') : null, () => done('next'));
   });
 }
 
@@ -530,10 +587,16 @@ async function NewWords(extra, chapterId) {
   }
   const learned = []; let ci = 0;
   while (learned.length < target && ci < cands.length) {
-    const batch = [];
+    const batch = []; const hist = [];
     while (batch.length < 5 && learned.length + batch.length < target && ci < cands.length) {
-      const w = cands[ci++];
-      const r = await learnScreen(tok, w, { i: learned.length + batch.length, n: target, label: 'Cuvinte noi' });
+      const w = cands[ci];
+      const r = await learnScreen(tok, w, { i: learned.length + batch.length, n: target, label: 'Cuvinte noi' }, hist.length > 0);
+      if (r === 'prev') { // înapoi la cartonașul anterior din grupul curent
+        const h = hist.pop(); ci = h.ci;
+        if (h.r === 'known') St.markKnown(h.w.id, false); else batch.pop();
+        continue;
+      }
+      hist.push({ w, r, ci }); ci++;
       if (r === 'known') { St.markKnown(w.id); continue; }
       batch.push(w);
     }
@@ -574,27 +637,51 @@ async function VocabReview() {
     $('#typ').onclick = () => { stack.pop(); go(TypingPractice); };
     return;
   }
-  const sum = { total: 0, ok: 0, almost: 0, wrong: 0, mist: [] };
-  const total = queue.length; let i = 0;
+  const total = queue.length; const hist = [];
+  const REV_CH = [[1, 'Nu știu', 'r1'], [2, 'Greu', 'r2'], [3, 'Știu', 'r3'], [4, 'Ușor', 'r4'], ['known', '✓ Sigur', 'r5']];
+  const applyGrade = (h, g) => {
+    if (g === 'known') { St.setCard(h.w.id, { ...h.before }); St.markKnown(h.w.id); } else St.setCard(h.w.id, schedule(h.before, g));
+    const inQ = queue.indexOf(h.w);
+    if (h.g === 1 && g !== 1 && inQ >= 0) queue.splice(inQ, 1);
+    if (h.g !== 1 && g === 1 && inQ < 0) queue.splice(Math.min(queue.length, 4), 0, h.w);
+    h.g = g;
+  };
+  const browse = async () => { // istoric: glisare spre dreapta
+    let hi = hist.length - 1;
+    while (hi >= 0 && hi < hist.length) {
+      const h = hist[hi];
+      const r = await historyCard(tok, h.w, h.g, REV_CH, { i: hi, n: total, label: 'Repetare · istoric' }, hi > 0);
+      if (r.change !== undefined) { applyGrade(h, r.change); St.save(); continue; }
+      hi += r.nav === 'prev' ? -1 : 1;
+    }
+  };
   while (queue.length) {
-    const w = queue.shift(); const c = St.card(w.id);
+    const w = queue[0]; const c = St.card(w.id);
     const typing = c.reps >= 2 && Math.random() * 100 < (st.typingInReview ?? 35);
     let g;
-    const prog = { i: i++, n: total, label: typing ? 'Repetare · tastare' : 'Repetare' };
+    const prog = { i: Math.min(hist.length, total), n: total, label: typing ? 'Repetare · tastare' : 'Repetare' };
     if (typing) {
-      const it = Gen.vocabTypingItem(w);
+      const it = { ...Gen.vocabTypingItem(w), canPrev: hist.length > 0 };
       const r = await askItem(tok, it, prog);
+      if (r.prev) { await browse(); continue; }
       g = grade(r.res);
       St.recordAttempt('vocab', r.res !== 'wrong', r.res === 'wrong' ? { q: w.ro, given: r.given || '(gol)', exp: w.de } : null);
     } else {
-      g = await flashcard(tok, w, c, prog);
-      if (g === 'known') { St.markKnown(w.id); continue; }
+      g = await flashcard(tok, w, c, prog, hist.length > 0);
+      if (g === 'prev') { await browse(); continue; }
     }
-    St.setCard(w.id, schedule(c, g)); t.rev++;
-    sum.total++; sum[g === 1 ? 'wrong' : g === 2 ? 'almost' : 'ok']++;
-    if (g === 1) { sum.mist.push({ it: { q: w.ro, a: [w.de], say: w.de }, given: '' }); queue.splice(Math.min(queue.length, 4), 0, w); }
+    queue.shift();
+    const h = { w, before: { ...c }, g: null };
+    hist.push(h); t.rev++;
+    applyGrade(h, g);
   }
   St.save();
+  const sum = { total: 0, ok: 0, almost: 0, wrong: 0, mist: [] }; const seenMist = new Set();
+  for (const h of hist) {
+    if (h.g === 'known') continue;
+    sum.total++; sum[h.g === 1 ? 'wrong' : h.g === 2 ? 'almost' : 'ok']++;
+    if (h.g === 1 && !seenMist.has(h.w.id)) { seenMist.add(h.w.id); sum.mist.push({ it: { q: h.w.ro, a: [h.w.de], say: h.w.de }, given: '' }); }
+  }
   await finishWithEnd(tok, sum, { title: 'Repetare terminată', againItems: false });
 }
 
@@ -839,20 +926,39 @@ async function DeckRun(ids) {
   setTitle('Cartonașe libere');
   const tok = navToken; const d = ensureDeck();
   const queue = ids.map((id) => WORD[id]).filter(Boolean);
-  const total = queue.length; let knownN = 0, again = 0;
-  const missed = new Set(); const reps = new Map();
+  const total = queue.length; const hist = [];
+  const DECK_CH = [['no', '✗ Nu știu', 'r1'], ['yes', '✓ Știu', 'r3'], ['sure', '✓✓ Sigur', 'r5']];
+  const apply = (h, r) => {
+    if (h.r === 'sure' && r !== 'sure') St.markKnown(h.w.id, false);
+    if (r === 'sure') St.markKnown(h.w.id);
+    const inQ = queue.indexOf(h.w);
+    if (h.r === 'no' && r !== 'no' && inQ >= 0) queue.splice(inQ, 1);
+    if (h.r !== 'no' && r === 'no' && inQ < 0 && hist.filter((x) => x.w === h.w && x.r === 'no').length < 3) queue.splice(Math.min(queue.length, 4), 0, h.w);
+    h.r = r;
+  };
   while (queue.length) {
     const w = queue[0];
-    const r = await deckCard(tok, w, { i: total - queue.length, n: total, label: `Cartonașe · ${d.dir === 'dero' ? 'DE → RO' : 'RO → DE'}` });
+    const r = await deckCard(tok, w, { i: Math.min(hist.length, total), n: total, label: `Cartonașe · ${d.dir === 'dero' ? 'DE → RO' : 'RO → DE'}` }, hist.length > 0);
     if (r === 'flip') { d.dir = d.dir === 'dero' ? 'rode' : 'dero'; St.save(); continue; }
+    if (r === 'prev') {
+      let hi = hist.length - 1;
+      while (hi >= 0 && hi < hist.length) {
+        const h = hist[hi];
+        const x = await historyCard(tok, h.w, h.r, DECK_CH, { i: hi, n: total, label: 'Cartonașe · istoric' }, hi > 0);
+        if (x.change !== undefined) { apply(h, x.change); St.save(); continue; }
+        hi += x.nav === 'prev' ? -1 : 1;
+      }
+      continue;
+    }
     queue.shift();
-    if (r === 'no') { again++; missed.add(w.id); const k = (reps.get(w.id) || 0); if (k < 3) { reps.set(w.id, k + 1); queue.splice(Math.min(queue.length, 4), 0, w); } }
-    else { knownN++; if (r === 'sure') St.markKnown(w.id); }
+    const h = { w, r: null }; hist.push(h); apply(h, r);
   }
+  const missed = new Set(hist.filter((h) => h.r === 'no').map((h) => h.w.id));
+  const again = hist.filter((h) => h.r === 'no').length;
   const sum = { total, ok: total - missed.size, almost: 0, wrong: missed.size, mist: [...missed].map((id) => ({ it: { q: WORD[id].ro, a: [WORD[id].de], say: WORD[id].de }, given: '' })) };
   await finishWithEnd(tok, sum, { title: 'Cartonașe terminate', againItems: false, note: again ? `Ai întors de ${again} ori „Nu știu”. Cuvintele de mai jos merită repetate.` : 'Le-ai știut pe toate!' });
 }
-function deckCard(tok, w, prog) {
+function deckCard(tok, w, prog, canPrev) {
   const roDe = ensureDeck().dir === 'rode';
   const front = roDe
     ? `<div class="ro ro-front">${esc(w.ro)}</div><div class="muted small">${w.noun ? 'substantiv — cu articol' : w.type === 'v' ? 'verb' : ''}</div>`
@@ -870,7 +976,8 @@ function deckCard(tok, w, prog) {
       </div>
       <div id="tapflip" class="muted small tapflip">atinge cartonașul ca să-l întorci</div>
     </div>
-    <div id="act"><button id="show" class="primary wide">Întoarce</button></div>`, (done) => {
+    <div id="act"><button id="show" class="primary wide">Întoarce</button></div>
+    ${navHTML(canPrev, false)}`, (done) => {
     if (!roDe) sayAuto(w.de);
     const reveal = () => {
       if (!$('#backside').hidden) return;
@@ -887,6 +994,7 @@ function deckCard(tok, w, prog) {
     $('#show').onclick = reveal;
     $('#fc').onclick = (e) => { if (!e.target.closest('.say')) reveal(); };
     $('#flipdir').onclick = () => done('flip');
+    bindNav(canPrev ? () => done('prev') : null, () => { reveal(); const c = $('.flash'); if (c) c.classList.remove('out-l'); });
   });
 }
 DeckRun.tab = 'cards';
@@ -1252,7 +1360,7 @@ async function examWriting(tok, level, W) {
       <ul>${W.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
       <p class="muted small">${W.words[0]}–${W.words[1]} cuvinte.</p>
       <textarea id="wr" rows="10" placeholder="Scrie aici…" spellcheck="false" autocapitalize="sentences"></textarea>
-      <div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+      <div class="uml">${['ä', 'ö', 'ü', 'ß', 'é', 'Ä', 'Ö', 'Ü'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
       <div class="muted small" id="wc">0 cuvinte</div></div>
     <button id="go" class="primary wide">Predau textul</button>`, (done) => {
     const ta = $('#wr');
@@ -1328,7 +1436,7 @@ WritingList.tab = 'lessons';
 
 function editorHTML(draft) {
   return `<textarea id="wr" rows="10" placeholder="Scrie aici…" spellcheck="false" autocapitalize="sentences">${esc(draft || '')}</textarea>
-    <div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="uml">${['ä', 'ö', 'ü', 'ß', 'é', 'Ä', 'Ö', 'Ü', '„', '“'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
     <div class="muted small" id="wc"></div>`;
 }
 function bindEditor(words, onDraft) {
@@ -1735,7 +1843,7 @@ function Teacher() {
     </div>
     <div id="chat" class="chat">${chat.length ? chat.map(bubble).join('') : '<div class="muted center">Întreabă orice despre germană sau alege o acțiune de mai sus.</div>'}</div>
     <div class="composer">
-      <div class="uml">${['ä', 'ö', 'ü', 'ß'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+      <div class="uml">${['ä', 'ö', 'ü', 'ß', 'é'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
       <div class="row"><textarea id="msg" rows="2" placeholder="Scrie (în română sau germană)…" autocapitalize="sentences"></textarea><button id="send" class="primary">➤</button></div>
     </div>`;
   const box = $('#chat');
