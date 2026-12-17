@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -92,6 +92,18 @@ for (const [lv, X] of Object.entries(EXAMS)) {
   const W = X.schreiben; const mw = W.model.split(/\s+/).length;
   if (mw < W.words[0] * 0.8 || mw > W.words[1] * 1.3) wrn(`text model ${lv}: ${mw} cuvinte (cerut ${W.words})`);
 }
+// sarcini de scriere
+const wIds = new Set();
+for (const w of WRITING) {
+  if (wIds.has(w.id)) err('sarcină duplicat ' + w.id); wIds.add(w.id);
+  if (!CHAPTER[w.ch] || CHAPTER[w.ch].level !== w.level) err('sarcină cu capitol/nivel greșit ' + w.id);
+  if (!w.de || !w.ro || !w.title || !w.points?.length || !w.model || w.words?.length !== 2) err('sarcină incompletă ' + w.id);
+  const mw = w.model.split(/\s+/).length;
+  if (mw < w.words[0] * 0.8 || mw > w.words[1] * 1.35) wrn(`text model ${w.id}: ${mw} cuvinte (cerut ${w.words})`);
+}
+const chNoW = CHAPTERS.filter((c) => !WRITING.some((w) => w.ch === c.id));
+if (chNoW.length) err('capitole fără sarcină de scriere: ' + chNoW.map((c) => c.id).join(', '));
+console.log(`Sarcini de scriere: ${WRITING.length}`);
 console.log(`Texte: ${TEXTS.length}, întrebări: ${TEXTS.reduce((n, t) => n + t.q.length, 0)}, dictări: ${TEXTS.reduce((n, t) => n + t.dict.length, 0)}`);
 
 // verbe

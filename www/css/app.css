@@ -217,3 +217,8 @@ s { color: var(--bad); }
 .pre { white-space: pre-wrap; line-height: 1.5; }
 #wr { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 10px; border-radius: 10px; border: 1px solid #d1d5db; margin-top: 6px; }
 label.chk { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px); background: #1f2937; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: .95rem; max-width: 88vw; opacity: 0; transition: .25s; z-index: 60; pointer-events: none; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+details.card summary { cursor: pointer; font-weight: 600; }
+label.chk { justify-content: flex-start; text-align: left; color: inherit; font-size: 1rem; }
+label.chk input { width: auto; flex: none; margin: 4px 0 0; }

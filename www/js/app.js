@@ -1,13 +1,17 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE } from './data.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+function toast(msg) {
+  let el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3500);
+}
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = (h) => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const view = $('#view');
@@ -919,11 +923,13 @@ function Lessons() {
     ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
     <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
     <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
+    <button class="step" id="allwr"><span class="ic">✍️</span><span class="st"><b>Scriere</b><span class="muted">${WRITING.length} sarcini + scriere liberă · corectare AI</span></span><span class="chev">›</span></button>
     <button class="step" id="alltx"><span class="ic">📰</span><span class="st"><b>Citire și ascultare</b><span class="muted">${TEXTS.length} texte · întrebări · dictare</span></span><span class="chev">›</span></button>`;
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
   $('#allgram').onclick = () => go(GrammarList);
   $('#alltx').onclick = () => go(TextList);
   $('#exams').onclick = () => go(ExamHub);
+  $('#allwr').onclick = () => go(WritingList);
 }
 Lessons.tab = 'lessons';
 
@@ -947,7 +953,8 @@ function Chapter(id) {
     <div class="card">${ch.phrases.map((p) => `<div class="phrase say" data-say="${esc(p.de)}">🔊 <b>${esc(p.de)}</b><div class="muted">${esc(p.ro)}</div></div>`).join('')}
       <button id="cph" class="primary wide">💬 Exersează frazele</button></div>
     ${ch.texts.length ? `<h3 class="sec">4 · Citire și ascultare</h3>${ch.texts.map(textStepHTML).join('')}` : ''}
-    <h3 class="sec">${ch.texts.length ? 5 : 4} · Test de capitol</h3>
+    ${ch.writing.length ? `<h3 class="sec">${4 + (ch.texts.length ? 1 : 0)} · Scriere</h3>${ch.writing.map(writeStepHTML).join('')}` : ''}
+    <h3 class="sec">${4 + (ch.texts.length ? 1 : 0) + (ch.writing.length ? 1 : 0)} · Test de capitol</h3>
     <div class="card"><p class="muted small">Vocabular + gramatică + fraze din acest capitol.${s.test ? ` Cel mai bun rezultat: <b>${Math.round(s.test.best * 100)}%</b>.` : ''}</p>
       <button id="ctest" class="primary wide">🏁 Începe testul</button></div>`;
   $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
@@ -957,6 +964,7 @@ function Chapter(id) {
   $('#cph').onclick = () => go(PhrasePractice, id);
   $('#ctest').onclick = () => go(ChapterTest, id);
   $$('[data-tx]').forEach((b) => b.onclick = () => go(TextView, b.dataset.tx));
+  $$('[data-wr]').forEach((b) => b.onclick = () => go(WritingTask, b.dataset.wr));
 }
 Chapter.tab = 'lessons';
 
@@ -1261,22 +1269,168 @@ async function examWriting(tok, level, W) {
   }
   return selfGradeWriting(tok, W, text, nWords);
 }
+const WR_CATS = ['articol/gen', 'caz (Akk/Dat/Gen)', 'ordinea cuvintelor', 'conjugare/verb', 'timp verbal', 'prepoziție', 'ortografie/majuscule', 'vocabular/expresie', 'altele'];
+async function aiCorrect(level, W, text) {
+  const sys = `Ești examinator Goethe-Zertifikat ${level} și profesor de germană pentru un vorbitor de română. Corectezi exigent, dar corect: nu marchezi ca greșeală variante corecte. Răspunzi DOAR cu JSON valid.`;
+  const prompt = `Sarcina: ${W.de}\n${W.points?.length ? `Puncte de atins: ${W.points.join(' | ')}\n` : ''}Lungime cerută: ${W.words[0]}-${W.words[1]} cuvinte.\n\nTextul candidatului:\n"""${text}"""\n\nEvaluează după criteriile Goethe ${level}: îndeplinirea sarcinii, coerență, vocabular, gramatică (fiecare 0–25). Returnează JSON: {"task":0-25,"coherence":0-25,"vocab":0-25,"grammar":0-25,"feedback":"2-4 propoziții în română: ce e bine și ce trebuie îmbunătățit","errors":[{"wrong":"fragmentul greșit exact din text (2-6 cuvinte)","right":"același fragment corectat","rule":"explicație scurtă în română","cat":"una din: ${WR_CATS.join(' | ')}"}],"better":[{"from":"formulare corectă dar simplă din text","to":"formulare mai bună pentru nivelul ${level}"}],"corrected":"textul corectat integral în germană"}. Maxim 10 erori (cele mai importante) și maxim 3 sugestii "better".`;
+  const r = AI.parseJSON(await AI.ask(sys, [{ role: 'user', content: prompt }], { json: true, maxTokens: 3000 }));
+  const crit = ['task', 'coherence', 'vocab', 'grammar'];
+  r.score = Math.max(0, Math.min(100, crit.reduce((n, k) => n + (+r[k] || 0), 0)));
+  r.errors = (r.errors || []).filter((e) => e && e.wrong && e.right && e.wrong !== e.right);
+  r.better = (r.better || []).filter((b) => b && b.from && b.to);
+  // statistici pe categorii de greșeli → „Antrenament țintit”
+  for (const cat of WR_CATS.slice(0, -1)) {
+    const errs = r.errors.filter((e) => (WR_CATS.includes(e.cat) ? e.cat : 'altele') === cat);
+    if (!errs.length) St.recordAttempt('wr:' + cat, true);
+    for (const e of errs) St.recordAttempt('wr:' + cat, false, { q: `Corectează: ${e.wrong}`, given: e.wrong, exp: e.right, why: e.rule || '' });
+  }
+  return r;
+}
+function correctionHTML(W, r, text) {
+  const crit = [['task', 'Sarcina îndeplinită'], ['coherence', 'Coerență'], ['vocab', 'Vocabular'], ['grammar', 'Gramatică']];
+  return `<div class="card"><h3>✍️ Rezultat — ${r.score}%</h3>
+      ${crit.map(([k, l]) => `<div class="row-line"><span>${l}</span><b>${+r[k] || 0}/25</b></div><div class="bar thin"><i style="width:${4 * (+r[k] || 0)}%"></i></div>`).join('')}
+      <p>${esc(r.feedback || '')}</p></div>
+    ${r.errors.length ? `<div class="card"><h3>Greșeli (${r.errors.length})</h3>${r.errors.map((e) => `<div class="mist"><div><s>${esc(e.wrong)}</s> → <b class="say" data-say="${esc(e.right)}">${esc(e.right)}</b></div><div class="muted small">${e.cat ? `<span class="tag">${esc(e.cat)}</span> ` : ''}${esc(e.rule || '')}</div></div>`).join('')}
+      <p class="muted small">Greșelile intră în „Antrenament țintit”, ca să le exersezi.</p></div>` : '<div class="card"><p>🎉 Nicio greșeală găsită!</p></div>'}
+    ${r.better.length ? `<div class="card"><h3>Mai elegant</h3>${r.better.map((b) => `<div class="mist"><div class="muted">${esc(b.from)}</div><div>→ <b>${esc(b.to)}</b></div></div>`).join('')}</div>` : ''}
+    ${r.corrected ? `<div class="card"><h3>Textul corectat</h3><p class="pre say" data-say="${esc(r.corrected)}">${esc(r.corrected)}</p><p class="muted small">Atinge textul ca să-l asculți.</p></div>` : ''}
+    ${text ? `<details class="card"><summary>Textul tău</summary><p class="pre">${esc(text)}</p></details>` : ''}
+    ${W.model ? `<details class="card"><summary>Text model</summary><p class="pre">${esc(W.model)}</p></details>` : ''}`;
+}
 async function aiGradeWriting(tok, level, W, text) {
   view.innerHTML = '<div class="card center"><div class="big-emoji">⏳</div><p>Profesorul AI corectează textul…</p></div>';
-  const sys = `Ești examinator Goethe-Zertifikat ${level}. Evaluezi un text scris de un vorbitor de română. Răspunzi DOAR cu JSON valid.`;
-  const prompt = `Sarcina: ${W.de}\nPuncte de atins: ${W.points.join(' | ')}\nLungime cerută: ${W.words[0]}-${W.words[1]} cuvinte.\n\nTextul candidatului:\n"""${text}"""\n\nEvaluează după criteriile Goethe ${level}: îndeplinirea sarcinii, coerență, vocabular, gramatică (fiecare 0–25). Returnează JSON: {"task":0-25,"coherence":0-25,"vocab":0-25,"grammar":0-25,"feedback":"2-4 propoziții în română","errors":[{"wrong":"...","right":"...","rule":"explicație scurtă în română"}],"corrected":"textul corectat integral în germană"}. Maxim 8 erori, cele mai importante.`;
-  const r = AI.parseJSON(await AI.ask(sys, [{ role: 'user', content: prompt }], { json: true, maxTokens: 2500 }));
-  const crit = [['task', 'Sarcina îndeplinită'], ['coherence', 'Coerență'], ['vocab', 'Vocabular'], ['grammar', 'Gramatică']];
-  const score = Math.max(0, Math.min(100, crit.reduce((n, [k]) => n + (+r[k] || 0), 0)));
-  await screen(tok, `<div class="card"><h3>✍️ Schreiben — ${score}%</h3>
-      ${crit.map(([k, l]) => `<div class="row-line"><span>${l}</span><b>${+r[k] || 0}/25</b></div>`).join('')}
-      <p>${esc(r.feedback || '')}</p></div>
-    ${(r.errors || []).length ? `<div class="card"><h3>Greșeli</h3>${r.errors.map((e) => `<div class="mist"><div><s>${esc(e.wrong)}</s> → <b>${esc(e.right)}</b></div><div class="muted small">${esc(e.rule || '')}</div></div>`).join('')}</div>` : ''}
-    ${r.corrected ? `<div class="card"><h3>Textul corectat</h3><p class="pre">${esc(r.corrected)}</p></div>` : ''}
-    <div class="card"><h3>Text model</h3><p class="pre">${esc(W.model)}</p></div>
-    <button id="go" class="primary wide">Continuă →</button>`, (done) => { $('#go').onclick = () => done(); });
-  return score;
+  const r = await aiCorrect(level, W, text);
+  await screen(tok, `${correctionHTML(W, r, text)}<button id="go" class="primary wide">Continuă →</button>`, (done) => { $('#go').onclick = () => done(); });
+  return r.score;
 }
+
+// ---------------------------------------------------------------- SCRIERE
+function wrStat(id) { return (St.S().writing || {})[id] || {}; }
+function wrSave(id, patch) { const all = St.S().writing || (St.S().writing = {}); all[id] = { ...(all[id] || {}), ...patch }; St.save(); }
+function writeStepHTML(w) {
+  const s = wrStat(w.id);
+  return `<button class="step ${s.best !== undefined ? 'done' : ''}" data-wr="${w.id}"><span class="ic">${s.best !== undefined ? '✅' : '✍️'}</span>
+    <span class="st"><b>${esc(w.title)}</b><span class="muted">${w.words[0]}–${w.words[1]} cuvinte${s.best !== undefined ? ` · cel mai bun ${s.best}%` : s.draft ? ' · ciornă salvată' : ''}</span></span><span class="chev">›</span></button>`;
+}
+function WritingList() {
+  setTitle('Scriere');
+  const nk = !AI.configured();
+  view.innerHTML = `${nk ? '<div class="card"><p class="small">ℹ️ Corectarea automată folosește Profesorul AI. Fără cheie API (Setări → Profesor AI) poți scrie și te poți autoevalua cu textul model.</p></div>' : ''}
+    <button class="step" id="free"><span class="ic">📝</span><span class="st"><b>Scriere liberă</b><span class="muted">orice text: e-mail real, jurnal, mesaj — corectat de AI</span></span><span class="chev">›</span></button>
+    ${LEVEL_ORDER.filter((l) => WRITING.some((w) => w.level === l)).map((l) => `<h3 class="sec">${l}</h3>${WRITING.filter((w) => w.level === l).map(writeStepHTML).join('')}`).join('')}`;
+  $('#free').onclick = () => go(FreeWriting);
+  $$('[data-wr]').forEach((b) => b.onclick = () => go(WritingTask, b.dataset.wr));
+}
+WritingList.tab = 'lessons';
+
+function editorHTML(draft) {
+  return `<textarea id="wr" rows="10" placeholder="Scrie aici…" spellcheck="false" autocapitalize="sentences">${esc(draft || '')}</textarea>
+    <div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü', '„', '“'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+    <div class="muted small" id="wc"></div>`;
+}
+function bindEditor(words, onDraft) {
+  const ta = $('#wr');
+  const upd = () => {
+    const n = ta.value.trim().split(/\s+/).filter(Boolean).length;
+    $('#wc').textContent = `${n} cuvinte${words ? ` (cerut ${words[0]}–${words[1]})` : ''}`;
+    $('#wc').className = 'small ' + (words && n >= words[0] && n <= words[1] * 1.2 ? 'okc' : 'muted');
+    if (onDraft) onDraft(ta.value);
+  };
+  ta.oninput = upd; upd();
+  $$('.uml button').forEach((b) => b.onclick = () => { const p = ta.selectionStart; ta.value = ta.value.slice(0, p) + b.dataset.c + ta.value.slice(ta.selectionEnd); ta.focus(); ta.selectionStart = ta.selectionEnd = p + 1; upd(); });
+  return ta;
+}
+const nWordsOf = (t) => t.trim().split(/\s+/).filter(Boolean).length;
+async function WritingTask(id) {
+  const W = WRITE[id]; setTitle(`✍️ ${W.title}`); const tok = navToken;
+  for (;;) {
+    const st = wrStat(id);
+    const act = await screen(tok, `<div class="card"><div class="tag">${W.level} · ${esc(CHAPTER[W.ch]?.title || '')}</div>
+        <p><b>${esc(W.de)}</b></p><p class="muted small">${esc(W.ro)}</p>
+        <ul>${W.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        ${editorHTML(st.draft)}</div>
+      ${st.last !== undefined ? `<p class="muted small">Ultima evaluare: ${st.last}% · cel mai bun: ${st.best}%</p>` : ''}
+      <div class="row"><button id="model" class="ghost">Text model</button><button id="go" class="primary">${AI.configured() ? 'Corectează cu AI' : 'Predau (autoevaluare)'}</button></div>`, (done) => {
+      const ta = bindEditor(W.words, (v) => wrSave(id, { draft: v }));
+      $('#model').onclick = () => done({ a: 'model' });
+      $('#go').onclick = () => { if (nWordsOf(ta.value) < 5) { toast('Scrie măcar câteva propoziții.'); return; } done({ a: 'send', text: ta.value.trim() }); };
+    });
+    if (act.a === 'model') {
+      await screen(tok, `<div class="card"><h3>Text model</h3><p class="pre say" data-say="${esc(W.model)}">${esc(W.model)}</p>
+        <p class="muted small">Atinge textul ca să-l asculți. Apoi încearcă să scrii propriul text fără să te uiți.</p></div>
+        <button id="go" class="primary wide">Înapoi la text</button>`, (done) => { $('#go').onclick = () => done(); });
+      continue;
+    }
+    if (AI.configured()) {
+      try {
+        view.innerHTML = '<div class="card center"><div class="big-emoji">⏳</div><p>Profesorul AI corectează textul…</p></div>';
+        const r = await aiCorrect(W.level, W, act.text);
+        if (tok !== navToken) return;
+        wrSave(id, { last: r.score, best: Math.max(r.score, st.best || 0), t: Date.now() });
+        St.today().steps.text = 1; St.save();
+        const next = await screen(tok, `${correctionHTML(W, r, act.text)}
+          <div class="row"><button id="again" class="ghost">Rescriu textul</button><button id="fin" class="primary">Gata</button></div>`, (done) => {
+          $('#again').onclick = () => done('again'); $('#fin').onclick = () => done('fin');
+        });
+        if (next === 'again') continue;
+        back(); return;
+      } catch (e) {
+        if (tok !== navToken) return;
+        toast('AI indisponibil: ' + e.message + ' — trec la autoevaluare.');
+      }
+    }
+    const score = await selfGradeWriting(tok, W, act.text, nWordsOf(act.text));
+    wrSave(id, { last: score, best: Math.max(score, st.best || 0), t: Date.now() });
+    St.today().steps.text = 1; St.save();
+    toast(`Autoevaluare: ${score}%`);
+    back(); return;
+  }
+}
+WritingTask.tab = 'lessons';
+
+async function FreeWriting() {
+  setTitle('📝 Scriere liberă'); const tok = navToken;
+  if (!AI.configured()) {
+    view.innerHTML = `<div class="card"><p>Scrierea liberă are nevoie de Profesorul AI pentru corectare (nu există text model).</p>
+      <p class="muted small">Setări → Profesor AI → cheie API (Claude sau Gemini).</p></div><button id="set" class="primary wide">Deschide Setările</button>`;
+    $('#set').onclick = () => go(Settings); return;
+  }
+  const lv = currentLevel();
+  for (;;) {
+    const st = St.S().freeDraft || {};
+    const act = await screen(tok, `<div class="card"><p class="small">Scrie orice: un e-mail pe care chiar trebuie să-l trimiți, un jurnal al zilei, un mesaj. Profesorul îl corectează pentru nivelul <b>${lv}</b>.</p>
+        <label>Tema / scopul (opțional) <input id="topic" type="text" value="${esc(st.topic || '')}" placeholder="ex.: e-mail către proprietar despre încălzire"></label>
+        ${editorHTML(st.text)}</div>
+      <div class="row"><button id="idea" class="ghost">💡 Dă-mi o temă</button><button id="go" class="primary">Corectează cu AI</button></div>`, (done) => {
+      const save = () => { St.S().freeDraft = { topic: $('#topic').value, text: $('#wr').value }; St.save(); };
+      const ta = bindEditor(null, save); $('#topic').oninput = save;
+      $('#idea').onclick = () => {
+        const pool = WRITING.filter((w) => w.level === lv); const w = pool[Math.floor(Math.random() * pool.length)];
+        $('#topic').value = w.de; save();
+      };
+      $('#go').onclick = () => { if (nWordsOf(ta.value) < 5) { toast('Scrie măcar câteva propoziții.'); return; } done({ text: ta.value.trim(), topic: $('#topic').value.trim() }); };
+    });
+    try {
+      view.innerHTML = '<div class="card center"><div class="big-emoji">⏳</div><p>Profesorul AI corectează textul…</p></div>';
+      const W = { de: act.topic || 'Freies Schreiben (Thema nach Wahl). Bewerte vor allem Grammatik, Wortschatz und Verständlichkeit.', points: [], words: [20, 400] };
+      const r = await aiCorrect(lv, W, act.text);
+      if (tok !== navToken) return;
+      St.today().steps.text = 1; St.save();
+      const next = await screen(tok, `${correctionHTML(W, r, act.text)}
+        <div class="row"><button id="again" class="ghost">Scriu din nou</button><button id="fin" class="primary">Gata</button></div>`, (done) => {
+        $('#again').onclick = () => done('again'); $('#fin').onclick = () => done('fin');
+      });
+      if (next === 'again') continue;
+      back(); return;
+    } catch (e) {
+      if (tok !== navToken) return;
+      toast('Eroare AI: ' + e.message);
+    }
+  }
+}
+FreeWriting.tab = 'lessons';
+
 async function selfGradeWriting(tok, W, text, nWords) {
   const okLen = nWords >= W.words[0] * 0.8;
   return screen(tok, `<div class="card"><h3>✍️ Autoevaluare</h3>
@@ -1417,6 +1571,11 @@ function itemsForRule(rule, n) {
   if (rule === 'gen-conj') return Gen.conjItems(n, unlockedLevels());
   if (rule === 'vocab') return shuffle(leechWords()).slice(0, n).map((w) => Gen.vocabTypingItem(w));
   if (rule.startsWith('tx:') && TEXT[rule.slice(3)]) return textQuestions(TEXT[rule.slice(3)], true).slice(0, n);
+  if (rule.startsWith('wr:')) {
+    const seen = new Set();
+    return St.S().mistakes.filter((m) => m.rule === rule && m.exp && !seen.has(m.given) && seen.add(m.given)).slice(0, n)
+      .map((m) => ({ t: 'type', rule, tag: ruleTitle(rule), q: `Corectează greșeala:<br><span class="big">${esc(m.given)}</span>`, a: [m.exp], say: m.exp, ex: m.why || '' }));
+  }
   return [];
 }
 

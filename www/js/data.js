@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING } from '../data/index.js';
 
-export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS };
+export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING };
 
 export const WORDS = [];
 export const WORD = {};
@@ -78,7 +78,8 @@ export function ruleTitle(rule) {
     'ai': 'Exerciții de la profesorul AI',
   })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}`
     : rule.startsWith('tx:') && TEXT[rule.slice(3)] ? `Text · ${TEXT[rule.slice(3)].title}`
-    : rule.startsWith('ex:') ? `Examen · ${rule.slice(3)}` : rule);
+    : rule.startsWith('ex:') ? `Examen · ${rule.slice(3)}`
+    : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}` : rule);
 }
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
@@ -121,3 +122,8 @@ CHAPTERS.forEach((ch) => ch.lessons.forEach((id) => { LESSON_CH[id] = ch.id; }))
 export const TEXT = {};
 TEXTS.forEach((t) => { TEXT[t.id] = t; const ch = CHAPTER[t.ch]; if (ch) (ch.texts || (ch.texts = [])).push(t); });
 CHAPTERS.forEach((ch) => { ch.texts = ch.texts || []; });
+
+// Sarcini de scriere: index + sarcina fiecărui capitol
+export const WRITE = {};
+WRITING.forEach((w) => { WRITE[w.id] = w; const ch = CHAPTER[w.ch]; if (ch) (ch.writing || (ch.writing = [])).push(w); });
+CHAPTERS.forEach((ch) => { ch.writing = ch.writing || []; });
