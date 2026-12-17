@@ -6,7 +6,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 - **37 de capitole tematice** (ca în Menschen / Netzwerk neu): obiective, vocabularul temei, gramatica, fraze utile (Redemittel) și test de capitol.
 - **81 de lecții de gramatică** (20 A1 + 21 A2 + 20 B1 + 20 B2) cu **896 de exerciții**.
 - **37 de texte de citit și ascultat** (câte unul pe capitol, ca la Goethe / telc: e-mailuri, anunțuri, dialoguri, articole, scrisori formale), cu **180 de întrebări** (richtig/falsch, alegere multiplă) și **111 propoziții de dictare**. Fiecare text: 📖 citire (atingi o propoziție ca s-o auzi, traducere la cerere), 🎧 ascultare fără text (întrebările înainte, textul la final), ✍️ dictare cu corectare cuvânt cu cuvânt.
-- **3820 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 877 · B2 1521 · C1 278 (tranșa 1; zi cu zi + IT). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
+- **4087 de cartonașe** (cumulativ): A1 614 · A2 530 · B1 877 · B2 1521 · C1 545 (tranșele 1–2; zi cu zi + IT, construcții verb-substantiv, conectori). Fiecare cuvânt are articol colorat, plural / forme, **două propoziții exemplu** și pronunție.
 - **Simulare examen Goethe-Zertifikat A1 / A2 / B1 / B2**: Lesen, Hören (ascultare limitată, ca la examen), Sprachbausteine și Schreiben, cu cronometru, fără feedback pe parcurs, rezultat pe module (promovat ≥ 60%) și istoric. Schreiben e corectat de AI (dacă ai cheie) sau prin autoevaluare cu text model.
 - **Scriere**: 37 de sarcini (câte una pe capitol, cu text model) + scriere liberă. Profesorul AI notează ca la Goethe (sarcină, coerență, vocabular, gramatică), explică fiecare greșeală, propune formulări mai bune și dă textul corectat; greșelile intră pe categorii în „Antrenament țintit”. Ciorna se salvează automat. Fără cheie AI: autoevaluare cu textul model.
 - **Capcane RO→DE**: 51 de falși prieteni (Magazin ≠ magazin, Termin ≠ termen, Gift ≠ cadou…) cu listă și exerciții, plus 15 lecții scurte despre greșelile tipice ale vorbitorilor de română (verbul pe locul 2 / la final, seit–vor–für–in, wenn–als–wann–ob, wissen–kennen–können, cazuri și prepoziții, negația, halb acht, politețea…) cu 117 exerciții.
@@ -51,4 +51,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
-Vocabular C1, tranșa 2 (psihologie, mediu, drept și politică, IT C1, verbe și conectori C1).
+Vocabular C1, tranșa 3 (cultură și artă, istorie, educație, expresii idiomatice, IT C1 partea 2).

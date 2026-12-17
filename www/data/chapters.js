@@ -425,4 +425,49 @@ Darf ich hier kurz einhaken?|Pot să intervin puțin aici?
 Das sehe ich grundlegend anders.|Văd lucrurile cu totul altfel.
 Da muss ich Ihnen widersprechen.|Aici trebuie să vă contrazic.
 Lassen Sie mich das an einem Beispiel verdeutlichen.|Permiteți-mi să ilustrez asta printr-un exemplu.`) },
+{ id: 'k-c1-6', level: 'C1', title: 'Psihologie și sănătate', icon: '🧠',
+  goals: ['să discuți despre sănătatea mintală fără tabuuri', 'să înțelegi texte despre sistemul de sănătate', 'să argumentezi în dezbateri etice medicale'],
+  topics: ['Psihologie și sănătate C1'], lessons: [],
+  phrases: P(`
+Es ist wissenschaftlich belegt, dass …|E dovedit științific că …
+Das lässt sich nicht pauschal beantworten.|La asta nu se poate răspunde în general.
+Hier spielen mehrere Faktoren zusammen.|Aici intervin mai mulți factori.
+Man sollte das nicht verharmlosen.|N-ar trebui minimalizat.
+Entscheidend ist, wie früh man Hilfe sucht.|Decisiv e cât de devreme ceri ajutor.`) },
+{ id: 'k-c1-7', level: 'C1', title: 'Mediu și viitor', icon: '🌍',
+  goals: ['să discuți scenarii de viitor', 'să înțelegi rapoarte despre climă și energie', 'să compari soluții ecologice'],
+  topics: ['Mediu și viitor C1'], lessons: [],
+  phrases: P(`
+Wenn wir so weitermachen wie bisher, …|Dacă o ținem tot așa ca până acum, …
+Langfristig führt kein Weg daran vorbei.|Pe termen lung nu există altă cale.
+Das ist leichter gesagt als getan.|E mai ușor de zis decât de făcut.
+Die Kosten des Nichthandelns sind höher.|Costurile inacțiunii sunt mai mari.
+Es kommt auf jeden Einzelnen an.|Contează fiecare dintre noi.`) },
+{ id: 'k-c1-8', level: 'C1', title: 'Drept, politică și etică', icon: '⚖️',
+  goals: ['să înțelegi știri politice și juridice', 'să argumentezi pe teme etice', 'să descrii sistemul politic din țările germanofone'],
+  topics: ['Drept, politică și etică C1'], lessons: [],
+  phrases: P(`
+Aus rechtlicher Sicht ist das problematisch.|Din punct de vedere juridic, asta e problematic.
+Das ist eine Frage der Abwägung.|E o chestiune de cântărire.
+Man muss zwischen … und … unterscheiden.|Trebuie făcută distincția între … și …
+Darüber lässt sich trefflich streiten.|Despre asta se poate discuta mult.
+Letztlich geht es um die Frage, ob …|În cele din urmă e vorba de întrebarea dacă …`) },
+{ id: 'k-c1-9', level: 'C1', title: 'IT la nivel C1', icon: '🛡️',
+  goals: ['să explici arhitecturi și planuri de continuitate', 'să discuți conformitatea (GDPR) și securitatea', 'să scrii o analiză post-incident'],
+  topics: ['IT C1: arhitectură și operare'], lessons: [],
+  phrases: P(`
+Nach aktuellem Kenntnisstand …|Conform informațiilor actuale …
+Die Ursache konnte eingegrenzt werden.|Cauza a putut fi delimitată.
+Als Sofortmaßnahme haben wir …|Ca măsură imediată am …
+Um ein erneutes Auftreten zu verhindern, …|Pentru a preveni reapariția, …
+Das Risiko schätzen wir als gering ein.|Estimăm riscul ca fiind scăzut.`) },
+{ id: 'k-c1-10', level: 'C1', title: 'Verbe, construcții și conectori', icon: '🔗',
+  goals: ['să folosești construcții verb-substantiv (in Frage stellen)', 'să legi ideile cu conectori formali', 'să scrii texte argumentative fluente'],
+  topics: ['Verbe și construcții C1', 'Conectori C1'], lessons: [],
+  phrases: P(`
+Zunächst möchte ich darauf eingehen, …|Mai întâi aș vrea să abordez …
+Hinzu kommt, dass …|La aceasta se adaugă faptul că …
+Daraus lässt sich schließen, dass …|De aici se poate trage concluzia că …
+Nicht zuletzt sollte man bedenken, dass …|Nu în ultimul rând trebuie avut în vedere că …
+Alles in allem überwiegen die Vorteile.|Per total, avantajele predomină.`) },
 ];
