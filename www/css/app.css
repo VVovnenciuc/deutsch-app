@@ -307,3 +307,11 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .bdg { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 10px 4px; border-radius: 12px; border: 1px solid var(--line); opacity: .45; filter: grayscale(1); }
 .bdg.on { opacity: 1; filter: none; background: #fffbeb; border-color: #fcd34d; }
 .bdg span { font-size: 26px; } .bdg b { font-size: 13px; margin-top: 2px; } .bdg small { font-size: 11px; color: var(--muted); }
+.tx.rich .w { cursor: pointer; border-radius: 3px; }
+.tx.rich .w:active { background: rgba(37,99,235,.2); }
+.tx.rich .w.l { text-decoration: underline dotted #2563eb; text-underline-offset: 3px; }
+.tx.rich.hl .w.n { background: #fef08a; }
+.hlk.n { background: #fef08a; padding: 0 3px; border-radius: 3px; } .hlk.l { text-decoration: underline dotted #2563eb; }
+.lk .big { font-size: 20px; } .lk .ro { font-size: 17px; margin: 4px 0; } .lk .ex1 { margin: 6px 0; }
+.lkb { gap: 8px; margin-top: 8px; align-items: center; }
+.lkb button { flex: 1; }
