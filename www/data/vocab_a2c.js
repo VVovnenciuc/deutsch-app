@@ -1,7 +1,7 @@
 // Vocabular A2 — zi cu zi (partea 3)
 export default { level: 'A2', pack: 'daily', text: `
 #Mâncare, gătit, restaurant
-das Gericht|Gerichte|felul de mâncare|Das ist ein typisches Gericht aus Moldau.|E un fel de mâncare tipic din Moldova.
+das Gericht|Gerichte|felul de mâncare|Das ist ein typisches Gericht aus Ungarn.|E un fel de mâncare tipic din Ungaria.
 die Vorspeise|Vorspeisen|aperitivul|Als Vorspeise nehme ich eine Suppe.|Ca aperitiv iau o supă.
 die Hauptspeise|Hauptspeisen|felul principal|Was gibt es als Hauptspeise?|Ce e la felul principal?
 die Nachspeise|Nachspeisen|desertul|Zur Nachspeise gibt es Eis.|La desert e înghețată.
@@ -70,7 +70,7 @@ der Wortschatz|—|vocabularul|Mein Wortschatz wird größer.|Vocabularul meu cr
 die Aussprache|—|pronunția|Deine Aussprache ist gut.|Pronunția ta e bună.
 korrigieren|er korrigiert · hat korrigiert|a corecta|Kannst du meinen Text korrigieren?|Poți să-mi corectezi textul?
 das Wörterbuch|Wörterbücher|dicționarul|Ich benutze ein Wörterbuch.|Folosesc un dicționar.
-die Muttersprache|Muttersprachen|limba maternă|Meine Muttersprache ist Rumänisch.|Limba mea maternă e româna.
+die Muttersprache|Muttersprachen|limba maternă|Lenas Muttersprache ist Polnisch.|Limba maternă a Lenei e poloneza.
 die Fremdsprache|Fremdsprachen|limba străină|Ich spreche zwei Fremdsprachen.|Vorbesc două limbi străine.
 das Zeugnis|Zeugnisse|diploma / certificatul / referința|Ich brauche ein Arbeitszeugnis.|Am nevoie de o recomandare de la angajator.
 das Zertifikat|Zertifikate|certificatul|Ich habe ein Zertifikat B1.|Am un certificat B1.

@@ -35,7 +35,7 @@ der Verteidiger|Verteidiger|apărătorul (avocatul apărării)|Der Verteidiger p
 das Unrecht|—|nedreptatea|Ihm ist Unrecht geschehen.|I s-a făcut o nedreptate.|Er sieht sein Unrecht ein.|Își recunoaște greșeala.
 ungerecht||nedrept|Das ist ungerecht!|E nedrept!|Die Verteilung ist ungerecht.|Distribuția e nedreaptă.
 die Rechtsprechung|—|jurisprudența|Die Rechtsprechung ist in diesem Fall eindeutig.|Jurisprudența e clară în acest caz.|Die Rechtsprechung ändert sich.|Jurisprudența se schimbă.
-der Rechtsstaat|Rechtsstaaten|statul de drept|In einem Rechtsstaat gelten Gesetze für alle.|Într-un stat de drept legile sunt pentru toți.|Die Moldau stärkt den Rechtsstaat.|Moldova întărește statul de drept.
+der Rechtsstaat|Rechtsstaaten|statul de drept|In einem Rechtsstaat gelten Gesetze für alle.|Într-un stat de drept legile sunt pentru toți.|Unabhängige Gerichte sind die Basis des Rechtsstaats.|Instanțele independente sunt baza statului de drept.
 die Würde|—|demnitatea|Die Würde des Menschen ist unantastbar.|Demnitatea omului e inviolabilă.|Er hat seine Würde bewahrt.|Și-a păstrat demnitatea.
 die Vertragsbedingungen|—|condițiile contractuale|Lies die Vertragsbedingungen genau.|Citește atent condițiile contractuale.|Die Vertragsbedingungen haben sich geändert.|Condițiile contractuale s-au schimbat.
 das Kleingedruckte|—|clauzele scrise mărunt|Lies immer das Kleingedruckte.|Citește mereu ce e scris mărunt.|Im Kleingedruckten stehen versteckte Kosten.|În textul mărunt sunt costuri ascunse.

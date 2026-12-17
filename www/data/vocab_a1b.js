@@ -37,7 +37,7 @@ der Kaffee|Kaffees|cafeaua|Ich trinke morgens Kaffee.|Dimineața beau cafea.
 der Tee|Tees|ceaiul|Möchtest du einen Tee?|Vrei un ceai?
 der Saft|Säfte|sucul|Ein Orangensaft, bitte.|Un suc de portocale, vă rog.
 das Bier|Biere|berea|Ein Bier, bitte.|O bere, vă rog.
-der Wein|Weine|vinul|Der Wein aus Moldau ist gut.|Vinul din Moldova e bun.
+der Wein|Weine|vinul|Der Wein aus Italien ist gut.|Vinul din Italia e bun.
 das Glas|Gläser|paharul|Ein Glas Wein, bitte.|Un pahar de vin, vă rog.
 die Tasse|Tassen|ceașca|Eine Tasse Kaffee.|O ceașcă de cafea.
 die Flasche|Flaschen|sticla|Eine Flasche Wasser kostet einen Euro.|O sticlă de apă costă un euro.

@@ -80,7 +80,7 @@ die Demokratie|Demokratien|democrația|Deutschland ist eine Demokratie.|Germania
 wählen|er wählt · hat gewählt|a vota / a alege|Am Sonntag wird gewählt.|Duminică se votează.|Wähl eine Option!|Alege o opțiune!
 die Partei|Parteien|partidul|Welche Partei hat gewonnen?|Ce partid a câștigat?|Die Partei hat viele Mitglieder.|Partidul are mulți membri.
 die Integration|—|integrarea|Integration braucht Zeit.|Integrarea are nevoie de timp.|Sprache ist wichtig für die Integration.|Limba e importantă pentru integrare.
-der Einwohner|Einwohner|locuitorul|Iași hat etwa 300.000 Einwohner.|Iașiul are circa 300.000 de locuitori.|Die Einwohner sind freundlich.|Locuitorii sunt prietenoși.
+der Einwohner|Einwohner|locuitorul|Bremen hat etwa 570.000 Einwohner.|Bremen are circa 570.000 de locuitori.|Die Einwohner sind freundlich.|Locuitorii sunt prietenoși.
 die Auswanderung|—|emigrarea|Die Auswanderung nach Deutschland ist hoch.|Emigrarea în Germania e mare.|Viele denken über Auswanderung nach.|Mulți se gândesc să emigreze.
 auswandern|er wandert aus · ist ausgewandert|a emigra|Mein Cousin ist nach Kanada ausgewandert.|Vărul meu a emigrat în Canada.|Viele junge Leute wandern aus.|Mulți tineri emigrează.
 die Armut|—|sărăcia|Armut ist ein großes Problem.|Sărăcia e o mare problemă.|Viele Menschen leben in Armut.|Mulți oameni trăiesc în sărăcie.

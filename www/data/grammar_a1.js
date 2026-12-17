@@ -28,7 +28,7 @@ export default [
 <li><b>ö</b> ≈ e cu buzele rotunjite (ca „eu” francez): <i>schön, hören</i></li>
 <li><b>ü</b> ≈ i cu buzele rotunjite (ca „u” francez): <i>Tür, müde</i></li></ul>
 <div class="tip">Pe tastatură, dacă nu ai umlaut, poți scrie ae / oe / ue / ss — aplicația îți arată butoane cu ä ö ü ß sub fiecare câmp.</div>
-<ul class="ex"><li>Guten Morgen! — Bună dimineața!</li><li>Ich heiße Victor. — Mă numesc Victor.</li><li>Schön, dich zu sehen. — Mă bucur să te văd.</li><li>Die Straße ist lang. — Strada e lungă.</li></ul>` },
+<ul class="ex"><li>Guten Morgen! — Bună dimineața!</li><li>Ich heiße Lukas. — Mă numesc Lukas.</li><li>Schön, dich zu sehen. — Mă bucur să te văd.</li><li>Die Straße ist lang. — Strada e lungă.</li></ul>` },
     { h: 'Litere mari', html: `<p><b>Toate substantivele se scriu cu literă mare</b>, nu doar numele proprii: <i>der Tisch, die Datenbank, das Wasser</i>. Și pronumele de politețe <b>Sie</b> (dumneavoastră) se scrie mereu cu S mare.</p>` },
   ],
   exercises: [
@@ -58,24 +58,24 @@ export default [
     { h: 'Verbul sein (a fi)', html: `<table><tr><td>ich <b>bin</b></td><td>wir <b>sind</b></td></tr>
 <tr><td>du <b>bist</b></td><td>ihr <b>seid</b></td></tr>
 <tr><td>er/sie/es <b>ist</b></td><td>sie/Sie <b>sind</b></td></tr></table>
-<ul class="ex"><li>Ich bin Victor. — Eu sunt Victor.</li><li>Ich bin Datenbankadministrator. — Sunt administrator de baze de date.</li><li>Bist du müde? — Ești obosit?</li><li>Wir sind aus Moldau. — Suntem din Moldova.</li><li>Sind Sie Herr Müller? — Sunteți domnul Müller?</li></ul>
+<ul class="ex"><li>Ich bin Elena. — Eu sunt Elena.</li><li>Ich bin Ärztin. — Sunt medic.</li><li>Bist du müde? — Ești obosit?</li><li>Wir sind aus Brasilien. — Suntem din Brazilia.</li><li>Sind Sie Herr Müller? — Sunteți domnul Müller?</li></ul>
 <div class="tip">La profesii nu se pune articol: <i>Ich bin Ingenieur.</i> (Sunt inginer.)</div>` },
-    { h: 'Fraze de prezentare', html: `<ul class="ex"><li>Wie heißt du? — Cum te numești?</li><li>Wie heißen Sie? — Cum vă numiți?</li><li>Ich heiße Victor. — Mă numesc Victor.</li><li>Woher kommst du? — De unde ești?</li><li>Ich komme aus Moldau. — Sunt din Moldova.</li><li>Wo wohnst du? — Unde locuiești?</li><li>Ich wohne in Iași. — Locuiesc în Iași.</li><li>Wie geht es Ihnen? — Ce mai faceți?</li><li>Danke, gut. Und Ihnen? — Mulțumesc, bine. Și dumneavoastră?</li></ul>` },
+    { h: 'Fraze de prezentare', html: `<ul class="ex"><li>Wie heißt du? — Cum te numești?</li><li>Wie heißen Sie? — Cum vă numiți?</li><li>Ich heiße Tom. — Mă numesc Tom.</li><li>Woher kommst du? — De unde ești?</li><li>Ich komme aus Irland. — Sunt din Irlanda.</li><li>Wo wohnst du? — Unde locuiești?</li><li>Ich wohne in Bremen. — Locuiesc în Bremen.</li><li>Wie geht es Ihnen? — Ce mai faceți?</li><li>Danke, gut. Und Ihnen? — Mulțumesc, bine. Și dumneavoastră?</li></ul>` },
   ],
   exercises: [
-    T('Ich ___ Victor.', 'bin', 'ich bin'),
+    T('Ich ___ Anna.', 'bin', 'ich bin'),
     T('Du ___ sehr nett.', 'bist', 'du bist'),
     T('Er ___ Ingenieur.', 'ist', 'er/sie/es ist'),
-    T('Wir ___ aus Rumänien.', 'sind', 'wir sind'),
+    T('Wir ___ aus Polen.', 'sind', 'wir sind'),
     T('Ihr ___ heute müde.', 'seid', 'ihr seid (nu „seit”!)'),
     T('___ Sie Frau Schmidt?', 'Sind', 'Sie (politețe) → sind. Verbul e primul în întrebările Da/Nu.'),
     M('Vorbești cu un necunoscut la bancă. Folosești:', ['du', 'Sie', 'ihr'], 'Sie'),
     M('„ea” în germană:', ['er', 'sie', 'es'], 'sie'),
     M('„voi” în germană:', ['wir', 'ihr', 'Sie'], 'ihr'),
-    T('Tradu: Sunt din Moldova.', ['Ich komme aus Moldau', 'Ich bin aus Moldau', 'Ich komme aus Moldawien', 'Ich bin aus Moldawien'], 'kommen aus / sein aus + țara.'),
-    T('Tradu: Mă numesc Victor.', ['Ich heiße Victor', 'Mein Name ist Victor'], 'heißen = a se numi.'),
+    T('Tradu: Sunt din Italia.', ['Ich komme aus Italien', 'Ich bin aus Italien'], 'kommen aus / sein aus + țara.'),
+    T('Tradu: Mă numesc Paul.', ['Ich heiße Paul', 'Mein Name ist Paul'], 'heißen = a se numi.'),
     O('Unde locuiești?', 'Wo wohnst du?', 'Întrebare cu cuvânt interogativ: W-cuvânt + verb + subiect.'),
-    O('Sunt administrator de baze de date.', 'Ich bin Datenbankadministrator.', 'Fără articol la profesii.'),
+    O('Sunt profesoară.', 'Ich bin Lehrerin.', 'Fără articol la profesii.'),
   ],
 },
 {
@@ -92,13 +92,13 @@ export default [
 <div class="tip">Truc: forma pentru <b>wir</b> și <b>sie/Sie</b> e mereu identică cu infinitivul (excepție: sein → sind).</div>` },
     { h: 'Cazuri speciale', html: `<p><b>Rădăcina în -t, -d, -n după consoană</b> → se adaugă un <b>-e-</b>: du arbeit<b>e</b>st, er arbeit<b>e</b>t, er find<b>e</b>t, er öffn<b>e</b>t.</p>
 <p><b>Rădăcina în -s, -ß, -z</b> → la du doar <b>-t</b>: du heißt, du tanzt, du reist.</p>
-<ul class="ex"><li>Ich arbeite in der IT. — Lucrez în IT.</li><li>Arbeitest du heute? — Lucrezi azi?</li><li>Sie lernt Deutsch. — Ea învață germana.</li><li>Wir kommen aus Bălți. — Venim din Bălți.</li><li>Wie heißt du? — Cum te numești?</li></ul>` },
+<ul class="ex"><li>Ich arbeite in der IT. — Lucrez în IT.</li><li>Arbeitest du heute? — Lucrezi azi?</li><li>Sie lernt Deutsch. — Ea învață germana.</li><li>Wir kommen aus Mexiko. — Venim din Mexic.</li><li>Wie heißt du? — Cum te numești?</li></ul>` },
     { h: 'Prezentul = și viitor', html: `<p>Prezentul german se folosește și pentru viitorul apropiat: <i>Morgen arbeite ich.</i> = Mâine lucrez. Nu există forme continue: <i>ich lerne</i> = învăț / învăț acum.</p>` },
   ],
   exercises: [
-    T('Ich ___ in Iași. (wohnen)', 'wohne'),
+    T('Ich ___ in Leipzig. (wohnen)', 'wohne'),
     T('Du ___ Deutsch. (lernen)', 'lernst'),
-    T('Er ___ aus Moldau. (kommen)', 'kommt'),
+    T('Er ___ aus Japan. (kommen)', 'kommt'),
     T('Wir ___ Fußball. (spielen)', 'spielen'),
     T('Ihr ___ viel. (fragen)', 'fragt'),
     T('Sie ___ Kaffee. (trinken) — ei', 'trinken'),
@@ -108,7 +108,7 @@ export default [
     T('Sie ___ den Fehler. (finden) — ea', 'findet', 'Rădăcina în -d → er/sie findet.'),
     T('Ich ___ Musik. (hören)', 'höre'),
     M('Alege forma corectă: „Ihr ___ in Berlin.”', ['wohnen', 'wohnt', 'wohnst'], 'wohnt', 'ihr → -t.'),
-    T('Tradu: Lucrez ca DBA.', ['Ich arbeite als DBA'], 'arbeiten als = a lucra ca.'),
+    T('Tradu: Lucrez ca bucătar.', ['Ich arbeite als Koch'], 'arbeiten als = a lucra ca.'),
     O('Învățăm germana.', 'Wir lernen Deutsch.'),
   ],
 },
@@ -227,11 +227,11 @@ export default [
     O('Mâine învăț germana.', 'Morgen lerne ich Deutsch.'),
     O('Când începe ședința?', 'Wann beginnt das Meeting?'),
     M('Care propoziție e corectă?', ['Heute ich habe Zeit.', 'Heute habe ich Zeit.', 'Heute habe Zeit ich.'], 'Heute habe ich Zeit.', 'Verbul pe poziția 2.'),
-    T('___ kommst du? — Aus Moldau.', 'Woher', 'Woher = de unde.'),
-    T('___ heißt du? — Victor.', 'Wie'),
+    T('___ kommst du? — Aus Kanada.', 'Woher', 'Woher = de unde.'),
+    T('___ heißt du? — Sara.', 'Wie'),
     T('___ ist das? — Das ist mein Chef.', 'Wer', 'Wer = cine (persoane).'),
     T('___ machst du? — Ich lerne.', 'Was'),
-    T('___ wohnst du? — In Iași.', 'Wo'),
+    T('___ wohnst du? — In Hamburg.', 'Wo'),
     T('___ kostet das? — Zehn Euro.', ['Wie viel', 'Was'], 'Wie viel kostet das? / Was kostet das?'),
     M('Hast du keine Zeit? — „Ba da, am!”', ['Ja!', 'Doch!', 'Nein!'], 'Doch!', 'doch = răspuns pozitiv la o întrebare negativă.'),
     T('Tradu: Ce faci azi?', ['Was machst du heute'], ''),
@@ -322,7 +322,7 @@ export default [
     T('Sie ___ eine E-Mail. (lesen) — ea', 'liest'),
     T('___ du das Problem? (sehen)', 'Siehst'),
     T('Ich ___ es nicht. (wissen)', 'weiß'),
-    T('Wir ___ nach Iași. (fahren)', 'fahren', 'wir → fără schimbare.'),
+    T('Wir ___ nach Wien. (fahren)', 'fahren', 'wir → fără schimbare.'),
     T('Ihr ___ zu viel. (essen)', 'esst'),
     M('„El îmi dă cheia.”', ['Er gebt mir den Schlüssel.', 'Er gibt mir den Schlüssel.', 'Er gibst mir den Schlüssel.'], 'Er gibt mir den Schlüssel.'),
     O('Vorbești germana?', 'Sprichst du Deutsch?'),

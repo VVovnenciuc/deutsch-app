@@ -221,7 +221,7 @@ export default [
 <p>Monosilabice cu a, o, u primesc adesea umlaut (alt → älter, kurz → kürzer, warm → wärmer). După -d, -t, -s, -ß, -z: <b>-esten</b> (am ältesten, am heißesten).</p>
 <p><b>Neregulate:</b> gut → besser → am besten · viel → mehr → am meisten · gern → lieber → am liebsten · hoch → höher → am höchsten · nah → näher → am nächsten</p>` },
     { h: 'als și wie', html: `<ul><li>diferență: comparativ + <b>als</b>: <i>PostgreSQL ist schneller <b>als</b> MySQL.</i></li><li>egalitate: <b>so … wie</b>: <i>Der neue Server ist <b>so</b> schnell <b>wie</b> der alte.</i></li></ul>
-<ul class="ex"><li>Mein Bruder ist älter als ich. — Fratele meu e mai mare decât mine.</li><li>Iași ist größer als Bălți. — Iașiul e mai mare decât Bălțiul.</li><li>Ich trinke lieber Tee als Kaffee. — Prefer ceaiul cafelei.</li><li>Diese Abfrage ist am schnellsten. — Interogarea asta e cea mai rapidă.</li><li>Deutsch ist nicht so schwer wie Chinesisch. — Germana nu e atât de grea ca chineza.</li></ul>` },
+<ul class="ex"><li>Mein Bruder ist älter als ich. — Fratele meu e mai mare decât mine.</li><li>Berlin ist größer als Bonn. — Berlinul e mai mare decât Bonnul.</li><li>Ich trinke lieber Tee als Kaffee. — Prefer ceaiul cafelei.</li><li>Diese Abfrage ist am schnellsten. — Interogarea asta e cea mai rapidă.</li><li>Deutsch ist nicht so schwer wie Chinesisch. — Germana nu e atât de grea ca chineza.</li></ul>` },
   ],
   exercises: [
     T('schnell → ___ (comparativ)', 'schneller'),
@@ -235,7 +235,7 @@ export default [
     T('Er ist so alt ___ ich.', 'wie'),
     T('Im Sommer ist es am ___. (warm)', 'wärmsten'),
     M('„Prefer ceaiul.”', ['Ich trinke besser Tee.', 'Ich trinke lieber Tee.', 'Ich trinke mehr gern Tee.'], 'Ich trinke lieber Tee.'),
-    O('Iașiul e mai mare decât Bălțiul.', 'Iași ist größer als Bălți.'),
+    O('Berlinul e mai mare decât Bonnul.', 'Berlin ist größer als Bonn.'),
     T('Tradu: Interogarea asta e mai rapidă.', ['Diese Abfrage ist schneller', 'Die Abfrage ist schneller'], ''),
   ],
 },

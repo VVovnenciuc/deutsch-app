@@ -71,7 +71,7 @@ der Wettbewerbsvorteil|Wettbewerbsvorteile|avantajul competitiv|Qualität ist un
 die Nachfrage|—|cererea|Die Nachfrage nach IT-Fachkräften steigt.|Cererea de specialiști IT crește.|Angebot und Nachfrage bestimmen den Preis.|Cererea și oferta stabilesc prețul.
 das Angebot (Markt)|—|oferta|Das Angebot ist größer als die Nachfrage.|Oferta e mai mare decât cererea.|Das Angebot an Wohnungen ist knapp.|Oferta de locuințe e redusă.
 der Verbraucherpreis|Verbraucherpreise|prețul de consum|Die Verbraucherpreise sind gestiegen.|Prețurile de consum au crescut.|Energie treibt die Verbraucherpreise.|Energia urcă prețurile de consum.
-der Lebensstandard|—|nivelul de trai|Der Lebensstandard ist gestiegen.|Nivelul de trai a crescut.|Der Lebensstandard in Moldau ist niedriger.|Nivelul de trai în Moldova e mai scăzut.
+der Lebensstandard|—|nivelul de trai|Der Lebensstandard ist gestiegen.|Nivelul de trai a crescut.|Der Lebensstandard in der Schweiz ist sehr hoch.|Nivelul de trai în Elveția e foarte ridicat.
 die Kaufkraft|—|puterea de cumpărare|Die Kaufkraft sinkt.|Puterea de cumpărare scade.|Die Inflation schwächt die Kaufkraft.|Inflația slăbește puterea de cumpărare.
 der Gründer|Gründer|fondatorul|Der Gründer leitet die Firma noch selbst.|Fondatorul conduce încă singur firma.|Gründer brauchen Kapital.|Fondatorii au nevoie de capital.
 das Kapital|—|capitalul|Für die Gründung braucht man Kapital.|Pentru înființare e nevoie de capital.|Das Kapital ist knapp.|Capitalul e limitat.

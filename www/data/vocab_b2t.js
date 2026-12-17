@@ -15,7 +15,7 @@ die Aufführung|Aufführungen|reprezentația|Die Aufführung dauert drei Stunden
 der Beifall|—|aplauzele|Das Publikum spendet Beifall.|Publicul aplaudă.|Der Beifall war riesig.|Aplauzele au fost uriașe.
 applaudieren|er applaudiert · hat applaudiert|a aplauda|Alle applaudieren.|Toți aplaudă.|Wir haben lange applaudiert.|Am aplaudat mult.
 das Drehbuch|Drehbücher|scenariul|Sie schreibt ein Drehbuch.|Scrie un scenariu.|Das Drehbuch basiert auf einem Roman.|Scenariul se bazează pe un roman.
-der Drehort|Drehorte|locul de filmare|Der Drehort ist in Rumänien.|Locul de filmare e în România.|Touristen besuchen den Drehort.|Turiștii vizitează locul de filmare.
+der Drehort|Drehorte|locul de filmare|Der Drehort ist in Neuseeland.|Locul de filmare e în Noua Zeelandă.|Touristen besuchen den Drehort.|Turiștii vizitează locul de filmare.
 die Filmmusik|—|coloana sonoră|Die Filmmusik ist wunderschön.|Coloana sonoră e minunată.|Er komponiert Filmmusik.|Compune muzică de film.
 der Bestseller|Bestseller|bestsellerul|Das Buch ist ein Bestseller.|Cartea e un bestseller.|Ich lese gerade einen Bestseller.|Citesc acum un bestseller.
 die Kurzgeschichte|Kurzgeschichten|povestirea scurtă|Wir lesen eine Kurzgeschichte von Borchert.|Citim o povestire scurtă de Borchert.|Sie schreibt Kurzgeschichten.|Scrie povestiri scurte.

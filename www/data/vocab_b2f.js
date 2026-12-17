@@ -38,7 +38,7 @@ sich einsetzen für|er setzt sich ein · hat sich eingesetzt|a milita pentru|Sie
 die Bürgerinitiative|Bürgerinitiativen|inițiativa cetățenească|Eine Bürgerinitiative protestiert gegen den Bau.|O inițiativă cetățenească protestează împotriva construcției.|Die Bürgerinitiative sammelt Unterschriften.|Inițiativa strânge semnături.
 die Petition|Petitionen|petiția|Ich habe die Petition unterschrieben.|Am semnat petiția.|Die Petition hat 10.000 Unterschriften.|Petiția are 10.000 de semnături.
 die Kommunalpolitik|—|politica locală|Er engagiert sich in der Kommunalpolitik.|Se implică în politica locală.|Die Kommunalpolitik entscheidet über Schulen.|Politica locală decide asupra școlilor.
-der Bürgermeister|Bürgermeister|primarul|Der Bürgermeister hat die Pläne vorgestellt.|Primarul a prezentat planurile.|Wer ist der Bürgermeister von Iași?|Cine e primarul Iașiului?
+der Bürgermeister|Bürgermeister|primarul|Der Bürgermeister hat die Pläne vorgestellt.|Primarul a prezentat planurile.|Wer ist der Bürgermeister von Leipzig?|Cine e primarul Leipzigului?
 die Steuererhöhung|Steuererhöhungen|creșterea impozitelor|Die Steuererhöhung ist unbeliebt.|Creșterea impozitelor e nepopulară.|Die Partei lehnt Steuererhöhungen ab.|Partidul respinge creșterea impozitelor.
 die Sozialhilfe|—|ajutorul social|Er lebt von Sozialhilfe.|Trăiește din ajutor social.|Die Sozialhilfe wurde erhöht.|Ajutorul social a fost mărit.
 die Wohnungsnot|—|criza locuințelor|In Großstädten herrscht Wohnungsnot.|În orașele mari e criză de locuințe.|Die Wohnungsnot treibt die Mieten.|Criza locuințelor urcă chiriile.

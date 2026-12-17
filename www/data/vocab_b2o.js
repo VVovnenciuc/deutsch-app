@@ -39,7 +39,7 @@ die Transformation|Transformationen|transformarea|Die digitale Transformation da
 die Akzeptanz|—|acceptarea|Die Akzeptanz neuer Technik ist gering.|Acceptarea tehnicii noi e mică.|Wir brauchen die Akzeptanz der Nutzer.|Avem nevoie de acceptul utilizatorilor.
 die Skepsis|—|scepticismul|Es gibt viel Skepsis gegenüber KI.|Există mult scepticism față de IA.|Ich sehe das mit Skepsis.|Privesc asta cu scepticism.
 skeptisch||sceptic|Ich bin skeptisch.|Sunt sceptic.|Viele sind skeptisch gegenüber der Reform.|Mulți sunt sceptici față de reformă.
-die Unabhängigkeit|—|independența|Die Moldau feiert ihre Unabhängigkeit.|Moldova își sărbătorește independența.|Finanzielle Unabhängigkeit ist mein Ziel.|Independența financiară e scopul meu.
+die Unabhängigkeit|—|independența|Viele Länder feiern ihre Unabhängigkeit mit einem Nationalfeiertag.|Multe țări își sărbătoresc independența cu o zi națională.|Finanzielle Unabhängigkeit ist mein Ziel.|Independența financiară e scopul meu.
 die Kontrolle|Kontrollen|controlul|Wir haben alles unter Kontrolle.|Avem totul sub control.|An der Grenze gibt es Kontrollen.|La frontieră sunt controale.
 kontrollieren|er kontrolliert · hat kontrolliert|a controla|Wir kontrollieren die Backups täglich.|Verificăm backup-urile zilnic.|Die Polizei kontrolliert die Autos.|Poliția controlează mașinile.
 die Privatsphäre|—|viața privată (intimitatea)|Schütze deine Privatsphäre online.|Protejează-ți viața privată online.|Die App verletzt die Privatsphäre.|Aplicația încalcă viața privată.

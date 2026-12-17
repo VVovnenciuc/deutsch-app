@@ -89,7 +89,7 @@ die Solaranlage|Solaranlagen|instalația solară|Wir haben eine Solaranlage auf 
 der Rohstoff|Rohstoffe|materia primă|Rohstoffe werden knapp.|Materiile prime se împuținează.|Holz ist ein wichtiger Rohstoff.|Lemnul e o materie primă importantă.
 knapp||puțin / la limită|Die Zeit ist knapp.|Timpul e scurt.|Das war knapp!|A fost la limită!
 recyceln|er recycelt · hat recycelt|a recicla|Wir recyceln Plastik.|Reciclăm plasticul.|Papier kann man gut recyceln.|Hârtia se reciclează ușor.
-die Landwirtschaft|—|agricultura|Moldau lebt von der Landwirtschaft.|Moldova trăiește din agricultură.|Die Landwirtschaft braucht Wasser.|Agricultura are nevoie de apă.
+die Landwirtschaft|—|agricultura|Viele Dörfer leben von der Landwirtschaft.|Multe sate trăiesc din agricultură.|Die Landwirtschaft braucht Wasser.|Agricultura are nevoie de apă.
 die Ernte|Ernten|recolta|Die Ernte war dieses Jahr gut.|Recolta a fost bună anul ăsta.|Im Herbst ist Ernte.|Toamna e recolta.
 die Jahreszeit|Jahreszeiten|anotimpul|Welche Jahreszeit magst du?|Ce anotimp îți place?|Der Herbst ist meine Lieblingsjahreszeit.|Toamna e anotimpul meu preferat.
 die Wettervorhersage|Wettervorhersagen|prognoza meteo|Laut Wettervorhersage regnet es morgen.|Conform prognozei, mâine plouă.|Die Wettervorhersage war falsch.|Prognoza a fost greșită.

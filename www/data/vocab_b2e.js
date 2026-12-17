@@ -51,7 +51,7 @@ die Staatsverschuldung|—|datoria publică|Die Staatsverschuldung steigt.|Dator
 die Schulden|—|datoriile|Er hat hohe Schulden.|Are datorii mari.|Wir zahlen die Schulden zurück.|Ne plătim datoriile.
 der Zinssatz|Zinssätze|rata dobânzii|Der Zinssatz liegt bei vier Prozent.|Rata dobânzii e de 4%.|Die Zentralbank erhöht den Zinssatz.|Banca centrală mărește dobânda.
 die Zentralbank|Zentralbanken|banca centrală|Die Zentralbank bekämpft die Inflation.|Banca centrală combate inflația.|Die Europäische Zentralbank sitzt in Frankfurt.|BCE are sediul la Frankfurt.
-die Währung|Währungen|moneda / valuta|Die Währung in Rumänien ist der Leu.|Moneda în România e leul.|Der Euro ist eine stabile Währung.|Euro e o monedă stabilă.
+die Währung|Währungen|moneda / valuta|Die Währung in der Schweiz ist der Franken.|Moneda în Elveția e francul.|Der Euro ist eine stabile Währung.|Euro e o monedă stabilă.
 der Wechselkurs|Wechselkurse|cursul de schimb|Der Wechselkurs ist günstig.|Cursul de schimb e avantajos.|Der Wechselkurs schwankt stark.|Cursul fluctuează puternic.
 schwanken|er schwankt · hat geschwankt|a fluctua|Die Preise schwanken.|Prețurile fluctuează.|Die Auslastung schwankt stark.|Încărcarea fluctuează puternic.
 die Globalisierung|—|globalizarea|Die Globalisierung hat Vor- und Nachteile.|Globalizarea are avantaje și dezavantaje.|Durch die Globalisierung arbeiten wir weltweit.|Prin globalizare lucrăm la nivel mondial.

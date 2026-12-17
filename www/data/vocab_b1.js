@@ -45,7 +45,7 @@ die Kosten|—|costurile|Die Kosten sind gestiegen.|Costurile au crescut.|Wer tr
 der Vertragspartner|Vertragspartner|partenerul contractual|Unser Vertragspartner ist in Deutschland.|Partenerul nostru contractual e în Germania.|Beide Vertragspartner müssen unterschreiben.|Ambii parteneri trebuie să semneze.
 die Genehmigung|Genehmigungen|autorizația / aprobarea|Wir brauchen eine Genehmigung.|Avem nevoie de o autorizație.|Die Genehmigung dauert zwei Wochen.|Aprobarea durează două săptămâni.
 die Aufenthaltserlaubnis|Aufenthaltserlaubnisse|permisul de ședere|Er braucht eine Aufenthaltserlaubnis.|Are nevoie de un permis de ședere.|Die Aufenthaltserlaubnis ist zwei Jahre gültig.|Permisul de ședere e valabil doi ani.
-der Wohnsitz|Wohnsitze|domiciliul|Mein Wohnsitz ist in Iași.|Domiciliul meu e în Iași.|Bitte geben Sie Ihren Wohnsitz an.|Vă rog indicați domiciliul.
+der Wohnsitz|Wohnsitze|domiciliul|Mein Wohnsitz ist in Wien.|Domiciliul meu e la Viena.|Bitte geben Sie Ihren Wohnsitz an.|Vă rog indicați domiciliul.
 die Staatsangehörigkeit|Staatsangehörigkeiten|cetățenia|Welche Staatsangehörigkeit haben Sie?|Ce cetățenie aveți?|Er hat zwei Staatsangehörigkeiten.|Are două cetățenii.
 vereinbaren|er vereinbart · hat vereinbart|a stabili / a conveni|Ich möchte einen Termin vereinbaren.|Aș vrea să stabilesc o programare.|Wir haben einen Termin vereinbart.|Am stabilit o întâlnire.
 die Beschwerde|Beschwerden|reclamația|Ich habe eine Beschwerde.|Am o reclamație.|Die Beschwerde wird bearbeitet.|Reclamația e în lucru.

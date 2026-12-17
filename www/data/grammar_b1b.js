@@ -211,7 +211,7 @@ export default [
 <li><b>Informație:</b> Hiermit teile ich Ihnen mit, dass … / Leider muss ich Ihnen mitteilen, dass … / Im Anhang finden Sie …</li>
 <li><b>Rugăminte:</b> Könnten Sie bitte … ? / Ich wäre Ihnen dankbar, wenn … / Bitte geben Sie mir bis Freitag Bescheid.</li>
 <li><b>Încheiere:</b> Für Rückfragen stehe ich Ihnen gern zur Verfügung. / Ich freue mich auf Ihre Antwort. / Mit freundlichen Grüßen (formal) · Viele Grüße / Beste Grüße (neutru)</li></ul>` },
-    { h: 'Exemplu', html: `<div class="note">Sehr geehrter Herr Weber,<br>hiermit teile ich Ihnen mit, dass die Datenbank am Samstag von 22 bis 2 Uhr gewartet wird. Während dieser Zeit ist das System nicht erreichbar.<br>Für Rückfragen stehe ich Ihnen gern zur Verfügung.<br>Mit freundlichen Grüßen<br>Victor</div>` },
+    { h: 'Exemplu', html: `<div class="note">Sehr geehrter Herr Weber,<br>hiermit teile ich Ihnen mit, dass die Datenbank am Samstag von 22 bis 2 Uhr gewartet wird. Während dieser Zeit ist das System nicht erreichbar.<br>Für Rückfragen stehe ich Ihnen gern zur Verfügung.<br>Mit freundlichen Grüßen<br>Julia Schneider</div>` },
   ],
   exercises: [
     T('Sehr ___ Herr Weber, (salut formal)', 'geehrter'),

@@ -107,6 +107,6 @@ die Videokonferenz|Videokonferenzen|videoconferința|Die Videokonferenz beginnt 
 teilen|er teilt · hat geteilt|a partaja / a împărți|Kannst du deinen Bildschirm teilen?|Poți să-ți partajezi ecranul?
 weiterleiten|er leitet weiter · hat weitergeleitet|a redirecționa (forward)|Ich leite dir die E-Mail weiter.|Îți dau forward la e-mail.
 im Anhang||în atașament|Im Anhang finden Sie den Bericht.|În atașament găsiți raportul.
-Mit freundlichen Grüßen||Cu stimă (încheiere e-mail)|Mit freundlichen Grüßen, Victor|Cu stimă, Victor
+Mit freundlichen Grüßen||Cu stimă (încheiere e-mail)|Mit freundlichen Grüßen, Laura Becker|Cu stimă, Laura Becker
 Sehr geehrte Damen und Herren||Stimate doamne și domni|Sehr geehrte Damen und Herren, ich schreibe Ihnen wegen …|Stimate doamne și domni, vă scriu în legătură cu …
 `};

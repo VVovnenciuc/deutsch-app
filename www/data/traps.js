@@ -115,7 +115,7 @@ export const TRAP_LESSONS = [
 <tr><td>vin <b>peste</b> 3 zile</td><td><b>in</b> + Dativ</td><td>Ich komme <b>in</b> drei Tagen.</td></tr></table>
 <div class="tip">❌ Ich habe seit drei Jahren hier gewohnt. ✅ Ich wohne <b>seit</b> drei Jahren hier. — acțiunea continuă → <b>prezent</b>!</div>` },
     { h: 'Atenție la dativ plural', html: `<p>seit drei Jahr<b>en</b>, vor zwei Woch<b>en</b>, in fünf Minut<b>en</b>, seit vier Monat<b>en</b> — dativul plural primește <b>-n</b>.</p>
-<ul class="ex"><li>Ich lerne seit zwei Monaten Deutsch. — Învăț germana de două luni.</li><li>Vor einer Woche war ich in Iași. — Acum o săptămână am fost la Iași.</li><li>Das Meeting beginnt in zehn Minuten. — Ședința începe peste zece minute.</li></ul>` },
+<ul class="ex"><li>Ich lerne seit zwei Monaten Deutsch. — Învăț germana de două luni.</li><li>Vor einer Woche war ich in Prag. — Acum o săptămână am fost la Praga.</li><li>Das Meeting beginnt in zehn Minuten. — Ședința începe peste zece minute.</li></ul>` },
   ],
   exercises: [
     M('„Lucrez aici de 5 ani.”', ['Ich arbeite seit fünf Jahren hier.', 'Ich arbeite vor fünf Jahren hier.', 'Ich habe seit fünf Jahren hier gearbeitet.'], 'Ich arbeite seit fünf Jahren hier.', 'Acțiunea continuă → seit + prezent.'),
@@ -124,14 +124,14 @@ export const TRAP_LESSONS = [
     T('„Plec pentru o săptămână la Viena.” — Ich fahre ___ eine Woche nach Wien.', 'für'),
     T('„Învăț germana de 3 luni.” — Ich lerne ___ drei Monaten Deutsch.', 'seit'),
     T('Completează forma: seit zwei ___ (Woche, plural dativ)', 'Wochen'),
-    O('Locuiesc în Bălți de 10 ani.', 'Ich wohne seit zehn Jahren in Bălți.'),
+    O('Locuiesc în Hamburg de 10 ani.', 'Ich wohne seit zehn Jahren in Hamburg.'),
     O('Acum două zile serverul a căzut.', 'Vor zwei Tagen ist der Server ausgefallen.'),
   ] },
 { id: 'tr-04', title: 'wenn, als, wann, ob', sub: '„când” și „dacă” au câte două traduceri',
   sections: [
     { h: '„Când”', html: `<table><tr><th>Situația</th><th>Germană</th><th>Exemplu</th></tr>
 <tr><td>întrebare (directă/indirectă)</td><td><b>wann</b></td><td><b>Wann</b> kommst du? Ich weiß nicht, <b>wann</b> er kommt.</td></tr>
-<tr><td>o singură dată în trecut</td><td><b>als</b></td><td><b>Als</b> ich 20 war, habe ich in Chișinău studiert.</td></tr>
+<tr><td>o singură dată în trecut</td><td><b>als</b></td><td><b>Als</b> ich 20 war, habe ich in Rom studiert.</td></tr>
 <tr><td>de fiecare dată / prezent / viitor</td><td><b>wenn</b></td><td><b>Wenn</b> ich müde bin, trinke ich Kaffee.</td></tr></table>` },
     { h: '„Dacă”', html: `<table><tr><th>Situația</th><th>Germană</th><th>Exemplu</th></tr>
 <tr><td>condiție („în cazul în care”)</td><td><b>wenn</b> / falls</td><td><b>Wenn</b> es regnet, bleiben wir zu Hause.</td></tr>
@@ -140,7 +140,7 @@ export const TRAP_LESSONS = [
   ],
   exercises: [
     T('___ kommst du nach Hause? (Când)', 'Wann'),
-    T('___ ich ein Kind war, wohnten wir in Bălți. (Când — o dată, în trecut)', 'Als'),
+    T('___ ich ein Kind war, wohnten wir in Polen. (Când — o dată, în trecut)', 'Als'),
     T('___ ich Zeit habe, lese ich. (Când — de fiecare dată)', 'Wenn'),
     T('Ich weiß nicht, ___ der Zug Verspätung hat. (dacă — oare)', 'ob'),
     T('___ du Hilfe brauchst, ruf mich an. (Dacă — condiție)', 'Wenn'),
@@ -171,13 +171,13 @@ export const TRAP_LESSONS = [
   sections: [
     { h: 'Capcana', html: `<table><tr><th>Română</th><th>Germană</th></tr>
 <tr><td>a învăța (ceva nou, pentru examen, o limbă)</td><td><b>lernen</b>: Ich lerne Deutsch. Ich lerne für die Prüfung.</td></tr>
-<tr><td>a studia la universitate / „învăț la facultate”</td><td><b>studieren</b>: Ich studiere Informatik in Iași.</td></tr>
+<tr><td>a studia la universitate / „învăț la facultate”</td><td><b>studieren</b>: Ich studiere Informatik in Aachen.</td></tr>
 <tr><td>a învăța pe alții, a preda</td><td><b>lehren</b> / <b>unterrichten</b> / <b>beibringen</b>: Er unterrichtet Mathe. Sie bringt mir Schach bei.</td></tr>
 <tr><td>a afla</td><td><b>erfahren</b>: Ich habe gerade erfahren, dass…</td></tr></table>
 <div class="tip">❌ Ich lerne an der Universität Informatik. ✅ Ich studiere Informatik. · ❌ Er lernt mich Deutsch. ✅ Er bringt mir Deutsch bei.</div>` },
   ],
   exercises: [
-    T('Mein Bruder ___ Medizin in Bukarest. (studiază la facultate)', 'studiert'),
+    T('Mein Bruder ___ Medizin in Wien. (studiază la facultate)', 'studiert'),
     T('Ich ___ jeden Tag 20 neue Wörter. (învăț)', 'lerne'),
     M('„Profesorul ne învață gramatica.”', ['Der Lehrer bringt uns Grammatik bei.', 'Der Lehrer lernt uns Grammatik.', 'Der Lehrer studiert uns Grammatik.'], 'Der Lehrer bringt uns Grammatik bei.'),
     M('„Am aflat azi de la șef.”', ['Ich habe es heute vom Chef erfahren.', 'Ich habe es heute vom Chef gelernt.', 'Ich habe es heute vom Chef studiert.'], 'Ich habe es heute vom Chef erfahren.'),
@@ -242,7 +242,7 @@ export const TRAP_LESSONS = [
 { id: 'tr-09', title: 'Articol: unde lipsește, unde apare', sub: 'Ich bin Lehrer · in der Schweiz · nach Hause',
   sections: [
     { h: 'Fără articol (deși în română… depinde)', html: `<ul>
-<li><b>Profesii, naționalități</b>: Ich bin <b>Datenbankadministrator</b>. Er ist <b>Rumäne</b>. (❌ ein Datenbankadministrator — doar dacă ai un adjectiv: Er ist ein <b>guter</b> Lehrer.)</li>
+<li><b>Profesii, naționalități</b>: Ich bin <b>Ingenieur</b>. Er ist <b>Italiener</b>. (❌ ein Ingenieur — doar dacă ai un adjectiv: Er ist ein <b>guter</b> Lehrer.)</li>
 <li><b>Senzații</b>: Ich habe <b>Hunger / Durst / Zeit / Angst / Fieber</b>.</li>
 <li><b>Limbi</b>: Ich spreche <b>Deutsch</b>.</li>
 <li><b>Materii, cantități nedefinite</b>: Ich trinke <b>Wasser</b>. Ich brauche <b>Geld</b>.</li></ul>` },
@@ -307,11 +307,11 @@ export const TRAP_LESSONS = [
   sections: [
     { h: 'Trecutul în vorbire = Perfekt', html: `<p>Româna vorbită folosește perfectul compus — ca germana: <b>Ich habe gearbeitet</b> = am lucrat. Präteritum (ich arbeitete) e mai mult scris. Excepții frecvente în Präteritum și în vorbire: <b>war, hatte, konnte, musste, wollte, gab es</b>.</p>
 <div class="tip">Verbele de mișcare / schimbare de stare iau <b>sein</b>: ich <b>bin</b> gefahren, gegangen, gekommen, aufgestanden, eingeschlafen; ❌ ich habe gefahren (cu excepția lui „a conduce ceva”: Ich habe das Auto gefahren).</div>` },
-    { h: 'Viitor = adesea prezent', html: `<p>Când e clar din context, germana folosește <b>prezentul</b> pentru viitor: <i><b>Morgen fahre ich</b> nach Iași.</i> „werden” (Ich werde fahren) e pentru promisiuni, previziuni sau accent.</p>
+    { h: 'Viitor = adesea prezent', html: `<p>Când e clar din context, germana folosește <b>prezentul</b> pentru viitor: <i><b>Morgen fahre ich</b> nach Basel.</i> „werden” (Ich werde fahren) e pentru promisiuni, previziuni sau accent.</p>
 <p>Iar „de 3 ani” cu acțiune care continuă → <b>prezent</b> (vezi lecția „seit”).</p>` },
   ],
   exercises: [
-    T('Gestern ___ ich nach Chișinău gefahren. (auxiliar)', 'bin'),
+    T('Gestern ___ ich nach Salzburg gefahren. (auxiliar)', 'bin'),
     T('Ich ___ lange geschlafen. (auxiliar)', 'habe'),
     T('Wir ___ um 7 Uhr aufgestanden. (auxiliar)', 'sind'),
     M('„Mâine merg la medic.” (natural)', ['Morgen gehe ich zum Arzt.', 'Morgen ich werde zum Arzt gehen.', 'Morgen bin ich zum Arzt gegangen.'], 'Morgen gehe ich zum Arzt.'),

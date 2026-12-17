@@ -81,8 +81,8 @@ export default [
 <tr><td>hotărât</td><td>des Server<b>s</b></td><td>der Firma</td><td>des Projekt<b>s</b> / des Hauses</td><td>der Kunden</td></tr>
 <tr><td>nehotărât</td><td>eines Kunden / eines Tages</td><td>einer Firma</td><td>eines Projekts</td><td>—</td></tr></table>
 <p>Masculinul și neutrul primesc <b>-s</b> (cuvinte lungi) sau <b>-es</b> (monosilabice, terminate în -s, -ß, -z): des Tag<b>es</b>, des Haus<b>es</b>.</p>
-<p>Nume proprii: <b>-s</b> fără apostrof: <i>Victors Laptop</i>, <i>Annas Auto</i>.</p>` },
-    { h: 'Exemple', html: `<ul class="ex"><li>Das ist das Büro des Chefs. — Acesta e biroul șefului.</li><li>Die Größe der Datenbank ist 2 TB. — Dimensiunea bazei de date e 2 TB.</li><li>Der Name des Servers ist db01. — Numele serverului e db01.</li><li>Das ist das Auto von meinem Bruder. — E mașina fratelui meu.</li><li>Victors Laptop ist neu. — Laptopul lui Victor e nou.</li></ul>
+<p>Nume proprii: <b>-s</b> fără apostrof: <i>Peters Laptop</i>, <i>Annas Auto</i>.</p>` },
+    { h: 'Exemple', html: `<ul class="ex"><li>Das ist das Büro des Chefs. — Acesta e biroul șefului.</li><li>Die Größe der Datenbank ist 2 TB. — Dimensiunea bazei de date e 2 TB.</li><li>Der Name des Servers ist db01. — Numele serverului e db01.</li><li>Das ist das Auto von meinem Bruder. — E mașina fratelui meu.</li><li>Peters Laptop ist neu. — Laptopul lui Peter e nou.</li></ul>
 <div class="note">Prepoziții cu genitiv (frecvente, B1): <b>wegen</b> (din cauza), <b>während</b> (în timpul), <b>trotz</b> (în ciuda), <b>statt</b> (în loc de).</div>` },
   ],
   exercises: [
@@ -91,7 +91,7 @@ export default [
     T('Der Name des Server___ ist db01.', 's'),
     T('Das Ende ___ Projekts ist im Mai.', 'des'),
     T('Die Wünsche ___ Kunden (pl.) sind wichtig.', 'der'),
-    T('___ Laptop ist neu. (Victor — genitiv)', 'Victors'),
+    T('___ Laptop ist neu. (Peter — genitiv)', 'Peters'),
     T('Das ist das Auto ___ meinem Bruder. (von + dativ)', 'von'),
     M('„mașina tatălui meu” (genitiv)', ['das Auto meines Vaters', 'das Auto mein Vater', 'das Auto meinem Vater'], 'das Auto meines Vaters'),
     M('Wegen ___ Regens bleiben wir zu Hause.', ['dem', 'des', 'der'], 'des', 'wegen + genitiv (der Regen → des Regens).'),
@@ -135,7 +135,7 @@ export default [
 <tr><td>während</td><td>Gen</td><td>în timpul</td><td>während des Meetings</td></tr>
 <tr><td>innerhalb</td><td>Gen</td><td>în decurs de</td><td>innerhalb einer Stunde</td></tr></table>
 <div class="note"><b>vor zwei Jahren</b> = acum doi ani (trecut) · <b>in zwei Jahren</b> = peste doi ani (viitor) · <b>seit zwei Jahren</b> = de doi ani (și acum).</div>
-<ul class="ex"><li>Ich wohne seit einem Jahr in Iași. — Locuiesc de un an în Iași.</li><li>Vor drei Jahren habe ich mit PostgreSQL angefangen. — Acum trei ani am început cu PostgreSQL.</li><li>In einer Stunde ist das Backup fertig. — Peste o oră backup-ul e gata.</li><li>Ab Montag arbeite ich im Homeoffice. — De luni lucrez de acasă.</li></ul>` },
+<ul class="ex"><li>Ich wohne seit einem Jahr in Dresden. — Locuiesc de un an în Dresda.</li><li>Vor drei Jahren habe ich mit PostgreSQL angefangen. — Acum trei ani am început cu PostgreSQL.</li><li>In einer Stunde ist das Backup fertig. — Peste o oră backup-ul e gata.</li><li>Ab Montag arbeite ich im Homeoffice. — De luni lucrez de acasă.</li></ul>` },
   ],
   exercises: [
     T('Ich lerne ___ drei Monaten Deutsch. (de)', 'seit'),
@@ -148,7 +148,7 @@ export default [
     T('Seit ___ Jahr wohne ich hier. (ein, dativ)', 'einem'),
     M('„acum doi ani”', ['in zwei Jahren', 'vor zwei Jahren', 'seit zwei Jahren'], 'vor zwei Jahren'),
     M('Während ___ Meetings war das Handy aus.', ['dem', 'des', 'den'], 'des', 'während + genitiv.'),
-    O('Locuiesc de un an în Iași.', 'Ich wohne seit einem Jahr in Iași.'),
+    O('Locuiesc de un an în Dresda.', 'Ich wohne seit einem Jahr in Dresden.'),
     T('Tradu: Peste o oră sunt gata.', ['In einer Stunde bin ich fertig', 'Ich bin in einer Stunde fertig'], ''),
   ],
 },
@@ -159,7 +159,7 @@ export default [
 <p>1. der erste · 2. der zweite · 3. der dritte · 4. der vierte · 7. der siebte · 8. der achte · 10. der zehnte · 19. der neunzehnte · 20. der zwanzigste · 21. der einundzwanzigste · 31. der einunddreißigste</p>
 <p>În scris: număr + punct: <b>3.</b> = dritte.</p>` },
     { h: 'Data', html: `<ul><li>Ce dată e azi? <i>Der Wievielte ist heute? / Welches Datum ist heute?</i> → <i>Heute ist der erste Dezember.</i> (der 1. Dezember)</li><li>Când? <b>am</b> + ordinal + <b>-en</b>: <i>am ersten Dezember, am 24. Dezember (am vierundzwanzigsten)</i></li><li>Data în scris: <i>01.12.2026</i> — ziua mai întâi.</li><li>Anii: 1998 = neunzehnhundertachtundneunzig; 2026 = zweitausendsechsundzwanzig. „În 2026” = <b>2026</b> sau <b>im Jahr 2026</b> (nu „in 2026”).</li></ul>
-<ul class="ex"><li>Mein Geburtstag ist am zwölften März. — Ziua mea e pe 12 martie.</li><li>Ich wohne im dritten Stock. — Locuiesc la etajul trei.</li><li>Das ist mein erster Job in Rumänien. — E primul meu job în România.</li></ul>` },
+<ul class="ex"><li>Mein Geburtstag ist am zwölften März. — Ziua mea e pe 12 martie.</li><li>Ich wohne im dritten Stock. — Locuiesc la etajul trei.</li><li>Das ist mein erster Job in Deutschland. — E primul meu job în Germania.</li></ul>` },
   ],
   exercises: [
     T('1. → der ___', 'erste'),
@@ -182,7 +182,7 @@ export default [
 <ul><li>verbe: anfangen, aufhören, versuchen, vergessen, vorhaben, beginnen, hoffen, planen: <i>Ich versuche, jeden Tag zu lernen.</i></li><li>Lust / Zeit / Angst haben: <i>Ich habe keine Lust, heute zu kochen.</i></li><li>Es ist + adjectiv: <i>Es ist wichtig, regelmäßig Backups zu machen.</i></li></ul>
 <p>La verbele separabile, <b>zu</b> stă între prefix și verb: <i>an<b>zu</b>rufen, auf<b>zu</b>stehen, ein<b>zu</b>kaufen</i>.</p>
 <div class="note"><b>Fără zu</b> după verbele modale (können, müssen…) și după werden, lassen, gehen, bleiben: <i>Ich muss arbeiten.</i></div>
-<ul class="ex"><li>Vergiss nicht, das Passwort zu ändern! — Nu uita să schimbi parola!</li><li>Ich habe vor, in Iași zu wohnen. — Am de gând să locuiesc în Iași.</li><li>Es ist schwer, früh aufzustehen. — E greu să te trezești devreme.</li><li>Hast du Zeit, mir zu helfen? — Ai timp să mă ajuți?</li></ul>` },
+<ul class="ex"><li>Vergiss nicht, das Passwort zu ändern! — Nu uita să schimbi parola!</li><li>Ich habe vor, in Zürich zu wohnen. — Am de gând să locuiesc în Zürich.</li><li>Es ist schwer, früh aufzustehen. — E greu să te trezești devreme.</li><li>Hast du Zeit, mir zu helfen? — Ai timp să mă ajuți?</li></ul>` },
   ],
   exercises: [
     O('Nu uita să schimbi parola!', 'Vergiss nicht, das Passwort zu ändern!'),
@@ -194,7 +194,7 @@ export default [
     T('Vergiss nicht, mich ___! (anrufen + zu, un cuvânt)', 'anzurufen'),
     M('Corect:', ['Ich muss zu arbeiten.', 'Ich muss arbeiten.'], 'Ich muss arbeiten.', 'Fără zu după modale.'),
     M('Corect:', ['Ich beginne Deutsch lernen.', 'Ich beginne, Deutsch zu lernen.'], 'Ich beginne, Deutsch zu lernen.'),
-    T('Tradu: Am de gând să locuiesc în Iași. (vorhaben)', ['Ich habe vor, in Iași zu wohnen'], ''),
+    T('Tradu: Am de gând să locuiesc în Zürich. (vorhaben)', ['Ich habe vor, in Zürich zu wohnen'], ''),
   ],
 },
 {
@@ -229,7 +229,7 @@ export default [
   sections: [
     { h: 'Futur I', html: `<p><b>werden</b> (conjugat, poz. 2) + <b>infinitiv</b> (final). Se folosește pentru promisiuni, planuri, presupuneri — dar adesea germanii folosesc simplu prezentul + un cuvânt de timp.</p>
 <table><tr><td>ich werde</td><td>wir werden</td></tr><tr><td>du wirst</td><td>ihr werdet</td></tr><tr><td>er/sie/es wird</td><td>sie/Sie werden</td></tr></table>
-<ul class="ex"><li>Ich werde das morgen erledigen. — O să rezolv asta mâine.</li><li>Wir werden nach Iași umziehen. — Ne vom muta la Iași.</li><li>Es wird bald regnen. — O să plouă curând.</li><li>Er wird wohl krank sein. — Probabil e bolnav. (presupunere)</li></ul>` },
+<ul class="ex"><li>Ich werde das morgen erledigen. — O să rezolv asta mâine.</li><li>Wir werden nach Köln umziehen. — Ne vom muta la Köln.</li><li>Es wird bald regnen. — O să plouă curând.</li><li>Er wird wohl krank sein. — Probabil e bolnav. (presupunere)</li></ul>` },
     { h: 'werden = a deveni', html: `<ul class="ex"><li>Er wird Ingenieur. — Devine inginer.</li><li>Es wird kalt. — Se face frig.</li><li>Ich bin 40 geworden. — Am împlinit 40 de ani.</li><li>Die Datenbank wird immer größer. — Baza de date devine tot mai mare.</li></ul>
 <div class="note">Atenție la sensul fals: <i>Ich <b>will</b> …</i> = vreau (nu „voi”!). Viitorul este <i>Ich <b>werde</b> …</i></div>` },
   ],
@@ -237,7 +237,7 @@ export default [
     T('Ich ___ das morgen machen. (werden)', 'werde'),
     T('___ du mir helfen? (werden)', 'Wirst'),
     T('Es ___ bald regnen.', 'wird'),
-    T('Wir ___ nach Iași umziehen.', 'werden'),
+    T('Wir ___ nach Köln umziehen.', 'werden'),
     T('Ihr ___ das schaffen!', 'werdet'),
     T('Ich bin letztes Jahr 40 ___. (werden, Perfekt)', 'geworden'),
     M('„Vreau să învăț germana.”', ['Ich werde Deutsch lernen.', 'Ich will Deutsch lernen.'], 'Ich will Deutsch lernen.', 'wollen = a vrea; werden = viitor.'),
@@ -249,7 +249,7 @@ export default [
 {
   id: 'a2-21', level: 'A2', title: 'als și wenn în trecut · Präteritum', sub: 'Als ich Kind war… · ging, kam, sah',
   sections: [
-    { h: 'als vs. wenn', html: `<ul><li><b>als</b> = când — o <b>singură dată în trecut</b> (sau o perioadă): <i>Als ich in Bălți wohnte, …</i> <i>Als ich 20 war, …</i></li><li><b>wenn</b> = când — <b>repetat</b> (orice timp) sau prezent/viitor: <i>Immer wenn ich Zeit hatte, …</i> <i>Wenn ich nach Hause komme, …</i></li></ul>
+    { h: 'als vs. wenn', html: `<ul><li><b>als</b> = când — o <b>singură dată în trecut</b> (sau o perioadă): <i>Als ich in Madrid wohnte, …</i> <i>Als ich 20 war, …</i></li><li><b>wenn</b> = când — <b>repetat</b> (orice timp) sau prezent/viitor: <i>Immer wenn ich Zeit hatte, …</i> <i>Wenn ich nach Hause komme, …</i></li></ul>
 <ul class="ex"><li>Als ich Kind war, habe ich viel Fußball gespielt. — Când eram copil, jucam mult fotbal.</li><li>Als der Server ausgefallen ist, war ich im Urlaub. — Când a căzut serverul, eram în concediu.</li><li>Immer wenn es regnete, blieben wir zu Hause. — De fiecare dată când ploua, rămâneam acasă.</li></ul>` },
     { h: 'Präteritum — să-l recunoști', html: `<p>În texte scrise și povestiri apare Präteritum. Verbe slabe: rădăcină + <b>-te</b> (machte, wohnte, arbeitete). Verbe tari — formă proprie:</p>
 <table><tr><th>infinitiv</th><th>Präteritum (ich/er)</th></tr>
@@ -257,7 +257,7 @@ export default [
 <p>Persoanele: ich ging, du gingst, er ging, wir gingen, ihr gingt, sie gingen (ich = er, fără terminație).</p>` },
   ],
   exercises: [
-    M('___ ich Kind war, wohnte ich in Bălți.', ['Als', 'Wenn', 'Ob'], 'Als', 'O perioadă unică în trecut → als.'),
+    M('___ ich Kind war, wohnte ich in Madrid.', ['Als', 'Wenn', 'Ob'], 'Als', 'O perioadă unică în trecut → als.'),
     M('Immer ___ ich Zeit hatte, las ich.', ['als', 'wenn'], 'wenn', 'Repetat → wenn.'),
     M('___ ich nach Hause komme, rufe ich dich an.', ['Als', 'Wenn'], 'Wenn'),
     M('___ der Server ausgefallen ist, war ich im Urlaub.', ['Als', 'Wenn'], 'Als'),

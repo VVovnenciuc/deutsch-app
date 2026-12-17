@@ -9,9 +9,9 @@ export default [
   goals: ['să saluți și să te prezinți', 'să spui de unde ești și unde locuiești', 'să pui întrebări simple'],
   topics: ['Salutări și politețe', 'Date personale', 'Verbe de bază'], lessons: ['a1-01', 'a1-02', 'a1-03', 'a1-07'],
   phrases: P(`
-Guten Tag, ich heiße Victor.|Bună ziua, mă numesc Victor.
-Ich komme aus Moldau.|Sunt din Moldova.
-Ich wohne in Iași.|Locuiesc în Iași.
+Guten Tag, ich heiße Maria Lopez.|Bună ziua, mă numesc Maria Lopez.
+Ich komme aus Spanien.|Sunt din Spania.
+Ich wohne in Frankfurt.|Locuiesc în Frankfurt.
 Wie heißen Sie?|Cum vă numiți?
 Woher kommst du?|De unde ești?
 Freut mich!|Îmi pare bine!
@@ -28,7 +28,7 @@ Ich bin verheiratet und habe zwei Kinder.|Sunt căsătorit și am doi copii.
 Wie alt bist du?|Câți ani ai?
 Ich bin 40 Jahre alt.|Am 40 de ani.
 Hast du Geschwister?|Ai frați?
-Meine Eltern wohnen in Bălți.|Părinții mei locuiesc în Bălți.
+Meine Eltern wohnen in Krakau.|Părinții mei locuiesc în Cracovia.
 Wie ist deine Telefonnummer?|Care e numărul tău de telefon?`) },
 { id: 'k-a1-3', level: 'A1', title: 'Acasă', icon: '🏠',
   goals: ['să descrii locuința', 'să numești obiectele', 'să spui ce nu ai (kein / nicht)'],
@@ -100,7 +100,7 @@ Ich bin heute krank.|Azi sunt bolnav.`) },
   lessons: ['a1-19'],
   phrases: P(`
 Was sind Sie von Beruf?|Ce profesie aveți?
-Ich arbeite als Datenbankadministrator.|Lucrez ca administrator de baze de date.
+Ich arbeite als Softwareentwickler.|Lucrez ca dezvoltator de software.
 Ich arbeite bei einer IT-Firma.|Lucrez la o firmă de IT.
 Der Server funktioniert nicht.|Serverul nu funcționează.
 Ich habe das Passwort vergessen.|Am uitat parola.
@@ -111,12 +111,12 @@ Ich schicke dir die Datei per E-Mail.|Îți trimit fișierul pe e-mail.`) },
   goals: ['să povestești despre trecut', 'să spui date și evenimente', 'să vorbești despre școală și studii'],
   topics: ['Educație și învățare', 'Relații și sentimente'], lessons: ['a2-01', 'a2-21', 'a2-17'],
   phrases: P(`
-Ich bin 1985 in Bălți geboren.|M-am născut în 1985 în Bălți.
+Ich bin 1990 in Porto geboren.|M-am născut în 1990 în Porto.
 Als Kind habe ich viel Fußball gespielt.|Copil fiind, jucam mult fotbal.
 Nach der Schule habe ich Informatik studiert.|După școală am studiat informatica.
 Das war eine tolle Zeit.|A fost o perioadă grozavă.
 Ich erinnere mich gut daran.|Îmi amintesc bine.
-Seit 2026 wohne ich in Iași.|Din 2026 locuiesc în Iași.`) },
+Seit 2024 wohne ich in Stuttgart.|Din 2024 locuiesc în Stuttgart.`) },
 { id: 'k-a2-2', level: 'A2', title: 'Locuință și vecini', icon: '🛋️',
   goals: ['să descrii unde e ceva', 'să rezolvi probleme în locuință', 'să vorbești cu vecinii'],
   topics: ['Locuință și gospodărie'], lessons: ['a2-03', 'a2-04'],
@@ -159,7 +159,7 @@ Ich habe meinen Anschluss verpasst.|Am pierdut legătura.
 Wie wird das Wetter morgen?|Cum va fi vremea mâine?
 Können Sie mir sagen, wo die Haltestelle ist?|Îmi puteți spune unde e stația?`) },
 { id: 'k-a2-6', level: 'A2', title: 'Muncă și carieră', icon: '💼',
-  goals: ['să vorbești despre job și sarcini', 'să motivezi (weil / dass)', 'vocabular IT pentru DBA'],
+  goals: ['să vorbești despre job și sarcini', 'să motivezi (weil / dass)', 'vocabular IT de bază'],
   topics: ['Muncă și carieră', 'Baze de date', 'Sisteme și infrastructură', 'Incidente și suport', 'Comunicare la birou IT'],
   lessons: ['a2-09', 'a2-02', 'a2-20'],
   phrases: P(`

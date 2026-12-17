@@ -14,7 +14,7 @@ die Vergangenheit|—|trecutul|Das liegt in der Vergangenheit.|Asta ține de tre
 die Zukunft|—|viitorul|Was planst du für die Zukunft?|Ce plănuiești pentru viitor?|In Zukunft arbeite ich mehr von zu Hause.|Pe viitor lucrez mai mult de acasă.
 die Gegenwart|—|prezentul|Wir leben in der Gegenwart.|Trăim în prezent.|In der Gegenwart ist alles digital.|În prezent totul e digital.
 die Generation|Generationen|generația|Meine Generation ist mit Computern aufgewachsen.|Generația mea a crescut cu calculatoare.|Die junge Generation denkt anders.|Generația tânără gândește altfel.
-aufwachsen|er wächst auf · ist aufgewachsen|a crește (copil)|Ich bin in Bălți aufgewachsen.|Am crescut în Bălți.|Die Kinder wachsen zweisprachig auf.|Copiii cresc bilingvi.
+aufwachsen|er wächst auf · ist aufgewachsen|a crește (copil)|Ich bin in einem Dorf in Griechenland aufgewachsen.|Am crescut într-un sat din Grecia.|Die Kinder wachsen zweisprachig auf.|Copiii cresc bilingvi.
 sich erinnern|er erinnert sich · hat sich erinnert|a-și aminti|Ich erinnere mich gut an den Tag.|Îmi amintesc bine ziua.|Erinnerst du dich an unseren Lehrer?|Îți amintești de profesorul nostru?
 sich verändern|er verändert sich · hat sich verändert|a se schimba|Die Stadt hat sich sehr verändert.|Orașul s-a schimbat mult.|Du hast dich gar nicht verändert.|Nu te-ai schimbat deloc.
 einen Unterschied machen||a face diferența|Kleine Dinge machen einen Unterschied.|Lucrurile mici fac diferența.|Das macht keinen großen Unterschied.|Nu face mare diferență.
@@ -81,7 +81,7 @@ die Erfindung|Erfindungen|invenția|Das Internet ist eine tolle Erfindung.|Inter
 erfinden|er erfindet · hat erfunden|a inventa|Wer hat das Telefon erfunden?|Cine a inventat telefonul?|Die Geschichte ist erfunden.|Povestea e inventată.
 der Fortschritt|Fortschritte|progresul|Du machst große Fortschritte.|Faci progrese mari.|Der technische Fortschritt ist schnell.|Progresul tehnic e rapid.
 #Viața cotidiană
-der Alltag|—|viața de zi cu zi|Mein Alltag ist sehr stressig.|Viața mea de zi cu zi e foarte stresantă.|Im Alltag spreche ich Rumänisch.|În viața de zi cu zi vorbesc româna.
+der Alltag|—|viața de zi cu zi|Mein Alltag ist sehr stressig.|Viața mea de zi cu zi e foarte stresantă.|Im Alltag spricht Familie Nowak Polnisch.|În viața de zi cu zi familia Nowak vorbește poloneza.
 alltäglich||cotidian / obișnuit|Das ist ein alltägliches Problem.|E o problemă obișnuită.|Alltägliche Dinge dauern lange.|Lucrurile obișnuite durează mult.
 der Haushalt|Haushalte|gospodăria / menajul|Wir teilen uns den Haushalt.|Împărțim treburile casei.|Im Haushalt leben vier Personen.|În gospodărie trăiesc patru persoane.
 die Hausarbeit|Hausarbeiten|treburile casnice|Ich mag keine Hausarbeit.|Nu-mi plac treburile casnice.|Wer macht bei euch die Hausarbeit?|Cine face la voi treburile casei?

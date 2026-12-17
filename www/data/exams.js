@@ -66,7 +66,7 @@ Cărțile le puteți împrumuta pentru patru săptămâni. Legitimația costă 1
 ich habe am Freitag um 10 Uhr einen Termin bei Dr. Weber. Leider kann ich nicht kommen, denn ich muss arbeiten. Kann ich bitte einen neuen Termin bekommen? Ich habe am Montag oder am Dienstag nach 16 Uhr Zeit.
 Vielen Dank!
 Mit freundlichen Grüßen
-Victor Popescu`,
+Lukas Meyer`,
   },
 },
 A2: {
@@ -91,8 +91,8 @@ Curs online A2: marțea și joia de la 19 la 20:30, 10 săptămâni, 140 de euro
         ['mc', 'Wer bekommt eine Ermäßigung?', 'Cine primește reducere?', ['Personen mit kleinem Einkommen', 'alle Studenten', 'Personen über 60']],
       ] },
     { id: 'x-a2-l2', kind: 'Blog', title: 'Umzug nach Leipzig',
-      de: `Vor drei Monaten bin ich von Chișinău nach Leipzig gezogen. Ich arbeite hier als Programmierer in einer Softwarefirma. Die ersten Wochen waren nicht einfach: Ich musste viele Formulare ausfüllen und eine Wohnung finden. Zuerst habe ich bei einem Kollegen gewohnt. Jetzt habe ich eine kleine Wohnung in der Nähe vom Park. Am meisten vermisse ich das Essen meiner Mutter. Aber ich habe schon neue Freunde gefunden. Wir spielen jeden Freitag zusammen Volleyball.`,
-      ro: `Acum trei luni m-am mutat din Chișinău la Leipzig. Lucrez aici ca programator într-o firmă de software. Primele săptămâni n-au fost ușoare: a trebuit să completez multe formulare și să găsesc o locuință. La început am locuit la un coleg. Acum am un apartament mic aproape de parc. Cel mai mult îmi lipsește mâncarea mamei. Dar mi-am făcut deja prieteni noi. Jucăm volei împreună în fiecare vineri.`,
+      de: `Vor drei Monaten bin ich von Porto nach Leipzig gezogen. Ich arbeite hier als Programmierer in einer Softwarefirma. Die ersten Wochen waren nicht einfach: Ich musste viele Formulare ausfüllen und eine Wohnung finden. Zuerst habe ich bei einem Kollegen gewohnt. Jetzt habe ich eine kleine Wohnung in der Nähe vom Park. Am meisten vermisse ich das Essen meiner Mutter. Aber ich habe schon neue Freunde gefunden. Wir spielen jeden Freitag zusammen Volleyball.`,
+      ro: `Acum trei luni m-am mutat din Porto la Leipzig. Lucrez aici ca programator într-o firmă de software. Primele săptămâni n-au fost ușoare: a trebuit să completez multe formulare și să găsesc o locuință. La început am locuit la un coleg. Acum am un apartament mic aproape de parc. Cel mai mult îmi lipsește mâncarea mamei. Dar mi-am făcut deja prieteni noi. Jucăm volei împreună în fiecare vineri.`,
       q: [
         ['mc', 'Wann ist er nach Leipzig gezogen?', 'Când s-a mutat la Leipzig?', ['vor drei Monaten', 'vor drei Jahren', 'vor drei Wochen']],
         ['tf', 'Am Anfang hat er bei einem Kollegen gewohnt.', 'La început a locuit la un coleg.', true],
@@ -135,7 +135,7 @@ Doamna Klein: Bună idee, mulțumesc!`,
 vielen Dank für deine Einladung zum Grillfest! Ich komme sehr gern. Leider kann ich erst um 16 Uhr kommen, weil ich am Vormittag meine Eltern am Bahnhof abholen muss. Ist das in Ordnung? Soll ich etwas mitbringen? Ich kann zum Beispiel einen Kartoffelsalat machen oder Getränke kaufen.
 Bis Sonntag!
 Viele Grüße
-Victor`,
+Nina`,
   },
 },
 B1: {
@@ -182,8 +182,8 @@ Jonas Meier: Sigur, pe vreme rea e uneori neplăcut. Și cu cumpărături grele 
         ['tf', 'Er möchte bald wieder ein eigenes Auto kaufen.', 'Vrea să-și cumpere curând din nou o mașină.', false],
       ] },
     { id: 'x-b1-h2', kind: 'Ansage', title: 'Am Flughafen',
-      de: `Information für die Passagiere des Fluges LH 1742 nach Bukarest: Aufgrund eines technischen Problems verzögert sich der Abflug um voraussichtlich neunzig Minuten. Das Boarding beginnt nun um vierzehn Uhr dreißig an Gate B 22 statt an Gate A 15. Passagiere erhalten am Schalter der Lufthansa einen Gutschein über zehn Euro für Speisen und Getränke. Wir bitten um Ihr Verständnis.`,
-      ro: `Informație pentru pasagerii zborului LH 1742 spre București: din cauza unei probleme tehnice, decolarea se amână cu aproximativ nouăzeci de minute. Îmbarcarea începe acum la ora paisprezece și treizeci la poarta B 22 în loc de poarta A 15. Pasagerii primesc la ghișeul Lufthansa un voucher de zece euro pentru mâncare și băuturi. Vă mulțumim pentru înțelegere.`,
+      de: `Information für die Passagiere des Fluges LH 1742 nach Athen: Aufgrund eines technischen Problems verzögert sich der Abflug um voraussichtlich neunzig Minuten. Das Boarding beginnt nun um vierzehn Uhr dreißig an Gate B 22 statt an Gate A 15. Passagiere erhalten am Schalter der Lufthansa einen Gutschein über zehn Euro für Speisen und Getränke. Wir bitten um Ihr Verständnis.`,
+      ro: `Informație pentru pasagerii zborului LH 1742 spre Atena: din cauza unei probleme tehnice, decolarea se amână cu aproximativ nouăzeci de minute. Îmbarcarea începe acum la ora paisprezece și treizeci la poarta B 22 în loc de poarta A 15. Pasagerii primesc la ghișeul Lufthansa un voucher de zece euro pentru mâncare și băuturi. Vă mulțumim pentru înțelegere.`,
       q: [
         ['mc', 'Wie lange ist die Verspätung voraussichtlich?', 'Cât e întârzierea, probabil?', ['90 Minuten', '30 Minuten', '19 Minuten']],
         ['mc', 'An welchem Gate beginnt das Boarding?', 'La ce poartă începe îmbarcarea?', ['B 22', 'A 15', 'B 15']],
@@ -269,7 +269,7 @@ mit großem Interesse, aber auch mit Sorge habe ich von dem Plan erfahren, das H
 Ich verstehe durchaus, dass der persönliche Austausch im Team wichtig ist und manche Absprachen im Büro schneller gehen. Allerdings hat die bisherige Regelung zahlreiche Vorteile gebracht: Viele Kolleginnen und Kollegen sparen täglich über eine Stunde Fahrzeit, sind konzentrierter und können Beruf und Familie besser vereinbaren. Nicht zuletzt ist die Möglichkeit, mobil zu arbeiten, ein wichtiges Argument bei der Suche nach Fachkräften.
 Ich möchte daher vorschlagen, ein Mischmodell einzuführen: drei feste Bürotage pro Woche für Besprechungen und Teamarbeit sowie zwei Tage im Homeoffice. Gern bin ich bereit, an einer Arbeitsgruppe zu diesem Thema mitzuwirken.
 Mit freundlichen Grüßen
-Victor Popescu`,
+Daniel Weber`,
   },
 },
 };

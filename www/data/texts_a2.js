@@ -1,8 +1,8 @@
 // Texte de citit / ascultat — A2
 export default [
 { id: 't-a2-1', ch: 'k-a2-1', level: 'A2', kind: 'Blog', title: 'Mein erster Job',
-  de: `Nach der Schule habe ich in Chișinău Informatik studiert. Das Studium hat fünf Jahre gedauert. Mein erster Job war in einer kleinen Firma. Dort habe ich Programme getestet und Kunden geholfen. Am Anfang war alles neu und ich war oft nervös. Aber meine Kollegen waren sehr nett und haben mir viel erklärt. Nach zwei Jahren bin ich zu einer größeren Firma gewechselt. Dort habe ich mit Datenbanken gearbeitet. Das hat mir sofort gefallen.`,
-  ro: `După școală am studiat informatica la Chișinău. Studiile au durat cinci ani. Primul meu job a fost într-o firmă mică. Acolo am testat programe și am ajutat clienți. La început totul era nou și eram des emoționat. Dar colegii mei au fost foarte drăguți și mi-au explicat multe. După doi ani m-am mutat la o firmă mai mare. Acolo am lucrat cu baze de date. Asta mi-a plăcut imediat.`,
+  de: `Nach der Schule habe ich in Lissabon Informatik studiert. Das Studium hat fünf Jahre gedauert. Mein erster Job war in einer kleinen Firma. Dort habe ich Programme getestet und Kunden geholfen. Am Anfang war alles neu und ich war oft nervös. Aber meine Kollegen waren sehr nett und haben mir viel erklärt. Nach zwei Jahren bin ich zu einer größeren Firma gewechselt. Dort habe ich mit Datenbanken gearbeitet. Das hat mir sofort gefallen.`,
+  ro: `După școală am studiat informatica la Lisabona. Studiile au durat cinci ani. Primul meu job a fost într-o firmă mică. Acolo am testat programe și am ajutat clienți. La început totul era nou și eram des emoționat. Dar colegii mei au fost foarte drăguți și mi-au explicat multe. După doi ani m-am mutat la o firmă mai mare. Acolo am lucrat cu baze de date. Asta mi-a plăcut imediat.`,
   q: [
     ['mc', 'Wie lange hat das Studium gedauert?', 'Cât au durat studiile?', ['fünf Jahre', 'zwei Jahre', 'drei Jahre']],
     ['tf', 'Der erste Job war in einer großen Firma.', 'Primul job a fost într-o firmă mare.', false],

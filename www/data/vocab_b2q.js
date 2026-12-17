@@ -8,7 +8,7 @@ die Umgangssprache|—|limba vorbită (colocvială)|In der Umgangssprache sagt m
 die Redewendung|Redewendungen|expresia (idiomatică)|Diese Redewendung kenne ich nicht.|Nu cunosc această expresie.|Redewendungen machen die Sprache lebendig.|Expresiile fac limba vie.
 das Sprichwort|Sprichwörter|proverbul|Wie sagt das Sprichwort?|Cum spune proverbul?|Jede Sprache hat ihre Sprichwörter.|Fiecare limbă are proverbele ei.
 interkulturell||intercultural|Interkulturelle Kompetenz ist wichtig.|Competența interculturală e importantă.|Wir arbeiten in einem interkulturellen Team.|Lucrăm într-o echipă interculturală.
-die Gastfreundschaft|—|ospitalitatea|Die Gastfreundschaft in der Moldau ist bekannt.|Ospitalitatea din Moldova e cunoscută.|Danke für eure Gastfreundschaft.|Mulțumesc pentru ospitalitate.
+die Gastfreundschaft|—|ospitalitatea|Die Gastfreundschaft in Georgien ist bekannt.|Ospitalitatea din Georgia e cunoscută.|Danke für eure Gastfreundschaft.|Mulțumesc pentru ospitalitate.
 gastfreundlich||ospitalier|Die Leute sind sehr gastfreundlich.|Oamenii sunt foarte ospitalieri.|Das Hotel ist gastfreundlich.|Hotelul e primitor.
 die Direktheit|—|franchețea (directețea)|Die deutsche Direktheit überrascht viele.|Directețea germană surprinde pe mulți.|Ich schätze seine Direktheit.|Îi apreciez franchețea.
 das Stereotyp|Stereotype|stereotipul|Das ist ein typisches Stereotyp.|E un stereotip tipic.|Wir wollen Stereotype abbauen.|Vrem să combatem stereotipurile.
@@ -60,7 +60,7 @@ sich verschlechtern|es verschlechtert sich · hat sich verschlechtert|a se înr�
 sich verbreiten|es verbreitet sich · hat sich verbreitet|a se răspândi|Die Nachricht verbreitete sich schnell.|Vestea s-a răspândit repede.|Das Virus verbreitet sich.|Virusul se răspândește.
 sich befassen|er befasst sich · hat sich befasst|a se ocupa (de o temă)|Ich befasse mich mit Hochverfügbarkeit.|Mă ocup de disponibilitate ridicată.|Das Gericht befasst sich mit dem Fall.|Instanța se ocupă de caz.
 sich orientieren|er orientiert sich · hat sich orientiert|a se orienta|Wir orientieren uns an den besten Kursen.|Ne orientăm după cele mai bune cursuri.|In der neuen Stadt orientiere ich mich schnell.|În orașul nou mă orientez repede.
-sich weiterbilden|er bildet sich weiter · hat sich weitergebildet|a se perfecționa|Ich bilde mich in DevSecOps weiter.|Mă perfecționez în DevSecOps.|Wer sich weiterbildet, verdient mehr.|Cine se perfecționează câștigă mai mult.
+sich weiterbilden|er bildet sich weiter · hat sich weitergebildet|a se perfecționa|Sie bildet sich im Bereich Marketing weiter.|Ea se perfecționează în domeniul marketingului.|Wer sich weiterbildet, verdient mehr.|Cine se perfecționează câștigă mai mult.
 sich spezialisieren|er spezialisiert sich · hat sich spezialisiert|a se specializa|Er hat sich auf Datenbanken spezialisiert.|S-a specializat în baze de date.|Ich möchte mich auf Sicherheit spezialisieren.|Vreau să mă specializez în securitate.
 sich etablieren|er etabliert sich · hat sich etabliert|a se impune (a se consacra)|Die Firma hat sich am Markt etabliert.|Firma s-a impus pe piață.|PostgreSQL hat sich etabliert.|PostgreSQL s-a consacrat.
 `};

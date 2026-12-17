@@ -6,28 +6,29 @@ export default [
   de: 'Sie sind neu in einem Deutschkurs. Schreiben Sie einen kurzen Text über sich.',
   ro: 'Ești nou la un curs de germană. Scrie un text scurt despre tine.',
   points: ['Name und Herkunft', 'Wohnort', 'Beruf', 'Sprachen'],
-  model: `Hallo! Ich heiße Victor und komme aus Moldau. Ich wohne in Bălți. Ich bin Datenbankadministrator und arbeite mit Computern. Ich spreche Rumänisch, Russisch und Englisch. Jetzt lerne ich Deutsch.` },
+  model: `Hallo! Ich heiße Aisha und komme aus Ägypten. Ich wohne in Köln. Ich bin Krankenschwester und arbeite in einem Krankenhaus. Ich spreche Arabisch, Englisch und ein bisschen Französisch. Jetzt lerne ich Deutsch.` },
 { id: 'w-a1-2', ch: 'k-a1-2', level: 'A1', title: 'Meine Familie', words: [25, 40],
   de: 'Schreiben Sie einer Freundin über Ihre Familie.',
   ro: 'Scrie-i unei prietene despre familia ta.',
   points: ['Wer gehört zu Ihrer Familie?', 'Wie alt sind sie?', 'Wo wohnen sie?'],
   model: `Liebe Anna,
-meine Familie ist nicht groß. Mein Vater heißt Ion, er ist 64. Meine Mutter heißt Maria, sie ist 60. Ich habe einen Bruder. Er ist 35 und wohnt in Chișinău. Meine Eltern wohnen in Bălți.
-Viele Grüße` },
+meine Familie ist nicht groß. Mein Vater heißt Paolo, er ist 64. Meine Mutter heißt Giulia, sie ist 60. Ich habe einen Bruder. Er ist 35 und wohnt in Mailand. Meine Eltern wohnen in Turin.
+Viele Grüße
+Marco` },
 { id: 'w-a1-3', ch: 'k-a1-3', level: 'A1', title: 'Meine Wohnung', words: [25, 40],
   de: 'Sie haben eine neue Wohnung. Schreiben Sie eine Nachricht an einen Freund.',
   ro: 'Ai un apartament nou. Scrie un mesaj unui prieten.',
   points: ['Wie groß ist die Wohnung?', 'Welche Zimmer gibt es?', 'Was gefällt Ihnen?'],
   model: `Hallo Paul,
 ich habe jetzt eine neue Wohnung! Sie ist 50 Quadratmeter groß. Es gibt ein Wohnzimmer, ein Schlafzimmer, eine Küche und ein Bad. Der Balkon ist sehr schön. Komm mich bald besuchen!
-Victor` },
+Lukas` },
 { id: 'w-a1-4', ch: 'k-a1-4', level: 'A1', title: 'Einkaufsliste', words: [25, 40],
   de: 'Ihr Mitbewohner geht einkaufen. Schreiben Sie ihm eine Nachricht.',
   ro: 'Colegul tău de apartament merge la cumpărături. Scrie-i un mesaj.',
   points: ['Was soll er kaufen? (mindestens 4 Dinge)', 'Wie viel?', 'Wann kochen Sie zusammen?'],
   model: `Hallo Max,
 kannst du bitte einkaufen? Wir brauchen ein Brot, einen Liter Milch, sechs Eier und ein Kilo Kartoffeln. Und bitte zwei Tomaten. Heute Abend um sieben kochen wir zusammen.
-Danke! Victor` },
+Danke! Sara` },
 { id: 'w-a1-5', ch: 'k-a1-5', level: 'A1', title: 'Mein Tag', words: [25, 40],
   de: 'Beschreiben Sie Ihren Tag.',
   ro: 'Descrie-ți ziua.',
@@ -40,7 +41,7 @@ Danke! Victor` },
   model: `Hallo Lena,
 hast du am Freitag Zeit? Ich möchte ins Kino gehen. Es gibt einen neuen Film mit Tom Hanks. Der Film beginnt um 20 Uhr. Treffen wir uns um halb acht vor dem Kino?
 Liebe Grüße
-Victor` },
+Jonas` },
 { id: 'w-a1-7', ch: 'k-a1-7', level: 'A1', title: 'Der Weg zu mir', words: [25, 40],
   de: 'Ein Freund besucht Sie zum ersten Mal. Beschreiben Sie den Weg vom Bahnhof zu Ihrer Wohnung.',
   ro: 'Un prieten te vizitează prima dată. Descrie drumul de la gară la apartamentul tău.',
@@ -55,25 +56,25 @@ Bis Samstag!` },
   model: `Sehr geehrter Herr Weber,
 leider bin ich krank. Ich habe Fieber und Kopfschmerzen. Ich gehe heute zum Arzt und bleibe bis Mittwoch zu Hause. Die Backups laufen automatisch. Mein Kollege Andrei hilft bei Problemen.
 Viele Grüße
-Victor Popescu` },
+Lukas Meyer` },
 { id: 'w-a1-9', ch: 'k-a1-9', level: 'A1', title: 'Mein Beruf', words: [25, 40],
   de: 'Beschreiben Sie Ihre Arbeit.',
   ro: 'Descrie-ți munca.',
   points: ['Was sind Sie von Beruf?', 'Wo arbeiten Sie?', 'Was machen Sie jeden Tag?', 'Gefällt Ihnen die Arbeit?'],
-  model: `Ich bin Datenbankadministrator. Ich arbeite in einer Firma in Bălți. Jeden Tag prüfe ich die Server und mache Backups. Manchmal helfe ich den Kollegen. Die Arbeit ist interessant, aber manchmal stressig.` },
+  model: `Ich bin Busfahrer. Ich arbeite in einer Firma in Graz. Jeden Tag fahre ich die Linie 7 durch die Stadt. Manchmal helfe ich den Fahrgästen. Die Arbeit ist interessant, aber manchmal stressig.` },
 // ---------------- A2 (40–60)
 { id: 'w-a2-1', ch: 'k-a2-1', level: 'A2', title: 'Mein Lebenslauf', words: [40, 60],
   de: 'Schreiben Sie für ein Online-Profil einen kurzen Text über Ihren Lebensweg.',
   ro: 'Scrie pentru un profil online un text scurt despre parcursul tău.',
   points: ['Schule und Studium', 'erste Arbeit', 'was Sie jetzt machen'],
-  model: `Ich bin in Moldau geboren und habe dort die Schule besucht. Danach habe ich Ingenieurwesen und Informatik studiert. Meine erste Stelle war in einer Softwarefirma, wo ich Datenbanken entwickelt habe. Dort habe ich sieben Jahre gearbeitet. Jetzt bin ich Datenbankadministrator und lerne Deutsch, weil ich international arbeiten möchte.` },
+  model: `Ich bin in Vietnam geboren und habe dort die Schule besucht. Danach habe ich in Hanoi Wirtschaft studiert. Meine erste Stelle war in einem Hotel, wo ich an der Rezeption gearbeitet habe. Dort habe ich fünf Jahre gearbeitet. Jetzt wohne ich in Hamburg und lerne Deutsch, weil ich hier im Tourismus arbeiten möchte.` },
 { id: 'w-a2-2', ch: 'k-a2-2', level: 'A2', title: 'Nachricht an den Nachbarn', words: [40, 60],
   de: 'Sie machen am Samstag eine Party. Schreiben Sie einen Zettel für Ihre Nachbarn.',
   ro: 'Faci sâmbătă o petrecere. Scrie un bilet pentru vecini.',
   points: ['Was feiern Sie und wann?', 'Entschuldigen Sie sich für den Lärm.', 'Laden Sie die Nachbarn ein.'],
   model: `Liebe Nachbarn,
 am Samstag feiere ich meinen Geburtstag. Die Party beginnt um 19 Uhr. Es kann vielleicht ein bisschen laut werden, dafür möchte ich mich schon jetzt entschuldigen. Um Mitternacht machen wir die Musik leiser. Sie sind herzlich eingeladen! Kommen Sie gern vorbei.
-Victor Popescu, 2. Stock` },
+Sara Rossi, 2. Stock` },
 { id: 'w-a2-3', ch: 'k-a2-3', level: 'A2', title: 'Termin absagen', words: [40, 60],
   de: 'Sie haben morgen einen Termin beim Physiotherapeuten, aber Sie können nicht kommen. Schreiben Sie eine E-Mail an die Praxis.',
   ro: 'Ai mâine programare la fizioterapeut, dar nu poți veni. Scrie un e-mail cabinetului.',
@@ -81,7 +82,7 @@ Victor Popescu, 2. Stock` },
   model: `Sehr geehrte Damen und Herren,
 ich habe morgen um 15 Uhr einen Termin bei Frau Schmidt. Leider kann ich nicht kommen, weil ich eine wichtige Besprechung bei der Arbeit habe. Das tut mir leid. Könnte ich einen neuen Termin bekommen? Ich habe nächste Woche am Dienstag oder Donnerstag ab 16 Uhr Zeit.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Daniel Weber` },
 { id: 'w-a2-4', ch: 'k-a2-4', level: 'A2', title: 'Restaurant-Bewertung', words: [40, 60],
   de: 'Sie waren in einem neuen Restaurant. Schreiben Sie eine Bewertung im Internet.',
   ro: 'Ai fost la un restaurant nou. Scrie o recenzie pe internet.',
@@ -94,7 +95,7 @@ Victor Popescu` },
   model: `Liebe Kolleginnen und Kollegen,
 viele Grüße aus Wien! Ich bin mit dem Zug gefahren, die Reise hat zwölf Stunden gedauert. Das Wetter ist super, jeden Tag scheint die Sonne. Gestern habe ich das Schloss Schönbrunn besucht und am Abend habe ich einen Wiener Kaffee getrunken. Am Montag bin ich wieder im Büro.
 Bis bald!
-Victor` },
+Mia` },
 { id: 'w-a2-6', ch: 'k-a2-6', level: 'A2', title: 'Kurze Bewerbung', words: [40, 60],
   de: 'Sie haben eine Anzeige für eine Stelle als IT-Mitarbeiter gelesen. Schreiben Sie eine kurze E-Mail.',
   ro: 'Ai citit un anunț pentru un post de angajat IT. Scrie un e-mail scurt.',
@@ -102,7 +103,7 @@ Victor` },
   model: `Sehr geehrte Frau Becker,
 ich habe Ihre Anzeige im Internet gelesen und interessiere mich für die Stelle als IT-Mitarbeiter. Ich habe zehn Jahre Erfahrung mit Datenbanken und Servern. Ich arbeite gern im Team und lerne schnell. Gern möchte ich mich persönlich vorstellen. Wann hätten Sie Zeit für ein Gespräch?
 Mit freundlichen Grüßen
-Victor Popescu` },
+Fatma Yilmaz` },
 { id: 'w-a2-7', ch: 'k-a2-7', level: 'A2', title: 'Ohne Handy?', words: [40, 60],
   de: 'In einem Forum fragt jemand: „Wie oft benutzt ihr euer Handy?" Schreiben Sie Ihre Antwort.',
   ro: 'Pe un forum cineva întreabă: „Cât de des vă folosiți telefonul?” Scrie-ți răspunsul.',
@@ -115,7 +116,7 @@ Victor Popescu` },
   model: `Sehr geehrte Damen und Herren,
 seit gestern funktioniert meine Bankkarte nicht mehr. Im Supermarkt und am Geldautomaten kommt immer eine Fehlermeldung. Ich brauche die Karte dringend, weil ich nächste Woche verreise. Können Sie mir bitte eine neue Karte schicken? Sie erreichen mich unter der Nummer 0176 123 456.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Jonas Berg` },
 { id: 'w-a2-9', ch: 'k-a2-9', level: 'A2', title: 'Wochenende', words: [40, 60],
   de: 'Schreiben Sie einer Freundin, was Sie am Wochenende gemacht haben.',
   ro: 'Scrie-i unei prietene ce ai făcut în weekend.',
@@ -123,13 +124,13 @@ Victor Popescu` },
   model: `Hallo Sara,
 mein Wochenende war toll! Am Samstag bin ich mit Freunden in die Berge gefahren. Wir sind vier Stunden gewandert und haben ein Picknick gemacht. Am Sonntag habe ich lange geschlafen und am Nachmittag ein Konzert im Park besucht. Am besten hat mir die Wanderung gefallen, die Aussicht war wunderschön.
 Und du? Was hast du gemacht?
-Victor` },
+Emil` },
 // ---------------- B1 (70–100)
 { id: 'w-b1-1', ch: 'k-b1-1', level: 'B1', title: 'Eine wichtige Erinnerung', words: [70, 100],
   de: 'Erzählen Sie in einem Blogbeitrag von einem Tag, den Sie nie vergessen werden.',
   ro: 'Povestește într-o postare de blog despre o zi pe care n-o vei uita niciodată.',
   points: ['Wann und wo war das?', 'Was ist passiert?', 'Warum ist der Tag so wichtig für Sie?'],
-  model: `Einen Tag werde ich nie vergessen: meinen ersten Arbeitstag als Datenbankentwickler. Ich war damals 24 Jahre alt und sehr nervös. Schon am Vormittag ist der wichtigste Server ausgefallen, und alle Kollegen waren gestresst. Mein Chef hat mich gebeten, die Logdateien zu prüfen. Nach zwei Stunden habe ich den Fehler gefunden, eine volle Festplatte. Als das System wieder lief, haben mir alle gratuliert. An diesem Tag habe ich verstanden, dass ich den richtigen Beruf gewählt hatte.` },
+  model: `Einen Tag werde ich nie vergessen: meinen ersten Arbeitstag als Krankenpflegerin in Zürich. Ich war damals 24 Jahre alt und sehr nervös. Schon am Vormittag kamen viele Notfälle, und alle Kollegen waren gestresst. Die Stationsleiterin hat mich gebeten, einem älteren Patienten zu helfen. Er sprach nur Italienisch, und ich konnte für ihn übersetzen. Am Ende des Tages hat er sich mit einem großen Lächeln bedankt. An diesem Tag habe ich verstanden, dass ich den richtigen Beruf gewählt hatte.` },
 { id: 'w-b1-2', ch: 'k-b1-2', level: 'B1', title: 'Beschwerde über Überstunden', words: [70, 100],
   de: 'Sie müssen seit Wochen viele Überstunden machen. Schreiben Sie eine E-Mail an Ihre Teamleiterin.',
   ro: 'De săptămâni întregi trebuie să faci multe ore suplimentare. Scrie un e-mail team leader-ului.',
@@ -137,7 +138,7 @@ Victor` },
   model: `Liebe Frau Hoffmann,
 ich möchte mit Ihnen über meine Arbeitszeiten sprechen. Seit dem Beginn des Migrationsprojekts arbeite ich fast jeden Tag zwei Stunden länger und oft auch am Wochenende. Ich mache die Arbeit gern, aber ich merke, dass ich müde und weniger konzentriert bin. Außerdem habe ich kaum noch Zeit für meine Familie. Wäre es möglich, eine zusätzliche Person für das Projekt einzusetzen oder einige Aufgaben zu verschieben? Ich würde mich über ein Gespräch freuen.
 Viele Grüße
-Victor` },
+Lena` },
 { id: 'w-b1-3', ch: 'k-b1-3', level: 'B1', title: 'Anleitung schreiben', words: [70, 100],
   de: 'Ein neuer Kollege soll lernen, wie man ein Backup prüft. Schreiben Sie ihm eine kurze Anleitung.',
   ro: 'Un coleg nou trebuie să învețe cum se verifică un backup. Scrie-i un ghid scurt.',
@@ -152,12 +153,12 @@ Viele Grüße` },
   model: `Lieber Andrei,
 danke für deine Nachricht. Ich kann gut verstehen, dass du dich ärgerst, wenn dein Mitbewohner nie die Küche aufräumt. Das kenne ich aus meiner Studienzeit. Ich würde an deiner Stelle in Ruhe mit ihm sprechen, nicht direkt nach einem Streit. Vielleicht könnt ihr zusammen einen Putzplan machen, dann ist alles klar geregelt. Wenn das nicht hilft, solltet ihr überlegen, ob ihr wirklich zusammenpasst. Wenn du willst, können wir am Wochenende telefonieren.
 Viele Grüße
-Victor` },
+Felix` },
 { id: 'w-b1-5', ch: 'k-b1-5', level: 'B1', title: 'Meine Pläne', words: [70, 100],
   de: 'Ein Online-Magazin fragt: „Welche Pläne haben Sie für die nächsten fünf Jahre?" Schreiben Sie Ihre Antwort.',
   ro: 'O revistă online întreabă: „Ce planuri aveți pentru următorii cinci ani?” Scrie-ți răspunsul.',
   points: ['beruflich', 'privat', 'Was müssen Sie dafür tun?'],
-  model: `In den nächsten fünf Jahren möchte ich mich beruflich weiterentwickeln. Mein Ziel ist es, als Spezialist für Datenbanken und Sicherheit in einem internationalen Team zu arbeiten. Dafür lerne ich jeden Tag Deutsch und mache Kurse im Bereich DevSecOps. Privat möchte ich nach Iași ziehen und vielleicht ein kleines eigenes Unternehmen gründen. Ich weiß, dass das viel Arbeit und Geduld kostet. Aber wenn man ein klares Ziel hat, findet man auch die Motivation.` },
+  model: `In den nächsten fünf Jahren möchte ich mich beruflich weiterentwickeln. Mein Ziel ist es, als Ingenieurin in einem internationalen Team zu arbeiten. Dafür lerne ich jeden Tag Deutsch und mache abends einen Kurs für Projektmanagement. Privat möchte ich mit meinem Mann nach Österreich ziehen und vielleicht ein kleines Café eröffnen. Ich weiß, dass das viel Arbeit und Geduld kostet. Aber wenn man ein klares Ziel hat, findet man auch die Motivation.` },
 { id: 'w-b1-6', ch: 'k-b1-6', level: 'B1', title: 'Gesund leben', words: [70, 100],
   de: 'In einem Forum geht es um das Thema „Gesund leben trotz Bürojob". Schreiben Sie Ihre Tipps.',
   ro: 'Pe un forum se discută tema „Viață sănătoasă în ciuda jobului de birou”. Scrie-ți sfaturile.',
@@ -175,7 +176,7 @@ Victor` },
   model: `Sehr geehrte Damen und Herren,
 am 5. Mai habe ich in Ihrem Online-Shop eine Kaffeemaschine bestellt (Bestellnummer 77812). Leider funktioniert das Gerät schon nach einer Woche nicht mehr: Es kommt kein Wasser mehr durch, obwohl ich es genau nach Anleitung benutzt habe. Da die Maschine noch Garantie hat, bitte ich Sie, mir kostenlos ein neues Gerät zu schicken. Falls das nicht möglich ist, möchte ich mein Geld zurück. Bitte teilen Sie mir mit, wie ich die Maschine zurückschicken soll.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Olga Petrova` },
 { id: 'w-b1-9', ch: 'k-b1-9', level: 'B1', title: 'Leben in der Stadt oder auf dem Land?', words: [70, 100],
   de: 'Wo möchten Sie lieber leben: in der Stadt oder auf dem Land? Schreiben Sie einen Beitrag für ein Forum.',
   ro: 'Unde ai prefera să trăiești: la oraș sau la țară? Scrie o postare pe un forum.',
@@ -198,18 +199,18 @@ vielen Dank für Ihre offene Rückmeldung. Sie haben völlig recht: Über den Au
 Zur Erklärung: Gegen 9 Uhr kam es aufgrund eines Hardwaredefekts zu einem Ausfall des Datenbankservers. Unser Team hat sich zunächst ausschließlich auf die Wiederherstellung konzentriert, sodass die Benachrichtigung der Kunden zu spät erfolgte. Nach etwa 50 Minuten war das System wieder verfügbar; Daten gingen nicht verloren.
 Wir haben daraus gelernt: Künftig informiert eine fest zuständige Person die Kunden spätestens 15 Minuten nach Beginn einer Störung. Zudem richten wir eine Statusseite ein, auf der Sie den aktuellen Stand jederzeit sehen können.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Pierre Martin` },
 { id: 'w-b2-3', ch: 'k-b2-3', level: 'B2', title: 'Bargeld abschaffen?', words: [120, 150],
   de: 'Ein Wirtschaftsmagazin sammelt Meinungen zum Thema „Sollte Bargeld abgeschafft werden?". Schreiben Sie einen Leserbrief.',
   ro: 'O revistă economică strânge opinii pe tema „Ar trebui desființat numerarul?”. Scrie o scrisoare a cititorului.',
   points: ['Ihre Meinung', 'mindestens zwei Argumente', 'ein Gegenargument und Ihre Antwort darauf', 'Schluss'],
   model: `Sehr geehrte Redaktion,
 mit Interesse habe ich Ihren Artikel über die Zukunft des Bargelds gelesen. Ich bin der Meinung, dass Bargeld auf keinen Fall abgeschafft werden sollte.
-Erstens schützt Bargeld unsere Privatsphäre: Mit jeder digitalen Zahlung entstehen Daten, die gespeichert und ausgewertet werden können. Zweitens ist Bargeld krisensicher. Als Administrator weiß ich, wie schnell ein Stromausfall oder ein Hackerangriff Zahlungssysteme lahmlegen kann.
+Erstens schützt Bargeld unsere Privatsphäre: Mit jeder digitalen Zahlung entstehen Daten, die gespeichert und ausgewertet werden können. Zweitens ist Bargeld krisensicher. Ein Stromausfall oder ein Hackerangriff kann Zahlungssysteme schnell lahmlegen. Außerdem kommen viele ältere Menschen mit digitalen Zahlungen nicht gut zurecht und wären ohne Bargeld vom Alltag ausgeschlossen.
 Befürworter wenden ein, dass Bargeld teuer und unpraktisch sei. Das stimmt teilweise, doch niemand wird gezwungen, bar zu bezahlen. Es geht um die Wahlfreiheit.
 Deshalb plädiere ich dafür, beide Zahlungsarten gleichberechtigt zu erhalten.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Laura Fischer` },
 { id: 'w-b2-4', ch: 'k-b2-4', level: 'B2', title: 'KI im Büro – ein Bericht', words: [120, 150],
   de: 'Ihr Abteilungsleiter möchte wissen, ob Ihr Team KI-Werkzeuge nutzen sollte. Schreiben Sie einen kurzen Bericht.',
   ro: 'Șeful de departament vrea să știe dacă echipa ar trebui să folosească unelte IA. Scrie un raport scurt.',
@@ -237,20 +238,20 @@ Ich schlage vor, in jedem Stadtteil ein Repair-Café einzurichten, in dem Freiwi
 Die Vorteile liegen auf der Hand: Es entsteht weniger Abfall, die Bürger sparen Geld, und es entsteht ein Treffpunkt für Menschen aller Generationen.
 Für die Umsetzung würden lediglich Räume, zum Beispiel in Schulen oder Bibliotheken, sowie etwas Werkzeug benötigt. Ich selbst wäre bereit, bei der Organisation mitzuhelfen.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Kenji Tanaka` },
 { id: 'w-b2-7', ch: 'k-b2-7', level: 'B2', title: 'Ständig erreichbar?', words: [120, 150],
   de: 'Ein Gesundheitsmagazin fragt: „Sollte es ein Recht auf Nichterreichbarkeit nach Feierabend geben?" Schreiben Sie Ihre Meinung.',
   ro: 'O revistă de sănătate întreabă: „Ar trebui să existe dreptul de a nu fi contactat după program?” Scrie-ți părerea.',
   points: ['Ihre Position', 'Folgen ständiger Erreichbarkeit', 'Ausnahmen', 'Vorschlag'],
   model: `Ständige Erreichbarkeit ist in vielen Berufen zur Normalität geworden. Ich halte ein Recht auf Nichterreichbarkeit für dringend notwendig.
 Wer abends und am Wochenende E-Mails beantwortet, kann nie wirklich abschalten. Studien zeigen, dass dies auf Dauer zu Schlafstörungen und Erschöpfung führen kann. Letztlich schadet das auch den Unternehmen, denn erschöpfte Mitarbeiter sind häufiger krank.
-Natürlich gibt es Ausnahmen. In meinem Beruf als Datenbankadministrator müssen Störungen auch nachts behoben werden. Dafür gibt es jedoch einen geregelten Bereitschaftsdienst, der klar begrenzt und zusätzlich bezahlt wird.
+Natürlich gibt es Ausnahmen. In Krankenhäusern oder in der IT müssen Notfälle auch nachts bearbeitet werden. Dafür gibt es jedoch einen geregelten Bereitschaftsdienst, der klar begrenzt und zusätzlich bezahlt wird.
 Mein Vorschlag wäre daher, dass Unternehmen verbindliche Regeln festlegen: Außerhalb der Arbeitszeit sollte niemand verpflichtet sein zu antworten, außer im vereinbarten Bereitschaftsdienst.` },
 { id: 'w-b2-8', ch: 'k-b2-8', level: 'B2', title: 'Lernen im Erwachsenenalter', words: [120, 150],
   de: 'Schreiben Sie für einen Blog einen Beitrag darüber, wie Erwachsene erfolgreich eine Fremdsprache lernen können.',
   ro: 'Scrie pentru un blog o postare despre cum pot adulții să învețe cu succes o limbă străină.',
   points: ['Ihre eigene Erfahrung', 'wirksame Methoden', 'typische Fehler', 'Ratschlag'],
-  model: `Viele glauben, dass man als Erwachsener keine Sprache mehr richtig lernen kann. Meine Erfahrung zeigt das Gegenteil: Ich habe erst mit über dreißig angefangen, Deutsch zu lernen, und mache stetig Fortschritte.
+  model: `Viele glauben, dass man als Erwachsener keine Sprache mehr richtig lernen kann. Die Erfahrung vieler Lernender zeigt das Gegenteil: Meine Kollegin Mei hat erst mit 40 angefangen, Deutsch zu lernen, und spricht heute fließend.
 Am wirksamsten ist für mich das regelmäßige Lernen in kleinen Einheiten. Statt einmal pro Woche drei Stunden zu pauken, lerne ich täglich etwa eine Stunde – mit Karteikarten, die nach einem festen System wiederholt werden. Außerdem schreibe ich kurze Texte und lasse sie korrigieren.
 Ein typischer Fehler ist, nur passiv zu lernen, also Texte zu lesen oder Vokabeln zu markieren. Erst wenn man Wörter aktiv abruft und selbst Sätze bildet, bleiben sie im Gedächtnis.
 Mein Rat: Setzen Sie sich ein konkretes Ziel, etwa eine Prüfung, und bleiben Sie dran – auch an Tagen ohne Motivation.` },
@@ -272,5 +273,5 @@ Leider muss ich Sie bitten, diesen Termin zu verschieben. Für den Antrag benöt
 Daher bitte ich Sie, mir einen neuen Termin ab dem 1. April zu geben. Sollte eine Verschiebung nicht möglich sein, könnte ich die fehlende Übersetzung auch nachreichen. Bitte teilen Sie mir mit, welche Lösung Ihnen lieber ist.
 Für Ihr Verständnis bedanke ich mich im Voraus.
 Mit freundlichen Grüßen
-Victor Popescu` },
+Ines Garcia` },
 ];

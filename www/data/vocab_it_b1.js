@@ -1,4 +1,4 @@
-// Vocabular IT — B1 (DBA, arhitectură, procese, securitate)
+// Vocabular IT — B1 (baze de date, arhitectură, procese, securitate)
 export default { level: 'B1', pack: 'it', text: `
 #Arhitectură și baze de date
 die Datenbankverwaltung|—|administrarea bazelor de date|Ich bin für die Datenbankverwaltung zuständig.|Răspund de administrarea bazelor de date.|Die Datenbankverwaltung wird automatisiert.|Administrarea bazelor de date e automatizată.

@@ -3,7 +3,7 @@ export default { level: 'A1', pack: 'daily', text: `
 #Salutări și politețe
 hallo||salut|Hallo, wie geht's?|Salut, ce mai faci?
 guten Morgen||bună dimineața|Guten Morgen, Frau Klein!|Bună dimineața, doamna Klein!
-guten Tag||bună ziua|Guten Tag, ich bin Victor.|Bună ziua, eu sunt Victor.
+guten Tag||bună ziua|Guten Tag, ich bin Paula Costa.|Bună ziua, eu sunt Paula Costa.
 guten Abend||bună seara|Guten Abend zusammen!|Bună seara tuturor!
 gute Nacht||noapte bună|Gute Nacht und schlaf gut!|Noapte bună și somn ușor!
 tschüss||pa|Tschüss, bis morgen!|Pa, pe mâine!
@@ -22,7 +22,7 @@ gern||cu plăcere / bucuros|Ich helfe dir gern.|Te ajut cu plăcere.
 Wie geht's?||Ce mai faci?|Hallo Anna, wie geht's?|Salut Anna, ce mai faci?
 gut||bine / bun|Mir geht es gut.|Îmi merge bine.
 schlecht||rău|Heute geht es mir schlecht.|Azi mă simt rău.
-willkommen||bun venit|Willkommen in Iași!|Bun venit în Iași!
+willkommen||bun venit|Willkommen in Hamburg!|Bun venit la Hamburg!
 #Persoane și familie
 der Mensch|Menschen|omul|Er ist ein netter Mensch.|E un om de treabă.
 der Mann|Männer|bărbatul / soțul|Der Mann heißt Peter.|Bărbatul se numește Peter.
@@ -30,14 +30,14 @@ die Frau|Frauen|femeia / soția / doamna|Das ist meine Frau.|Aceasta e soția me
 das Kind|Kinder|copilul|Das Kind spielt im Garten.|Copilul se joacă în grădină.
 der Junge|Jungen|băiatul|Der Junge ist fünf Jahre alt.|Băiatul are cinci ani.
 das Mädchen|Mädchen|fata|Das Mädchen liest ein Buch.|Fata citește o carte.
-die Familie|Familien|familia|Meine Familie wohnt in Bălți.|Familia mea locuiește în Bălți.
+die Familie|Familien|familia|Meine Familie wohnt in Lissabon.|Familia mea locuiește în Lisabona.
 die Eltern|—|părinții|Meine Eltern sind Rentner.|Părinții mei sunt pensionari.
 der Vater|Väter|tatăl|Mein Vater ist Ingenieur.|Tatăl meu e inginer.
 die Mutter|Mütter|mama|Meine Mutter kocht gut.|Mama mea gătește bine.
 der Sohn|Söhne|fiul|Ihr Sohn studiert in Berlin.|Fiul ei studiază la Berlin.
 die Tochter|Töchter|fiica|Seine Tochter ist Ärztin.|Fiica lui e doctoriță.
 der Bruder|Brüder|fratele|Ich habe einen Bruder.|Am un frate.
-die Schwester|Schwestern|sora|Meine Schwester wohnt in Rumänien.|Sora mea locuiește în România.
+die Schwester|Schwestern|sora|Meine Schwester wohnt in Kanada.|Sora mea locuiește în Canada.
 die Geschwister|—|frații (și surorile)|Hast du Geschwister?|Ai frați?
 der Großvater|Großväter|bunicul|Mein Großvater ist 80.|Bunicul meu are 80 de ani.
 die Großmutter|Großmütter|bunica|Die Großmutter backt Kuchen.|Bunica face prăjitură.
@@ -53,7 +53,7 @@ verheiratet||căsătorit|Ich bin verheiratet.|Sunt căsătorit.
 ledig||necăsătorit|Er ist noch ledig.|El e încă necăsătorit.
 #Date personale
 der Name|Namen|numele|Wie ist Ihr Name?|Care e numele dumneavoastră?
-der Vorname|Vornamen|prenumele|Mein Vorname ist Victor.|Prenumele meu e Victor.
+der Vorname|Vornamen|prenumele|Mein Vorname ist Ahmet.|Prenumele meu e Ahmet.
 der Familienname|Familiennamen|numele de familie|Wie ist Ihr Familienname?|Care e numele de familie?
 die Adresse|Adressen|adresa|Wie ist deine Adresse?|Care e adresa ta?
 die Straße|Straßen|strada|Ich wohne in der Goethestraße.|Locuiesc pe strada Goethe.
@@ -64,16 +64,16 @@ das Alter|—|vârsta|Alter: 40 Jahre|Vârsta: 40 de ani
 das Geburtsdatum|Geburtsdaten|data nașterii|Bitte schreiben Sie Ihr Geburtsdatum.|Vă rog scrieți data nașterii.
 der Geburtstag|Geburtstage|ziua de naștere|Wann hast du Geburtstag?|Când e ziua ta?
 das Land|Länder|țara|Aus welchem Land kommst du?|Din ce țară ești?
-die Stadt|Städte|orașul|Iași ist eine schöne Stadt.|Iașiul e un oraș frumos.
+die Stadt|Städte|orașul|Salzburg ist eine schöne Stadt.|Salzburg e un oraș frumos.
 die Sprache|Sprachen|limba|Welche Sprachen sprichst du?|Ce limbi vorbești?
 Deutsch||germana (limba)|Ich lerne Deutsch.|Învăț germana.
 Englisch||engleza|Ich spreche gut Englisch.|Vorbesc bine engleza.
-Rumänisch||româna|Meine Muttersprache ist Rumänisch.|Limba mea maternă e româna.
+Rumänisch||româna|Ana kommt aus Rumänien und spricht Rumänisch.|Ana e din România și vorbește româna.
 Deutschland||Germania|Ich möchte in Deutschland arbeiten.|Aș vrea să lucrez în Germania.
 Österreich||Austria|Wien liegt in Österreich.|Viena se află în Austria.
 die Schweiz||Elveția|Er arbeitet in der Schweiz.|El lucrează în Elveția.
-Rumänien||România|Ich ziehe nach Rumänien.|Mă mut în România.
-Moldau||Republica Moldova|Ich komme aus Moldau.|Sunt din Moldova.
+Rumänien||România|Rumänien liegt in Südosteuropa.|România se află în sud-estul Europei.
+Moldau||Republica Moldova|Moldau liegt zwischen Rumänien und der Ukraine.|Moldova se află între România și Ucraina.
 das Formular|Formulare|formularul|Füllen Sie bitte das Formular aus.|Completați vă rog formularul.
 die Unterschrift|Unterschriften|semnătura|Hier fehlt Ihre Unterschrift.|Aici lipsește semnătura dumneavoastră.
 #Verbe de bază
@@ -81,8 +81,8 @@ sein|er ist · ist gewesen|a fi|Ich bin müde.|Sunt obosit.
 haben|er hat · hat gehabt|a avea|Ich habe eine Frage.|Am o întrebare.
 werden|er wird · ist geworden|a deveni|Es wird kalt.|Se face frig.
 heißen|er heißt · hat geheißen|a se numi|Wie heißt du?|Cum te numești?
-kommen|er kommt · ist gekommen|a veni|Ich komme aus Moldau.|Sunt din Moldova.
-wohnen|er wohnt · hat gewohnt|a locui|Wir wohnen in Iași.|Locuim în Iași.
+kommen|er kommt · ist gekommen|a veni|Ich komme aus Brasilien.|Sunt din Brazilia.
+wohnen|er wohnt · hat gewohnt|a locui|Wir wohnen in Graz.|Locuim în Graz.
 gehen|er geht · ist gegangen|a merge (pe jos)|Ich gehe nach Hause.|Merg acasă.
 machen|er macht · hat gemacht|a face|Was machst du heute?|Ce faci azi?
 lernen|er lernt · hat gelernt|a învăța|Ich lerne jeden Tag.|Învăț în fiecare zi.
@@ -103,7 +103,7 @@ hören|er hört · hat gehört|a auzi / a asculta|Ich höre gern Musik.|Îmi pla
 lesen|er liest · hat gelesen|a citi|Ich lese die E-Mail.|Citesc e-mailul.
 schreiben|er schreibt · hat geschrieben|a scrie|Schreib mir eine Nachricht.|Scrie-mi un mesaj.
 spielen|er spielt · hat gespielt|a (se) juca|Die Kinder spielen draußen.|Copiii se joacă afară.
-arbeiten|er arbeitet · hat gearbeitet|a lucra|Ich arbeite als DBA.|Lucrez ca DBA.
+arbeiten|er arbeitet · hat gearbeitet|a lucra|Sie arbeitet als Krankenschwester.|Ea lucrează ca asistentă medicală.
 brauchen|er braucht · hat gebraucht|a avea nevoie|Ich brauche Hilfe.|Am nevoie de ajutor.
 helfen|er hilft · hat geholfen|a ajuta|Kannst du mir helfen?|Mă poți ajuta?
 warten|er wartet · hat gewartet|a aștepta|Ich warte auf den Bus.|Aștept autobuzul.
@@ -119,7 +119,7 @@ schließen|er schließt · hat geschlossen|a închide|Das Geschäft schließt um
 zeigen|er zeigt · hat gezeigt|a arăta|Zeig mir das bitte.|Arată-mi asta, te rog.
 glauben|er glaubt · hat geglaubt|a crede|Ich glaube, das ist richtig.|Cred că e corect.
 denken|er denkt · hat gedacht|a gândi|Was denkst du?|Ce crezi?
-leben|er lebt · hat gelebt|a trăi|Wir leben in Rumänien.|Trăim în România.
+leben|er lebt · hat gelebt|a trăi|Wir leben in Spanien.|Trăim în Spania.
 lieben|er liebt · hat geliebt|a iubi|Ich liebe meine Familie.|Îmi iubesc familia.
 mögen|er mag · hat gemocht|a plăcea|Ich mag Kaffee.|Îmi place cafeaua.
 möchten|er möchte|aș vrea|Ich möchte bezahlen.|Aș vrea să plătesc.
@@ -218,7 +218,7 @@ der Urlaub|Urlaube|concediul / vacanța|Ich habe zwei Wochen Urlaub.|Am două s�
 der Termin|Termine|programarea / întâlnirea|Ich habe einen Termin beim Arzt.|Am o programare la doctor.
 #Casa și locuința
 das Haus|Häuser|casa|Das Haus ist groß.|Casa e mare.
-die Wohnung|Wohnungen|apartamentul / locuința|Ich suche eine Wohnung in Iași.|Caut un apartament în Iași.
+die Wohnung|Wohnungen|apartamentul / locuința|Ich suche eine Wohnung in Köln.|Caut un apartament în Köln.
 das Zimmer|Zimmer|camera|Die Wohnung hat drei Zimmer.|Apartamentul are trei camere.
 die Küche|Küchen|bucătăria|Die Küche ist klein.|Bucătăria e mică.
 das Bad|Bäder|baia|Das Bad ist neu.|Baia e nouă.
@@ -245,7 +245,7 @@ der Stock|—|etajul|Ich wohne im dritten Stock.|Locuiesc la etajul trei.
 der Aufzug|Aufzüge|liftul|Der Aufzug ist kaputt.|Liftul e stricat.
 die Treppe|Treppen|scara|Ich nehme die Treppe.|Iau scările.
 der Keller|Keller|subsolul / beciul|Das Fahrrad steht im Keller.|Bicicleta e în subsol.
-umziehen|er zieht um · ist umgezogen|a se muta|Wir ziehen nach Iași um.|Ne mutăm la Iași.
+umziehen|er zieht um · ist umgezogen|a se muta|Wir ziehen nach Zürich um.|Ne mutăm la Zürich.
 mieten|er mietet · hat gemietet|a închiria (ca chiriaș)|Wir mieten eine Wohnung.|Închiriem un apartament.
 putzen|er putzt · hat geputzt|a face curat|Am Samstag putze ich die Wohnung.|Sâmbătă fac curat în apartament.
 waschen|er wäscht · hat gewaschen|a spăla|Ich wasche die Wäsche.|Spăl rufele.

@@ -143,7 +143,7 @@ export default [
 <tr><td><b>Dativ</b></td><td><b>dem / einem</b></td><td><b>der / einer</b></td><td><b>dem / einem</b></td><td><b>den</b> + -n</td></tr></table>
 <p>La plural, substantivul primește <b>-n</b> (dacă nu îl are deja și nu se termină în -s): mit den Kinder<b>n</b>, mit den Kollege<b>n</b>.</p>` },
     { h: 'Prepoziții care cer mereu dativul', html: `<p>Memorează-le ca o „melodie”: <b>aus, bei, mit, nach, seit, von, zu</b> (+ gegenüber).</p>
-<ul><li><b>mit</b> — cu: <i>mit dem Bus, mit meiner Frau</i></li><li><b>bei</b> — la (cineva / o firmă): <i>bei Siemens, beim Arzt</i></li><li><b>zu</b> — la, spre (persoane, locuri): <i>zum Arzt, zur Arbeit</i></li><li><b>von</b> — de la: <i>von der Arbeit</i></li><li><b>aus</b> — din: <i>aus dem Büro, aus Moldau</i></li><li><b>nach</b> — după; spre (orașe, țări fără articol, acasă): <i>nach dem Essen, nach Berlin, nach Hause</i></li><li><b>seit</b> — de (timp): <i>seit einem Jahr</i></li></ul>
+<ul><li><b>mit</b> — cu: <i>mit dem Bus, mit meiner Frau</i></li><li><b>bei</b> — la (cineva / o firmă): <i>bei Siemens, beim Arzt</i></li><li><b>zu</b> — la, spre (persoane, locuri): <i>zum Arzt, zur Arbeit</i></li><li><b>von</b> — de la: <i>von der Arbeit</i></li><li><b>aus</b> — din: <i>aus dem Büro, aus Polen</i></li><li><b>nach</b> — după; spre (orașe, țări fără articol, acasă): <i>nach dem Essen, nach Berlin, nach Hause</i></li><li><b>seit</b> — de (timp): <i>seit einem Jahr</i></li></ul>
 <div class="note">Contrageri: zu + dem = <b>zum</b>, zu + der = <b>zur</b>, bei + dem = <b>beim</b>, von + dem = <b>vom</b>.</div>
 <ul class="ex"><li>Ich fahre mit dem Zug. — Merg cu trenul.</li><li>Ich arbeite bei einer Bank. — Lucrez la o bancă.</li><li>Ich gehe zum Arzt. — Merg la doctor.</li><li>Ich lerne seit einem Monat Deutsch. — Învăț germana de o lună.</li><li>Nach der Arbeit gehe ich nach Hause. — După muncă merg acasă.</li></ul>` },
     { h: 'Verbe cu dativ', html: `<p><b>helfen, danken, gefallen, gehören, antworten, schmecken, passen</b>: <i>Ich helfe dem Kollegen. Das gefällt mir. Der Laptop gehört meinem Chef.</i></p>` },
@@ -181,14 +181,14 @@ export default [
   exercises: [
     M('Ich arbeite heute ___.', ['nach Hause', 'zu Hause', 'zum Hause'], 'zu Hause', 'Stare (Wo?) → zu Hause.'),
     M('Ich gehe jetzt ___.', ['nach Hause', 'zu Hause', 'in Hause'], 'nach Hause', 'Mișcare (Wohin?) → nach Hause.'),
-    T('Ich fahre ___ Rumänien.', 'nach'),
-    T('Er kommt ___ Moldau.', 'aus'),
+    T('Ich fahre ___ Frankreich.', 'nach'),
+    T('Er kommt ___ Schweden.', 'aus'),
     T('Wir fliegen ___ die Schweiz.', 'in', 'Țară cu articol → in die.'),
     T('Ich bin ___ Büro. (in + dem)', 'im'),
     T('Ich gehe ___ Büro. (in + das)', 'ins'),
     T('Ich gehe ___ Arzt. (încotro)', 'zum'),
     T('Ich bin ___ Arzt. (unde, bei + dem)', 'beim'),
-    M('___ wohnst du? — In Iași.', ['Wo', 'Wohin', 'Woher'], 'Wo'),
+    M('___ wohnst du? — In Graz.', ['Wo', 'Wohin', 'Woher'], 'Wo'),
     M('___ fährst du? — Nach Wien.', ['Wo', 'Wohin', 'Woher'], 'Wohin'),
     O('Azi lucrez de acasă.', 'Heute arbeite ich zu Hause.'),
     T('Tradu: Merg în Germania.', ['Ich fahre nach Deutschland', 'Ich gehe nach Deutschland', 'Ich fliege nach Deutschland'], ''),

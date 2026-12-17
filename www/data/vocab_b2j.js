@@ -50,7 +50,7 @@ der Populismus|—|populismul|Populismus bietet einfache Antworten.|Populismul o
 der Extremismus|—|extremismul|Extremismus bedroht die Demokratie.|Extremismul amenință democrația.|Wir müssen Extremismus bekämpfen.|Trebuie să combatem extremismul.
 die Protestbewegung|Protestbewegungen|mișcarea de protest|Die Protestbewegung wächst.|Mișcarea de protest crește.|Die Protestbewegung fordert Reformen.|Mișcarea de protest cere reforme.
 demonstrieren|er demonstriert · hat demonstriert|a manifesta (a protesta)|Tausende demonstrieren für das Klima.|Mii de oameni protestează pentru climă.|Wir demonstrieren gegen das Gesetz.|Protestăm împotriva legii.
-der Mitgliedstaat|Mitgliedstaaten|statul membru|Rumänien ist ein Mitgliedstaat der EU.|România e stat membru UE.|Alle Mitgliedstaaten müssen zustimmen.|Toate statele membre trebuie să fie de acord.
+der Mitgliedstaat|Mitgliedstaaten|statul membru|Kroatien ist ein Mitgliedstaat der EU.|Croația e stat membru UE.|Alle Mitgliedstaaten müssen zustimmen.|Toate statele membre trebuie să fie de acord.
 die Außenpolitik|—|politica externă|Die Außenpolitik hat sich verändert.|Politica externă s-a schimbat.|Er ist Experte für Außenpolitik.|E expert în politică externă.
 die Innenpolitik|—|politica internă|In der Innenpolitik gibt es Streit.|În politica internă există dispute.|Die Innenpolitik dominiert die Nachrichten.|Politica internă domină știrile.
 die Diplomatie|—|diplomația|Konflikte löst man mit Diplomatie.|Conflictele se rezolvă prin diplomație.|Er hat eine Karriere in der Diplomatie.|Are o carieră în diplomație.

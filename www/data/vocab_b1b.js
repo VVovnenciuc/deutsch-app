@@ -12,7 +12,7 @@ sich ernähren|er ernährt sich · hat sich ernährt|a se hrăni|Er ernährt sic
 der Stress|—|stresul|Ich habe viel Stress bei der Arbeit.|Am mult stres la muncă.|Sport hilft gegen Stress.|Sportul ajută împotriva stresului.
 sich entspannen|er entspannt sich · hat sich entspannt|a se relaxa|Am Wochenende entspanne ich mich.|În weekend mă relaxez.|Beim Lesen kann ich mich entspannen.|Citind mă pot relaxa.
 die Gewohnheit|Gewohnheiten|obiceiul|Das ist eine schlechte Gewohnheit.|E un obicei prost.|Alte Gewohnheiten ändern sich schwer.|Obiceiurile vechi se schimbă greu.
-sich gewöhnen|er gewöhnt sich · hat sich gewöhnt|a se obișnui|Ich habe mich an Iași gewöhnt.|M-am obișnuit cu Iașiul.|Man gewöhnt sich an alles.|Te obișnuiești cu toate.
+sich gewöhnen|er gewöhnt sich · hat sich gewöhnt|a se obișnui|Ich habe mich an das Klima in Norwegen gewöhnt.|M-am obișnuit cu clima din Norvegia.|Man gewöhnt sich an alles.|Te obișnuiești cu toate.
 aufhören zu rauchen|er hört auf · hat aufgehört|a renunța la fumat|Er hat aufgehört zu rauchen.|S-a lăsat de fumat.|Es ist schwer, aufzuhören zu rauchen.|E greu să te lași de fumat.
 der Schlaf|—|somnul|Ich brauche mehr Schlaf.|Am nevoie de mai mult somn.|Der Schlaf ist wichtig für die Gesundheit.|Somnul e important pentru sănătate.
 die Bewegung|Bewegungen|mișcarea|Bewegung an der frischen Luft ist gesund.|Mișcarea la aer curat e sănătoasă.|Ich brauche mehr Bewegung.|Am nevoie de mai multă mișcare.
@@ -78,7 +78,7 @@ abnehmen|er nimmt ab · hat abgenommen|a scădea / a slăbi|Ich möchte abnehmen
 #Adjective și conectori B1
 aktuell||actual|Die Daten sind nicht aktuell.|Datele nu sunt actuale.|Was ist der aktuelle Stand?|Care e stadiul actual?
 bisher||până acum|Bisher gab es keine Probleme.|Până acum n-au fost probleme.|Was hast du bisher gemacht?|Ce ai făcut până acum?
-damals||pe atunci|Damals wohnte ich in Bălți.|Pe atunci locuiam în Bălți.|Damals gab es kein Internet.|Pe atunci nu exista internet.
+damals||pe atunci|Damals wohnte Marco in Neapel.|Pe atunci Marco locuia în Napoli.|Damals gab es kein Internet.|Pe atunci nu exista internet.
 inzwischen||între timp|Inzwischen ist das Problem gelöst.|Între timp problema s-a rezolvat.|Ich habe inzwischen viel gelernt.|Între timp am învățat mult.
 mittlerweile||între timp / deja|Mittlerweile spreche ich gut Deutsch.|Între timp vorbesc bine germana.|Es ist mittlerweile zu spät.|Acum e deja prea târziu.
 ehemalig||fost|Er ist mein ehemaliger Kollege.|E fostul meu coleg.|Die ehemalige Firma gibt es nicht mehr.|Fosta firmă nu mai există.
@@ -94,7 +94,7 @@ allerdings||totuși / ce-i drept|Das ist allerdings teuer.|Asta e totuși scump.
 außerdem||în plus|Außerdem brauchen wir mehr Speicher.|În plus, avem nevoie de mai multă memorie.|Es ist spät, außerdem bin ich müde.|E târziu, în plus sunt obosit.
 jedoch||însă|Der Plan ist gut, jedoch teuer.|Planul e bun, însă scump.|Wir haben getestet, jedoch ohne Erfolg.|Am testat, însă fără succes.
 daher||de aceea|Der Server ist alt, daher ersetzen wir ihn.|Serverul e vechi, de aceea îl înlocuim.|Daher ist das Backup so wichtig.|De aceea e backup-ul atât de important.
-sowohl … als auch||atât … cât și|Ich spreche sowohl Rumänisch als auch Russisch.|Vorbesc atât româna cât și rusa.|Sowohl der Chef als auch das Team sind zufrieden.|Atât șeful cât și echipa sunt mulțumiți.
+sowohl … als auch||atât … cât și|Yuki spricht sowohl Japanisch als auch Englisch.|Yuki vorbește atât japoneza cât și engleza.|Sowohl der Chef als auch das Team sind zufrieden.|Atât șeful cât și echipa sunt mulțumiți.
 während||în timp ce / în timpul|Während des Meetings war ich still.|În timpul ședinței am tăcut.|Während ich koche, hört er Musik.|În timp ce eu gătesc, el ascultă muzică.
 nachdem||după ce|Nachdem ich gegessen hatte, ging ich los.|După ce am mâncat, am plecat.|Nachdem das Update fertig war, startete der Server neu.|După ce s-a terminat actualizarea, serverul a repornit.
 bevor||înainte să|Ruf mich an, bevor du kommst.|Sună-mă înainte să vii.|Bevor wir migrieren, testen wir alles.|Înainte să migrăm, testăm totul.

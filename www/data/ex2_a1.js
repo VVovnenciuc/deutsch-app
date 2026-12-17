@@ -7,7 +7,7 @@ guten Abend|Guten Abend, ein Tisch für zwei, bitte.|Bună seara, o masă pentru
 gute Nacht|Ich sage den Kindern gute Nacht.|Le spun copiilor noapte bună.
 tschüss|Tschüss, bis später!|Pa, pe mai târziu!
 auf Wiedersehen|Auf Wiedersehen und danke!|La revedere și mulțumesc!
-bis bald|Bis bald in Iași!|Pe curând la Iași!
+bis bald|Bis bald in Berlin!|Pe curând la Berlin!
 bis morgen|Ich muss gehen, bis morgen!|Trebuie să plec, pe mâine!
 bitte|Bitte sprechen Sie langsam.|Vă rog, vorbiți încet.
 danke|Danke, das ist sehr nett.|Mulțumesc, e foarte drăguț.
@@ -29,7 +29,7 @@ das Kind|Wir haben ein Kind.|Avem un copil.
 der Junge|Der Junge spielt Fußball.|Băiatul joacă fotbal.
 das Mädchen|Das Mädchen heißt Ana.|Fata se numește Ana.
 die Familie|Ich besuche am Sonntag meine Familie.|Duminică îmi vizitez familia.
-die Eltern|Meine Eltern wohnen in Bălți.|Părinții mei locuiesc în Bălți.
+die Eltern|Meine Eltern wohnen in Dresden.|Părinții mei locuiesc în Dresda.
 der Vater|Mein Vater arbeitet nicht mehr.|Tatăl meu nu mai lucrează.
 die Mutter|Ich rufe meine Mutter an.|O sun pe mama.
 der Sohn|Mein Sohn geht in die Schule.|Fiul meu merge la școală.
@@ -49,7 +49,7 @@ der Herr|Guten Tag, Herr Schmidt!|Bună ziua, domnule Schmidt!
 der Partner|Mein Partner kommt aus Italien.|Partenerul meu e din Italia.
 verheiratet|Sind Sie verheiratet?|Sunteți căsătorit?
 ledig|Ich bin ledig und wohne allein.|Sunt necăsătorit și locuiesc singur.
-der Name|Mein Name ist Victor.|Numele meu e Victor.
+der Name|Mein Name ist Chen Li.|Numele meu e Chen Li.
 der Vorname|Schreiben Sie bitte Ihren Vornamen.|Scrieți vă rog prenumele.
 der Familienname|Mein Familienname ist lang.|Numele meu de familie e lung.
 die Adresse|Meine Adresse ist neu.|Adresa mea e nouă.
@@ -65,18 +65,18 @@ die Stadt|Ich wohne in der Stadt.|Locuiesc în oraș.
 die Sprache|Deutsch ist eine schöne Sprache.|Germana e o limbă frumoasă.
 Deutsch|Sprechen Sie Deutsch?|Vorbiți germana?
 Englisch|Im Büro sprechen wir Englisch.|La birou vorbim engleza.
-Rumänisch|Sprichst du Rumänisch?|Vorbești româna?
+Rumänisch|Rumänisch ist eine romanische Sprache.|Româna e o limbă romanică.
 Deutschland|Deutschland liegt in Europa.|Germania se află în Europa.
 Österreich|Ich fahre nach Österreich.|Merg în Austria.
 die Schweiz|Die Schweiz ist sehr teuer.|Elveția e foarte scumpă.
-Rumänien|Iași liegt in Rumänien.|Iașiul se află în România.
-Moldau|Bălți liegt in Moldau.|Bălți se află în Moldova.
+Rumänien|Die Hauptstadt von Rumänien ist Bukarest.|Capitala României e Bucureștiul.
+Moldau|Die Hauptstadt von Moldau ist Chișinău.|Capitala Moldovei e Chișinău.
 das Formular|Das Formular ist sehr lang.|Formularul e foarte lung.
 die Unterschrift|Ich brauche Ihre Unterschrift.|Am nevoie de semnătura dumneavoastră.
 sein|Wir sind heute im Büro.|Azi suntem la birou.
 haben|Hast du Zeit?|Ai timp?
 werden|Ich werde bald 40.|Împlinesc curând 40 de ani.
-heißen|Ich heiße Victor.|Mă numesc Victor.
+heißen|Ich heiße Sofia und komme aus Italien.|Mă numesc Sofia și sunt din Italia.
 kommen|Kommst du heute?|Vii azi?
 wohnen|Wo wohnst du?|Unde locuiești?
 gehen|Wir gehen ins Kino.|Mergem la cinema.
@@ -453,7 +453,7 @@ klein|Die Küche ist klein.|Bucătăria e mică.
 neu|Ich habe ein neues Handy.|Am un telefon nou.
 alt|Das Haus ist sehr alt.|Casa e foarte veche.
 jung|Mein Chef ist jung.|Șeful meu e tânăr.
-schön|Iași ist schön.|Iașiul e frumos.
+schön|Luzern ist schön.|Lucerna e frumoasă.
 richtig|Das ist richtig.|Asta e corect.
 falsch|Die Nummer ist falsch.|Numărul e greșit.
 schnell|Er fährt zu schnell.|El conduce prea repede.

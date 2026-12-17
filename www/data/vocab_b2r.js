@@ -32,7 +32,7 @@ anstatt||în loc să / în loc de|Anstatt zu lernen, spielt er.|În loc să înv
 sodass||astfel încât|Es regnete stark, sodass das Spiel ausfiel.|A plouat tare, astfel încât meciul s-a anulat.|Der Index fehlte, sodass die Abfrage langsam war.|Lipsea indexul, așa că interogarea era lentă.
 je nachdem||în funcție de|Je nachdem, wie das Wetter ist, fahren wir.|În funcție de vreme, plecăm.|Das dauert je nachdem eine oder zwei Stunden.|Durează, după caz, una sau două ore.
 beziehungsweise||respectiv / sau mai degrabă|Er kommt am Montag beziehungsweise Dienstag.|Vine luni, respectiv marți.|Die Kosten betragen 10 beziehungsweise 20 Euro.|Costurile sunt 10, respectiv 20 de euro.
-sowie||precum și|Ich spreche Rumänisch, Russisch sowie Englisch.|Vorbesc română, rusă, precum și engleză.|Wir brauchen Server sowie Lizenzen.|Avem nevoie de servere, precum și licențe.
+sowie||precum și|Pedro spricht Portugiesisch, Spanisch sowie Englisch.|Pedro vorbește portugheza, spaniola, precum și engleza.|Wir brauchen Server sowie Lizenzen.|Avem nevoie de servere, precum și licențe.
 einerseits||pe de o parte|Einerseits ist es teuer, andererseits sehr gut.|Pe de o parte e scump, pe de alta foarte bun.|Einerseits will ich reisen, andererseits sparen.|Pe de o parte vreau să călătoresc, pe de alta să economisesc.
 andererseits||pe de altă parte|Andererseits ist das Risiko gering.|Pe de altă parte, riscul e mic.|Einerseits ja, andererseits nein.|Pe de o parte da, pe de alta nu.
 beispielsweise||de exemplu|Beispielsweise könnte man Ansible nutzen.|De exemplu, s-ar putea folosi Ansible.|Datenbanken wie beispielsweise MySQL sind kostenlos.|Baze de date ca, de exemplu, MySQL sunt gratuite.

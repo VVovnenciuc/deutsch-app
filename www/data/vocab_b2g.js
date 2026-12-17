@@ -43,7 +43,7 @@ die Fachrichtung|Fachrichtungen|specializarea|Welche Fachrichtung haben Sie stud
 #Media și cultură
 die Auflage|Auflagen|tirajul / ediția / condiția|Die Zeitung hat eine hohe Auflage.|Ziarul are un tiraj mare.|Das Buch erscheint in der dritten Auflage.|Cartea apare în a treia ediție.
 der Leitartikel|Leitartikel|editorialul|Der Leitartikel kritisiert die Regierung.|Editorialul critică guvernul.|Ich lese immer den Leitartikel.|Citesc mereu editorialul.
-die Reportage|Reportagen|reportajul|Die Reportage über Moldau war interessant.|Reportajul despre Moldova a fost interesant.|Er dreht eine Reportage.|Filmează un reportaj.
+die Reportage|Reportagen|reportajul|Die Reportage über Island war interessant.|Reportajul despre Islanda a fost interesant.|Er dreht eine Reportage.|Filmează un reportaj.
 der Dokumentarfilm|Dokumentarfilme|filmul documentar|Ich sehe gern Dokumentarfilme.|Îmi plac documentarele.|Der Dokumentarfilm gewann einen Preis.|Documentarul a câștigat un premiu.
 die Verfilmung|Verfilmungen|ecranizarea|Die Verfilmung des Romans war ein Erfolg.|Ecranizarea romanului a fost un succes.|Das Buch ist besser als die Verfilmung.|Cartea e mai bună decât ecranizarea.
 die Handlung|Handlungen|acțiunea (unei opere)|Die Handlung spielt in Berlin.|Acțiunea se petrece la Berlin.|Die Handlung ist spannend.|Acțiunea e captivantă.

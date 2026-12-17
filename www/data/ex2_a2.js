@@ -204,10 +204,10 @@ die Entschuldigung|Das ist keine Entschuldigung.|Asta nu e o scuză.
 sich entschuldigen|Er hat sich entschuldigt.|Și-a cerut scuze.
 bedeuten|Das bedeutet viel für mich.|Asta înseamnă mult pentru mine.
 wiederholen|Wiederhol das bitte.|Repetă asta te rog.
-übersetzen|Ich übersetze den Text ins Rumänische.|Traduc textul în română.
+übersetzen|Ich übersetze den Text ins Englische.|Traduc textul în engleză.
 das Gefühl|Das ist ein schönes Gefühl.|E un sentiment frumos.
 die Liebe|Die Liebe ist stark.|Dragostea e puternică.
-sich verlieben|Ich habe mich in Iași verliebt.|M-am îndrăgostit de Iași.
+sich verlieben|Ich habe mich in Lissabon verliebt.|M-am îndrăgostit de Lisabona.
 heiraten|Sie heiraten im Sommer.|Se căsătoresc vara.
 die Hochzeit|Die Hochzeit war schön.|Nunta a fost frumoasă.
 geschieden|Meine Eltern sind geschieden.|Părinții mei sunt divorțați.
@@ -333,12 +333,12 @@ umtauschen|Ohne Quittung kann man nicht umtauschen.|Fără bon nu se poate schim
 zurückgeben|Gib mir das Buch zurück!|Dă-mi cartea înapoi!
 anprobieren|Wo kann ich das anprobieren?|Unde pot proba asta?
 passen|Der Termin passt mir gut.|Programarea îmi convine.
-gefallen|Wie gefällt dir Iași?|Cum îți place Iașiul?
+gefallen|Wie gefällt dir München?|Cum îți place Münchenul?
 günstig|Das Hotel ist günstig.|Hotelul e ieftin.
 der Rabatt|Bekomme ich einen Rabatt?|Primesc o reducere?
 die Qualität|Die Qualität ist schlecht.|Calitatea e proastă.
 die Lieferung|Die Lieferung kommt morgen.|Livrarea vine mâine.
-liefern|Können Sie nach Iași liefern?|Puteți livra la Iași?
+liefern|Können Sie nach Österreich liefern?|Puteți livra în Austria?
 kostenlos|Das WLAN ist kostenlos.|Wi-fi-ul e gratuit.
 die Bestellung|Ich möchte die Bestellung ändern.|Aș vrea să modific comanda.
 der Friseur|Der Friseur hat heute zu.|Frizeria e închisă azi.

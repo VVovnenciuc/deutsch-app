@@ -203,6 +203,6 @@ die Videokonferenz|Ich habe gleich eine Videokonferenz.|Am imediat o videoconfer
 teilen|Ich teile die Datei mit dir.|Partajez fișierul cu tine.
 weiterleiten|Bitte leite das an das Team weiter.|Te rog trimite asta mai departe echipei.
 im Anhang|Im Anhang ist das Protokoll.|În atașament e log-ul.
-Mit freundlichen Grüßen|Mit freundlichen Grüßen aus Iași|Cu stimă, din Iași
+Mit freundlichen Grüßen|Mit freundlichen Grüßen aus Frankfurt|Cu stimă, din Frankfurt
 Sehr geehrte Damen und Herren|Sehr geehrte Damen und Herren, vielen Dank für Ihre Nachricht.|Stimate doamne și domni, vă mulțumim pentru mesaj.
 `};

@@ -45,7 +45,7 @@ rücksichtslos||lipsit de considerație|Das war rücksichtslos.|A fost lipsit de
 unhöflich||nepoliticos|Das war sehr unhöflich.|A fost foarte nepoliticos.|Es ist unhöflich, zu unterbrechen.|E nepoliticos să întrerupi.
 respektvoll||respectuos|Wir gehen respektvoll miteinander um.|Ne tratăm respectuos.|Er sprach respektvoll über seinen Gegner.|A vorbit respectuos despre adversar.
 das Pflichtbewusstsein|—|simțul datoriei|Sie hat ein starkes Pflichtbewusstsein.|Are un puternic simț al datoriei.|Aus Pflichtbewusstsein blieb er länger.|Din simțul datoriei a rămas mai mult.
-gewissenhaft||conștiincios|Er arbeitet sehr gewissenhaft.|Lucrează foarte conștiincios.|Wir suchen einen gewissenhaften DBA.|Căutăm un DBA conștiincios.
+gewissenhaft||conștiincios|Er arbeitet sehr gewissenhaft.|Lucrează foarte conștiincios.|Wir suchen eine gewissenhafte Buchhalterin.|Căutăm o contabilă conștiincioasă.
 die Gewissenhaftigkeit|—|conștiinciozitatea|Gewissenhaftigkeit ist bei Backups Pflicht.|Conștiinciozitatea e obligatorie la backup-uri.|Seine Gewissenhaftigkeit wird geschätzt.|Conștiinciozitatea lui e apreciată.
 die Sorgfalt|—|grija (minuțiozitatea)|Bitte arbeite mit Sorgfalt.|Te rog lucrează cu grijă.|Die Sorgfalt hat sich gelohnt.|Minuțiozitatea a meritat.
 sorgfältig||atent (minuțios)|Lies den Vertrag sorgfältig.|Citește contractul cu atenție.|Er ist ein sorgfältiger Mitarbeiter.|E un angajat minuțios.

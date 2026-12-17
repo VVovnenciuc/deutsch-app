@@ -354,6 +354,7 @@ function Home() {
   const nl = nextLesson();
   const weak = weakRules();
   const nt = nextText();
+  const lastExam = (St.S().exams || []).slice(-1)[0];
   const mins = Math.round(t.time / 60);
   const steps = [
     { k: 'rev', ic: '🔁', t: 'Repetă cuvintele', s: dueV ? `${dueV} de repetat` : 'Nimic de repetat acum', done: dueV === 0, run: () => go(VocabReview) },
@@ -361,10 +362,12 @@ function Home() {
     { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => nl && go(Lesson, nl.id) },
     { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
     { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => nt && go(TextView, nt.id) },
+    { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–B2` : 'Află-ți nivelul · simulare Goethe A1–B2', done: false, run: () => go(ExamHub) },
+    { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
     { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat', done: !!t.steps.targeted, run: () => go(Targeted, null) },
     { k: 'ai', ic: '🧑‍🏫', t: 'Profesorul AI', s: AI.configured() ? 'Conversație, corectare, exerciții noi' : 'Opțional — setează cheia în Setări', done: !!t.steps.ai, run: () => root(Teacher) },
   ];
-  const next = steps.find((s) => !s.done);
+  const next = steps.find((s) => !s.done && !s.extra);
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
@@ -1480,7 +1483,7 @@ async function WritingTask(id) {
         const r = await aiCorrect(W.level, W, act.text);
         if (tok !== navToken) return;
         wrSave(id, { last: r.score, best: Math.max(r.score, st.best || 0), t: Date.now() });
-        St.today().steps.text = 1; St.save();
+        St.today().steps.write = 1; St.save();
         const next = await screen(tok, `${correctionHTML(W, r, act.text)}
           <div class="row"><button id="again" class="ghost">Rescriu textul</button><button id="fin" class="primary">Gata</button></div>`, (done) => {
           $('#again').onclick = () => done('again'); $('#fin').onclick = () => done('fin');
@@ -1494,7 +1497,7 @@ async function WritingTask(id) {
     }
     const score = await selfGradeWriting(tok, W, act.text, nWordsOf(act.text));
     wrSave(id, { last: score, best: Math.max(score, st.best || 0), t: Date.now() });
-    St.today().steps.text = 1; St.save();
+    St.today().steps.write = 1; St.save();
     toast(`Autoevaluare: ${score}%`);
     back(); return;
   }
@@ -1528,7 +1531,7 @@ async function FreeWriting() {
       const W = { de: act.topic || 'Freies Schreiben (Thema nach Wahl). Bewerte vor allem Grammatik, Wortschatz und Verständlichkeit.', points: [], words: [20, 400] };
       const r = await aiCorrect(lv, W, act.text);
       if (tok !== navToken) return;
-      St.today().steps.text = 1; St.save();
+      St.today().steps.write = 1; St.save();
       const next = await screen(tok, `${correctionHTML(W, r, act.text)}
         <div class="row"><button id="again" class="ghost">Scriu din nou</button><button id="fin" class="primary">Gata</button></div>`, (done) => {
         $('#again').onclick = () => done('again'); $('#fin').onclick = () => done('fin');

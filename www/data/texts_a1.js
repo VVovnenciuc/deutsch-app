@@ -2,37 +2,37 @@
 // q: ['tf', întrebare DE, traducere RO, true/false] sau ['mc', întrebare DE, traducere RO, [răspuns corect, variante greșite…]]
 // dict: propoziții pentru dictare (identice cu cele din text)
 export default [
-{ id: 't-a1-1', ch: 'k-a1-1', level: 'A1', kind: 'E-Mail', title: 'Hallo, ich bin Victor',
+{ id: 't-a1-1', ch: 'k-a1-1', level: 'A1', kind: 'E-Mail', title: 'Hallo, ich bin Carlos',
   de: `Hallo Anna,
-ich heiße Victor und komme aus Moldau. Jetzt wohne ich in Bălți, aber bald wohne ich in Iași. Ich bin Datenbankadministrator. Ich spreche Rumänisch, Russisch und Englisch. Ich lerne jetzt Deutsch. Deutsch ist schwer, aber schön!
+ich heiße Carlos und komme aus Mexiko. Jetzt wohne ich in Leipzig, aber bald wohne ich in Berlin. Ich bin Koch. Ich spreche Spanisch, Englisch und ein bisschen Französisch. Ich lerne jetzt Deutsch. Deutsch ist schwer, aber schön!
 Woher kommst du? Was machst du?
 Viele Grüße
-Victor`,
+Carlos`,
   ro: `Bună, Anna,
-mă numesc Victor și sunt din Moldova. Acum locuiesc în Bălți, dar în curând voi locui în Iași. Sunt administrator de baze de date. Vorbesc română, rusă și engleză. Acum învăț germana. Germana e grea, dar frumoasă!
+mă numesc Carlos și sunt din Mexic. Acum locuiesc în Leipzig, dar în curând voi locui în Berlin. Sunt bucătar. Vorbesc spaniola, engleza și puțină franceză. Acum învăț germana. Germana e grea, dar frumoasă!
 De unde ești? Ce faci?
 Cu drag,
-Victor`,
+Carlos`,
   q: [
-    ['tf', 'Victor kommt aus Rumänien.', 'Victor e din România.', false],
-    ['tf', 'Victor wohnt jetzt in Bălți.', 'Victor locuiește acum în Bălți.', true],
-    ['mc', 'Was ist Victor von Beruf?', 'Ce meserie are Victor?', ['Datenbankadministrator', 'Lehrer', 'Arzt']],
-    ['mc', 'Welche Sprache lernt Victor jetzt?', 'Ce limbă învață Victor acum?', ['Deutsch', 'Englisch', 'Russisch']],
-    ['tf', 'Victor findet Deutsch leicht.', 'Victor crede că germana e ușoară.', false],
+    ['tf', 'Carlos kommt aus Spanien.', 'Carlos e din Spania.', false],
+    ['tf', 'Carlos wohnt jetzt in Leipzig.', 'Carlos locuiește acum în Leipzig.', true],
+    ['mc', 'Was ist Carlos von Beruf?', 'Ce meserie are Carlos?', ['Koch', 'Lehrer', 'Arzt']],
+    ['mc', 'Welche Sprache lernt Carlos jetzt?', 'Ce limbă învață Carlos acum?', ['Deutsch', 'Englisch', 'Französisch']],
+    ['tf', 'Carlos findet Deutsch leicht.', 'Carlos crede că germana e ușoară.', false],
   ],
-  dict: ['Ich spreche Rumänisch, Russisch und Englisch.', 'Ich lerne jetzt Deutsch.', 'Woher kommst du?'] },
+  dict: ['Ich spreche Spanisch, Englisch und ein bisschen Französisch.', 'Ich lerne jetzt Deutsch.', 'Woher kommst du?'] },
 
 { id: 't-a1-2', ch: 'k-a1-2', level: 'A1', kind: 'Text', title: 'Meine Familie',
-  de: `Das ist meine Familie. Mein Vater heißt Ion. Er ist 65 Jahre alt und wohnt in Bălți. Meine Mutter heißt Maria. Sie ist Lehrerin. Ich habe eine Schwester. Sie heißt Elena und ist 30 Jahre alt. Elena ist verheiratet und hat ein Kind. Ihr Sohn heißt Luca. Er ist fünf Jahre alt. Am Sonntag essen wir oft zusammen.`,
-  ro: `Aceasta e familia mea. Tatăl meu se numește Ion. Are 65 de ani și locuiește în Bălți. Mama mea se numește Maria. Ea e profesoară. Am o soră. Se numește Elena și are 30 de ani. Elena e căsătorită și are un copil. Fiul ei se numește Luca. Are cinci ani. Duminica mâncăm des împreună.`,
+  de: `Das ist meine Familie. Mein Vater heißt Jan. Er ist 65 Jahre alt und wohnt in Danzig. Meine Mutter heißt Maria. Sie ist Lehrerin. Ich habe eine Schwester. Sie heißt Elena und ist 30 Jahre alt. Elena ist verheiratet und hat ein Kind. Ihr Sohn heißt Luca. Er ist fünf Jahre alt. Am Sonntag essen wir oft zusammen.`,
+  ro: `Aceasta e familia mea. Tatăl meu se numește Jan. Are 65 de ani și locuiește în Gdańsk. Mama mea se numește Maria. Ea e profesoară. Am o soră. Se numește Elena și are 30 de ani. Elena e căsătorită și are un copil. Fiul ei se numește Luca. Are cinci ani. Duminica mâncăm des împreună.`,
   q: [
     ['mc', 'Wie alt ist der Vater?', 'Câți ani are tatăl?', ['65', '56', '30']],
     ['tf', 'Die Mutter ist Ärztin.', 'Mama e medic.', false],
     ['tf', 'Elena hat ein Kind.', 'Elena are un copil.', true],
-    ['mc', 'Wie heißt der Sohn von Elena?', 'Cum se numește fiul Elenei?', ['Luca', 'Ion', 'Victor']],
+    ['mc', 'Wie heißt der Sohn von Elena?', 'Cum se numește fiul Elenei?', ['Luca', 'Jan', 'Tomasz']],
     ['mc', 'Wann isst die Familie oft zusammen?', 'Când mănâncă familia des împreună?', ['am Sonntag', 'am Montag', 'am Freitag']],
   ],
-  dict: ['Mein Vater heißt Ion.', 'Ich habe eine Schwester.', 'Am Sonntag essen wir oft zusammen.'] },
+  dict: ['Mein Vater heißt Jan.', 'Ich habe eine Schwester.', 'Am Sonntag essen wir oft zusammen.'] },
 
 { id: 't-a1-3', ch: 'k-a1-3', level: 'A1', kind: 'Anzeige', title: 'Wohnung zu vermieten',
   de: `Schöne Wohnung im Zentrum!
@@ -52,27 +52,27 @@ Sunați: 0176 234 567 (de la ora 18).`,
 
 { id: 't-a1-4', ch: 'k-a1-4', level: 'A1', kind: 'Dialog', title: 'Auf dem Markt',
   de: `Verkäuferin: Guten Morgen! Was möchten Sie?
-Victor: Guten Morgen! Ich möchte ein Kilo Tomaten, bitte.
+Kunde: Guten Morgen! Ich möchte ein Kilo Tomaten, bitte.
 Verkäuferin: Gern. Sonst noch etwas?
-Victor: Haben Sie auch Äpfel?
+Kunde: Haben Sie auch Äpfel?
 Verkäuferin: Ja, die Äpfel sind heute sehr gut. Ein Kilo kostet zwei Euro.
-Victor: Dann nehme ich zwei Kilo Äpfel. Und sechs Eier, bitte.
+Kunde: Dann nehme ich zwei Kilo Äpfel. Und sechs Eier, bitte.
 Verkäuferin: Das macht sieben Euro fünfzig.
-Victor: Hier, bitte. Auf Wiedersehen!`,
+Kunde: Hier, bitte. Auf Wiedersehen!`,
   ro: `Vânzătoarea: Bună dimineața! Ce doriți?
-Victor: Bună dimineața! Aș vrea un kilogram de roșii, vă rog.
+Clientul: Bună dimineața! Aș vrea un kilogram de roșii, vă rog.
 Vânzătoarea: Cu plăcere. Altceva?
-Victor: Aveți și mere?
+Clientul: Aveți și mere?
 Vânzătoarea: Da, merele sunt foarte bune azi. Un kilogram costă doi euro.
-Victor: Atunci iau două kilograme de mere. Și șase ouă, vă rog.
+Clientul: Atunci iau două kilograme de mere. Și șase ouă, vă rog.
 Vânzătoarea: Face șapte euro cincizeci.
-Victor: Poftiți. La revedere!`,
+Clientul: Poftiți. La revedere!`,
   q: [
-    ['mc', 'Was kauft Victor zuerst?', 'Ce cumpără Victor mai întâi?', ['Tomaten', 'Äpfel', 'Eier']],
+    ['mc', 'Was kauft der Kunde zuerst?', 'Ce cumpără clientul mai întâi?', ['Tomaten', 'Äpfel', 'Eier']],
     ['mc', 'Was kostet ein Kilo Äpfel?', 'Cât costă un kilogram de mere?', ['zwei Euro', 'sieben Euro', 'sechs Euro']],
-    ['tf', 'Victor kauft ein Kilo Äpfel.', 'Victor cumpără un kilogram de mere.', false],
-    ['mc', 'Wie viele Eier kauft Victor?', 'Câte ouă cumpără Victor?', ['sechs', 'zwei', 'zehn']],
-    ['mc', 'Wie viel bezahlt Victor?', 'Cât plătește Victor?', ['7,50 Euro', '5,70 Euro', '2 Euro']],
+    ['tf', 'Der Kunde kauft ein Kilo Äpfel.', 'Clientul cumpără un kilogram de mere.', false],
+    ['mc', 'Wie viele Eier kauft der Kunde?', 'Câte ouă cumpără clientul?', ['sechs', 'zwei', 'zehn']],
+    ['mc', 'Wie viel bezahlt der Kunde?', 'Cât plătește clientul?', ['7,50 Euro', '5,70 Euro', '2 Euro']],
   ],
   dict: ['Ich möchte ein Kilo Tomaten, bitte.', 'Haben Sie auch Äpfel?', 'Das macht sieben Euro fünfzig.'] },
 
@@ -156,16 +156,16 @@ Domnul Popa: Mulțumesc, doamna doctor.`,
   de: `Hallo Herr Weber,
 der Server im Büro ist heute sehr langsam. Die Datenbank funktioniert, aber die Programme starten nicht gut. Ich prüfe das Problem jetzt. Vielleicht brauchen wir mehr Speicher. Um 14 Uhr habe ich Zeit. Können wir dann telefonieren?
 Mit freundlichen Grüßen
-Victor Rusu`,
+Marek Nowak`,
   ro: `Bună ziua, domnule Weber,
 serverul din birou e foarte lent azi. Baza de date funcționează, dar programele nu pornesc bine. Verific problema acum. Poate avem nevoie de mai multă memorie. La ora 14 am timp. Putem vorbi atunci la telefon?
 Cu stimă,
-Victor Rusu`,
+Marek Nowak`,
   q: [
     ['mc', 'Was ist das Problem?', 'Care e problema?', ['Der Server ist langsam.', 'Die Datenbank ist kaputt.', 'Das Internet funktioniert nicht.']],
     ['tf', 'Die Datenbank funktioniert nicht.', 'Baza de date nu funcționează.', false],
     ['mc', 'Was brauchen sie vielleicht?', 'De ce au nevoie, poate?', ['mehr Speicher', 'einen neuen Computer', 'ein neues Programm']],
-    ['mc', 'Wann hat Victor Zeit?', 'Când are Victor timp?', ['um 14 Uhr', 'um 4 Uhr', 'morgen']],
+    ['mc', 'Wann hat Marek Zeit?', 'Când are Marek timp?', ['um 14 Uhr', 'um 4 Uhr', 'morgen']],
   ],
   dict: ['Die Datenbank funktioniert, aber die Programme starten nicht gut.', 'Ich prüfe das Problem jetzt.', 'Können wir dann telefonieren?'] },
 ];

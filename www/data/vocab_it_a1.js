@@ -1,4 +1,4 @@
-// Vocabular IT — de bază (A1–A2), pentru DBA / administrare sisteme
+// Vocabular IT — de bază (A1–A2), pentru administrare de sisteme
 export default { level: 'A1', pack: 'it', text: `
 #Calculator și hardware
 der Computer|Computer|calculatorul|Der Computer startet nicht.|Calculatorul nu pornește.
