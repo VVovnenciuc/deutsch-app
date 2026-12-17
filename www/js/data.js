@@ -83,6 +83,8 @@ export function ruleTitle(rule) {
     : rule.startsWith('dc:') && TEXT[rule.slice(3)] ? `Dictare · ${TEXT[rule.slice(3)].title}`
     : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}`
     : rule === 'iv' ? 'Verbe neregulate'
+    : rule === 'sp:rp' ? 'Vorbire · role-play'
+    : rule === 'sp:oral' ? 'Vorbire · examen oral'
     : rule.startsWith('tp:') ? `Timpuri · ${({ praesens: 'Präsens', perfekt: 'Perfekt', praeteritum: 'Präteritum', plusquam: 'Plusquamperfekt', futur1: 'Futur I', futur2: 'Futur II', konj2: 'Konjunktiv II', konj2past: 'Konjunktiv II trecut', konj1: 'Konjunktiv I', imperativ: 'Imperativ', passiv: 'Pasiv' })[rule.slice(3)] || rule.slice(3)}`
     : rule === 'ff' ? 'Falși prieteni'
     : rule === 'rg' ? 'Cuvinte DE · AT · CH'

@@ -321,3 +321,7 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .gtab .hi { color: #b91c1c; }
 #sq { width: 100%; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; box-sizing: border-box; margin-bottom: 8px; }
 .vline { padding: 10px 12px; }
+.phr { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.phr .chip { font-size: 14px; }
+.expl.ai { background: #eef4ff; border-left: 4px solid var(--primary); padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
+.gl { padding: 7px 0; border-bottom: 1px solid var(--line); gap: 8px; align-items: center; }
