@@ -105,6 +105,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--primary); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .chip { padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); font-size: 17px; }
 .chip.in { border-color: var(--primary); }
+.chip.on { border-color: var(--primary); background: var(--primary); color: #fff; }
+.lvchips .chip { min-width: 52px; }
 .built { min-height: 52px; display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 1.5px dashed var(--line); border-radius: 12px; margin-top: 10px; align-items: center; }
 .big-emoji { font-size: 48px; }
 .score { font-size: 40px; font-weight: 800; }

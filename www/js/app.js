@@ -361,8 +361,8 @@ function Home() {
     { k: 'new', ic: '✨', t: 'Cuvinte noi + tastare', s: unseen ? `${t.newc}/${st.newPerDay} azi` : 'Ai parcurs tot vocabularul disponibil', done: newLeft === 0 || !unseen, run: () => go(NewWords, 0) },
     { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => nl && go(Lesson, nl.id) },
     { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
-    { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat', done: !!t.steps.targeted, run: () => go(Targeted, null) },
-    { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => nt && go(TextView, nt.id) },
+    { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: (weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat') + (openMistakes((r) => /^(wr|dc):/.test(r)).length ? ` · ${openMistakes((r) => /^(wr|dc):/.test(r)).length} greșeli din scriere/dictare` : ''), done: !!t.steps.targeted, run: () => go(Targeted, null) },
+    { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => go(TextList) },
     { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–B2` : 'Află-ți nivelul · simulare Goethe A1–B2', done: false, run: () => go(ExamHub) },
     { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
     { k: 'traps', ic: '🪤', extra: true, t: 'Capcane RO→DE', s: `Falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`, done: false, run: () => go(TrapHub) },
@@ -1166,10 +1166,20 @@ function textStepHTML(t) {
   return `<button class="step ${any ? 'done' : ''}" data-tx="${t.id}"><span class="ic">${any ? '✅' : '📰'}</span>
     <span class="st"><b>${esc(t.title)}</b><span class="muted">${esc(t.kind)}${any ? ' · ' + [pctTag(s.read, '📖'), pctTag(s.listen, '🎧'), pctTag(s.dict, '✍️')].filter(Boolean).join(' ') : ''}</span></span><span class="chev">›</span></button>`;
 }
-function TextList() {
+function TextList(lvArg) {
   setTitle('Citire și ascultare');
+  const levels = LEVEL_ORDER.filter((l) => TEXTS.some((t) => t.level === l));
+  const nt = nextText();
+  const st = St.S().settings;
+  let lv = lvArg || st.txLevel || nt?.level || levels[0];
+  if (lv !== 'all' && !levels.includes(lv)) lv = levels[0];
+  const list = lv === 'all' ? levels : [lv];
   view.innerHTML = `<p class="muted small">Texte ca la examenele Goethe / telc: e-mailuri, anunțuri, dialoguri, articole. Fiecare text se poate <b>citi</b>, <b>asculta</b> (fără să-l vezi) sau folosi pentru <b>dictare</b>.</p>
-    ${LEVEL_ORDER.filter((l) => TEXTS.some((t) => t.level === l)).map((l) => `<h3 class="sec">${l}</h3>${TEXTS.filter((t) => t.level === l).map(textStepHTML).join('')}`).join('')}`;
+    ${nt ? `<button class="step" id="cont"><span class="ic">▶</span><span class="st"><b>Continuă de unde ai rămas</b><span class="muted">${nt.level} · ${esc(nt.title)}</span></span><span class="chev">›</span></button>` : ''}
+    <div class="chips lvchips">${[...levels, 'all'].map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l === 'all' ? 'Toate' : l}</button>`).join('')}</div>
+    ${list.map((l) => `<h3 class="sec">${l}</h3>${TEXTS.filter((t) => t.level === l).map(textStepHTML).join('')}`).join('')}`;
+  if (nt) $('#cont').onclick = () => go(TextView, nt.id);
+  $$('[data-lv]').forEach((b) => b.onclick = () => { st.txLevel = b.dataset.lv; St.save(); TextList(b.dataset.lv); });
   $$('[data-tx]').forEach((b) => b.onclick = () => go(TextView, b.dataset.tx));
 }
 TextList.tab = 'lessons';
@@ -1239,14 +1249,17 @@ async function TextListen(id) {
   await finishWithEnd(tok, sum, { title: `🎧 ${t.title}` });
 }
 TextListen.tab = 'lessons';
-async function TextDictation(id) {
-  const t = TEXT[id]; setTitle(`✍️ ${t.title}`); const tok = navToken;
-  const items = t.dict.map((x) => ({
-    t: 'type', rule: 'tx:' + t.id, tag: 'Dictare', a: [x], say: x, sayFirst: x, forceSay: true,
+function dictItem(t, x, tag = 'Dictare') {
+  return {
+    t: 'type', rule: 'dc:' + t.id, tag, a: [x], say: x, sayFirst: x, forceSay: true,
     q: `Ascultă și scrie propoziția:<div class="row playbar"><button class="primary say" data-say="${esc(x)}">▶ Redă</button><button class="ghost say" data-say="${esc(x)}" data-rate="0.6">🐢 Încet</button></div>`,
     hint: x.split(' ').map((w, i) => (i === 0 ? w : w[0] + '…')).join(' '),
     checker: (g) => dictCheck(g, x),
-  }));
+  };
+}
+async function TextDictation(id) {
+  const t = TEXT[id]; setTitle(`✍️ ${t.title}`); const tok = navToken;
+  const items = t.dict.map((x) => dictItem(t, x));
   const sum = await runSession(tok, items, { label: '✍️ Dictare' });
   txSave(id, 'dict', (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
   await finishWithEnd(tok, sum, { title: `✍️ Dictare: ${t.title}`, note: 'Majusculele contează în germană: toate substantivele se scriu cu literă mare.' });
@@ -1894,20 +1907,37 @@ function itemsForRule(rule, n) {
   if (rule.startsWith('pr:') && PRONL[rule.slice(3)]) return shuffle(pronItems(PRONL[rule.slice(3)])).slice(0, n);
   if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
-  if (rule.startsWith('wr:')) {
-    const seen = new Set();
-    return St.S().mistakes.filter((m) => m.rule === rule && m.exp && !seen.has(m.given) && seen.add(m.given)).slice(0, n)
-      .map((m) => ({ t: 'type', rule, tag: ruleTitle(rule), q: `Corectează greșeala:<br><span class="big">${esc(m.given)}</span>`, a: [m.exp], say: m.exp, ex: m.why || '' }));
+  if (rule.startsWith('wr:')) return mistakeItems((r) => r === rule, n);
+  if (rule.startsWith('dc:') && TEXT[rule.slice(3)]) {
+    const it = mistakeItems((r) => r === rule, n);
+    return it.length ? it : shuffle(TEXT[rule.slice(3)].dict).slice(0, n).map((x) => dictItem(TEXT[rule.slice(3)], x, ruleTitle(rule)));
   }
   return [];
 }
 
+function markMistake(it, res) {
+  for (const m of St.S().mistakes) if (m.rule === it.rule && m.exp === it.a[0]) m.fixed = res === 'wrong' ? 0 : (m.fixed || 0) + 1;
+}
+// greșeli concrete din scriere (corectate de AI) și din dictare, încă nereparate
+function openMistakes(match) {
+  const seen = new Set();
+  return St.S().mistakes.filter((m) => match(m.rule) && m.exp && (m.fixed || 0) < 2 && !seen.has(m.rule + m.exp) && seen.add(m.rule + m.exp));
+}
+function mistakeItems(match, n) {
+  return openMistakes(match).slice(0, n).map((m) => {
+    if (m.rule.startsWith('dc:') && TEXT[m.rule.slice(3)]) return { ...dictItem(TEXT[m.rule.slice(3)], m.exp, ruleTitle(m.rule)), mk: m.t };
+    return { t: 'type', rule: m.rule, tag: ruleTitle(m.rule), mk: m.t, q: `Corectează greșeala din textul tău:<br><span class="big">${esc(m.given)}</span>`, a: [m.exp], say: m.exp, ex: m.why || '' };
+  });
+}
 async function Targeted(onlyRule) {
   setTitle('Antrenament țintit');
   const tok = navToken;
   let items = [];
   const weak = onlyRule ? [{ rule: onlyRule }] : weakRules().slice(0, 3);
   for (const w of weak) items.push(...itemsForRule(w.rule, onlyRule ? 12 : 6));
+  const wrM = onlyRule ? [] : mistakeItems((r) => r.startsWith('wr:'), 5);
+  const dcM = onlyRule ? [] : mistakeItems((r) => r.startsWith('dc:'), 4);
+  items.push(...wrM, ...dcM);
   if (!onlyRule) {
     items.push(...shuffle(leechWords()).slice(0, 6).map((w) => Gen.vocabTypingItem(w)));
     const done = LESSONS.filter((l) => St.S().lessons[l.id]?.done);
@@ -1921,7 +1951,8 @@ async function Targeted(onlyRule) {
     view.innerHTML = '<div class="card center"><p>Încă nu am destule date. Fă câteva lecții și cuvinte noi — apoi antrenamentul se adaptează la greșelile tale.</p></div>';
     return;
   }
-  const intro = weak.length ? `Lucrăm pe: <b>${weak.map((w) => esc(ruleTitle(w.rule))).join('</b>, <b>')}</b>` : 'Exerciții mixte din ce ai învățat.';
+  const intro = (weak.length ? `Lucrăm pe: <b>${weak.map((w) => esc(ruleTitle(w.rule))).join('</b>, <b>')}</b>` : 'Exerciții mixte din ce ai învățat.')
+    + (wrM.length || dcM.length ? `<br>Plus greșelile tale: ${[wrM.length ? `✍️ ${wrM.length} din scriere` : '', dcM.length ? `🎧 ${dcM.length} din dictare` : ''].filter(Boolean).join(', ')}.` : '');
   await screen(tok, `<div class="card"><h2>🎯 Antrenament țintit</h2><p>${intro}</p><p class="muted">${items.length} exerciții, alese după greșelile tale recente.</p></div>
     <button id="go" class="primary wide">Începe</button>`, (d) => { $('#go').onclick = d; });
   const sum = await runSession(tok, items, {
@@ -1929,6 +1960,7 @@ async function Targeted(onlyRule) {
     onFirst: (it, res) => {
       if (it.id && GITEM[it.id]) St.setCard(it.id, schedule(St.card(it.id), grade(res)));
       if (it.wid && res === 'wrong') { const c = St.card(it.wid); if (c) St.setCard(it.wid, schedule(c, 1)); }
+      if (it.mk) markMistake(it, res);
     },
   });
   St.today().steps.targeted = 1; St.save();

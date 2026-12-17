@@ -79,6 +79,7 @@ export function ruleTitle(rule) {
   })[rule] || (rule.startsWith('ph:') && CHAPTER[rule.slice(3)] ? `Fraze utile · ${CHAPTER[rule.slice(3)].title}`
     : rule.startsWith('tx:') && TEXT[rule.slice(3)] ? `Text · ${TEXT[rule.slice(3)].title}`
     : rule.startsWith('ex:') ? `Examen · ${rule.slice(3)}`
+    : rule.startsWith('dc:') && TEXT[rule.slice(3)] ? `Dictare · ${TEXT[rule.slice(3)].title}`
     : rule.startsWith('wr:') ? `Scriere · ${rule.slice(3)}`
     : rule === 'ff' ? 'Falși prieteni'
     : rule === 'rg' ? 'Cuvinte DE · AT · CH'
