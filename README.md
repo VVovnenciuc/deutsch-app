@@ -46,4 +46,4 @@ npx cap add android && npx cap sync android && (cd android && ./gradlew assemble
 - `keystore/debug.keystore` — cheie de semnare fixă, ca actualizările să se instaleze peste versiunea veche. E doar o cheie de test, nu una pentru Google Play.
 
 ## Urmează
- capcane RO→DE, cultură DE/AT/CH, pronunție; apoi cartonașe C1.
+Capcane RO→DE, cultură DE/AT/CH, pronunție; apoi cartonașe C1.
