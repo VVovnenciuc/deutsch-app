@@ -168,5 +168,24 @@ for (const g of gens) { if (!g.a[0]) err('generator fără răspuns'); if (g.t =
 for (const w of WORDS) { const it = Gen.vocabTypingItem(w); if (check(w.de, it.a).res !== 'ok') err('tastare imposibilă ' + w.de); }
 console.log(`Generate OK: ${gens.length}`);
 
+// verbe neregulate + timpuri
+{
+  const C = await import('../www/js/conj.js');
+  const gids = new Set(C.GROUPS.map((g) => g.id)); const seen = new Set();
+  for (const v of C.VERBS) {
+    if (seen.has(v.id)) err(`verb dublat: ${v.id}`); seen.add(v.id);
+    if (!/^(hat|ist) \S/.test(v.perf)) err(`Perfekt fără hat/ist: ${v.id}`);
+    if (v.group !== 'R' && !gids.has(v.group)) err(`grup necunoscut: ${v.id} ${v.group}`);
+    if (!['A1', 'A2', 'B1', 'B2'].includes(v.level)) err(`nivel greșit: ${v.id}`);
+    if (v.pre && (!v.er.endsWith(' ' + v.pre) || !v.prt.endsWith(' ' + v.pre))) err(`separabil fără prefix la final: ${v.id}`);
+    for (const t of C.TENSES) {
+      if (t.passive) continue;
+      const f = t.fn(v);
+      if (!f || f.some((x) => !x || !x.length || x.some((y) => !y || /undefined/.test(y)))) err(`formă lipsă: ${v.id} ${t.id}`);
+    }
+    if (C.praesens(v)[2][0] !== v.er && !['sein', 'haben', 'werden', 'tun'].includes(v.base)) err(`prezent er nepotrivit: ${v.id}`);
+  }
+  console.log(`Verbe: ${C.IRREG.length} neregulate + ${C.VERBS.length - C.IRREG.length} regulate · ${C.TENSES.length} timpuri`);
+}
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);

@@ -5,6 +5,8 @@ import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, cloze
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
+import * as C from './conj.js';
+const { IRREG } = C;
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -359,9 +361,10 @@ function Home() {
   const steps = [
     { k: 'rev', ic: '🔁', t: 'Repetă cuvintele', s: dueV ? `${dueV} de repetat` : 'Nimic de repetat acum', done: dueV === 0, run: () => go(VocabReview) },
     { k: 'new', ic: '✨', t: 'Cuvinte noi + tastare', s: unseen ? `${t.newc}/${st.newPerDay} azi` : 'Ai parcurs tot vocabularul disponibil', done: newLeft === 0 || !unseen, run: () => go(NewWords, 0) },
-    { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => nl && go(Lesson, nl.id) },
+    { k: 'les', ic: '📘', t: 'Lecția de gramatică', s: nl ? `${nl.level} · ${nl.title}` : 'Toate lecțiile disponibile sunt făcute', done: !!t.steps.lesson || !nl, run: () => go(GrammarList) },
     { k: 'gram', ic: '🧩', t: 'Repetă gramatica', s: dueG ? `${dueG} exerciții de repetat` : 'Nimic de repetat acum', done: dueG === 0, run: () => go(GrammarReview) },
     { k: 'tgt', ic: '🎯', t: 'Antrenament țintit', s: (weak.length ? `Puncte slabe: ${weak.slice(0, 2).map((w) => ruleTitle(w.rule).replace(/^A\d · /, '')).join(', ')}` : 'Exerciții suplimentare din ce ai învățat') + (openMistakes((r) => /^(wr|dc):/.test(r)).length ? ` · ${openMistakes((r) => /^(wr|dc):/.test(r)).length} greșeli din scriere/dictare` : ''), done: !!t.steps.targeted, run: () => go(Targeted, null) },
+    { k: 'irv', ic: '🔤', extra: true, t: 'Verbe neregulate', s: (() => { const x = irvStats(); return `${x.mastered}/${IRREG.length} stăpânite${x.due ? ` · ${x.due} de repetat` : ''} · timpurile verbale`; })(), done: !!t.steps.irv, run: () => go(IrregHub) },
     { k: 'txt', ic: '📰', t: 'Text: citire / ascultare', s: nt ? `${nt.level} · ${nt.title}` : 'Ai parcurs toate textele disponibile', done: !!t.steps.text || !nt, run: () => go(TextList) },
     { k: 'exam', ic: '🎓', extra: true, t: 'Examen și test de plasare', s: lastExam ? `Ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : St.S().placement ? `Nivel estimat: ${St.S().placement.level} · simulare Goethe A1–B2` : 'Află-ți nivelul · simulare Goethe A1–B2', done: false, run: () => go(ExamHub) },
     { k: 'write', ic: '✍️', extra: true, t: 'Scriere', s: AI.configured() ? 'Sarcini pe capitole + scriere liberă, corectate de AI' : 'Sarcini pe capitole + text model', done: !!t.steps.write, run: () => go(WritingList) },
@@ -1035,7 +1038,7 @@ function Lessons() {
       }).join('');
     }).join('')}
     ${LEVELS.filter((l) => !l.lessons && l.id !== 'C1').map((l) => `<div class="card muted">${l.id} — în curând</div>`).join('')}
-    <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Toate lecțiile de gramatică</b><span class="muted">listă completă, pe niveluri</span></span><span class="chev">›</span></button>
+    <button class="step" id="allgram"><span class="ic">📘</span><span class="st"><b>Gramatică</b><span class="muted">toate lecțiile · timpurile verbale · verbe neregulate</span></span><span class="chev">›</span></button>
     <button class="step" id="exams"><span class="ic">🎓</span><span class="st"><b>Examen și test de plasare</b><span class="muted">simulare Goethe A1–B2 · află-ți nivelul</span></span><span class="chev">›</span></button>
     <button class="step" id="traps"><span class="ic">🪤</span><span class="st"><b>Capcane RO→DE</b><span class="muted">falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor</span></span><span class="chev">›</span></button>
     <button class="step" id="pron"><span class="ic">🗣️</span><span class="st"><b>Pronunție</b><span class="muted">${PRON.length} lecții · perechi minimale · accent și intonație</span></span><span class="chev">›</span></button>
@@ -1811,25 +1814,244 @@ async function PairsPractice() {
 PairsPractice.tab = 'lessons';
 
 
-function GrammarList() {
-  setTitle('Toate lecțiile de gramatică');
-  const ls = St.S().lessons;
-  view.innerHTML = LEVELS.filter((l) => l.id !== 'C1').map((lv) => {
-    const list = LESSONS.filter((l) => l.level === lv.id);
-    if (!list.length) return `<h3 class="sec">${lv.id} — ${esc(lv.name)}</h3><div class="card muted">În curând — vine în următoarea actualizare.</div>`;
-    const doneN = list.filter((l) => ls[l.id]?.done).length;
-    return `<h3 class="sec">${lv.id} — ${esc(lv.name)} <span class="muted small">${doneN}/${list.length}</span></h3>
-      ${list.map((l, i) => {
-        const r = ls[l.id]; const acc = St.ruleAcc(l.id);
-        return `<button class="step ${r?.done ? 'done' : ''}" data-id="${l.id}">
-          <span class="ic">${r?.done ? '✅' : i + 1}</span>
-          <span class="st"><b>${esc(l.title)}</b><span class="muted">${r ? `cel mai bun: ${Math.round(r.best * 100)}%` : esc(l.sub || '')}${acc !== null ? ` · stăpânire: ${Math.round(acc * 100)}%` : ''}</span></span>
-          <span class="chev">›</span></button>`;
-      }).join('')}`;
-  }).join('');
-  $$('.step').forEach((b) => b.onclick = () => go(Lesson, b.dataset.id));
+// ---------------------------------------------------------------- GRAMATICĂ: hub, timpuri, verbe neregulate
+function lessonStepHTML(l, i) {
+  const r = St.S().lessons[l.id]; const acc = St.ruleAcc(l.id);
+  return `<button class="step ${r?.done ? 'done' : ''}" data-les="${l.id}">
+    <span class="ic">${r?.done ? '✅' : i + 1}</span>
+    <span class="st"><b>${esc(l.title)}</b><span class="muted">${r ? `cel mai bun: ${Math.round(r.best * 100)}%` : esc(l.sub || '')}${acc !== null ? ` · stăpânire: ${Math.round(acc * 100)}%` : ''}</span></span>
+    <span class="chev">›</span></button>`;
+}
+function GrammarList(lvArg) {
+  setTitle('Gramatică');
+  const st = St.settings(); const ls = St.S().lessons;
+  const levels = LEVEL_ORDER.filter((l) => LESSONS.some((x) => x.level === l));
+  const nl = nextLesson();
+  let lv = lvArg || st.gramLevel || nl?.level || levels[0];
+  if (lv !== 'all' && !levels.includes(lv)) lv = levels[0];
+  const dueG = dueGrammar().length; const ivs = irvStats();
+  const ord = orderedLessons();
+  view.innerHTML = `
+    ${nl ? `<button class="step" id="cont"><span class="ic">▶</span><span class="st"><b>Continuă de unde ai rămas</b><span class="muted">${nl.level} · ${esc(nl.title)}</span></span><span class="chev">›</span></button>` : ''}
+    <div class="tiles">
+      <button class="tile" id="tenses"><span class="big-emoji">⏱️</span><b>Timpurile verbale</b><span class="muted small">reguli de formare · tabele · exerciții</span></button>
+      <button class="tile" id="irv"><span class="big-emoji">🔤</span><b>Verbe neregulate</b><span class="muted small">${ivs.mastered}/${IRREG.length} stăpânite${ivs.due ? ` · ${ivs.due} de repetat` : ''}</span></button>
+    </div>
+    <button class="step" id="grev"><span class="ic">🧩</span><span class="st"><b>Repetă gramatica</b><span class="muted">${dueG ? `${dueG} exerciții de repetat` : 'nimic de repetat acum'}</span></span><span class="chev">›</span></button>
+    <h3 class="sec">Lecții</h3>
+    <div class="chips lvchips">${[...levels, 'all'].map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l === 'all' ? 'Toate' : l}</button>`).join('')}</div>
+    ${(lv === 'all' ? levels : [lv]).map((l) => {
+      const list = ord.filter((x) => x.level === l);
+      const doneN = list.filter((x) => ls[x.id]?.done).length;
+      return `<h3 class="sec">${l} — ${esc(LEVELS.find((x) => x.id === l)?.name || '')} <span class="muted small">${doneN}/${list.length}</span></h3>${list.map(lessonStepHTML).join('')}`;
+    }).join('')}`;
+  if (nl) $('#cont').onclick = () => go(Lesson, nl.id);
+  $('#tenses').onclick = () => go(TenseHub);
+  $('#irv').onclick = () => go(IrregHub);
+  $('#grev').onclick = () => go(GrammarReview);
+  $$('[data-lv]').forEach((b) => b.onclick = () => { st.gramLevel = b.dataset.lv; St.save(); GrammarList(b.dataset.lv); });
+  $$('[data-les]').forEach((b) => b.onclick = () => go(Lesson, b.dataset.les));
 }
 GrammarList.tab = 'lessons';
+
+// ---- timpurile verbale
+const PRON_SAY = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
+const SAMPLE = {
+  praesens: ['machen', 'fahren', 'an·fangen'], perfekt: ['machen', 'fahren', 'an·fangen'], praeteritum: ['machen', 'fahren', 'sein'],
+  plusquam: ['machen', 'gehen'], futur1: ['machen', 'an·fangen', 'sein'], futur2: ['machen', 'fahren'], konj2: ['sein', 'können', 'kommen'],
+  konj2past: ['machen', 'gehen'], konj1: ['sein', 'haben', 'können'], imperativ: ['kommen', 'nehmen', 'an·fangen', 'sein'], passiv: ['bauen', 'schreiben'],
+};
+const cellJoin = (a) => a.map(esc).join(' / ');
+function tenseTableHTML(t) {
+  const vs = SAMPLE[t.id].map((id) => C.VERB[id]);
+  const head = `<tr><th></th>${vs.map((v) => `<th>${esc(v.inf)}</th>`).join('')}</tr>`;
+  if (t.passive) {
+    return `<table class="ctab">${head.replace('<th></th>', '<th>es …</th>')}${C.PASSIVE.map(([n, f]) => `<tr><td class="muted">${n}</td>${vs.map((v) => `<td class="say" data-say="es ${esc(f(v))}">${esc(f(v))}</td>`).join('')}</tr>`).join('')}</table>`;
+  }
+  if (t.imp) {
+    return `<table class="ctab">${head}${['du', 'ihr', 'Sie'].map((p, k) => `<tr><td class="muted">${p}</td>${vs.map((v) => { const f = t.fn(v)[k]; return `<td class="say" data-say="${esc(f[0])}!">${cellJoin(f)}!</td>`; }).join('')}</tr>`).join('')}</table>`;
+  }
+  return `<table class="ctab">${head}${C.PERS.map((p, k) => `<tr><td class="muted">${p}</td>${vs.map((v) => {
+    if (t.erOnly && k !== 2 && v.base !== 'sein') return '<td class="muted">—</td>';
+    const f = t.fn(v)[k]; return `<td class="say" data-say="${PRON_SAY[k]} ${esc(f[0])}">${cellJoin(f)}</td>`;
+  }).join('')}</tr>`).join('')}</table>`;
+}
+const TROW = [['praesens', 'macht', 'fährt'], ['perfekt'], ['praeteritum'], ['plusquam'], ['futur1'], ['futur2'], ['konj2'], ['konj2past'], ['konj1']];
+function TenseHub() {
+  setTitle('Timpurile verbale');
+  const m = C.VERB.machen, f = C.VERB.fahren;
+  const groups = [...new Set(C.TENSES.map((t) => t.group))];
+  view.innerHTML = `<div class="card"><h3>Imaginea de ansamblu</h3>
+      <p class="muted small">Același verb (er/sie/es) în toate timpurile. Atinge o formă ca s-o auzi.</p>
+      <table class="ctab"><tr><th>Timp</th><th>machen</th><th>fahren</th></tr>
+      ${TROW.map(([id]) => { const t = C.TENSE[id]; return `<tr data-t="${id}" class="trow"><td><b>${t.name}</b><br><span class="muted small">${t.ro}</span></td>${[m, f].map((v) => `<td class="say" data-say="er ${esc(t.fn(v)[2][0])}">${esc(t.fn(v)[2][0])}</td>`).join('')}</tr>`; }).join('')}
+      </table>
+      <div class="tip"><b>Ce folosești de fapt:</b> în vorbire — <b>Präsens</b>, <b>Perfekt</b> (trecut) și <b>würde/hätte/wäre</b>; în scris se adaugă <b>Präteritum</b>, <b>pasivul</b> și <b>Konjunktiv I</b> (știri). Futur II și Plusquamperfekt sunt rare.</div>
+    </div>
+    <button class="primary wide" id="mix">🎯 Exersează toate timpurile (amestec)</button>
+    ${groups.map((g) => `<h3 class="sec">${g}</h3>${C.TENSES.filter((t) => t.group === g).map((t) => {
+      const acc = St.ruleAcc('tp:' + t.id);
+      return `<button class="step" data-tense="${t.id}"><span class="ic">${t.level}</span><span class="st"><b>${t.name} <span class="muted">· ${t.ro}</span></b><span class="muted">${t.form.replace(/<[^>]+>/g, '')}${acc !== null ? ` · stăpânire ${Math.round(acc * 100)}%` : ''}</span></span><span class="chev">›</span></button>`;
+    }).join('')}`).join('')}`;
+  $$('[data-tense]').forEach((b) => b.onclick = () => go(TenseView, b.dataset.tense));
+  $$('.trow td:first-child').forEach((td) => td.onclick = () => go(TenseView, td.parentElement.dataset.t));
+  bindSay();
+  $('#mix').onclick = () => go(TensePractice, 'mix');
+}
+TenseHub.tab = 'lessons';
+function bindSay() { $$('.say').forEach((el) => { el.classList.add('tap'); el.onclick = (e) => { e.stopPropagation(); say(el.dataset.say || el.textContent); }; }); }
+function TenseView(id) {
+  const t = C.TENSE[id]; setTitle(`${t.name} · ${t.ro}`);
+  const les = t.lessons.filter((l) => LESSON[l]);
+  view.innerHTML = `<div class="lesson">
+      <section class="card"><div class="tag">${t.level} · ${esc(t.group)}</div><h2>${t.name}</h2><h4>Când îl folosești</h4><p>${t.use}</p>
+        <h4>Cum se formează</h4><div class="formula">${t.form}</div></section>
+      <section class="card"><h2>Tabel</h2>${tenseTableHTML(t)}<p class="muted small">Atinge o formă ca s-o auzi.</p></section>
+      <section class="card"><h2>Atenție</h2><ul>${t.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
+        <p><b>Cuvinte-semnal:</b> <i>${esc(t.signal)}</i></p></section>
+      ${les.length ? `<section class="card"><h2>Lecții legate</h2>${les.map((l) => `<button class="step" data-les="${l}"><span class="ic">📘</span><span class="st"><b>${esc(LESSON[l].title)}</b><span class="muted">${LESSON[l].level} · ${esc(LESSON[l].sub || '')}</span></span><span class="chev">›</span></button>`).join('')}</section>` : ''}
+    </div>
+    <div class="sticky"><button id="start" class="primary wide">✍️ Exersează ${t.name}</button></div>`;
+  bindSay();
+  $$('[data-les]').forEach((b) => b.onclick = () => go(Lesson, b.dataset.les));
+  $('#start').onclick = () => go(TensePractice, id);
+}
+TenseView.tab = 'lessons';
+
+function tenseItem(t, v, k) {
+  const tag = `${t.name}`;
+  if (t.passive) {
+    const [n, f] = C.PASSIVE[Math.floor(Math.random() * C.PASSIVE.length)];
+    const a = f(v);
+    return { t: 'type', rule: 'tp:passiv', tag, q: `Pasiv · <b>${n}</b> · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">es _____</span>`, a: [a], say: `es ${a}`,
+      ex: C.PASSIVE.map(([nn, ff]) => `${nn}: ${ff(v)}`).join(' · ') };
+  }
+  const forms = t.fn(v);
+  if (t.imp) {
+    k = k % 3; const p = ['du', 'ihr', 'Sie'][k];
+    return { t: 'type', rule: 'tp:' + t.id, tag, q: `Imperativ · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">(${p}) _____ !</span>`, a: forms[k], say: forms[k][0] + '!',
+      ex: `du: ${forms[0][0]}! · ihr: ${forms[1][0]}! · Sie: ${forms[2][0]}!` };
+  }
+  if (t.erOnly || C.isImpers(v)) k = 2;
+  const pl = k === 2 ? ['er', 'sie', 'es'][Math.floor(Math.random() * 3)] : k === 5 ? (Math.random() < 0.5 ? 'sie (ei)' : 'Sie (dvs.)') : C.PERS[k];
+  return {
+    t: 'type', rule: 'tp:' + t.id, tag,
+    q: `${t.name} · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">${pl} _____</span>`,
+    a: forms[k], say: `${pl.split(' ')[0]} ${forms[k][0]}`,
+    ex: `${t.name} = ${t.form.replace(/<[^>]+>/g, '')} — ${C.PERS.map((p, i) => ((t.erOnly && i !== 2) ? '' : `${p} ${forms[i][0]}`)).filter(Boolean).join(', ')}`,
+  };
+}
+function tenseItems(id, n) {
+  const maxL = LEVEL_ORDER[Math.max(LEVEL_ORDER.indexOf(currentLevel()), 1)];
+  const ts = id === 'mix' ? C.TENSES.filter((t) => LEVEL_ORDER.indexOf(t.level) <= LEVEL_ORDER.indexOf(maxL) || t.level === 'B1') : [C.TENSE[id]];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = ts[i % ts.length];
+    const pool = C.poolFor(t, LEVEL_ORDER[Math.max(LEVEL_ORDER.indexOf(maxL), LEVEL_ORDER.indexOf(t.level))]);
+    out.push(tenseItem(t, pool[Math.floor(Math.random() * pool.length)], Math.floor(Math.random() * 6)));
+  }
+  return shuffle(out);
+}
+async function TensePractice(id) {
+  const t = C.TENSE[id]; setTitle(t ? `✍️ ${t.name}` : '✍️ Toate timpurile');
+  const tok = navToken;
+  const sum = await runSession(tok, tenseItems(id, id === 'mix' ? 18 : 14), { label: t ? t.name : 'Timpuri' });
+  await finishWithEnd(tok, sum, { title: t ? `${t.name} exersat` : 'Timpuri exersate', note: 'Greșelile revin la „Antrenament țintit”.' });
+}
+TensePractice.tab = 'lessons';
+
+// ---- verbe neregulate
+const IRV_DAYS = [0, 1, 3, 7, 16, 35];
+function irv() { return St.S().irv || (St.S().irv = {}); }
+function irvStats() {
+  const s = irv(); const now = Date.now();
+  return { mastered: C.IRREG.filter((v) => (s[v.id]?.b || 0) >= 3).length, due: C.IRREG.filter((v) => s[v.id] && s[v.id].due <= now).length,
+    seen: C.IRREG.filter((v) => s[v.id]).length };
+}
+function irvDot(v) {
+  const r = irv()[v.id];
+  return !r ? '<span class="dot d0" title="nou"></span>' : r.b >= 3 ? '<span class="dot d3" title="stăpânit"></span>' : r.b >= 1 ? '<span class="dot d2"></span>' : '<span class="dot d1"></span>';
+}
+const irvLine = (v) => `${v.inf} – ${v.er} – ${v.prt} – ${v.perf}`;
+function regEr(v) { const s = v.base.replace(/e?n$/, ''); return s + (/[td]$/.test(s) ? 'et' : 't'); }
+function irvRowHTML(v) {
+  return `<div class="vrow say" data-say="${esc(irvLine(v))}">
+    <div class="vinf"><b>${irvDot(v)}${esc(v.inf)}</b><span class="muted small">${esc(v.ro)}</span></div>
+    <div>${esc(v.er)}</div><div><b>${esc(v.prt)}</b></div><div><b>${esc(v.perf)}</b></div></div>`;
+}
+function IrregHub(opt = {}) {
+  setTitle('Verbe neregulate');
+  const st = St.settings();
+  const lv = opt.lv || st.irvLevel || 'all'; const mode = opt.mode || st.irvMode || 'grp'; const qs = (opt.q || '').trim().toLowerCase();
+  const pool = C.IRREG.filter((v) => (lv === 'all' || v.level === lv) && (!qs || (v.inf + ' ' + v.ro + ' ' + v.prt + ' ' + v.perf).toLowerCase().includes(qs)));
+  const s = irvStats();
+  const head = '<div class="vrow vhead"><div>Infinitiv</div><div>Prezent</div><div>Präteritum</div><div>Perfekt</div></div>';
+  const body = mode === 'az'
+    ? `<div class="vtab">${head}${pool.slice().sort((a, b) => a.inf.localeCompare(b.inf, 'de')).map(irvRowHTML).join('')}</div>`
+    : C.GROUPS.map((g) => {
+      const vs = pool.filter((v) => v.group === g.id); if (!vs.length) return '';
+      return `<div class="card vgrp"><div class="row"><h3>${esc(g.title)}</h3><button class="ghost small" data-grp="${g.id}">Exersează</button></div>
+        <p class="muted small"><b>${esc(g.pat)}</b> — ${esc(g.tip)}</p><div class="vtab">${head}${vs.map(irvRowHTML).join('')}</div></div>`;
+    }).join('');
+  view.innerHTML = `<div class="card"><p class="small">Pentru fiecare verb tare înveți <b>3 forme</b>: <b>Präteritum</b>, <b>Partizip II cu hat/ist</b> și — dacă se schimbă vocala — prezentul la <b>er</b>. Învățate pe <b>grupuri cu același tipar</b> (ei–ie–ie, i–a–u…) se rețin mult mai ușor.</p>
+      <p class="muted small">${C.IRREG.length} verbe · <span class="dot d3"></span> ${s.mastered} stăpânite · ${s.seen - s.mastered} în lucru · ${C.IRREG.length - s.seen} noi${s.due ? ` · <b>${s.due} de repetat azi</b>` : ''}</p>
+      <button class="primary wide" id="prac">▶ Exersează ${s.due ? '(repetare + verbe noi)' : '(10 verbe)'}</button></div>
+    <div class="chips lvchips">${['A1', 'A2', 'B1', 'B2', 'all'].map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l === 'all' ? 'Toate' : l}</button>`).join('')}</div>
+    <div class="chips"><button class="chip ${mode === 'grp' ? 'on' : ''}" data-mode="grp">Pe grupuri</button><button class="chip ${mode === 'az' ? 'on' : ''}" data-mode="az">Alfabetic A–Z</button></div>
+    <input id="vq" type="search" placeholder="Caută verb (germană sau română)…" value="${esc(opt.q || '')}" autocapitalize="off" spellcheck="false">
+    ${pool.length ? body : '<div class="card muted">Niciun verb găsit.</div>'}
+    <p class="muted small">Atinge un rând ca să auzi toate formele.</p>`;
+  bindSay();
+  $('#prac').onclick = () => go(IrregPractice, { lv });
+  $$('[data-grp]').forEach((b) => b.onclick = (e) => { e.stopPropagation(); go(IrregPractice, { lv, group: b.dataset.grp }); });
+  $$('[data-lv]').forEach((b) => b.onclick = () => { st.irvLevel = b.dataset.lv; St.save(); IrregHub({ ...opt, lv: b.dataset.lv }); });
+  $$('[data-mode]').forEach((b) => b.onclick = () => { st.irvMode = b.dataset.mode; St.save(); IrregHub({ ...opt, mode: b.dataset.mode }); });
+  const q = $('#vq'); let tm;
+  q.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { IrregHub({ ...opt, q: q.value }); const n = $('#vq'); n.focus(); n.selectionStart = n.selectionEnd = n.value.length; }, 250); };
+}
+IrregHub.tab = 'lessons';
+function irvItems(v) {
+  const base = { t: 'type', rule: 'iv', vid: v.id, ex: irvLine(v) };
+  const it = [];
+  if (v.er.split(' ')[0] !== regEr(v) && v.group !== 'mod' && !['sein', 'haben', 'werden', 'wissen'].includes(v.base)) {
+    it.push({ ...base, tag: 'Prezent', q: `Prezent · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">er _____</span>`, a: [v.er], say: `er ${v.er}` });
+  }
+  it.push({ ...base, tag: 'Präteritum', q: `Präteritum · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">er _____</span>`, a: [v.prt], say: `er ${v.prt}` });
+  it.push({ ...base, tag: 'Perfekt', q: `Perfekt · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">er _____</span><br><span class="muted small">cu hat sau ist</span>`, a: [v.perf], say: `er ${v.perf}` });
+  return it;
+}
+function pickIrv(f, n) {
+  const s = irv(); const now = Date.now();
+  const pool = C.IRREG.filter((v) => (!f.lv || f.lv === 'all' || v.level === f.lv) && (!f.group || v.group === f.group));
+  const due = pool.filter((v) => s[v.id] && s[v.id].due <= now).sort((a, b) => s[a.id].b - s[b.id].b);
+  const fresh = pool.filter((v) => !s[v.id]).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
+  const rest = shuffle(pool.filter((v) => s[v.id] && s[v.id].due > now)).sort((a, b) => s[a.id].b - s[b.id].b);
+  const out = [...due.slice(0, n)];
+  for (const v of [...fresh, ...rest]) { if (out.length >= n) break; if (!out.includes(v)) out.push(v); }
+  return out;
+}
+async function IrregPractice(f = {}) {
+  setTitle(f.group ? `🔤 ${C.GROUPS.find((g) => g.id === f.group).title}` : '🔤 Verbe neregulate');
+  const tok = navToken;
+  const verbs = pickIrv(f, f.group ? 12 : 10);
+  if (!verbs.length) { view.innerHTML = '<div class="card muted">Niciun verb pentru acest filtru.</div>'; return; }
+  const res = {};
+  const sum = await runSession(tok, verbs.flatMap(irvItems), {
+    label: 'Verbe',
+    onFirst: (it, r) => { res[it.vid] = (res[it.vid] ?? true) && r !== 'wrong'; },
+  });
+  const s = irv(); const now = Date.now();
+  for (const v of verbs) {
+    const r = s[v.id] || { b: 0 }; const ok = res[v.id] !== false;
+    r.b = ok ? Math.min(IRV_DAYS.length - 1, (s[v.id] ? r.b + 1 : 2)) : 0;
+    r.due = now + IRV_DAYS[r.b] * 864e5 - 36e5; r.t = now; s[v.id] = r;
+  }
+  St.today().steps.irv = 1; St.save();
+  const bad = verbs.filter((v) => res[v.id] === false);
+  await finishWithEnd(tok, sum, { title: 'Verbe neregulate', note: bad.length ? `De revăzut: ${bad.map((v) => irvLine(v)).join(' · ')}` : 'Toate verbele corecte — revin la intervale tot mai mari. 🎉' });
+}
+IrregPractice.tab = 'lessons';
+
 
 function Lesson(id) {
   const l = LESSON[id];
@@ -1908,6 +2130,8 @@ function itemsForRule(rule, n) {
   if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('wr:')) return mistakeItems((r) => r === rule, n);
+  if (rule === 'iv') { const s = irv(); return shuffle(C.IRREG.filter((v) => s[v.id] && s[v.id].b <= 1)).slice(0, Math.ceil(n / 2)).flatMap(irvItems).slice(0, n); }
+  if (rule.startsWith('tp:') && (C.TENSE[rule.slice(3)])) return tenseItems(rule.slice(3), n);
   if (rule.startsWith('dc:') && TEXT[rule.slice(3)]) {
     const it = mistakeItems((r) => r === rule, n);
     return it.length ? it : shuffle(TEXT[rule.slice(3)].dict).slice(0, n).map((x) => dictItem(TEXT[rule.slice(3)], x, ruleTitle(rule)));

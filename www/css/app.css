@@ -254,3 +254,23 @@ label.chk input { width: auto; flex: none; margin: 4px 0 0; }
 .pairs .pair { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 4px 8px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line, #e5e7eb); }
 .pairs .say { font-weight: 600; cursor: pointer; }
 .lesson span.say { color: var(--primary, #2563eb); border-bottom: 1px dashed currentColor; cursor: pointer; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); text-align: left; font-size: 16px; }
+.tile .big-emoji { font-size: 28px; margin: 0; }
+.ctab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ctab th, .ctab td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+.ctab th { font-size: 14px; color: var(--muted); }
+.trow td:first-child { cursor: pointer; }
+.formula { background: #eef4ff; border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 8px; font-size: 16px; }
+.vtab { font-size: 14px; }
+.vrow { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.25fr; gap: 6px; padding: 8px 2px; border-bottom: 1px solid var(--line); align-items: start; }
+.vrow.vhead { font-size: 12px; color: var(--muted); font-weight: 600; padding-top: 4px; }
+.vinf { display: flex; flex-direction: column; }
+.vinf .dot { margin-bottom: 2px; }
+.vgrp .row { justify-content: space-between; align-items: center; }
+.vgrp h3 { margin: 0; font-size: 17px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; margin-right: 5px; vertical-align: middle; }
+.dot.d1 { background: #ef4444; } .dot.d2 { background: #f59e0b; } .dot.d3 { background: #16a34a; }
+#vq { width: 100%; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; margin: 6px 0 10px; box-sizing: border-box; }
+.vgrp .row { display: flex; flex-wrap: nowrap; gap: 8px; }
+.vgrp .row button { flex: 0 0 auto; width: auto; padding: 6px 12px; font-size: 14px; }
