@@ -1057,24 +1057,25 @@ function Chapter(id) {
   const ch = CHAPTER[id]; const s = chStats(ch); const ls = St.S().lessons;
   setTitle(`${ch.level} · ${ch.title}`);
   const newLeft = Math.max(0, St.settings().newPerDay - St.today().newc);
+  let secN = 0; const N = () => ++secN;
   view.innerHTML = `
     <div class="card"><h2>${ch.icon || ''} ${esc(ch.title)}</h2>
       <div class="muted small">În acest capitol înveți:</div>
       <ul class="goals">${ch.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-    <h3 class="sec">1 · Vocabular <span class="muted small">${s.learned}/${s.words}</span></h3>
+    <h3 class="sec">${N()} · Vocabular <span class="muted small">${s.learned}/${s.words}</span></h3>
     <div class="card"><div class="bar"><div style="width:${s.words ? Math.round(100 * s.learned / s.words) : 0}%"></div></div>
       <div class="muted small">Teme: ${ch.topics.map(esc).join(' · ')}</div>
       <div class="row"><button id="cnew" class="primary">✨ Cuvinte noi</button><button id="cdeck" class="ghost">🃏 Cartonașe</button><button id="clist" class="ghost">📚 Listă</button></div></div>
-    <h3 class="sec">2 · Gramatică <span class="muted small">${s.lesDone}/${s.les}</span></h3>
+    ${s.les ? `<h3 class="sec">${N()} · Gramatică <span class="muted small">${s.lesDone}/${s.les}</span></h3>` : ''}
     ${ch.lessons.filter((x) => LESSON[x]).map((lid) => { const l = LESSON[lid]; const r = ls[lid];
       return `<button class="step ${r?.done ? 'done' : ''}" data-l="${lid}"><span class="ic">${r?.done ? '✅' : '📘'}</span>
         <span class="st"><b>${esc(l.title)}</b><span class="muted">${r ? `cel mai bun: ${Math.round(r.best * 100)}%` : esc(l.sub || '')}</span></span><span class="chev">›</span></button>`; }).join('')}
-    <h3 class="sec">3 · Fraze utile <span class="muted small">${ch.phrases.length}</span></h3>
+    <h3 class="sec">${N()} · Fraze utile <span class="muted small">${ch.phrases.length}</span></h3>
     <div class="card">${ch.phrases.map((p) => `<div class="phrase say" data-say="${esc(p.de)}">🔊 <b>${esc(p.de)}</b><div class="muted">${esc(p.ro)}</div></div>`).join('')}
       <button id="cph" class="primary wide">💬 Exersează frazele</button></div>
-    ${ch.texts.length ? `<h3 class="sec">4 · Citire și ascultare</h3>${ch.texts.map(textStepHTML).join('')}` : ''}
-    ${ch.writing.length ? `<h3 class="sec">${4 + (ch.texts.length ? 1 : 0)} · Scriere</h3>${ch.writing.map(writeStepHTML).join('')}` : ''}
-    <h3 class="sec">${4 + (ch.texts.length ? 1 : 0) + (ch.writing.length ? 1 : 0)} · Test de capitol</h3>
+    ${ch.texts.length ? `<h3 class="sec">${N()} · Citire și ascultare</h3>${ch.texts.map(textStepHTML).join('')}` : ''}
+    ${ch.writing.length ? `<h3 class="sec">${N()} · Scriere</h3>${ch.writing.map(writeStepHTML).join('')}` : ''}
+    <h3 class="sec">${N()} · Test de capitol</h3>
     <div class="card"><p class="muted small">Vocabular + gramatică + fraze din acest capitol.${s.test ? ` Cel mai bun rezultat: <b>${Math.round(s.test.best * 100)}%</b>.` : ''}</p>
       <button id="ctest" class="primary wide">🏁 Începe testul</button></div>`;
   $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
@@ -1126,11 +1127,12 @@ async function ChapterTest(id) {
   const tok = navToken; const c = St.S().cards;
   const words = ch.words.filter(packOn);
   const learned = shuffle(words.filter((w) => c[w.id]?.reps || c[w.id]?.known));
-  const vocab = learned.slice(0, 10).map((w) => roDeItem(w, 'mix', true));
-  if (vocab.length < 6) vocab.push(...shuffle(words.filter((w) => !learned.includes(w))).slice(0, 6 - vocab.length).map(meaningItem));
+  const hasGram = ch.lessons.some((x) => LESSON[x]); const nv = hasGram ? 6 : 12;
+  const vocab = learned.slice(0, hasGram ? 10 : 14).map((w) => roDeItem(w, 'mix', true));
+  if (vocab.length < nv) vocab.push(...shuffle(words.filter((w) => !learned.includes(w))).slice(0, nv - vocab.length).map(meaningItem));
   const gram = shuffle(ch.lessons.filter((x) => LESSON[x]).flatMap((x) => LESSON[x].exercises)).slice(0, 8).map((e) => ({ ...e, tag: ruleTitle(e.rule) }));
   const items = shuffle([...vocab, ...gram, ...phraseItems(ch, 4)]);
-  await screen(tok, `<div class="card"><h2>🏁 Test: ${esc(ch.title)}</h2><p>${items.length} întrebări: ${vocab.length} vocabular, ${gram.length} gramatică, 4 fraze.</p>
+  await screen(tok, `<div class="card"><h2>🏁 Test: ${esc(ch.title)}</h2><p>${items.length} întrebări: ${vocab.length} vocabular${gram.length ? `, ${gram.length} gramatică` : ''}, 4 fraze.</p>
     <p class="muted small">Greșelile revin la „Antrenament țintit”.</p></div><button id="go" class="primary wide">Începe</button>`, (d) => { $('#go').onclick = d; });
   const sum = await runSession(tok, items, {
     label: 'Test de capitol',

@@ -379,4 +379,50 @@ Bezug nehmend auf Ihr Schreiben vom 3. Mai …|Cu referire la scrisoarea dumneav
 Ich lege hiermit Widerspruch ein.|Prin prezenta depun contestație.
 Gemäß Paragraf 5 des Vertrags …|Conform paragrafului 5 din contract …
 Ich bitte um eine schriftliche Stellungnahme.|Vă rog să vă exprimați poziția în scris.`) },
+// ---------------- C1 (doar vocabular + fraze utile)
+{ id: 'k-c1-1', level: 'C1', title: 'Muncă, conducere și negociere', icon: '💼',
+  goals: ['să vorbești despre stiluri de conducere și cultura organizațională', 'să negociezi condiții de lucru', 'vocabularul pieței muncii'],
+  topics: ['Muncă și management C1'], lessons: [],
+  phrases: P(`
+Ich möchte zu bedenken geben, dass …|Aș vrea să atrag atenția că …
+Lassen Sie uns zunächst die Rahmenbedingungen klären.|Să clarificăm mai întâi condițiile-cadru.
+Ich wäre unter der Voraussetzung einverstanden, dass …|Aș fi de acord cu condiția ca …
+Das kommt für uns nicht in Frage.|Asta nu intră în discuție pentru noi.
+Können wir uns auf einen Kompromiss einigen?|Putem cădea de acord asupra unui compromis?`) },
+{ id: 'k-c1-2', level: 'C1', title: 'Știință și cercetare', icon: '🔬',
+  goals: ['să prezinți rezultatele unui studiu', 'să discuți metode și limite', 'vocabular academic'],
+  topics: ['Știință și cercetare C1'], lessons: [],
+  phrases: P(`
+Die Studie kommt zu dem Ergebnis, dass …|Studiul ajunge la concluzia că …
+Aus den Daten lässt sich ableiten, dass …|Din date se poate deduce că …
+Es ist allerdings fraglich, ob …|E însă discutabil dacă …
+Dies deutet darauf hin, dass …|Acest lucru indică faptul că …
+Weitere Untersuchungen sind erforderlich.|Sunt necesare cercetări suplimentare.`) },
+{ id: 'k-c1-3', level: 'C1', title: 'Societate și schimbare', icon: '🏙️',
+  goals: ['să discuți schimbările sociale', 'să argumentezi despre egalitate și participare', 'să exprimi poziții nuanțate'],
+  topics: ['Societate și schimbare C1'], lessons: [],
+  phrases: P(`
+Einerseits …, andererseits darf man nicht vergessen, dass …|Pe de o parte …, pe de altă parte nu trebuie uitat că …
+Man muss hier differenzieren.|Aici trebuie făcute distincții.
+Das greift meiner Ansicht nach zu kurz.|După părerea mea, asta e prea simplist.
+Es ist nicht von der Hand zu weisen, dass …|Nu se poate nega că …
+Unterm Strich lässt sich sagen, dass …|În final se poate spune că …`) },
+{ id: 'k-c1-4', level: 'C1', title: 'Economie globală', icon: '🌍',
+  goals: ['să înțelegi știri economice', 'să discuți comerțul internațional', 'vocabularul companiilor și finanțelor'],
+  topics: ['Economie globală C1'], lessons: [],
+  phrases: P(`
+Die Zahlen sprechen eine deutliche Sprache.|Cifrele vorbesc de la sine.
+Die Entwicklung ist auf mehrere Faktoren zurückzuführen.|Evoluția se datorează mai multor factori.
+Im Vergleich zum Vorjahr ist der Umsatz gestiegen.|Față de anul trecut, cifra de afaceri a crescut.
+Es bleibt abzuwarten, wie sich der Markt entwickelt.|Rămâne de văzut cum va evolua piața.
+Langfristig dürfte sich das auszahlen.|Pe termen lung, probabil că va merita.`) },
+{ id: 'k-c1-5', level: 'C1', title: 'Limbă, retorică și media', icon: '🎙️',
+  goals: ['să analizezi stilul și registrul unui text', 'să dezbați civilizat', 'să evaluezi critic sursele media'],
+  topics: ['Limbă, comunicare și media C1'], lessons: [],
+  phrases: P(`
+Wenn ich Sie richtig verstanden habe, meinen Sie …|Dacă v-am înțeles bine, vreți să spuneți …
+Darf ich hier kurz einhaken?|Pot să intervin puțin aici?
+Das sehe ich grundlegend anders.|Văd lucrurile cu totul altfel.
+Da muss ich Ihnen widersprechen.|Aici trebuie să vă contrazic.
+Lassen Sie mich das an einem Beispiel verdeutlichen.|Permiteți-mi să ilustrez asta printr-un exemplu.`) },
 ];

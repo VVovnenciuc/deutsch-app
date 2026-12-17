@@ -44,6 +44,11 @@ import vocabB2t from './vocab_b2t.js';
 import vocabB2u from './vocab_b2u.js';
 import vocabB2v from './vocab_b2v.js';
 import vocabB2w from './vocab_b2w.js';
+import vocabC1a from './vocab_c1a.js';
+import vocabC1b from './vocab_c1b.js';
+import vocabC1c from './vocab_c1c.js';
+import vocabC1d from './vocab_c1d.js';
+import vocabC1e from './vocab_c1e.js';
 import grammarA1 from './grammar_a1.js';
 import grammarA1b from './grammar_a1b.js';
 import grammarA2 from './grammar_a2.js';
@@ -67,7 +72,7 @@ import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w, vocabC1a, vocabC1b, vocabC1c, vocabC1d, vocabC1e];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b];
 export const VERBS = verbs;
 export const CHAPTERS = chapters;
@@ -83,5 +88,5 @@ export const LEVELS = [
   { id: 'A2', name: 'Elementar', lessons: true, vocab: true },
   { id: 'B1', name: 'Intermediar', lessons: true, vocab: true },
   { id: 'B2', name: 'Intermediar avansat', lessons: true, vocab: true },
-  { id: 'C1', name: 'Avansat (doar vocabular)', lessons: false, vocab: false },
+  { id: 'C1', name: 'Avansat (vocabular)', lessons: false, vocab: true },
 ];

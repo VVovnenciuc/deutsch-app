@@ -274,4 +274,49 @@ Daher bitte ich Sie, mir einen neuen Termin ab dem 1. April zu geben. Sollte ein
 Für Ihr Verständnis bedanke ich mich im Voraus.
 Mit freundlichen Grüßen
 Ines Garcia` },
+// ---------------- C1 (180–220)
+{ id: 'w-c1-1', ch: 'k-c1-1', level: 'C1', title: 'Führung im Wandel', words: [180, 220],
+  de: 'Ein Wirtschaftsmagazin fragt: „Brauchen moderne Unternehmen noch klassische Hierarchien?" Verfassen Sie einen Kommentar.',
+  ro: 'O revistă economică întreabă: „Mai au nevoie companiile moderne de ierarhii clasice?” Scrie un comentariu.',
+  points: ['Einordnung des Themas', 'Argumente für flache Strukturen', 'Grenzen und Risiken', 'begründetes Fazit'],
+  model: `Kaum ein Thema wird in der Arbeitswelt derzeit so intensiv diskutiert wie die Frage, ob klassische Hierarchien ausgedient haben. Agile Methoden, Homeoffice und eine junge Generation mit hohen Ansprüchen an Mitbestimmung stellen traditionelle Führungsmodelle zunehmend infrage.
+Für flache Strukturen spricht vieles: Entscheidungen werden dort getroffen, wo das Fachwissen liegt, Abstimmungswege verkürzen sich, und Beschäftigte übernehmen mehr Eigenverantwortung. Studien zeigen zudem, dass Mitarbeitende in solchen Organisationen motivierter sind und seltener kündigen.
+Allerdings wäre es naiv, Hierarchien pauschal zu verteufeln. Gerade in Krisensituationen braucht es jemanden, der rasch entscheidet und Verantwortung trägt. Ohne klare Zuständigkeiten drohen endlose Abstimmungsrunden, und informelle Machtstrukturen ersetzen die formellen – meist ohne Transparenz.
+Meines Erachtens liegt die Lösung nicht im Entweder-oder. Unternehmen sollten Hierarchien dort beibehalten, wo sie Orientierung geben, und gleichzeitig Teams so viel Selbstorganisation wie möglich zugestehen. Entscheidend ist letztlich weniger die Struktur als eine Führungskultur, die auf Vertrauen statt auf Kontrolle setzt.` },
+{ id: 'w-c1-2', ch: 'k-c1-2', level: 'C1', title: 'Wissenschaft und Öffentlichkeit', words: [180, 220],
+  de: 'Schreiben Sie einen Beitrag für ein Wissenschaftsblog: Wie sollte Wissenschaft mit der Öffentlichkeit kommunizieren, damit Forschungsergebnisse verstanden und nicht missbraucht werden?',
+  ro: 'Scrie o postare pentru un blog științific: cum ar trebui știința să comunice cu publicul, astfel încât rezultatele să fie înțelese și să nu fie folosite abuziv?',
+  points: ['Problembeschreibung', 'Ursachen von Missverständnissen', 'konkrete Vorschläge', 'Schluss'],
+  model: `Selten war Wissenschaft so präsent in den Medien wie in den vergangenen Jahren – und selten wurde sie so häufig missverstanden. Vorläufige Befunde werden als endgültige Wahrheiten verkauft, einzelne Studien aus dem Zusammenhang gerissen und für politische Zwecke instrumentalisiert.
+Die Ursachen sind vielfältig. Zum einen ist wissenschaftliche Erkenntnis ihrem Wesen nach vorläufig: Hypothesen werden überprüft, revidiert und mitunter verworfen. Wer das nicht weiß, hält jede Korrektur für ein Zeichen von Inkompetenz. Zum anderen verwechseln selbst Journalisten gelegentlich Korrelation mit Kausalität.
+Was also tun? Forschende sollten offen kommunizieren, wie sicher ein Ergebnis ist, und Unsicherheiten nicht verschweigen. Hilfreich wären verständliche Zusammenfassungen, die Methode und Grenzen einer Studie erläutern. Universitäten könnten zudem Schulungen in Wissenschaftskommunikation anbieten, denn fachliche Exzellenz bedeutet noch lange nicht, dass man komplexe Zusammenhänge anschaulich erklären kann.
+Letztlich profitieren beide Seiten: Die Öffentlichkeit gewinnt Vertrauen in die Forschung, und die Wissenschaft erhält die gesellschaftliche Unterstützung, auf die sie angewiesen ist.` },
+{ id: 'w-c1-3', ch: 'k-c1-3', level: 'C1', title: 'Die Stadt von morgen', words: [180, 220],
+  de: 'Ihre Stadt plant die Umgestaltung eines Altbauviertels. Viele Bewohner fürchten steigende Mieten. Schreiben Sie einen Leserbrief an die Lokalzeitung.',
+  ro: 'Orașul tău plănuiește reamenajarea unui cartier vechi. Mulți locuitori se tem de creșterea chiriilor. Scrie o scrisoare către ziarul local.',
+  points: ['Bezug auf den Plan', 'Chancen der Sanierung', 'Gefahr der Verdrängung', 'konkrete Forderungen'],
+  model: `Sehr geehrte Redaktion,
+mit großem Interesse habe ich Ihren Bericht über die geplante Sanierung des Bahnhofsviertels gelesen. Als langjährige Bewohnerin möchte ich dazu Stellung nehmen.
+Zweifellos ist eine Modernisierung überfällig: Viele Gebäude sind schlecht gedämmt, die Spielplätze verwahrlost, und es fehlt an Grünflächen. Insofern begrüße ich, dass die Stadt endlich investiert.
+Gleichzeitig zeigt die Erfahrung anderer Städte, wohin solche Projekte führen können. Wo saniert wird, steigen die Mieten, und alteingesessene Bewohner – insbesondere Familien, Rentner und Alleinerziehende – werden verdrängt. Am Ende profitieren Investoren, während das Viertel seinen Charakter verliert.
+Ich fordere die Stadt daher auf, verbindliche Regeln festzulegen: Mindestens ein Drittel der Wohnungen sollte als Sozialwohnungen erhalten bleiben, Mieterhöhungen nach der Sanierung müssen begrenzt werden, und die Bewohner sollten frühzeitig in die Planung einbezogen werden.
+Nur so kann aus der Sanierung ein Gewinn für alle werden – und nicht nur für wenige.
+Mit freundlichen Grüßen
+Helga Brandt` },
+{ id: 'w-c1-4', ch: 'k-c1-4', level: 'C1', title: 'Globalisierung neu denken', words: [180, 220],
+  de: 'Nach mehreren Lieferkrisen fordern Politiker, Produktion nach Europa zurückzuholen. Erörtern Sie Vor- und Nachteile in einem argumentativen Text.',
+  ro: 'După mai multe crize de aprovizionare, politicienii cer readucerea producției în Europa. Discută avantajele și dezavantajele într-un text argumentativ.',
+  points: ['Ausgangslage', 'Argumente für die Rückverlagerung', 'Gegenargumente', 'eigene Position'],
+  model: `Spätestens seit den Lieferengpässen der letzten Jahre ist klar, wie verletzlich globale Wertschöpfungsketten sind. Fehlten einzelne Bauteile aus Asien, standen in Europa ganze Fabriken still. Kein Wunder also, dass die Forderung laut wird, Produktion zurückzuholen.
+Dafür sprechen gewichtige Gründe. Eine heimische Fertigung verringert die Abhängigkeit von einzelnen Ländern und erhöht die Versorgungssicherheit, etwa bei Medikamenten oder Halbleitern. Zudem entstehen Arbeitsplätze, und kürzere Transportwege verbessern die Klimabilanz.
+Dem stehen jedoch erhebliche Nachteile gegenüber. Die Produktionskosten sind in Europa deutlich höher, was letztlich die Verbraucher über steigende Preise bezahlen würden. Außerdem fehlt es vielerorts an Fachkräften und Rohstoffen. Eine vollständige Rückverlagerung wäre daher weder realistisch noch wirtschaftlich sinnvoll.
+Meiner Ansicht nach liegt der Schlüssel in der Diversifizierung: Statt alles im eigenen Land herzustellen, sollten Unternehmen ihre Lieferanten breiter streuen und für strategisch wichtige Güter Reserven aufbauen. So ließe sich die Widerstandsfähigkeit erhöhen, ohne die Vorteile des Welthandels aufzugeben.` },
+{ id: 'w-c1-5', ch: 'k-c1-5', level: 'C1', title: 'Debattenkultur im Netz', words: [180, 220],
+  de: 'Verfassen Sie einen Essay zum Thema: „Sind soziale Netzwerke eine Gefahr für die demokratische Diskussionskultur?"',
+  ro: 'Scrie un eseu pe tema: „Sunt rețelele sociale un pericol pentru cultura dezbaterii democratice?”',
+  points: ['Einleitung mit Bezug zur Aktualität', 'Chancen sozialer Netzwerke', 'Gefahren (Echokammern, Hassrede, Desinformation)', 'differenzierte Schlussfolgerung'],
+  model: `Noch nie konnten sich so viele Menschen so einfach an öffentlichen Debatten beteiligen wie heute. Doch wer die Kommentarspalten großer Plattformen liest, gewinnt nicht unbedingt den Eindruck, dass dies der Demokratie guttut.
+Unbestritten bieten soziale Netzwerke Chancen. Gruppen, die in klassischen Medien kaum Gehör finden, können ihre Anliegen sichtbar machen, und Missstände werden schneller öffentlich. Zahlreiche Protestbewegungen hätten ohne digitale Vernetzung kaum diese Reichweite erlangt.
+Andererseits verstärken Algorithmen, was Aufmerksamkeit erzeugt – und das sind häufig Empörung und Polemik. In sogenannten Echokammern begegnen Nutzer überwiegend Meinungen, die ihre eigene bestätigen, während sachliche Argumente untergehen. Hinzu kommen Hassrede und gezielte Desinformation, die das Vertrauen in Institutionen untergraben.
+Es wäre dennoch verkürzt, die Netzwerke allein verantwortlich zu machen. Sie wirken eher wie ein Verstärker bereits vorhandener gesellschaftlicher Spannungen. Notwendig sind daher sowohl klare Regeln für die Plattformen als auch mehr Medienkompetenz, die bereits in der Schule vermittelt werden sollte. Eine lebendige Streitkultur entsteht nicht von selbst – sie muss gepflegt werden, online wie offline.` },
 ];
