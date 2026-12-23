@@ -354,3 +354,13 @@ body.driving .drive { background: #0b0e13; color: #cfd6e1; }
 .icon img { width: 22px; height: 22px; display: block; }
 .rate.r3c { grid-template-columns: repeat(3, 1fr); }
 body.driving #view { min-height: 100vh; } body.driving .drv .ghost { color: #cfd6e1; border-color: #39414d; } body.driving .drv button { font-size: 22px; }
+/* susținere și felicitări */
+.gold { filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.25) drop-shadow(0 0 3px #f2b705); }
+a.btn { flex: 1; text-align: center; text-decoration: none; color: inherit; }
+a.step { text-decoration: none; color: inherit; box-sizing: border-box; }
+.tier.top { outline: 2px solid #f2b705; }
+.toptag { font-size: 11px; background: #f2b705; color: #1b2330; border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
+.row.eq > button { flex: 1 1 0; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 90; }
+.confetti i { position: absolute; top: -14px; width: 8px; height: 13px; border-radius: 2px; animation: conf linear forwards; }
+@keyframes conf { to { transform: translateY(105vh) rotate(720deg); opacity: .7; } }

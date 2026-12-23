@@ -11,7 +11,7 @@ const DEFAULTS = {
   mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
   miss: {},         // cheia exercițiului greșit ultima dată -> momentul (la repetare se dă altă variantă)
   ai: { chat: [] },
-  game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
+  game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0, cel: {}, celInit: 0, support: {} }, // puncte, protecții de serie, insigne
   settings: {
     newPerDay: 20,
     itShare: 25,        // % din cuvintele noi care vin din domeniile bifate (numele e vechi, păstrat pentru progresul salvat)

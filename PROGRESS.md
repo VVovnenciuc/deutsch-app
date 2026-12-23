@@ -25,10 +25,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), trap, cult, pron, feat, right, b1, warm, variants.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), trap, cult, pron, feat, right, b1, warm, variants.
   `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py` și `domains.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `domains.py` și `support.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -56,6 +56,12 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `general: [teme]` în `vocab_it_*` = teme mutate în vocabularul general; id-urile rămân `it:…` (progresul vechi).
   - Capitolele au doar vocabular general. `unseenWords(scope)`: fără scope amestecă domeniile după `itShare` %, fără să treacă de nivelul la care e vocabularul general; `dom:id` = doar domeniul.
 - CSS: `www/css/app.css`.
+
+- **Susținere** (`data/support.js` = texte, link, niveluri, `NEXT_FEATURE`, `THANKS`, `LABS`; `js/support.js` = reguli; ecranele `About`, `Support`, `ThankYou`, `Celebrate` în app.js; test UI `support.py`):
+  - `KOFI` gol = nicio cerere, niciun nivel. `CHANNEL = 'play'` ascunde Ko-fi; plata Google și AAB nu sunt făcute încă.
+  - Felicitare: serie 7 (fără cerere) / 30 / 100 / 365, nivel terminat, primul examen; apare doar pe ecranele principale. Cererea: max. o dată la 30 de zile, deloc 6 luni după un cod.
+  - În repo stau doar hash-urile codurilor (repo public). Codurile în clar sunt în fișierele proiectului, `ko-fi/`.
+  - Funcție nouă în Laborator: adaug-o în `LABS` cu data publică și verifică `labOn(id, support)`.
 
 ## Capcane cunoscute
 - Cuvinte noi: verifică duplicatele față de headword-urile existente (testul le prinde).
