@@ -290,5 +290,43 @@ console.log(`Generate OK: ${gens.length}`);
   }
   console.log(`Verbe: ${C.IRREG.length} neregulate + ${C.VERBS.length - C.IRREG.length} regulate · ${C.TENSES.length} timpuri`);
 }
+// backup: fișier nou, text vechi, fișiere greșite
+{
+  const throws2 = (f) => { try { f(); return false; } catch (e) { return true; } };
+  const throws = (t) => { try { St.readBackup(t); return false; } catch (e) { return true; } };
+  St.resetAll(); St.setCard('x:1', { reps: 3 }); St.S().game.xp = 77; St.settings().aiKey = 'cheie-secreta'; St.settings().newPerDay = 33;
+  const legacy = JSON.stringify(St.S()); const file = St.exportData('2.0.8');
+  if (file.includes('cheie-secreta')) err('backup: cheia AI a ajuns în fișier');
+  if (St.settings().aiKey !== 'cheie-secreta') err('backup: exportul a șters cheia din aplicație');
+  const info = St.readBackup('\uFEFF' + file); if (info.words !== 1 || info.xp !== 77 || !info.savedAt) err('backup: rezumat greșit');
+  St.importData(file); if (St.settings().aiKey !== 'cheie-secreta') err('backup: restaurarea a șters cheia din aplicație');
+  for (const [n, t] of [['fișier', file], ['text vechi', legacy]]) {
+    St.resetAll(); St.importData(t);
+    if (St.S().cards['x:1']?.reps !== 3 || St.S().game.xp !== 77 || St.settings().newPerDay !== 33 || St.S().app || St.S().state) err(`backup: restaurare din ${n}`);
+  }
+  // tot istoricul învățării trece prin fișier: orice secțiune a stării, neschimbată
+  {
+    St.resetAll(); const s = St.S();
+    for (let i = 0; i < 400; i++) s.days[St.dayKey(Date.now() - i * 864e5)] = { time: 600, rev: i, newc: 1, ok: 2, bad: 1, steps: {}, xp: 20 };
+    Object.assign(s, { exams: [{ level: 'A2', total: 80 }], placement: { level: 'B1' }, texts: { a: 1 }, writing: { w: 'text' }, vcheck: { x: { r: 'ok' } }, irv: { go: 1 } });
+    s.cards['x:1'] = { reps: 5, lapses: 1, due: 1, last: 2 }; St.recordAttempt('r1', false, { q: 'q', given: 'a', exp: 'b' });
+    const full = JSON.stringify(s); const f = St.exportData(); St.resetAll(); St.importData(f);
+    const sorted = (x) => JSON.stringify(x, (k, v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort()) : v));
+    if (sorted(St.S()) !== sorted(JSON.parse(full))) err('backup: istoricul învățării nu se restaurează complet');
+    if (St.readBackup(f).days !== 400) err('backup: numărul de zile');
+  }
+  const before = JSON.stringify(St.S());
+  for (const t of ['', 'abc', 'null', '[]', '{}', '{"cards":[]}', '{"cards":{},"days":5}', file.slice(0, -20), JSON.stringify({ app: 'com.vvlearn.english', state: { cards: {} } })]) {
+    if (!throws(t)) err(`backup: acceptat greșit: ${t.slice(0, 30)}`);
+    try { St.importData(t); } catch (e) { /* așteptat */ }
+  }
+  if (JSON.stringify(St.S()) !== before) err('backup: un fișier greșit a schimbat progresul');
+  if (St.backupName(new Date(2026, 0, 5).getTime()) !== 'DeutschLernen-backup-2026-01-05.json') err('backup: numele fișierului');
+  const msg = (x) => { try { St.readBackup(x); return ''; } catch (e) { return e.message; } };
+  for (const [x, re] of [['', /gol/], [file.slice(0, -20), /incomplet/], ['%PDF-1.7', /alt tip/], ['{"app":"com.vvlearn.english","state":{"cards":{}}}', /altă aplicație/], ['{}', /nu e un backup/]]) if (!re.test(msg(x))) err(`backup: mesaj nepotrivit: ${msg(x)}`);
+  // memoria plină: eroare vizibilă, progresul rămâne
+  { const set = localStorage.setItem; localStorage.setItem = () => { throw new Error('QuotaExceededError'); }; if (!throws2(() => St.importData(file)) || JSON.stringify(St.S()) !== before) err('backup: memoria plină'); localStorage.setItem = set; }
+  St.resetAll();
+}
 console.log(fail ? `\n${fail} ERORI` : '\n✅ Toate testele au trecut', warn ? `(${warn} avertismente, V=1 pentru detalii)` : '');
 process.exit(fail ? 1 : 0);

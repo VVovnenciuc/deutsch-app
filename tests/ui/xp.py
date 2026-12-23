@@ -42,11 +42,11 @@ async def main():
         await pg.click('#hud'); await pg.wait_for_timeout(200); await pg.screenshot(path='x3_rewards.png', full_page=True)
         # export / import
         data = await pg.evaluate("async()=>{const St=await import('./js/store.js');return St.exportData()}")
-        g = json.loads(data)['game']; print('export game', g['xp'], list(g['badges']))
+        assert 'aiKey' not in data; g = json.loads(data)['state']['game']; print('export game', g['xp'], list(g['badges']))
         await pg.evaluate("async()=>{const St=await import('./js/store.js');St.resetAll()}"); await pg.reload(); await pg.wait_for_timeout(300)
         print('after reset', await pg.locator('#hud').inner_text())
-        await pg.click('#gear'); await pg.fill('#bk', data); pg.on('dialog', lambda d: asyncio.ensure_future(d.accept())); await pg.click('#imp'); await pg.wait_for_timeout(300)
-        print('import', await pg.locator('#bkres').inner_text(), await pg.locator('#hud').inner_text())
+        await pg.click('#gear'); await pg.click('details summary'); await pg.fill('#bk', data); await pg.click('#impt'); await pg.click('#bkyes'); await pg.wait_for_timeout(600)
+        print('import', await pg.locator('#toast').inner_text(), await pg.locator('#hud').inner_text())
         # freeze test: active 2 days ago, yesterday missed, 1 freeze
         await pg.evaluate("""async()=>{const St=await import('./js/store.js');const S=St.S();const now=Date.now();
            S.days={}; for(let i=2;i<6;i++){S.days[St.dayKey(now-i*864e5)]={time:600,rev:5,xp:50,ok:1,bad:0,steps:{}};} S.game.freezes=1; St.save(true);}""")

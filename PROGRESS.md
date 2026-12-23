@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.7** (felicitări cu statistica performanței și încurajări; ecranul „Despre”).
+- Ultimul release: **v2.0.8** (backup și restaurare prin fișier).
 - Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
@@ -25,10 +25,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), trap, cult, pron, feat, right, b1, warm, variants.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), trap, cult, pron, feat, right, b1, warm, variants.
   `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `domains.py` și `support.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `domains.py`, `support.py` și `backup.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -56,6 +56,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `general: [teme]` în `vocab_it_*` = teme mutate în vocabularul general; id-urile rămân `it:…` (progresul vechi).
   - Capitolele au doar vocabular general. `unseenWords(scope)`: fără scope amestecă domeniile după `itShare` %, fără să treacă de nivelul la care e vocabularul general; `dom:id` = doar domeniul.
 - CSS: `www/css/app.css`.
+- **Backup prin fișier** (model: english-app 1.0.22): Setări → „Backup progres”. Pluginul local `plugins/backup-file` (`md.victor.deutsch.backupfile`): `createFile` + `write` (separate: datele mari nu au voie în apelul care deschide o activitate), `openFile` (selectorul Android, nu `<input type="file">` din WebView, care poate da conținut gol sau trunchiat); în browser: descărcare / input.
+  - Fișierul `DeutschLernen-backup-AAAA-LL-ZZ.json` = `{app, version, savedAt, state}`, fără cheia AI; la restaurare cheia din telefon rămâne. `St.readBackup` acceptă și textul vechi (starea direct) și are mesaj separat pentru: gol, incomplet, alt tip, altă aplicație, memorie plină.
+  - Dacă Android închide aplicația cât alegi fișierul, rezultatul vine la repornire (`onRestoredFile`).
+  - Verificat pe emulator Android 14, cu fereastra reală de fișiere (6000 de cuvinte, 650 KB), inclusiv cu procesul închis în timpul alegerii. Neverificat: Google Drive, telefonul lui Victor.
 
 - **Susținere** (`data/support.js` = texte, link, niveluri, `NEXT_FEATURE`, `THANKS`, `LABS`; `js/support.js` = reguli; ecranele `About`, `Support`, `ThankYou`, `Celebrate` în app.js; test UI `support.py`):
   - `KOFI` gol = nicio cerere, niciun nivel. `CHANNEL = 'play'` ascunde Ko-fi; plata Google și AAB nu sunt făcute încă.
@@ -101,3 +105,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.5 | vocabular general mereu activ + 10 domenii de bifat (9 noi + IT), ecran „Domeniile mele”, +307 cuvinte, profesor AI și capitole fără accent pe IT |
 | v2.0.6 | +682 cuvinte uzuale A2–B1 (`vocab_a2e`, `vocab_b1k`), cele 9 domenii mărite la 107–115 cuvinte cu nivel C1, exemplele cu servere/baze de date înlocuite cu unele generale; în domeniu apar întâi cuvintele proprii |
 | v2.0.7 | felicitări la serie, nivel, examen și capitol, cu statistică, încurajare și pasul următor; „Despre aplicație”; susținerea Ko-fi pregătită, inactivă până la link |
+| v2.0.8 | backup și restaurare prin fișier (plugin Android nativ), confirmare cu ce e în fișier și ce e acum, mesaj clar la fiecare eroare; backupurile vechi ca text merg în continuare |
