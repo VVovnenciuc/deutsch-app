@@ -41,7 +41,7 @@ async def main():
             raise AssertionError(f'lipsește „{t}”: {await res(pg)}')
         st = lambda pg: pg.evaluate("JSON.parse(localStorage.getItem('deutsch_state_v1'))")
         # Android: salvare
-        pg = await page(NATIVE, SEED); await pg.click('#gear'); await pg.click('#exp'); await says(pg, '✅ Backup salvat: DeutschLernen-backup-')
+        pg = await page(NATIVE, SEED); await pg.click('#gear'); await pg.click('#exp'); await says(pg, '✅ Backup salvat: VV-Deutsch-backup-')
         calls = await pg.evaluate('bf.calls'); assert [c[0] for c in calls] == ['createFile', 'write'] and 'data' not in calls[0][1]
         file = calls[1][1]['data']; assert 'cheie-secreta' not in file and json.loads(file)['app'] == 'md.victor.deutsch'
         await pg.evaluate('bf.cancel = true'); await pg.click('#exp'); await says(pg, 'nu a fost salvat')

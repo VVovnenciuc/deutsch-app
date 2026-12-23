@@ -36,3 +36,6 @@ export function milestones({ streak, levels, examPassed, chapters = [] }) {
   for (const ch of chapters) out.push({ id: 'ch:' + ch, kind: 'chapter', ch, ask: false }); // scurt, fără cerere
   return out;
 }
+
+// linkul butoanelor de feedback: email cu subiectul, versiunea și nivelul completate
+export const feedbackLink = (email, kind, info) => `mailto:${email}?subject=${encodeURIComponent(`VV Deutsch – ${kind}`)}&body=${encodeURIComponent(`\n\n\n—\n${info}`)}`;

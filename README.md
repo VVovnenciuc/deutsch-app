@@ -1,4 +1,4 @@
-# Deutsch Lernen 🇩🇪
+# VV Deutsch 🇩🇪
 
 Aplicație Android pentru învățarea limbii germane, pentru vorbitori de română.
 
@@ -41,7 +41,7 @@ Aplicație Android pentru învățarea limbii germane, pentru vorbitori de româ
 
 ## Instalare pe telefon
 1. Deschide pagina **Releases** a acestui repo pe telefon: `https://github.com/VVovnenciuc/deutsch-app/releases/latest`.
-2. Descarcă fișierul `DeutschLernen-1.0.X.apk`.
+2. Descarcă fișierul `VVDeutsch-2.0.X.apk`.
 3. Deschide fișierul și permite instalarea din această sursă, dacă Android îți cere.
 4. Pentru actualizări, instalează noul APK peste cel vechi. Progresul se păstrează.
 

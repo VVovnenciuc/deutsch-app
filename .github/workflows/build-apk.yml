@@ -86,20 +86,20 @@ jobs:
           grep -qi "2051c0c974d2675fea8eead860fd1bd87f6a8acae190195efc1a6b7211628e09" certs.txt || { echo "Semnătură greșită!"; exit 1; }
 
       - name: Redenumire
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk DeutschLernen-${{ env.VER }}.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk VVDeutsch-${{ env.VER }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DeutschLernen-apk
-          path: DeutschLernen-*.apk
+          name: VVDeutsch-apk
+          path: VVDeutsch-*.apk
 
       - name: Release (link de descărcare pentru telefon)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VER }}
-          name: Deutsch Lernen ${{ env.VER }}
+          name: VV Deutsch ${{ env.VER }}
           body: |
             Descarcă fișierul .apk de mai jos pe telefon și deschide-l ca să instalezi / actualizezi aplicația.
             Progresul se păstrează la actualizare.
-          files: DeutschLernen-*.apk
+          files: VVDeutsch-*.apk
           make_latest: true

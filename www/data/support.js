@@ -1,17 +1,15 @@
 // Susținerea aplicației: tot ce se schimbă des stă aici (texte, link, niveluri), fără să umbli în cod.
 export const CHANNEL = 'github';   // 'github' = Ko-fi + cod; 'play' = fără niciun link extern (plata Google vine separat)
 export const KOFI = '';            // ex. 'https://ko-fi.com/nume'. Cât e gol, nu se cere nimic și nivelurile nu apar.
-export const CONTACT = 'https://github.com/VVovnenciuc/deutsch-app/issues'; // butonul „Scrie-mi”
 export const NEXT_FEATURE = '📰 texte și dialoguri pe domeniile tale';       // pe ce merg banii acum
 
 export const STORY = [
-  '👋 Salut! Sunt Victor, administrator de baze de date. Am început germana de la zero și n-am găsit o aplicație care să explice în română de ce greșim tocmai noi: der/die/das, verbul la final, „Termin” care nu e „termen”…',
-  'Așa că am făcut-o eu, seara, după muncă. 🌙',
-  'E gratuită, fără reclame și fără abonament, și va rămâne așa.',
-  'Dacă te ajută, scrie-mi ce să îmbunătățesc.',
+  '👋 Salut! Sunt Victor. Am început germana de la zero și n-am găsit o aplicație care să conțină tot de ce aveam nevoie: explicații clare în română, cuvinte cu articol și plural, gramatică pas cu pas, ascultare, vorbire și pregătire de examen, de la A1 la C1.',
+  'Așa că am făcut-o eu, în timpul liber.',
+  'E gratuită, fără reclame și fără abonament.',
 ];
 export const STORY_ASK = 'Iar dacă vrei, îmi poți face cinste cu o cafea ☕ ca s-o fac și mai bună.';
-export const STORY_SHORT = 'Făcută de un singur om, seara, după muncă. Fără reclame, pentru totdeauna. ❤️';
+export const STORY_SHORT = 'Făcută de un singur om, în timpul liber. Fără reclame, pentru totdeauna. ❤️';
 
 // hash = SHA-256 al codului fără liniuțe; codurile în clar NU se pun în repo (e public).
 // url = linkul produsului din Ko-fi Shop (opțional; altfel se deschide magazinul).

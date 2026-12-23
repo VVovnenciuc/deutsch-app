@@ -16,7 +16,8 @@ import { ROLEPLAYS, SPRECHEN } from '../data/speaking.js';
 import * as Sup from './support.js';
 import * as Pr from './progress.js';
 import { TITLES, CHEERS } from '../data/cheers.js';
-import { STORY, STORY_ASK, STORY_SHORT, TIERS, KOFI, CONTACT, NEXT_FEATURE, THANKS, LABS } from '../data/support.js';
+import { CONTACT, FEEDBACK, HOWTO, PRIVACY } from '../data/about.js';
+import { STORY, STORY_ASK, STORY_SHORT, TIERS, KOFI, NEXT_FEATURE, THANKS, LABS } from '../data/support.js';
 const { IRREG } = C;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -415,7 +416,7 @@ async function runSession(tok, items, { label = '', onFirst, exam = false } = {}
   return sum;
 }
 
-function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true } = {}) {
+function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true, cmp = '', extra = '', next = null } = {}) {
   const pct = sum.total ? Math.round(100 * (sum.ok + sum.almost * 0.5) / sum.total) : 100;
   return screen(tok, `
     <div class="card center">
@@ -423,21 +424,26 @@ function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true } =
       <h2>${esc(title)}</h2>
       <div class="score">${pct}%</div>
       <div class="muted">✅ ${sum.ok} · 🟡 ${sum.almost} · ❌ ${sum.wrong} din ${sum.total}</div>
+      ${cmp ? `<p class="cmp">${esc(cmp)}</p>` : ''}
       ${sum.xp ? `<div class="xpwin">⭐ +${sum.xp} puncte</div>` : ''}
       ${note ? `<p>${note}</p>` : ''}
     </div>
+    ${extra}
     ${sum.mist.length ? `<div class="card"><h3>De reținut</h3>${sum.mist.map((m) => `
       <div class="mist"><div class="muted">${esc(strip(m.it.q))}</div>
       <div><s>${esc(m.given || '—')}</s> → <b class="say" data-say="${esc(m.it.say || m.it.a[0])}">${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
     <div class="row">
       ${sum.mist.length && againItems ? '<button id="again" class="ghost">Repetă greșelile</button>' : ''}
-      <button id="fin" class="primary">Gata</button>
-    </div>`, (done) => {
+      <button id="fin" class="${next ? 'ghost' : 'primary'}">Gata</button>
+    </div>
+    ${next ? `<button id="nextgo" class="primary wide">${esc(next.label)}</button>` : ''}`, (done) => {
     $('#fin').onclick = () => done('fin');
     const a = $('#again'); if (a) a.onclick = () => done('again');
+    const nx = $('#nextgo'); if (nx) nx.onclick = () => done('next');
   });
 }
 
+// opts.next = { label, fn, args, from }: pasul următor; `from` = ecranul părinte care se închide și el (fără fn = înapoi la părinte)
 async function finishWithEnd(tok, sum, opts) {
   let s = sum;
   if (sum.total >= 5) {
@@ -447,8 +453,10 @@ async function finishWithEnd(tok, sum, opts) {
   }
   for (;;) {
     const r = await endScreen(tok, s, opts);
-    if (r === 'again') { s = await runSession(tok, s.mist.map((m) => m.it), { label: 'Greșeli' }); continue; }
-    back(); return;
+    if (r === 'again') { s = await runSession(tok, s.mist.map((m) => m.it), { label: 'Greșeli' }); opts = { title: 'Greșeli repetate', next: opts?.next }; continue; }
+    const nx = r === 'next' && opts.next; if (!nx?.fn) { back(); return; }
+    stack.pop(); if (nx.from && stack[stack.length - 1]?.fn === nx.from) stack.pop();
+    go(nx.fn, ...nx.args); return;
   }
 }
 
@@ -478,7 +486,7 @@ function sessionBlocks() {
   return blocks.filter((b) => !b.min || goal >= b.min);
 }
 function Home() {
-  setTitle('Deutsch Lernen');
+  setTitle('VV Deutsch');
   const st = St.settings(); const t = St.today();
   const goal = st.dailyGoal || 60;
   const mins = Math.round(t.time / 60);
@@ -488,6 +496,7 @@ function Home() {
   const started = mins > 2;
   if (!next && started) St.bonusOnce('session', 25, 'sesiunea zilei terminată 🎉');
   const sk = skillProfile().filter((x) => x.v !== null).sort((a, b) => a.v - b.v)[0];
+  const nWords = Gen.learnedWords().length; const lost = !St.streak() && !St.isActive(t) && nWords && Pr.daysAway(St.S().days, St.isActive, St.dayKey) >= 1; // după o pauză: ce a rămas, nu seria pierdută
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
@@ -495,7 +504,7 @@ function Home() {
         <div class="right"><div class="muted">Azi · ⏱ ${mins} min</div><div class="hero-n">⭐ ${t.xp || 0} / ${xpGoal()}</div></div>
       </div>
       <div class="bar"><div style="width:${Math.min(100, Math.round((t.xp || 0) / xpGoal() * 100))}%"></div></div>
-      ${!St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
+      ${lost ? `<p class="small center streakwarn">👋 Bine ai revenit! ${nWords === 1 ? 'Cuvântul învățat a rămas' : `Cele ${Pr.nr(nWords, 'cuvânt', 'cuvinte')} învățate au rămas`}.${dueWords().length ? ' Începe cu o repetare scurtă.' : ' Continuă de unde ai rămas.'}</p>` : !St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
       ${next ? `<button id="go" class="primary wide big">▶ ${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
     : `<div class="center"><p>🎉 Sesiunea de azi e gata!</p><button id="more" class="primary wide">+ Încă puțin: următoarea lecție</button></div>`}
       <div class="chips goal">${GOALS.map((g) => `<button class="chip ${g === goal ? 'on' : ''}" data-g="${g}">${g} min</button>`).join('')}</div>
@@ -1231,9 +1240,9 @@ async function RecapTest(lastId) {
   const base = [...vocab, ...shuffle(gram).slice(0, 9)]; const items = shuffle([...base, ...phr.slice(0, 24 - base.length)]);
   const sum = await runSession(tok, items, { label: 'Recapitulare', onFirst: (it, res) => { if (it.id && GITEM[it.id]) St.setCard(it.id, schedule(St.card(it.id), grade(res))); } });
   const score = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
-  const all = St.S().recap || (St.S().recap = {}); all[lastId] = { best: Math.max(all[lastId]?.best || 0, score), last: score, t: Date.now() };
+  const all = St.S().recap || (St.S().recap = {}); const prev = all[lastId] || {}; all[lastId] = { best: Math.max(all[lastId]?.best || 0, score), last: score, t: Date.now() };
   if (score >= 0.8) St.bonusOnce('rc:' + lastId, 30, 'recapitulare trecută'); St.save();
-  await finishWithEnd(tok, sum, { title: 'Recapitulare', note: score >= 0.8 ? 'Capitolele vechi sunt încă proaspete.' : 'Ce ai greșit a intrat la repetare. Mai încearcă peste câteva zile.' });
+  await finishWithEnd(tok, sum, { title: 'Recapitulare', cmp: Pr.compareScore(score, prev.last, prev.best), note: score >= 0.8 ? 'Capitolele vechi sunt încă proaspete.' : 'Ce ai greșit a intrat la repetare. Mai încearcă peste câteva zile.' });
 }
 RecapTest.tab = 'lessons';
 function Lessons(lvArg) {
@@ -1372,7 +1381,15 @@ async function ChapterTest(id) {
   all[id] = { best: Math.max(prev.best || 0, score), last: score, t: Date.now() };
   if (score >= 0.8) St.bonusOnce('ch:' + id, 30, 'test de capitol trecut');
   St.save();
-  await finishWithEnd(tok, sum, { title: `Test: ${ch.title}`, note: score >= 0.8 ? 'Capitol stăpânit! 🎉' : 'Repetă vocabularul și lecțiile capitolului, apoi refă testul.' });
+  const passed = score >= 0.8; const first = passed && (prev.best || 0) < 0.8; // prima trecere are ecranul ei de felicitare (Celebrate), cu pasul următor
+  const nx = CHAPTERS[CHAPTERS.indexOf(ch) + 1];
+  const weak = [...new Set(sum.mist.map((m) => m.it.rule).filter((x) => LESSON[x]))].slice(0, 3);
+  await finishWithEnd(tok, sum, { title: passed ? 'Capitol trecut!' : `Test: ${ch.title}`, cmp: Pr.compareScore(score, prev.last, prev.best),
+    note: esc(cheerOf(passed ? 'chapterPass' : 'chapterFail')),
+    extra: weak.length && !passed ? `<div class="card"><h3>De repetat</h3><ul class="goals">${weak.map((x) => `<li>${esc(ruleTitle(x))}</li>`).join('')}</ul></div>` : '',
+    next: first ? null : passed ? (nx ? { label: `Capitolul următor: ${nx.title} ›`, fn: Chapter, args: [nx.id], from: Chapter } : null)
+      : weak.length ? { label: `📘 Repetă lecția: ${ruleTitle(weak[0])}`, fn: Lesson, args: [weak[0]] }
+        : words.length ? { label: '🃏 Repetă cuvintele capitolului', fn: DeckRun, args: [shuffle(words).slice(0, 30).map((w) => w.id)] } : null });
 }
 ChapterTest.tab = 'lessons';
 
@@ -1759,17 +1776,26 @@ async function ExamRun(level, set = 0) {
   stopExamClock();
   const vals = Object.values(sec); const total = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
   const pass = vals.every((v) => v >= 60);
+  const before = (St.S().exams || []).filter((e) => e.level === level); const last = before[before.length - 1];
+  const bw = Pr.bestAndWorst(sec);
+  const fix = { lesen: [TextList, level], hoeren: [TextList, level], schreiben: [WritingList], sprechen: [SpeakHub] }[bw.worst];
   (St.S().exams || (St.S().exams = [])).push({ level, set, date: Date.now(), sec, total, pass, mins });
   St.bonusOnce('exam:' + level + (set || ''), pass ? 70 : 40, pass ? 'examen promovat' : 'examen terminat');
   St.today().steps.text = 1; St.save();
-  await screen(tok, `<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
+  if (pass && !before.some((e) => e.pass)) confetti();
+  const ans = await screen(tok, `<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
       <h2>${pass ? 'Promovat!' : 'Încă nu — dar ești pe drum'}</h2><div class="score">${total}%</div>
-      <div class="muted">${mins} min (recomandat ${X.mins})</div></div>
+      <div class="muted">${mins} min (recomandat ${X.mins})</div>
+      ${last ? `<p class="cmp">${esc(Pr.compareScore(total / 100, last.total / 100, Math.max(...before.map((e) => e.total)) / 100))}</p>` : ''}
+      <p>${esc(cheerOf(pass ? 'examPass' : 'examFail'))}</p>
+      <p>Cel mai bine: <b>${EX_SECT[bw.best]}</b> (${sec[bw.best]}%).${sec[bw.worst] < sec[bw.best] ? ` De lucrat: <b>${EX_SECT[bw.worst]}</b> (${sec[bw.worst]}%).` : ''}</p></div>
     <div class="card">${Object.entries(sec).map(([k, v]) => `<div class="row-line"><span>${EX_SECT[k]}</span><b class="${v >= 60 ? 'okc' : 'badc'}">${v}% ${v >= 60 ? '✅' : '❌'}</b></div><div class="bar thin"><i style="width:${v}%"></i></div>`).join('')}
       <p class="muted small">La Goethe se promovează cu minimum 60% pe fiecare modul.</p></div>
     ${all.mist.length ? `<div class="card"><h3>Greșeli (${all.mist.length})</h3>${all.mist.slice(0, 25).map((m) => `<div class="mist"><div class="muted">${esc(strip(m.it.q))}</div><div><s>${esc(m.given || '—')}</s> → <b>${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
-    <button id="fin" class="primary wide">Gata</button>`, (done) => { $('#fin').onclick = () => done(); });
-  back();
+    <button id="fix" class="primary wide">Exersează: ${EX_SECT[bw.worst]}</button>
+    <button id="fin" class="ghost wide">Gata</button>`, (done) => { $('#fin').onclick = () => done(); $('#fix').onclick = () => done('fix'); });
+  if (ans !== 'fix') { back(); return; }
+  stack.pop(); go(...fix);
 }
 ExamRun.tab = 'lessons';
 
@@ -2524,8 +2550,14 @@ async function LessonEx(id) {
   if (score >= 0.7) St.bonusOnce('les:' + id, score >= 0.9 ? 25 : 15, 'lecție terminată');
   St.today().steps.lesson = id;
   St.save();
+  const ch = CHAPTERS.find((c) => c.lessons.includes(id));
+  const nl = ch?.lessons.find((x) => LESSON[x] && !St.S().lessons[x]?.done);
   await finishWithEnd(tok, sum, {
     title: l.title,
+    cmp: Pr.compareScore(score, prev.last, prev.best),
+    next: score < 0.7 ? { label: '📘 Recitește teoria' }
+      : nl ? { label: `Lecția următoare: ${LESSON[nl].title} ›`, fn: Lesson, args: [nl], from: Lesson }
+        : ch && !chPassed(ch) ? { label: '🏁 Testul de capitol ›', fn: ChapterTest, args: [ch.id], from: Lesson } : null,
     note: score >= 0.7 ? 'Lecție trecută! Exercițiile vor reveni la „Repetă gramatica”, ca regula să se fixeze.' : 'Sub 70% — recitește teoria și refă exercițiile. Greșelile revin la antrenamentul țintit.',
   });
 }
@@ -2993,8 +3025,8 @@ function Settings(restoredText = null) {
         <button id="impt" class="ghost wide">Restaurează din text</button></details>
       <button id="reset" class="danger wide">Șterge tot progresul</button>
     </div>
-    <button class="step" id="about"><span class="ic">👋</span><span class="st"><b>Despre aplicație</b><span class="muted">cine a făcut-o și de ce${Sup.available() ? ' · ☕ susține aplicația' : ''}</span></span><span class="chev">›</span></button>
-    <p class="muted small center">Deutsch Lernen ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții · ${Object.keys(GITEM).length} exerciții de gramatică</p>`;
+    <button class="step" id="about"><span class="ic">👋</span><span class="st"><b>Despre aplicație</b><span class="muted">cum o folosești · scrie-mi o sugestie${Sup.available() ? ' · ☕ susține aplicația' : ''}</span></span><span class="chev">›</span></button>
+    <p class="muted small center">VV Deutsch ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții · ${Object.keys(GITEM).length} exerciții de gramatică</p>`;
   const num = (v, d) => (isNaN(+v) ? d : +v);
   $('#npd').onchange = (e) => { st.newPerDay = Math.max(5, Math.min(80, num(e.target.value, 20))); St.save(); };
   bindDomainPicker();
@@ -3044,7 +3076,7 @@ function Settings(restoredText = null) {
     };
   };
   $('#imp').onclick = async (e) => {
-    const b = e.currentTarget; b.disabled = true; bkMsg('Alege fișierul DeutschLernen-backup-….json');
+    const b = e.currentTarget; b.disabled = true; bkMsg('Alege fișierul VV-Deutsch-backup-….json');
     try { const t = await openFile(); if (t === null) bkMsg('Nu ai ales niciun fișier.'); else restore(t); }
     catch (err) { bkMsg('❌ ' + err.message); }
     b.disabled = false;
@@ -3626,6 +3658,7 @@ Rewards.tab = 'stats';
 // ---------------------------------------------------------------- DESPRE, SUSȚINERE, FELICITĂRI
 const sup = () => St.S().game.support;
 const flame = () => (Sup.tierOf(sup()) ? '<span class="gold">🔥</span>' : '🔥');
+const cheerOf = (k) => CHEERS[k][Math.floor(Math.random() * CHEERS[k].length)];
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const box = document.createElement('div'); box.className = 'confetti';
@@ -3634,13 +3667,22 @@ function confetti() {
   document.body.appendChild(box); setTimeout(() => box.remove(), 4600);
 }
 function About() {
-  setTitle('Despre');
+  setTitle('Despre aplicație');
   const on = Sup.available();
-  view.innerHTML = `<div class="card">${STORY.map((p) => `<p>${esc(p)}</p>`).join('')}${on ? `<p>${esc(STORY_ASK)}</p>` : ''}
-      <div class="row"><a class="btn ghost" href="${CONTACT}" target="_blank" rel="noopener">💬 Scrie-mi</a>${on ? '<button id="sup" class="primary">☕ Susține aplicația</button>' : ''}</div></div>
+  const info = `Versiunea ${APP_VERSION} · nivelul ${curChapter()?.level || 'A1'}`;
+  view.innerHTML = `<div class="card">${STORY.map((p) => `<p>${esc(p)}</p>`).join('')}${on ? `<p>${esc(STORY_ASK)}</p><button id="sup" class="primary wide">☕ Susține aplicația</button>` : ''}</div>
+    <h3 class="sec">Sugestii și contact</h3>
+    <div class="card"><p>${esc(FEEDBACK.text)}</p>
+      <div class="modes">${FEEDBACK.buttons.map(([ic, kind, t]) => `<a class="mode" href="${esc(Sup.feedbackLink(CONTACT, kind, info))}" target="_blank" rel="noopener"><b>${ic} ${esc(t)}</b></a>`).join('')}</div>
+      <div class="row-sb mailrow"><b>${esc(CONTACT)}</b><button id="cpm" class="ghost small">Copiază adresa</button></div>
+      <p class="muted small">Se deschide aplicația ta de email. Versiunea și nivelul sunt completate deja, ca să înțeleg mai ușor problema.</p></div>
+    <h3 class="sec">Cum folosești aplicația</h3>
+    ${HOWTO.map(([ic, t, x], i) => `<div class="card tip1"><h3>${i + 1}. ${ic} ${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}
     ${THANKS.length ? `<div class="card"><h3>❤️ Mulțumiri</h3><p>${THANKS.map(esc).join(' · ')}</p></div>` : ''}
-    <p class="muted small center">Deutsch Lernen ${APP_VERSION}</p>`;
+    <p class="muted small center">${esc(PRIVACY)}</p>
+    <p class="muted small center">VV Deutsch ${APP_VERSION}</p>`;
   const b = $('#sup'); if (b) b.onclick = () => go(Support);
+  $('#cpm').onclick = async () => { try { await navigator.clipboard.writeText(CONTACT); toast('✅ Adresa a fost copiată'); } catch (e) { toast('Ține apăsat pe adresă ca s-o copiezi'); } };
 }
 About.tab = 'stats';
 function Support() {
@@ -3711,7 +3753,7 @@ function Celebrate(m, ask) {
   const words = Gen.learnedWords().length; const old = m.id === 's7' ? null : Pr.wordsMonthAgo(D, words);
   const cheer = CHEERS[key][Math.floor((s.game.cel[m.id] || 0) / 1000) % CHEERS[key].length];
   const tile = (top, sub) => `<div class="tile"><span class="tn">${top}</span>${sub}</div>`;
-  const acc = Pr.accOf(total); const gain = Pr.accGain(D, n); const tiles = []; let extra = '';
+  const acc = Pr.accOf(total); const gain = Pr.accGain(D, n); const tiles = []; let extra = '', can = '';
   if (m.kind === 'chapter') {
     const ch = CHAPTER[m.ch]; const c = chStats(ch); const lv = CHAPTERS.filter((x) => x.level === ch.level); const done = lv.filter(chPassed).length;
     tiles.push(tile(`🏁 ${Math.round(s.chapters[m.ch].best * 100)}%`, 'la testul de capitol'));
@@ -3719,6 +3761,7 @@ function Celebrate(m, ask) {
     if (c.les) tiles.push(tile(`📘 ${c.lesDone}/${c.les}`, 'lecții din capitol'));
     tiles.push(tile(`🔥 ${St.streak()}`, 'zile la rând'));
     extra = `<p class="small">Capitole terminate la ${ch.level}: <b>${done} din ${lv.length}</b></p><div class="bar"><div style="width:${Math.round(100 * done / lv.length)}%"></div></div>`;
+    can = `<div class="card"><h3>Acum poți:</h3><ul class="goals">${ch.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>`;
   } else {
     const les = LESSONS.filter((l) => s.lessons[l.id]?.done).length;
     tiles.push(tile(`📚 ${words}`, `cuvinte învățate${Math.min(last.newc, words) ? `<br><b class="okc">+${Math.min(last.newc, words)}</b> ${when}` : ''}`));
@@ -3736,6 +3779,7 @@ function Celebrate(m, ask) {
   const ic = m.kind === 'streak' ? flame() : { level: '🏆', exam: '🎓', chapter: '🎉' }[m.kind];
   view.innerHTML = `<div class="card center"><div class="big-emoji">${ic}</div><h2>${esc(TITLES[key].replace('{x}', m.lv || CHAPTER[m.ch]?.title || ''))}</h2>
       <p>${esc(cheer)}</p>${extra}</div>
+    ${can}
     <h3 class="sec">Performanța ta</h3><div class="tiles stiles">${tiles.join('')}</div>
     <h3 class="sec">Mergi mai departe 💪</h3>
     <button class="step" id="nxt"><span class="ic">${nx.icon || '📘'}</span><span class="st"><b>${nx.level} · capitolul ${nxN}</b><span class="muted">${esc(nx.title)}</span></span><span class="chev">›</span></button>

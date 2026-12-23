@@ -86,7 +86,7 @@ public class BackupFilePlugin extends Plugin {
                 while ((n = in.read(buf)) > 0) {
                     out.write(buf, 0, n);
                     if (out.size() > MAX_BYTES) {
-                        call.reject("Fișierul e prea mare ca să fie un backup Deutsch Lernen.");
+                        call.reject("Fișierul e prea mare ca să fie un backup VV Deutsch.");
                         return;
                     }
                 }

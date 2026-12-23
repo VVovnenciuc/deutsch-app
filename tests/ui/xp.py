@@ -11,7 +11,7 @@ async def main():
         # new words session
         await pg.click('#go'); await pg.wait_for_timeout(200)
         n=0
-        while n<120 and await pg.locator('#title').inner_text()!='Deutsch Lernen':
+        while n<120 and await pg.locator('#title').inner_text()!='VV Deutsch':
             for sel in ['#fin','.rate .r3','#know','#next','#cont','#go','#start']:
                 if await pg.locator(sel).count() and await pg.locator(sel).first.is_visible():
                     await pg.locator(sel).first.click(); break

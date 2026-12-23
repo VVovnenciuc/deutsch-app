@@ -23,4 +23,11 @@ export const CHEERS = {
   chapter: ['Încă un pas făcut bine. Mergi mai departe cât ești în formă!',
     'Frumos lucrat! Capitolele se adună, iar tu odată cu ele.',
     'Bravo! Ce ai învățat aici îți va folosi în capitolul următor.'],
+  // sub rezultatul testului de capitol și al examenului (la fiecare încercare)
+  chapterPass: ['Capitolul e stăpânit. Poți merge liniștit mai departe.', 'Ce ai învățat aici a rămas. Treci la pasul următor!'],
+  chapterFail: ['Capitolul e trecut de la 80%. Greșelile de mai jos îți arată exact ce să repeți.',
+    'Încă puțin! Repetă punctele de mai jos și refă testul: a doua oară merge mai ușor.'],
+  examPass: ['Ai trecut fiecare parte. Asta înseamnă că nivelul e al tău.', 'Ai dovedit că poți și sub presiunea timpului.'],
+  examFail: ['O simulare picată acum te scutește de surprize la examenul adevărat. Știi deja unde să lucrezi.',
+    'Fiecare simulare te obișnuiește cu ritmul examenului. Întărește partea slabă și mai încearcă o dată.'],
 };

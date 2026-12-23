@@ -160,7 +160,7 @@ export function levelOf(xp) {
 // ---------------------------------------------------------------- backup
 const APP_ID = 'md.victor.deutsch';
 const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
-export const backupName = (t = Date.now()) => `DeutschLernen-backup-${dayKey(t)}.json`;
+export const backupName = (t = Date.now()) => `VV-Deutsch-backup-${dayKey(t)}.json`;
 // conținutul fișierului de backup; cheia AI nu se scrie în fișier (poate ajunge pe Drive, e-mail…)
 export function exportData(version = '') {
   const { aiKey, ...rest } = state.settings;
@@ -172,12 +172,12 @@ export function readBackup(txt) {
   if (!t) throw new Error('Telefonul a dat aplicației un fișier gol. Dacă e în Drive, descarcă-l întâi pe telefon.');
   try { data = JSON.parse(t); } catch (e) {
     throw new Error(t[0] === '{' ? `Backupul e incomplet: se oprește după ${t.length} de caractere. Salvează-l sau copiază-l din nou.`
-      : 'Acesta nu e un backup Deutsch Lernen, ci alt tip de fișier.');
+      : 'Acesta nu e un backup VV Deutsch, ci alt tip de fișier.');
   }
-  if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație, nu din Deutsch Lernen.');
+  if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație, nu din VV Deutsch.');
   const st = isObj(data) && data.app ? data.state : data;
   const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'miss', 'ai', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));
-  if (!ok) throw new Error('Acesta nu e un backup Deutsch Lernen.');
+  if (!ok) throw new Error('Acesta nu e un backup VV Deutsch.');
   return { state: st, savedAt: (data.app && +data.savedAt) || 0, words: Object.keys(st.cards).length, xp: +st.game?.xp || 0, days: Object.values(st.days || {}).filter(isActive).length };
 }
 export function importData(txt) {

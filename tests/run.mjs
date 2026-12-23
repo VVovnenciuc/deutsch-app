@@ -261,11 +261,15 @@ console.log(`Generate OK: ${gens.length}`);
 {
   const { TITLES, CHEERS } = await import('../www/data/cheers.js'); const Pr = await import('../www/js/progress.js');
   const Sup = await import('../www/js/support.js'); const { dayKey } = await import('../www/js/store.js');
-  for (const k of [...Sup.STREAKS.map(([n]) => 's' + n), 'level', 'exam', 'chapter']) if (!TITLES[k] || !CHEERS[k]?.length) err(`felicitare fără text: ${k}`);
+  for (const k of [...Sup.STREAKS.map(([n]) => 's' + n), 'level', 'exam', 'chapter', 'chapterPass', 'chapterFail', 'examPass', 'examFail']) if ((!TITLES[k] && !/Pass|Fail/.test(k)) || !CHEERS[k]?.length) err(`felicitare fără text: ${k}`);
   const m = Sup.milestones({ streak: 0, levels: [], chapters: ['x'] })[0]; if (m.id !== 'ch:x' || m.ask) err('capitol: felicitare fără cerere');
   const now = new Date(2026, 5, 20, 12).getTime(); const D = {};
   for (let i = 0; i < 60; i++) { const d = new Date(now); d.setDate(d.getDate() - i); D[dayKey(d.getTime())] = { time: 600, ok: i < 30 ? 9 : 7, bad: i < 30 ? 1 : 3, newc: 2 }; }
   const p = Pr.period(D, 7, 0, now); if (p.sec !== 4200 || p.active !== 7 || Pr.accOf(p) !== 90) err('statistica pe perioadă');
+  if (Pr.compareScore(0.8) !== '' || !/De la 60% .* 80% .*Cel mai bun/.test(Pr.compareScore(0.8, 0.6, 0.7)) || /Cel mai bun/.test(Pr.compareScore(0.8, 0.6, 0.9)) || !/rămâne 90%/.test(Pr.compareScore(0.5, 0.6, 0.9))) err('comparația cu data trecută');
+  { const bw = Pr.bestAndWorst({ lesen: 70, hoeren: 50, schreiben: 90 }); if (bw.best !== 'schreiben' || bw.worst !== 'hoeren') err('partea cea mai bună / slabă'); }
+  if (Pr.daysAway({ [dayKey(now - 4 * 864e5)]: 1 }, Boolean, dayKey, now) !== 3 || Pr.daysAway({}, Boolean, dayKey, now) !== 0) err('zile de pauză');
+  { const { CONTACT } = await import('../www/data/about.js'); const u = new URL(Sup.feedbackLink(CONTACT, 'greșeală', 'Versiunea 1 · A1')); if (u.protocol !== 'mailto:' || u.pathname !== CONTACT || u.searchParams.get('subject') !== 'VV Deutsch – greșeală' || !u.searchParams.get('body').includes('A1')) err('linkul de feedback'); }
   if (Pr.accGain(D, 30, now) !== 20) err('creșterea preciziei');
   if (Pr.wordsMonthAgo(D, 100, now) !== 40 || Pr.wordsMonthAgo({}, 100, now) !== null) err('cuvinte acum o lună');
   if ([1, 5, 20, 101, 120].map((n) => Pr.nr(n, 'cuvânt', 'cuvinte')).join() !== '1 cuvânt,5 cuvinte,20 de cuvinte,101 cuvinte,120 de cuvinte') err('numeral');
@@ -321,7 +325,7 @@ console.log(`Generate OK: ${gens.length}`);
     try { St.importData(t); } catch (e) { /* așteptat */ }
   }
   if (JSON.stringify(St.S()) !== before) err('backup: un fișier greșit a schimbat progresul');
-  if (St.backupName(new Date(2026, 0, 5).getTime()) !== 'DeutschLernen-backup-2026-01-05.json') err('backup: numele fișierului');
+  if (St.backupName(new Date(2026, 0, 5).getTime()) !== 'VV-Deutsch-backup-2026-01-05.json') err('backup: numele fișierului');
   const msg = (x) => { try { St.readBackup(x); return ''; } catch (e) { return e.message; } };
   for (const [x, re] of [['', /gol/], [file.slice(0, -20), /incomplet/], ['%PDF-1.7', /alt tip/], ['{"app":"com.vvlearn.english","state":{"cards":{}}}', /altă aplicație/], ['{}', /nu e un backup/]]) if (!re.test(msg(x))) err(`backup: mesaj nepotrivit: ${msg(x)}`);
   // memoria plină: eroare vizibilă, progresul rămâne
