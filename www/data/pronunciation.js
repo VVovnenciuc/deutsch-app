@@ -160,7 +160,7 @@ export const PRON = [
 <li><b>Prefixele separabile</b> sunt accentuate: <span class="say">anrufen</span> (AN-ru-fen), <span class="say">einkaufen</span>, <span class="say">aufstehen</span>.</li>
 <li><b>Prefixele neseparabile</b> (be-, ge-, er-, ver-, zer-, ent-, emp-, miss-) <b>nu</b> sunt accentuate: <span class="say">verstehen</span> (ver-STE-hen), <span class="say">bezahlen</span>, <span class="say">erklären</span>.</li>
 <li>Cuvintele străine au des accentul la <b>final</b>: -<b>ion</b> (Informa<b>TION</b>), -<b>tät</b> (Universi<b>TÄT</b>), -<b>ie</b> (Biolo<b>GIE</b>), -<b>ieren</b> (stu<b>DIE</b>ren), -<b>ei</b> (Bäcke<b>REI</b>).</li>
-<li>Compusele: accentul pe <b>primul</b> cuvânt: <span class="say">Datenbank</span> (DA-ten-bank), <span class="say">Bahnhof</span>.</li></ul>` },
+<li>Compusele: accentul pe <b>primul</b> cuvânt: <span class="say">Haustür</span> (HAUS-tür), <span class="say">Bahnhof</span>.</li></ul>` },
   ],
   pairs: [],
   exercises: [

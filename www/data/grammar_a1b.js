@@ -18,7 +18,7 @@ export default [
     { h: 'Ce înseamnă', html: `<ul><li><b>können</b> — a putea, a ști să (capacitate, posibilitate)</li><li><b>müssen</b> — a trebui (necesitate)</li><li><b>wollen</b> — a vrea (intenție fermă)</li><li><b>möchten</b> — aș vrea (politicos)</li><li><b>dürfen</b> — a avea voie</li><li><b>sollen</b> — a trebui (altcineva cere / sfat)</li></ul>
 <div class="note"><b>nicht müssen</b> = nu e nevoie; <b>nicht dürfen</b> = e interzis! <i>Du musst nicht kommen</i> (nu e nevoie să vii) ≠ <i>Du darfst nicht kommen</i> (n-ai voie să vii).</div>` },
     { h: 'Ordinea: verbul principal la FINAL', html: `<p>Modalul stă pe poziția 2, iar verbul principal, la <b>infinitiv, la sfârșitul propoziției</b> („paranteza verbală”).</p>
-<ul class="ex"><li>Ich kann gut Englisch sprechen. — Știu să vorbesc bine engleza.</li><li>Ich muss heute den Server neu starten. — Trebuie să repornesc azi serverul.</li><li>Kannst du mir helfen? — Mă poți ajuta?</li><li>Hier darf man nicht rauchen. — Aici nu e voie să se fumeze.</li><li>Ich möchte einen Kaffee trinken. — Aș vrea să beau o cafea.</li></ul>` },
+<ul class="ex"><li>Ich kann gut Englisch sprechen. — Știu să vorbesc bine engleza.</li><li>Ich muss heute den Arzt anrufen. — Trebuie să-l sun azi pe medic.</li><li>Kannst du mir helfen? — Mă poți ajuta?</li><li>Hier darf man nicht rauchen. — Aici nu e voie să se fumeze.</li><li>Ich möchte einen Kaffee trinken. — Aș vrea să beau o cafea.</li></ul>` },
   ],
   exercises: [
     T('Ich ___ gut schwimmen. (können)', 'kann'),
@@ -29,7 +29,7 @@ export default [
     T('Ich ___ einen Tee, bitte. (möchten)', 'möchte'),
     T('Du ___ mehr schlafen. (sollen)', 'sollst'),
     T('Sie ___ Deutsch lernen. (müssen) — ea', 'muss', 'er/sie/es muss — fără -t!'),
-    O('Trebuie să repornesc serverul.', 'Ich muss den Server neu starten.', 'Infinitivul la final.'),
+    O('Trebuie să-l sun pe medic.', 'Ich muss den Arzt anrufen.', 'Infinitivul la final.'),
     O('Mă poți ajuta?', 'Kannst du mir helfen?'),
     O('Azi vreau să învăț germana.', 'Heute will ich Deutsch lernen.', 'Modal pe 2, infinitiv la final.'),
     M('„Nu e nevoie să vii.”', ['Du darfst nicht kommen.', 'Du musst nicht kommen.', 'Du willst nicht kommen.'], 'Du musst nicht kommen.', 'nicht müssen = nu e nevoie.'),
@@ -287,7 +287,7 @@ export default [
 <tr><td>ihr</td><td>wart</td><td>hattet</td></tr><tr><td>sie/Sie</td><td>waren</td><td>hatten</td></tr></table>
 <ul class="ex"><li>Gestern war ich krank. — Ieri am fost bolnav.</li><li>Wir hatten keine Zeit. — Nu am avut timp.</li><li>Wo warst du? — Unde ai fost?</li></ul>` },
     { h: 'und, aber, oder, denn, sondern', html: `<p>Aceste conjuncții stau pe <b>poziția 0</b> — nu schimbă ordinea cuvintelor (verbul rămâne pe 2):</p>
-<ul class="ex"><li>Ich lerne Deutsch, denn ich will in Deutschland arbeiten. — Învăț germana, pentru că vreau să lucrez în Germania.</li><li>Er ist müde, aber er arbeitet. — E obosit, dar lucrează.</li><li>Trinkst du Tee oder Kaffee? — Bei ceai sau cafea?</li><li>Das ist nicht MySQL, sondern PostgreSQL. — Nu e MySQL, ci PostgreSQL.</li></ul>
+<ul class="ex"><li>Ich lerne Deutsch, denn ich will in Deutschland arbeiten. — Învăț germana, pentru că vreau să lucrez în Germania.</li><li>Er ist müde, aber er arbeitet. — E obosit, dar lucrează.</li><li>Trinkst du Tee oder Kaffee? — Bei ceai sau cafea?</li><li>Das ist nicht Zucker, sondern Salz. — Nu e zahăr, ci sare.</li></ul>
 <div class="note"><b>denn</b> (pentru că) păstrează ordinea normală. <b>weil</b> (A2) trimite verbul la final.</div>` },
     { h: 'gern, lieber, am liebsten', html: `<p><b>gern</b> + verb = îmi place să…: <i>Ich koche gern.</i> — Îmi place să gătesc.<br><b>lieber</b> = prefer: <i>Ich trinke lieber Tee.</i><br><b>am liebsten</b> = cel mai mult îmi place: <i>Am liebsten lese ich.</i><br><b>nicht gern</b>: <i>Ich arbeite nicht gern am Wochenende.</i></p>` },
   ],
@@ -295,7 +295,7 @@ export default [
     T('Gestern ___ ich müde. (sein)', 'war'),
     T('Wo ___ du gestern? (sein)', 'warst'),
     T('Wir ___ keine Zeit. (haben, trecut)', 'hatten'),
-    T('Er ___ ein Problem mit dem Server. (haben, trecut)', 'hatte'),
+    T('Er ___ ein Problem mit dem Auto. (haben, trecut)', 'hatte'),
     T('Ihr ___ im Urlaub. (sein, trecut)', 'wart'),
     M('Ich lerne Deutsch, ___ ich will in Deutschland arbeiten.', ['denn', 'aber', 'oder'], 'denn'),
     M('Er ist krank, ___ er kommt zur Arbeit.', ['denn', 'aber', 'oder'], 'aber'),

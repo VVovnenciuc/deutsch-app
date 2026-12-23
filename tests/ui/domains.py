@@ -33,7 +33,7 @@ async def main():
             row = await pg.inner_text('#doms'); assert 'Medicină' in row and 'Construcții' in row, row
             await pg.screenshot(path=f'{SHOTS}/dom_antrenament.png', full_page=True)
             await pg.click('#doms'); await z(); await pg.click('[data-d=bau] [data-k=new]'); await z(400)
-            assert 'Hammer' in await pg.inner_text('#view'), await pg.inner_text('#view')
+            v = await pg.inner_text('#view'); assert 'cuvânt nou · a1 · construcții' in v.lower(), v  # întâi cuvintele proprii domeniului
             await pg.screenshot(path=f'{SHOTS}/dom_cuvant.png')
             # ce primește la „Cuvinte noi” + setările
             await pg.click('#nav [data-tab=cards]'); await z(); await pg.click('#new'); await z(400)

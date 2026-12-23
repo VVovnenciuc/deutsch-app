@@ -152,20 +152,20 @@ Domnul Popa: Mulțumesc, doamna doctor.`,
   ],
   dict: ['Ich habe Kopfschmerzen und Fieber.', 'Sie haben eine Erkältung.', 'Bleiben Sie drei Tage zu Hause und trinken Sie viel Tee.'] },
 
-{ id: 't-a1-9', ch: 'k-a1-9', level: 'A1', kind: 'E-Mail', title: 'Der Server ist langsam',
+{ id: 't-a1-9', ch: 'k-a1-9', level: 'A1', kind: 'E-Mail', title: 'Der Computer ist langsam',
   de: `Hallo Herr Weber,
-der Server im Büro ist heute sehr langsam. Die Datenbank funktioniert, aber die Programme starten nicht gut. Ich prüfe das Problem jetzt. Vielleicht brauchen wir mehr Speicher. Um 14 Uhr habe ich Zeit. Können wir dann telefonieren?
+mein Computer im Büro ist heute sehr langsam. Das Internet funktioniert, aber der Drucker druckt nicht. Ich brauche die Dokumente für das Meeting. Vielleicht ist das Kabel kaputt. Um 14 Uhr habe ich Zeit. Können Sie dann kommen?
 Mit freundlichen Grüßen
 Marek Nowak`,
   ro: `Bună ziua, domnule Weber,
-serverul din birou e foarte lent azi. Baza de date funcționează, dar programele nu pornesc bine. Verific problema acum. Poate avem nevoie de mai multă memorie. La ora 14 am timp. Putem vorbi atunci la telefon?
+calculatorul meu de la birou e foarte lent azi. Internetul funcționează, dar imprimanta nu printează. Am nevoie de documente pentru ședință. Poate e stricat cablul. La ora 14 am timp. Puteți veni atunci?
 Cu stimă,
 Marek Nowak`,
   q: [
-    ['mc', 'Was ist das Problem?', 'Care e problema?', ['Der Server ist langsam.', 'Die Datenbank ist kaputt.', 'Das Internet funktioniert nicht.']],
-    ['tf', 'Die Datenbank funktioniert nicht.', 'Baza de date nu funcționează.', false],
-    ['mc', 'Was brauchen sie vielleicht?', 'De ce au nevoie, poate?', ['mehr Speicher', 'einen neuen Computer', 'ein neues Programm']],
+    ['mc', 'Was ist das Problem?', 'Care e problema?', ['Der Computer ist langsam.', 'Das Handy ist kaputt.', 'Das Internet funktioniert nicht.']],
+    ['tf', 'Der Drucker funktioniert.', 'Imprimanta funcționează.', false],
+    ['mc', 'Was braucht Marek für das Meeting?', 'De ce are nevoie Marek pentru ședință?', ['die Dokumente', 'einen neuen Computer', 'ein Telefon']],
     ['mc', 'Wann hat Marek Zeit?', 'Când are Marek timp?', ['um 14 Uhr', 'um 4 Uhr', 'morgen']],
   ],
-  dict: ['Die Datenbank funktioniert, aber die Programme starten nicht gut.', 'Ich prüfe das Problem jetzt.', 'Können wir dann telefonieren?'] },
+  dict: ['Das Internet funktioniert, aber der Drucker druckt nicht.', 'Vielleicht ist das Kabel kaputt.', 'Können Sie dann kommen?'] },
 ];

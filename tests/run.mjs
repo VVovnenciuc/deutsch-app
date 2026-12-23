@@ -225,8 +225,9 @@ console.log(`Generate OK: ${gens.length}`);
   const D = new Set(DOMAINS.map((d) => d.id));
   for (const w of WORDS) if (w.pack !== 'daily' && !D.has(w.pack)) err(`domeniu necunoscut: ${w.id}`);
   for (const d of DOMAINS) {
-    if (d.words.length < 35) err(`prea puține cuvinte în domeniul ${d.id}: ${d.words.length}`);
-    for (const lv of ['A1', 'A2', 'B1', 'B2']) if (!d.words.some((w) => w.doms[d.id] === lv)) err(`domeniul ${d.id} nu are cuvinte de ${lv}`);
+    if (d.words.length < 100) err(`prea puține cuvinte în domeniul ${d.id}: ${d.words.length}`);
+    for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1']) if (!d.words.some((w) => w.doms[d.id] === lv)) err(`domeniul ${d.id} nu are cuvinte de ${lv}`);
+    if (d.words[0].pack !== d.id) err(`domeniul ${d.id} nu începe cu un cuvânt propriu: ${d.words[0].id}`);
     if (new Set(d.words.map((w) => w.id)).size !== d.words.length) err(`cuvânt dublat în domeniul ${d.id}`);
   }
   if (Object.keys(St.settings().packs).length) err('la instalare nouă nu trebuie să fie bifat niciun domeniu');

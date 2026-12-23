@@ -8,10 +8,10 @@ export default [
   id: 'b2-11', level: 'B2', title: 'Presupuneri: viitorul și modalele subiective', sub: 'wird wohl · muss · dürfte · kann · soll · will',
   sections: [
     { h: 'Cât de sigur ești?', html: `<table><tr><th>siguranță</th><th>formă</th><th>exemplu</th></tr>
-<tr><td>~100%</td><td>müssen</td><td>Der Server <b>muss</b> neu gestartet worden sein.</td></tr>
+<tr><td>~100%</td><td>müssen</td><td>Der Schlüssel <b>muss</b> gestohlen worden sein.</td></tr>
 <tr><td>~90%</td><td>werden + wohl</td><td>Er <b>wird wohl</b> im Stau stehen.</td></tr>
 <tr><td>~75%</td><td>dürfte (K II)</td><td>Das <b>dürfte</b> die Ursache sein.</td></tr>
-<tr><td>~50%</td><td>können / könnte</td><td>Das <b>könnte</b> am Index liegen.</td></tr>
+<tr><td>~50%</td><td>können / könnte</td><td>Das <b>könnte</b> am Wetter liegen.</td></tr>
 <tr><td>auzit de la alții</td><td>sollen</td><td>Die neue Version <b>soll</b> viel schneller sein.</td></tr>
 <tr><td>afirmă despre sine</td><td>wollen</td><td>Er <b>will</b> das nicht gewusst haben.</td></tr></table>
 <p><b>Futur II</b> (presupunere despre trecut): werden + participiu + haben/sein: <i>Er <b>wird</b> den Zug <b>verpasst haben</b>.</i> — Probabil a pierdut trenul.</p>
@@ -25,24 +25,24 @@ export default [
     T('Sie muss es vergessen ___.', 'haben'),
     T('Er wird den Zug verpasst ___. (Futur II)', 'haben'),
     T('Er wird nach Hause gegangen ___. (Futur II, sein)', 'sein'),
-    T('Das ___ am Index liegen. (können, K II, ~50%)', 'könnte'),
+    T('Das ___ am Wetter liegen. (können, K II, ~50%)', 'könnte'),
     O('Probabil a pierdut trenul.', 'Er wird den Zug verpasst haben.'),
-    O('Asta ar putea fi din cauza indexului.', 'Das könnte am Index liegen.'),
+    O('Asta ar putea fi din cauza vremii.', 'Das könnte am Wetter liegen.'),
   ],
 },
 {
   id: 'b2-12', level: 'B2', title: 'Infinitivul: forme avansate', sub: 'scheinen zu · haben/sein zu · Infinitiv Perfekt',
   sections: [
-    { h: 'Construcții', html: `<ul><li><b>scheinen zu</b> = a părea: <i>Der Server <b>scheint</b> überlastet <b>zu</b> sein.</i></li>
+    { h: 'Construcții', html: `<ul><li><b>scheinen zu</b> = a părea: <i>Der Nachbar <b>scheint</b> krank <b>zu</b> sein.</i></li>
 <li><b>haben zu</b> = a trebui (obligație): <i>Sie <b>haben</b> die Regeln <b>zu</b> beachten.</i></li>
 <li><b>sein zu</b> = poate/trebuie (pasiv): <i>Das <b>ist</b> leicht <b>zu</b> erklären.</i></li>
 <li><b>brauchen nicht zu / nur zu</b> = nu trebuie / trebuie doar: <i>Du <b>brauchst</b> nur an<b>zu</b>rufen.</i></li>
 <li><b>Infinitiv Perfekt</b> (anterioritate): participiu + zu haben/sein: <i>Ich bin froh, das Projekt abgeschlossen <b>zu haben</b>.</i> · <i>Er behauptet, nie dort gewesen <b>zu sein</b>.</i></li>
 <li><b>Infinitiv pasiv</b>: <i>Die Daten müssen gesichert <b>werden</b>.</i> · <i>Ich hoffe, eingeladen <b>zu werden</b>.</i></li></ul>
-<ul class="ex"><li>Das Problem scheint gelöst zu sein. — Problema pare rezolvată.</li><li>Ich erinnere mich, das Backup gemacht zu haben. — Îmi amintesc că am făcut backup-ul.</li><li>Du brauchst dir keine Sorgen zu machen. — Nu trebuie să-ți faci griji.</li></ul>` },
+<ul class="ex"><li>Das Problem scheint gelöst zu sein. — Problema pare rezolvată.</li><li>Ich erinnere mich, die Tür abgeschlossen zu haben. — Îmi amintesc că am încuiat ușa.</li><li>Du brauchst dir keine Sorgen zu machen. — Nu trebuie să-ți faci griji.</li></ul>` },
   ],
   exercises: [
-    T('Der Server scheint überlastet ___ sein.', 'zu'),
+    T('Der Nachbar scheint krank ___ sein.', 'zu'),
     T('Sie ___ die Regeln zu beachten. (haben)', 'haben'),
     T('Du brauchst nur an___rufen.', 'zu'),
     T('Ich bin froh, das Projekt abgeschlossen zu ___.', 'haben'),
@@ -50,7 +50,7 @@ export default [
     T('Ich hoffe, eingeladen zu ___.', 'werden'),
     M('„Nu trebuie să-ți faci griji.”', ['Du brauchst dir keine Sorgen zu machen.', 'Du musst dir keine Sorgen zu machen.', 'Du brauchst dir keine Sorgen machen zu.'], 'Du brauchst dir keine Sorgen zu machen.'),
     O('Problema pare rezolvată.', 'Das Problem scheint gelöst zu sein.'),
-    O('Îmi amintesc că am făcut backup-ul.', 'Ich erinnere mich, das Backup gemacht zu haben.'),
+    O('Îmi amintesc că am încuiat ușa.', 'Ich erinnere mich, die Tür abgeschlossen zu haben.'),
   ],
 },
 {
@@ -58,15 +58,15 @@ export default [
   sections: [
     { h: 'wer / was ca subiect general', html: `<ul><li><b>Wer</b> … , <b>der</b> … = cine …, acela …: <i>Wer zu spät kommt, (der) muss warten.</i> · <i>Wer Fragen hat, kann mich anrufen.</i></li>
 <li><b>Was</b> … , <b>das</b> … = ce …, aceea …: <i>Was du heute kannst besorgen, das verschiebe nicht auf morgen.</i></li>
-<li><b>was</b> după o propoziție întreagă: <i>Der Server ist ausgefallen, <b>was</b> niemand erwartet hatte.</i></li></ul>` },
+<li><b>was</b> după o propoziție întreagă: <i>Die Mannschaft hat gewonnen, <b>was</b> niemand erwartet hatte.</i></li></ul>` },
     { h: 'Genitiv relativ', html: `<p><b>dessen</b> (m/n), <b>deren</b> (f/pl) + substantiv fără articol:</p>
-<ul class="ex"><li>Der Kollege, dessen Laptop kaputt ist, arbeitet heute im Büro. — Colegul al cărui laptop e stricat lucrează azi la birou.</li><li>Die Firma, deren Server wir betreuen, wächst schnell. — Firma ale cărei servere le administrăm crește repede.</li><li>Die Kunden, deren Daten betroffen sind, wurden informiert. — Clienții ale căror date sunt afectate au fost informați.</li></ul>` },
+<ul class="ex"><li>Der Kollege, dessen Laptop kaputt ist, arbeitet heute im Büro. — Colegul al cărui laptop e stricat lucrează azi la birou.</li><li>Die Firma, deren Büros wir putzen, wächst schnell. — Firma ale cărei birouri le curățăm crește repede.</li><li>Die Reisenden, deren Flug ausfällt, wurden informiert. — Călătorii al căror zbor se anulează au fost informați.</li></ul>` },
   ],
   exercises: [
     T('___ Fragen hat, kann mich anrufen.', 'Wer'),
-    T('Der Server ist ausgefallen, ___ niemand erwartet hatte.', 'was'),
+    T('Die Mannschaft hat gewonnen, ___ niemand erwartet hatte.', 'was'),
     T('Der Kollege, ___ Laptop kaputt ist, arbeitet im Büro.', 'dessen'),
-    T('Die Firma, ___ Server wir betreuen, wächst.', 'deren'),
+    T('Die Firma, ___ Büros wir putzen, wächst.', 'deren'),
     T('Die Kunden, ___ Daten betroffen sind, wurden informiert.', 'deren'),
     T('Das Projekt, ___ Leiter ich bin, ist fertig.', 'dessen'),
     M('Wer zu spät kommt, ___ muss warten.', ['der', 'den', 'dem'], 'der'),
@@ -84,37 +84,37 @@ export default [
 <tr><td>opoziție</td><td>jedoch, allerdings, hingegen, dagegen</td></tr>
 <tr><td>exemplu</td><td>beispielsweise, zum Beispiel, etwa, insbesondere</td></tr>
 <tr><td>concluzie</td><td>zusammenfassend, abschließend, alles in allem, kurz gesagt</td></tr></table>
-<p>Sunt adverbe: stau pe poziția 1 sau în interior; verbul rămâne pe locul 2: <i>Zunächst <b>wird</b> ein Backup erstellt. Anschließend <b>spielen</b> wir das Update ein.</i></p>
+<p>Sunt adverbe: stau pe poziția 1 sau în interior; verbul rămâne pe locul 2: <i>Zunächst <b>wird</b> der Teig vorbereitet. Anschließend <b>backen</b> wir den Kuchen.</i></p>
 <div class="note">Exemplu de raport: <i>Zunächst wurde die Ursache analysiert. Daraufhin wurde ein Patch eingespielt. Darüber hinaus haben wir die Überwachung verbessert. Folglich ist das Risiko eines erneuten Ausfalls gering.</i></div>` },
   ],
   exercises: [
-    M('Ordinea: „___ wird ein Backup erstellt.” (mai întâi)', ['Zunächst', 'Folglich', 'Jedoch'], 'Zunächst'),
-    M('„___ spielen wir das Update ein.” (apoi)', ['Anschließend', 'Allerdings', 'Zudem'], 'Anschließend'),
-    M('Consecință: „Der Index fehlt, ___ ist die Abfrage langsam.”', ['folglich', 'zudem', 'beispielsweise'], 'folglich'),
+    M('Ordinea: „___ wird der Teig vorbereitet.” (mai întâi)', ['Zunächst', 'Folglich', 'Jedoch'], 'Zunächst'),
+    M('„___ backen wir den Kuchen.” (apoi)', ['Anschließend', 'Allerdings', 'Zudem'], 'Anschließend'),
+    M('Consecință: „Der Fahrer ist krank, ___ fällt der Bus aus.”', ['folglich', 'zudem', 'beispielsweise'], 'folglich'),
     M('Adăugare: „___ haben wir die Überwachung verbessert.”', ['Darüber hinaus', 'Folglich', 'Hingegen'], 'Darüber hinaus'),
     M('Concluzie: „___ kann man sagen, dass …”', ['Zusammenfassend', 'Zunächst', 'Ferner'], 'Zusammenfassend'),
     T('Zunächst ___ die Ursache analysiert. (werden, Präteritum pasiv)', 'wurde'),
-    O('Mai întâi se face un backup.', 'Zunächst wird ein Backup erstellt.'),
+    O('Mai întâi se pregătește aluatul.', 'Zunächst wird der Teig vorbereitet.'),
     O('În concluzie, riscul e mic.', 'Zusammenfassend ist das Risiko gering.'),
   ],
 },
 {
   id: 'b2-15', level: 'B2', title: 'Comparație avansată', sub: 'immer + comparativ · umso · je … desto · weitaus',
   sections: [
-    { h: 'Nuanțe', html: `<ul><li><b>immer + comparativ</b> = tot mai: <i>Die Datenbank wird <b>immer größer</b>.</i></li>
+    { h: 'Nuanțe', html: `<ul><li><b>immer + comparativ</b> = tot mai: <i>Die Stadt wird <b>immer größer</b>.</i></li>
 <li><b>je … desto/umso</b>: <i>Je früher wir anfangen, desto eher sind wir fertig.</i></li>
-<li><b>umso + comparativ</b>, <b>als</b> / <b>weil</b>: <i>Das ist <b>umso wichtiger</b>, als wir keine Backups haben.</i></li>
+<li><b>umso + comparativ</b>, <b>als</b> / <b>weil</b>: <i>Das ist <b>umso wichtiger</b>, als wir wenig Zeit haben.</i></li>
 <li>Intensificare: <b>viel / weitaus / deutlich</b> + comparativ: <i>deutlich schneller, weitaus teurer</i>.</li>
 <li>Superlativ atributiv: <i>die <b>schnellste</b> Lösung</i>, <i>einer der <b>wichtigsten</b> Punkte</i> (genitiv plural!).</li>
 <li>Egalitate / diferență: <i>genauso … wie, nicht so … wie, anders als, doppelt so … wie</i>.</li></ul>
 <ul class="ex"><li>Die Preise steigen immer weiter. — Prețurile cresc tot mai mult.</li><li>Das ist einer der häufigsten Fehler. — E una dintre cele mai frecvente greșeli.</li><li>Die neue Lösung ist doppelt so schnell wie die alte. — Noua soluție e de două ori mai rapidă decât cea veche.</li></ul>` },
   ],
   exercises: [
-    T('Die Datenbank wird immer ___. (groß)', 'größer'),
+    T('Die Stadt wird immer ___. (groß)', 'größer'),
     T('Je früher wir anfangen, ___ eher sind wir fertig.', ['desto', 'umso']),
     T('Das ist einer der ___ Fehler. (häufig, superlativ)', 'häufigsten'),
     T('Die neue Lösung ist doppelt so schnell ___ die alte.', 'wie'),
-    T('Das ist ___ wichtiger, als wir keine Backups haben. (cu atât mai)', 'umso'),
+    T('Das ist ___ wichtiger, als wir wenig Zeit haben. (cu atât mai)', 'umso'),
     T('Das ist die ___ Lösung. (schnell, superlativ)', 'schnellste'),
     M('„mult mai scump”:', ['weitaus teurer', 'weit teuer', 'mehr teuer'], 'weitaus teurer'),
     O('Prețurile cresc tot mai mult.', 'Die Preise steigen immer weiter.'),
@@ -176,7 +176,7 @@ export default [
 <tr><td>Ich <b>ziehe</b> mich <b>um</b>. (mă schimb)</td><td>Das Projekt <b>umfasst</b> drei Phasen. (cuprinde)</td></tr>
 <tr><td>Ich <b>stelle</b> die Möbel <b>um</b>. (rearanjez)</td><td>Wir <b>umgehen</b> das Problem. (ocolim)</td></tr>
 <tr><td>Er <b>kommt</b> morgen <b>wieder</b>. (revine)</td><td>Ich <b>wiederhole</b> die Frage. (repet)</td></tr>
-<tr><td>Er <b>bricht</b> den Stock <b>durch</b>. (rupe în două)</td><td>Wir <b>durchsuchen</b> die Logs. (căutăm prin)</td></tr></table>
+<tr><td>Er <b>bricht</b> den Stock <b>durch</b>. (rupe în două)</td><td>Wir <b>durchsuchen</b> die Taschen. (căutăm prin)</td></tr></table>
 <p>Verbe neseparabile frecvente: übernehmen, überprüfen, überzeugen, überweisen, unterschreiben, unterstützen, unterbrechen, untersuchen, wiederholen, durchsuchen.</p>
 <p>Separabile frecvente: umziehen, umsteigen, umtauschen, umbauen, untergehen, durchführen (!), wiederkommen, überlaufen.</p>` },
   ],
@@ -184,9 +184,9 @@ export default [
     T('Er ___ den Text ins Deutsche. (übersetzen)', 'übersetzt'),
     T('Ich ziehe mich ___. (mă schimb)', 'um'),
     T('Ich ___ die Frage. (wiederholen)', 'wiederhole'),
-    T('Wir ___ die Logs nach Fehlern. (durchsuchen)', 'durchsuchen'),
+    T('Wir ___ die Taschen nach dem Schlüssel. (durchsuchen)', 'durchsuchen'),
     T('Ich habe den Vertrag ___. (unterschreiben, participiu)', 'unterschrieben'),
-    T('Wir haben die Migration ___. (durchführen, participiu)', 'durchgeführt'),
+    T('Wir haben die Umfrage ___. (durchführen, participiu)', 'durchgeführt'),
     T('Wir sind in Wien ___. (umsteigen, participiu)', 'umgestiegen'),
     M('Participiul lui „überprüfen”:', ['übergeprüft', 'überprüft', 'geüberprüft'], 'überprüft'),
     M('Participiul lui „umtauschen”:', ['umgetauscht', 'umtauscht', 'geumtauscht'], 'umgetauscht'),
@@ -196,14 +196,14 @@ export default [
   id: 'b2-19', level: 'B2', title: 'Pronume și referințe în text', sub: 'es · dies · dabei · womit · derselbe',
   sections: [
     { h: 'Trimiteri în text', html: `<ul><li><b>es</b> anticipează o propoziție: <i><b>Es</b> ist wichtig, dass alle informiert sind.</i> · <i>Ich finde <b>es</b> gut, dass …</i></li>
-<li><b>dies / das</b> rezumă ce s-a spus: <i>Der Server fiel aus. <b>Dies</b> führte zu Verzögerungen.</i></li>
+<li><b>dies / das</b> rezumă ce s-a spus: <i>Der Strom fiel aus. <b>Dies</b> führte zu Verzögerungen.</i></li>
 <li><b>da(r)-compuse</b> trimit la ideea anterioară: <i>Wir haben getestet. <b>Dabei</b> haben wir einen Fehler gefunden.</i> · <i><b>Dadurch</b> sparen wir Zeit.</i> · <i><b>Darauf</b> komme ich später zurück.</i></li>
 <li><b>wo(r)-</b> ca relativ după propoziție: <i>Wir haben alles automatisiert, <b>wodurch</b> wir viel Zeit sparen.</i></li>
 <li><b>derselbe / dieselbe / dasselbe</b> = același (lucru): <i>Wir haben <b>dasselbe</b> Problem.</i> · <b>der gleiche</b> = la fel (alt exemplar).</li></ul>` },
   ],
   exercises: [
     T('___ ist wichtig, dass alle informiert sind.', 'Es'),
-    T('Der Server fiel aus. ___ führte zu Verzögerungen. (aceasta)', ['Dies', 'Das']),
+    T('Der Strom fiel aus. ___ führte zu Verzögerungen. (aceasta)', ['Dies', 'Das']),
     T('Wir haben getestet. ___ haben wir einen Fehler gefunden. (cu ocazia asta)', 'Dabei'),
     T('Wir automatisieren alles, ___ wir viel Zeit sparen. (prin ceea ce)', 'wodurch'),
     T('Wir haben ___ Problem wie letzte Woche. (același, das)', 'dasselbe'),

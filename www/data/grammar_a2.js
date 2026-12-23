@@ -17,7 +17,7 @@ export default [
 <tr><td>vocală la fel</td><td>fahren → gefahren, lesen → gelesen, sehen → gesehen, geben → gegeben, schlafen → geschlafen</td></tr>
 <tr><td>neregulate</td><td>gehen → gegangen, stehen → gestanden, sitzen → gesessen, liegen → gelegen, essen → gegessen, tun → getan, sein → gewesen, werden → geworden</td></tr>
 <tr><td>mixte (-t, dar altă vocală)</td><td>bringen → gebracht, denken → gedacht, kennen → gekannt, wissen → gewusst, nennen → genannt</td></tr></table>
-<ul class="ex"><li>Ich habe die Dokumentation gelesen. — Am citit documentația.</li><li>Wir haben den Fehler gefunden. — Am găsit eroarea.</li><li>Der Server ist die ganze Nacht gelaufen. — Serverul a rulat toată noaptea.</li><li>Ich habe nicht daran gedacht. — Nu m-am gândit la asta.</li></ul>` },
+<ul class="ex"><li>Ich habe den Brief gelesen. — Am citit scrisoarea.</li><li>Wir haben den Fehler gefunden. — Am găsit eroarea.</li><li>Er ist gestern zehn Kilometer gelaufen. — Ieri a alergat zece kilometri.</li><li>Ich habe nicht daran gedacht. — Nu m-am gândit la asta.</li></ul>` },
   ],
   exercises: [
     T('Ich habe eine E-Mail ___. (schreiben)', 'geschrieben'),
@@ -28,7 +28,7 @@ export default [
     T('Sie hat mir ___. (helfen)', 'geholfen'),
     T('Ich habe den Bus ___. (nehmen)', 'genommen'),
     T('Ich habe das nicht ___. (wissen)', 'gewusst', 'Verb mixt: wissen → gewusst.'),
-    T('Hast du an das Backup ___? (denken)', 'gedacht'),
+    T('Hast du an die Milch ___? (denken)', 'gedacht'),
     T('Er hat mir Kaffee ___. (bringen)', 'gebracht'),
     T('Wir sind lange im Park ___. (sitzen) — sud: sein', 'gesessen'),
     T('Ich bin noch nie in Berlin ___. (sein)', 'gewesen'),
@@ -48,7 +48,7 @@ export default [
 <tr><td>ihr</td><td>konntet</td><td>musstet</td><td>wolltet</td><td>durftet</td><td>solltet</td></tr>
 <tr><td>sie/Sie</td><td>konnten</td><td>mussten</td><td>wollten</td><td>durften</td><td>sollten</td></tr></table>
 <p><b>möchten</b> nu are trecut propriu → se folosește <b>wollte</b>.</p>
-<ul class="ex"><li>Gestern konnte ich nicht kommen. — Ieri n-am putut veni.</li><li>Ich musste den Server neu starten. — A trebuit să repornesc serverul.</li><li>Wir wollten ins Kino gehen. — Voiam să mergem la cinema.</li><li>Als Kind durfte ich nicht lange fernsehen. — Copil fiind, n-aveam voie să mă uit mult la TV.</li></ul>` },
+<ul class="ex"><li>Gestern konnte ich nicht kommen. — Ieri n-am putut veni.</li><li>Ich musste den Bus nehmen. — A trebuit să iau autobuzul.</li><li>Wir wollten ins Kino gehen. — Voiam să mergem la cinema.</li><li>Als Kind durfte ich nicht lange fernsehen. — Copil fiind, n-aveam voie să mă uit mult la TV.</li></ul>` },
   ],
   exercises: [
     T('Gestern ___ ich nicht kommen. (können)', 'konnte'),
@@ -59,7 +59,7 @@ export default [
     T('Ihr ___ nicht schlafen. (können)', 'konntet'),
     T('Sie ___ den Bus nehmen. (müssen) — ei', 'mussten'),
     M('Trecutul de la „möchten”:', ['möchtete', 'wollte', 'mochte'], 'wollte'),
-    O('A trebuit să repornesc serverul.', 'Ich musste den Server neu starten.'),
+    O('A trebuit să iau autobuzul.', 'Ich musste den Bus nehmen.'),
     O('Ieri n-am putut veni.', 'Gestern konnte ich nicht kommen.'),
     T('Tradu: Voiam să te sun. (anrufen)', ['Ich wollte dich anrufen'], ''),
   ],
@@ -78,7 +78,7 @@ export default [
 <tr><td>unter</td><td>sub</td><td>unter dem Bett</td><td>unter das Bett</td></tr>
 <tr><td>vor</td><td>în fața</td><td>vor dem Haus</td><td>vor das Haus</td></tr>
 <tr><td>hinter</td><td>în spatele</td><td>hinter der Tür</td><td>hinter die Tür</td></tr>
-<tr><td>neben</td><td>lângă</td><td>neben dem Server</td><td>neben den Server</td></tr>
+<tr><td>neben</td><td>lângă</td><td>neben dem Schrank</td><td>neben den Schrank</td></tr>
 <tr><td>zwischen</td><td>între</td><td>zwischen den Häusern</td><td>zwischen die Häuser</td></tr></table>
 <div class="note">Contrageri: in dem → <b>im</b>, in das → <b>ins</b>, an dem → <b>am</b>, an das → <b>ans</b>.</div>
 <ul class="ex"><li>Ich arbeite im Rechenzentrum. — Lucrez în centrul de date.</li><li>Ich gehe ins Rechenzentrum. — Merg în centrul de date.</li><li>Das Bild hängt an der Wand. — Tabloul e agățat pe perete.</li><li>Stell den Drucker neben den Computer. — Pune imprimanta lângă calculator.</li></ul>` },
@@ -141,7 +141,7 @@ export default [
   exercises: [
     T('Ich freue ___ auf das Wochenende.', 'mich'),
     T('Freust du ___?', 'dich'),
-    T('Er interessiert ___ für Datenbanken.', 'sich'),
+    T('Er interessiert ___ für Musik.', 'sich'),
     T('Wir treffen ___ vor dem Büro.', 'uns'),
     T('Habt ihr ___ schon angemeldet?', 'euch'),
     T('Ich wasche ___ die Hände. (dativ)', 'mir', 'Există complement direct (die Hände) → dativ.'),
@@ -151,38 +151,38 @@ export default [
     M('„Îmi amintesc.”', ['Ich erinnere mich.', 'Ich erinnere mir.', 'Ich erinnere.'], 'Ich erinnere mich.'),
     O('Mă bucur de weekend.', 'Ich freue mich auf das Wochenende.'),
     O('Trebuie să mă grăbesc.', 'Ich muss mich beeilen.'),
-    T('Tradu: Mă interesez de IT.', ['Ich interessiere mich für IT'], 'sich interessieren für + acuzativ.'),
+    T('Tradu: Mă interesează muzica.', ['Ich interessiere mich für Musik'], 'sich interessieren für + acuzativ.'),
   ],
 },
 {
-  id: 'a2-06', level: 'A2', title: 'Adjectivul după der/die/das', sub: 'der neue Server · den neuen Server',
+  id: 'a2-06', level: 'A2', title: 'Adjectivul după der/die/das', sub: 'der neue Mantel · den neuen Mantel',
   sections: [
-    { h: 'Adjectivul înaintea substantivului se declină', html: `<p>Adjectivul predicativ (după „sein”) <b>nu</b> se schimbă: <i>Der Server ist neu.</i> Dar înaintea substantivului primește terminație: <i>der <b>neue</b> Server</i>.</p>
+    { h: 'Adjectivul înaintea substantivului se declină', html: `<p>Adjectivul predicativ (după „sein”) <b>nu</b> se schimbă: <i>Der Mantel ist neu.</i> Dar înaintea substantivului primește terminație: <i>der <b>neue</b> Mantel</i>.</p>
 <p>După articolul hotărât (der, die, das, dieser, jeder, welcher) există doar două terminații: <b>-e</b> și <b>-en</b>.</p>
 <table><tr><th></th><th>m</th><th>f</th><th>n</th><th>pl</th></tr>
 <tr><td>Nom</td><td>der neu<b>e</b></td><td>die neu<b>e</b></td><td>das neu<b>e</b></td><td>die neu<b>en</b></td></tr>
 <tr><td>Akk</td><td>den neu<b>en</b></td><td>die neu<b>e</b></td><td>das neu<b>e</b></td><td>die neu<b>en</b></td></tr>
 <tr><td>Dat</td><td>dem neu<b>en</b></td><td>der neu<b>en</b></td><td>dem neu<b>en</b></td><td>den neu<b>en</b></td></tr></table>
 <div class="tip">Truc: <b>-e</b> doar în cele 5 căsuțe „ușoare” (Nom m/f/n + Akk f/n). <b>Peste tot în rest: -en.</b></div>
-<ul class="ex"><li>Der neue Kollege ist nett. — Noul coleg e de treabă.</li><li>Ich kenne den neuen Kollegen. — Îl cunosc pe noul coleg.</li><li>Die alte Datenbank ist langsam. — Baza de date veche e lentă.</li><li>Wir arbeiten mit dem neuen Server. — Lucrăm cu serverul nou.</li><li>Die großen Tabellen brauchen einen Index. — Tabelele mari au nevoie de un index.</li></ul>` },
+<ul class="ex"><li>Der neue Kollege ist nett. — Noul coleg e de treabă.</li><li>Ich kenne den neuen Kollegen. — Îl cunosc pe noul coleg.</li><li>Die alte Brücke ist geschlossen. — Podul vechi e închis.</li><li>Wir fahren mit dem neuen Zug. — Mergem cu trenul nou.</li><li>Die großen Zimmer kosten mehr. — Camerele mari costă mai mult.</li></ul>` },
   ],
   exercises: [
-    T('Der neu___ Server ist schnell.', 'e', 'Nom masculin după der → -e.'),
-    T('Ich brauche den neu___ Server.', 'en', 'Akk masculin → -en.'),
-    T('Die alt___ Datenbank ist langsam.', 'e'),
+    T('Der neu___ Zug ist schnell.', 'e', 'Nom masculin după der → -e.'),
+    T('Ich brauche den neu___ Schlüssel.', 'en', 'Akk masculin → -en.'),
+    T('Die alt___ Brücke ist geschlossen.', 'e'),
     T('Das groß___ Projekt beginnt im Mai.', 'e'),
     T('Wir arbeiten mit dem neu___ Kollegen.', 'en', 'Dativ → mereu -en.'),
     T('Die neu___ Kollegen sind nett. (plural)', 'en', 'Plural → -en.'),
     T('Ich kaufe die rot___ Jacke.', 'e', 'Akk feminin → -e.'),
     T('Siehst du das klein___ Haus?', 'e'),
     T('Er wohnt in der groß___ Stadt.', 'en', 'Dativ feminin → -en.'),
-    M('Corect:', ['Der Server ist neue.', 'Der Server ist neu.', 'Der Server ist neuen.'], 'Der Server ist neu.', 'După sein adjectivul nu se declină.'),
+    M('Corect:', ['Der Mantel ist neue.', 'Der Mantel ist neu.', 'Der Mantel ist neuen.'], 'Der Mantel ist neu.', 'După sein adjectivul nu se declină.'),
     T('Scrie complet: (der, schnell, Computer) — Akk: Ich kaufe ___', ['den schnellen Computer'], ''),
     O('Îl cunosc pe noul coleg.', 'Ich kenne den neuen Kollegen.'),
   ],
 },
 {
-  id: 'a2-07', level: 'A2', title: 'Adjectivul după ein/kein/mein', sub: 'ein neuer Server · eine gute Idee · ein neues Projekt',
+  id: 'a2-07', level: 'A2', title: 'Adjectivul după ein/kein/mein', sub: 'ein neuer Mantel · eine gute Idee · ein neues Projekt',
   sections: [
     { h: 'Terminațiile', html: `<p>După <b>ein, kein, mein, dein…</b> adjectivul „arată” genul acolo unde articolul nu-l arată (Nom m, Nom/Akk n):</p>
 <table><tr><th></th><th>m</th><th>f</th><th>n</th><th>pl (keine/meine)</th></tr>
@@ -190,11 +190,11 @@ export default [
 <tr><td>Akk</td><td>einen neu<b>en</b></td><td>eine neu<b>e</b></td><td>ein neu<b>es</b></td><td>meine neu<b>en</b></td></tr>
 <tr><td>Dat</td><td>einem neu<b>en</b></td><td>einer neu<b>en</b></td><td>einem neu<b>en</b></td><td>meinen neu<b>en</b></td></tr></table>
 <div class="tip">-er (der), -e (die), -es (das) apar exact unde „ein” nu are terminație. Dativul și pluralul → -en.</div>
-<ul class="ex"><li>Das ist ein neuer Server. — Acesta e un server nou.</li><li>Wir brauchen einen neuen Server. — Avem nevoie de un server nou.</li><li>Das ist eine gute Idee. — E o idee bună.</li><li>Ich habe ein neues Handy. — Am un telefon nou.</li><li>Er arbeitet bei einer großen Firma. — Lucrează la o firmă mare.</li><li>Das ist kein gutes Passwort. — Nu e o parolă bună.</li></ul>` },
-    { h: 'Fără articol', html: `<p>Fără niciun articol, adjectivul ia terminația articolului hotărât: <i>heiß<b>er</b> Kaffee (der), frisch<b>e</b> Milch (die), kalt<b>es</b> Wasser (das), neu<b>e</b> Server (pl)</i>. La dativ: <i>mit frisch<b>em</b> Brot</i>.</p>` },
+<ul class="ex"><li>Das ist ein neuer Mantel. — Acesta e un palton nou.</li><li>Ich brauche einen neuen Mantel. — Am nevoie de un palton nou.</li><li>Das ist eine gute Idee. — E o idee bună.</li><li>Ich habe ein neues Handy. — Am un telefon nou.</li><li>Er arbeitet bei einer großen Firma. — Lucrează la o firmă mare.</li><li>Das ist kein gutes Passwort. — Nu e o parolă bună.</li></ul>` },
+    { h: 'Fără articol', html: `<p>Fără niciun articol, adjectivul ia terminația articolului hotărât: <i>heiß<b>er</b> Kaffee (der), frisch<b>e</b> Milch (die), kalt<b>es</b> Wasser (das), neu<b>e</b> Schuhe (pl)</i>. La dativ: <i>mit frisch<b>em</b> Brot</i>.</p>` },
   ],
   exercises: [
-    T('Das ist ein neu___ Server. (der)', 'er'),
+    T('Das ist ein neu___ Mantel. (der)', 'er'),
     T('Das ist eine gut___ Idee.', 'e'),
     T('Ich habe ein neu___ Handy.', 'es'),
     T('Wir brauchen einen schnell___ Computer.', 'en'),
@@ -220,8 +220,8 @@ export default [
 <tr><td>teuer</td><td>teurer</td><td>am teuersten</td></tr></table>
 <p>Monosilabice cu a, o, u primesc adesea umlaut (alt → älter, kurz → kürzer, warm → wärmer). După -d, -t, -s, -ß, -z: <b>-esten</b> (am ältesten, am heißesten).</p>
 <p><b>Neregulate:</b> gut → besser → am besten · viel → mehr → am meisten · gern → lieber → am liebsten · hoch → höher → am höchsten · nah → näher → am nächsten</p>` },
-    { h: 'als și wie', html: `<ul><li>diferență: comparativ + <b>als</b>: <i>PostgreSQL ist schneller <b>als</b> MySQL.</i></li><li>egalitate: <b>so … wie</b>: <i>Der neue Server ist <b>so</b> schnell <b>wie</b> der alte.</i></li></ul>
-<ul class="ex"><li>Mein Bruder ist älter als ich. — Fratele meu e mai mare decât mine.</li><li>Berlin ist größer als Bonn. — Berlinul e mai mare decât Bonnul.</li><li>Ich trinke lieber Tee als Kaffee. — Prefer ceaiul cafelei.</li><li>Diese Abfrage ist am schnellsten. — Interogarea asta e cea mai rapidă.</li><li>Deutsch ist nicht so schwer wie Chinesisch. — Germana nu e atât de grea ca chineza.</li></ul>` },
+    { h: 'als și wie', html: `<ul><li>diferență: comparativ + <b>als</b>: <i>Der Zug ist schneller <b>als</b> der Bus.</i></li><li>egalitate: <b>so … wie</b>: <i>Der neue Zug ist <b>so</b> schnell <b>wie</b> der alte.</i></li></ul>
+<ul class="ex"><li>Mein Bruder ist älter als ich. — Fratele meu e mai mare decât mine.</li><li>Berlin ist größer als Bonn. — Berlinul e mai mare decât Bonnul.</li><li>Ich trinke lieber Tee als Kaffee. — Prefer ceaiul cafelei.</li><li>Dieser Weg ist am schnellsten. — Drumul acesta e cel mai rapid.</li><li>Deutsch ist nicht so schwer wie Chinesisch. — Germana nu e atât de grea ca chineza.</li></ul>` },
   ],
   exercises: [
     T('schnell → ___ (comparativ)', 'schneller'),
@@ -231,12 +231,12 @@ export default [
     T('viel → ___', 'mehr'),
     T('gern → ___', 'lieber'),
     T('gut → am ___ (superlativ)', 'besten'),
-    T('Der neue Server ist schneller ___ der alte.', 'als'),
+    T('Der neue Zug ist schneller ___ der alte.', 'als'),
     T('Er ist so alt ___ ich.', 'wie'),
     T('Im Sommer ist es am ___. (warm)', 'wärmsten'),
     M('„Prefer ceaiul.”', ['Ich trinke besser Tee.', 'Ich trinke lieber Tee.', 'Ich trinke mehr gern Tee.'], 'Ich trinke lieber Tee.'),
     O('Berlinul e mai mare decât Bonnul.', 'Berlin ist größer als Bonn.'),
-    T('Tradu: Interogarea asta e mai rapidă.', ['Diese Abfrage ist schneller', 'Die Abfrage ist schneller'], ''),
+    T('Tradu: Mașina asta e mai rapidă.', ['Dieses Auto ist schneller', 'Das Auto ist schneller'], ''),
   ],
 },
 {
@@ -245,15 +245,15 @@ export default [
     { h: 'Regula', html: `<p>În propozițiile subordonate (după <b>weil, dass, wenn, ob, als</b>…), <b>verbul conjugat merge la sfârșit</b>. Înaintea conjuncției se pune <b>virgulă</b>.</p>
 <table><tr><th>principală</th><th>conj.</th><th>subordonată … verb</th></tr>
 <tr><td>Ich lerne Deutsch,</td><td>weil</td><td>ich in Deutschland arbeiten <b>will</b>.</td></tr>
-<tr><td>Ich glaube,</td><td>dass</td><td>der Server kaputt <b>ist</b>.</td></tr>
+<tr><td>Ich glaube,</td><td>dass</td><td>der Fernseher kaputt <b>ist</b>.</td></tr>
 <tr><td>Er sagt,</td><td>dass</td><td>er heute später <b>kommt</b>.</td></tr></table>
 <ul><li>Cu modal: verbul modal ultimul: <i>…, weil ich arbeiten <b>muss</b>.</i></li><li>Cu Perfekt: auxiliarul ultimul: <i>…, weil ich lange gearbeitet <b>habe</b>.</i></li><li>Separabil: lipit: <i>…, weil ich früh <b>aufstehe</b>.</i></li></ul>
 <div class="note"><b>weil</b> (verb la final) = <b>denn</b> (ordine normală): <i>…, weil ich müde bin</i> = <i>…, denn ich bin müde</i>.</div>` },
-    { h: 'Exemple', html: `<ul class="ex"><li>Ich komme nicht, weil ich krank bin. — Nu vin pentru că sunt bolnav.</li><li>Ich denke, dass das eine gute Idee ist. — Cred că e o idee bună.</li><li>Ich weiß, dass du viel zu tun hast. — Știu că ai mult de lucru.</li><li>Die Abfrage ist langsam, weil der Index fehlt. — Interogarea e lentă pentru că lipsește indexul.</li></ul>` },
+    { h: 'Exemple', html: `<ul class="ex"><li>Ich komme nicht, weil ich krank bin. — Nu vin pentru că sunt bolnav.</li><li>Ich denke, dass das eine gute Idee ist. — Cred că e o idee bună.</li><li>Ich weiß, dass du viel zu tun hast. — Știu că ai mult de lucru.</li><li>Die Suppe schmeckt nicht, weil das Salz fehlt. — Supa nu e bună pentru că lipsește sarea.</li></ul>` },
   ],
   exercises: [
     O('Nu vin pentru că sunt bolnav.', 'Ich komme nicht, weil ich krank bin.'),
-    O('Cred că serverul e stricat.', 'Ich glaube, dass der Server kaputt ist.'),
+    O('Cred că televizorul e stricat.', 'Ich glaube, dass der Fernseher kaputt ist.'),
     O('Învăț germana pentru că vreau să lucrez în Germania.', 'Ich lerne Deutsch, weil ich in Deutschland arbeiten will.'),
     O('Sunt obosit pentru că am lucrat mult.', 'Ich bin müde, weil ich viel gearbeitet habe.'),
     O('Știu că ai mult de lucru.', 'Ich weiß, dass du viel zu tun hast.'),
@@ -261,7 +261,7 @@ export default [
     M('Er sagt, dass er morgen ___.', ['kommt', 'kommen', 'kommt er'], 'kommt'),
     M('Ich bin müde, ___ ich habe schlecht geschlafen.', ['weil', 'denn', 'dass'], 'denn', 'Ordinea normală după denn.'),
     M('Ich bin müde, ___ ich schlecht geschlafen habe.', ['weil', 'denn', 'aber'], 'weil'),
-    T('Die Abfrage ist langsam, weil der Index ___. (fehlen)', 'fehlt'),
+    T('Die Suppe schmeckt nicht, weil das Salz ___. (fehlen)', 'fehlt'),
     T('Ich hoffe, ___ du bald kommst.', 'dass'),
     T('Tradu: Cred că e corect.', ['Ich glaube, dass das richtig ist', 'Ich denke, dass das richtig ist', 'Ich glaube, dass es richtig ist'], ''),
   ],
@@ -275,7 +275,7 @@ export default [
     { h: 'ob și W-cuvinte (întrebări indirecte)', html: `<p><b>ob</b> = „dacă” în sensul de întrebare da/nu: <i>Ich weiß nicht, <b>ob</b> er kommt.</i> — Nu știu dacă vine.</p>
 <p>Cu W-cuvinte: <i>Weißt du, <b>wann</b> das Meeting beginnt?</i> — Știi când începe ședința? <i>Können Sie mir sagen, <b>wo</b> der Bahnhof ist?</i></p>
 <div class="tip">Întrebarea indirectă e mai politicoasă: <i>Können Sie mir sagen, wie spät es ist?</i></div>
-<ul class="ex"><li>Ich weiß nicht, ob das Backup funktioniert hat. — Nu știu dacă backup-ul a funcționat.</li><li>Kannst du prüfen, ob der Dienst läuft? — Poți verifica dacă serviciul rulează?</li><li>Ich frage mich, warum die Abfrage so langsam ist. — Mă întreb de ce interogarea e atât de lentă.</li></ul>` },
+<ul class="ex"><li>Ich weiß nicht, ob die Überweisung funktioniert hat. — Nu știu dacă transferul a funcționat.</li><li>Kannst du prüfen, ob die Tür zu ist? — Poți verifica dacă ușa e închisă?</li><li>Ich frage mich, warum der Bus so langsam ist. — Mă întreb de ce autobuzul e atât de lent.</li></ul>` },
   ],
   exercises: [
     M('Ich weiß nicht, ___ er heute kommt.', ['wenn', 'ob', 'dass'], 'ob', 'Întrebare da/nu indirectă → ob.'),
@@ -295,7 +295,7 @@ export default [
   id: 'a2-11', level: 'A2', title: 'deshalb, trotzdem, dann', sub: 'adverbe de legătură + inversiune',
   sections: [
     { h: 'Adverbe pe poziția 1', html: `<p><b>deshalb / deswegen / darum</b> (de aceea), <b>trotzdem</b> (totuși), <b>dann / danach</b> (apoi), <b>sonst</b> (altfel), <b>außerdem</b> (în plus) sunt adverbe: stau pe <b>poziția 1</b>, deci verbul urmează imediat, apoi subiectul.</p>
-<ul class="ex"><li>Ich bin krank, deshalb bleibe ich zu Hause. — Sunt bolnav, de aceea rămân acasă.</li><li>Der Server ist alt, trotzdem läuft er stabil. — Serverul e vechi, totuși merge stabil.</li><li>Zuerst mache ich ein Backup, dann installiere ich das Update. — Mai întâi fac un backup, apoi instalez actualizarea.</li><li>Beeil dich, sonst verpasst du den Bus! — Grăbește-te, altfel pierzi autobuzul!</li></ul>
+<ul class="ex"><li>Ich bin krank, deshalb bleibe ich zu Hause. — Sunt bolnav, de aceea rămân acasă.</li><li>Das Auto ist alt, trotzdem fährt es gut. — Mașina e veche, totuși merge bine.</li><li>Zuerst koche ich das Essen, dann decke ich den Tisch. — Mai întâi gătesc mâncarea, apoi pun masa.</li><li>Beeil dich, sonst verpasst du den Bus! — Grăbește-te, altfel pierzi autobuzul!</li></ul>
 <table><tr><th>tip</th><th>exemple</th><th>ordinea</th></tr>
 <tr><td>conjuncții poz. 0</td><td>und, aber, oder, denn, sondern</td><td>…, aber ich <b>bin</b> müde</td></tr>
 <tr><td>adverbe poz. 1</td><td>deshalb, trotzdem, dann, sonst</td><td>…, deshalb <b>bin</b> ich müde</td></tr>
@@ -303,8 +303,8 @@ export default [
   ],
   exercises: [
     O('Sunt bolnav, de aceea rămân acasă.', 'Ich bin krank, deshalb bleibe ich zu Hause.'),
-    O('Serverul e vechi, totuși merge stabil.', 'Der Server ist alt, trotzdem läuft er stabil.'),
-    O('Întâi fac un backup, apoi instalez actualizarea.', 'Zuerst mache ich ein Backup, dann installiere ich das Update.'),
+    O('Mașina e veche, totuși merge bine.', 'Das Auto ist alt, trotzdem fährt es gut.'),
+    O('Întâi gătesc mâncarea, apoi pun masa.', 'Zuerst koche ich das Essen, dann decke ich den Tisch.'),
     M('Es regnet, deshalb ___.', ['ich bleibe zu Hause', 'bleibe ich zu Hause', 'ich zu Hause bleibe'], 'bleibe ich zu Hause'),
     M('Es regnet, aber ___.', ['ich gehe spazieren', 'gehe ich spazieren', 'ich spazieren gehe'], 'ich gehe spazieren'),
     M('Es regnet, weil ___.', ['das Wetter ist schlecht', 'ist das Wetter schlecht', 'das Wetter schlecht ist'], 'das Wetter schlecht ist'),

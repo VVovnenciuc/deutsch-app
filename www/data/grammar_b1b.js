@@ -10,26 +10,26 @@ export default [
     { h: 'Cele mai folosite', html: `<table><tr><th>prep.</th><th>sens</th><th>exemplu</th></tr>
 <tr><td>wegen</td><td>din cauza</td><td>wegen des Ausfalls</td></tr>
 <tr><td>trotz</td><td>în ciuda</td><td>trotz des Regens</td></tr>
-<tr><td>während</td><td>în timpul</td><td>während der Wartung</td></tr>
+<tr><td>während</td><td>în timpul</td><td>während der Prüfung</td></tr>
 <tr><td>(an)statt</td><td>în loc de</td><td>statt eines Meetings</td></tr>
 <tr><td>innerhalb</td><td>în decurs de / în interiorul</td><td>innerhalb einer Stunde</td></tr>
 <tr><td>außerhalb</td><td>în afara</td><td>außerhalb der Arbeitszeit</td></tr>
 <tr><td>aufgrund</td><td>pe baza / din cauza</td><td>aufgrund eines Fehlers</td></tr></table>
 <p>Genitiv: m/n <b>des …(e)s</b>, f/pl <b>der</b>; nehotărât: <b>eines …s / einer</b>.</p>
 <div class="note">În vorbire se aude des <i>wegen dem …</i> (dativ), dar în scris și la examen folosește <b>genitivul</b>.</div>
-<ul class="ex"><li>Wegen des Ausfalls konnten die Kunden nicht arbeiten. — Din cauza căderii, clienții n-au putut lucra.</li><li>Trotz des Updates ist das Problem noch da. — În ciuda actualizării, problema persistă.</li><li>Während der Wartung ist das System nicht erreichbar. — În timpul mentenanței sistemul nu e accesibil.</li><li>Ich antworte innerhalb eines Tages. — Răspund în decurs de o zi.</li></ul>` },
+<ul class="ex"><li>Wegen des Stromausfalls konnten wir nicht arbeiten. — Din cauza penei de curent n-am putut lucra.</li><li>Trotz der Reparatur ist das Problem noch da. — În ciuda reparației, problema persistă.</li><li>Während der Prüfung ist das Handy verboten. — În timpul examenului telefonul e interzis.</li><li>Ich antworte innerhalb eines Tages. — Răspund în decurs de o zi.</li></ul>` },
   ],
   exercises: [
     T('Wegen ___ Ausfalls konnten wir nicht arbeiten. (der Ausfall)', 'des'),
     T('Trotz ___ Regens gehen wir spazieren. (der Regen)', 'des'),
-    T('Während ___ Wartung ist das System offline. (die Wartung)', 'der'),
-    T('Innerhalb ___ Stunde ist das Backup fertig. (o, die Stunde)', 'einer'),
+    T('Während ___ Prüfung ist das Handy verboten. (die Prüfung)', 'der'),
+    T('Innerhalb ___ Stunde ist das Essen fertig. (o, die Stunde)', 'einer'),
     T('Außerhalb ___ Arbeitszeit bin ich nicht erreichbar.', 'der'),
     T('Statt ___ Meetings schreiben wir eine E-Mail. (un, das Meeting)', 'eines'),
-    T('Wegen des Fehler___ ist der Server langsam.', 's'),
+    T('Wegen des Fehler___ stimmt die Rechnung nicht.', 's'),
     M('___ des schlechten Wetters fahren wir.', ['Wegen', 'Trotz', 'Statt'], 'Trotz'),
     M('Ich antworte ___ eines Tages.', ['innerhalb', 'außerhalb', 'trotz'], 'innerhalb'),
-    O('În timpul mentenanței sistemul nu e accesibil.', 'Während der Wartung ist das System nicht erreichbar.'),
+    O('În timpul examenului telefonul e interzis.', 'Während der Prüfung ist das Handy verboten.'),
     T('Tradu: Din cauza ambuteiajului am întârziat. (der Stau)', ['Wegen des Staus bin ich zu spät gekommen', 'Wegen des Staus kam ich zu spät'], ''),
   ],
 },
@@ -62,7 +62,7 @@ export default [
   ],
 },
 {
-  id: 'b1-13', level: 'B1', title: 'Adjective substantivate și participii', sub: 'der Angestellte · ein Bekannter · die laufende Abfrage',
+  id: 'b1-13', level: 'B1', title: 'Adjective substantivate și participii', sub: 'der Angestellte · ein Bekannter · das schlafende Kind',
   sections: [
     { h: 'Adjective folosite ca substantive', html: `<p>Se scriu cu majusculă, dar se <b>declină ca adjectivele</b>:</p>
 <table><tr><th></th><th>cu der</th><th>cu ein</th></tr>
@@ -71,9 +71,9 @@ export default [
 <tr><td>pl</td><td>die Angestellten</td><td>Angestellte</td></tr></table>
 <p>La fel: der/die Deutsche, Bekannte, Verwandte, Erwachsene, Kranke, Arbeitslose, Vorgesetzte (șeful), Beamte.</p>
 <p>Și <b>etwas/nichts + adjectiv neutru</b>: <i>etwas Neues, nichts Wichtiges, alles Gute</i>.</p>` },
-    { h: 'Participii ca adjective', html: `<ul><li><b>Participiu I</b> (infinitiv + d) = acțiune în desfășurare: <i>die laufend<b>e</b> Abfrage</i> (interogarea care rulează), <i>das wachsende Problem</i></li>
-<li><b>Participiu II</b> = acțiune încheiată / pasivă: <i>die gelöschte Tabelle</i> (tabela ștearsă), <i>das getestete Backup</i></li></ul>
-<ul class="ex"><li>Mein Vorgesetzter ist im Urlaub. — Șeful meu e în concediu.</li><li>Er ist ein Bekannter von mir. — E un cunoscut de-al meu.</li><li>Gibt es etwas Neues? — E ceva nou?</li><li>Die laufende Transaktion blockiert die Tabelle. — Tranzacția în curs blochează tabela.</li><li>Das gelöschte Konto kann wiederhergestellt werden. — Contul șters poate fi restaurat.</li></ul>` },
+    { h: 'Participii ca adjective', html: `<ul><li><b>Participiu I</b> (infinitiv + d) = acțiune în desfășurare: <i>das schlafend<b>e</b> Kind</i> (copilul care doarme), <i>das wachsende Problem</i></li>
+<li><b>Participiu II</b> = acțiune încheiată / pasivă: <i>die gelöschte Datei</i> (fișierul șters), <i>das gekochte Ei</i></li></ul>
+<ul class="ex"><li>Mein Vorgesetzter ist im Urlaub. — Șeful meu e în concediu.</li><li>Er ist ein Bekannter von mir. — E un cunoscut de-al meu.</li><li>Gibt es etwas Neues? — E ceva nou?</li><li>Das schlafende Kind liegt im Kinderwagen. — Copilul care doarme e în cărucior.</li><li>Das gelöschte Konto kann wiederhergestellt werden. — Contul șters poate fi restaurat.</li></ul>` },
   ],
   exercises: [
     T('Mein Vorgesetzt___ ist im Urlaub. (m, după mein)', 'er'),
@@ -81,8 +81,8 @@ export default [
     T('Er ist ein Bekannt___ von mir.', 'er'),
     T('Gibt es etwas Neu___?', 'es'),
     T('Ich wünsche dir alles Gut___!', 'e'),
-    T('Die ___ Transaktion blockiert alles. (laufen, part. I)', 'laufende'),
-    T('Die ___ Tabelle kann wiederhergestellt werden. (löschen, part. II)', 'gelöschte'),
+    T('Der ___ Motor stört die Nachbarn. (laufen, part. I)', 'laufende'),
+    T('Die ___ Datei kann wiederhergestellt werden. (löschen, part. II)', 'gelöschte'),
     M('„un german” (m):', ['ein Deutsche', 'ein Deutscher', 'ein Deutschen'], 'ein Deutscher'),
     M('„nimic important”:', ['nichts wichtig', 'nichts Wichtiges', 'nichts Wichtige'], 'nichts Wichtiges'),
     O('Șeful meu e în concediu.', 'Mein Vorgesetzter ist im Urlaub.'),
@@ -92,19 +92,19 @@ export default [
   id: 'b1-14', level: 'B1', title: 'da-compuse cu subordonată', sub: 'Ich freue mich darauf, dass … / … zu …',
   sections: [
     { h: 'Verb cu prepoziție + propoziție', html: `<p>Când după un verb cu prepoziție fixă urmează o propoziție (dass/ob/W-/zu-infinitiv), se pune <b>da(r)+prepoziție</b> ca „anunț”:</p>
-<ul class="ex"><li>Ich freue mich darauf, dass du kommst. — Mă bucur că vii.</li><li>Ich warte darauf, dass das Backup fertig ist. — Aștept să se termine backup-ul.</li><li>Denk bitte daran, das Passwort zu ändern! — Nu uita să schimbi parola!</li><li>Es hängt davon ab, wie groß die Datenbank ist. — Depinde de cât de mare e baza de date.</li><li>Wir sprechen darüber, ob wir migrieren. — Discutăm dacă migrăm.</li><li>Ich kümmere mich darum, dass alles funktioniert. — Mă ocup ca totul să funcționeze.</li></ul>
+<ul class="ex"><li>Ich freue mich darauf, dass du kommst. — Mă bucur că vii.</li><li>Ich warte darauf, dass das Essen fertig ist. — Aștept să fie gata mâncarea.</li><li>Denk bitte daran, das Passwort zu ändern! — Nu uita să schimbi parola!</li><li>Es hängt davon ab, wie groß die Wohnung ist. — Depinde de cât de mare e apartamentul.</li><li>Wir sprechen darüber, ob wir umziehen. — Discutăm dacă ne mutăm.</li><li>Ich kümmere mich darum, dass alles funktioniert. — Mă ocup ca totul să funcționeze.</li></ul>
 <p>Verbe utile: sich freuen auf/über, warten auf, denken an, abhängen von, sich kümmern um, sich beschweren über, bitten um, aufpassen auf, sich gewöhnen an, sorgen für.</p>` },
   ],
   exercises: [
     T('Ich freue mich ___, dass du kommst. (auf)', 'darauf'),
-    T('Ich warte ___, dass das Backup fertig ist.', 'darauf'),
+    T('Ich warte ___, dass das Essen fertig ist.', 'darauf'),
     T('Denk bitte ___, das Passwort zu ändern! (an)', 'daran'),
-    T('Es hängt ___ ab, wie groß die Datenbank ist. (von)', 'davon'),
-    T('Wir sprechen ___, ob wir migrieren. (über)', 'darüber'),
+    T('Es hängt ___ ab, wie groß die Wohnung ist. (von)', 'davon'),
+    T('Wir sprechen ___, ob wir umziehen. (über)', 'darüber'),
     T('Ich kümmere mich ___, dass alles läuft. (um)', 'darum'),
     T('Ich habe mich ___ gewöhnt, früh aufzustehen. (an)', 'daran'),
-    M('„Am grijă ca backup-ul să ruleze.”', ['Ich sorge dafür, dass das Backup läuft.', 'Ich sorge, dass das Backup läuft dafür.'], 'Ich sorge dafür, dass das Backup läuft.'),
-    O('Depinde de cât de mare e baza de date.', 'Es hängt davon ab, wie groß die Datenbank ist.'),
+    M('„Am grijă ca totul să meargă.”', ['Ich sorge dafür, dass alles klappt.', 'Ich sorge, dass alles klappt dafür.'], 'Ich sorge dafür, dass alles klappt.'),
+    O('Depinde de cât de mare e apartamentul.', 'Es hängt davon ab, wie groß die Wohnung ist.'),
     O('Nu uita să schimbi parola!', 'Denk daran, das Passwort zu ändern!'),
   ],
 },
@@ -116,11 +116,11 @@ export default [
 <li><b>a lăsa</b>: <i>Ich habe den Laptop im Büro gelassen.</i></li></ul>
 <p>La Perfekt cu infinitiv: <b>dublu infinitiv</b>: <i>Ich habe das Auto reparieren <b>lassen</b>.</i></p>
 <p>Alte verbe cu infinitiv fără zu: <b>sehen, hören, gehen, bleiben, lernen, helfen</b>: <i>Ich höre ihn kommen. Wir gehen essen. Bleib sitzen!</i></p>
-<ul class="ex"><li>Ich lasse den Server vom Techniker prüfen. — Pun tehnicianul să verifice serverul.</li><li>Lass uns anfangen! — Hai să începem!</li><li>Ich lasse mir die Haare schneiden. — Mă tund (la frizer).</li></ul>` },
+<ul class="ex"><li>Ich lasse die Heizung vom Techniker prüfen. — Pun tehnicianul să verifice încălzirea.</li><li>Lass uns anfangen! — Hai să începem!</li><li>Ich lasse mir die Haare schneiden. — Mă tund (la frizer).</li></ul>` },
   ],
   exercises: [
     T('Ich ___ mein Auto reparieren. (lassen)', 'lasse'),
-    T('Er ___ den Server prüfen. (lassen)', 'lässt'),
+    T('Er ___ die Heizung prüfen. (lassen)', 'lässt'),
     T('___ uns anfangen! (hai să)', 'Lass'),
     T('Ich habe das Auto reparieren ___. (Perfekt)', 'lassen'),
     T('Wir gehen heute ___. (essen)', 'essen'),
@@ -138,12 +138,12 @@ export default [
 <tr><td>er/sie/es</td><td>sei</td><td>habe</td><td>werde</td><td>könne</td><td>komme</td></tr>
 <tr><td>sie (pl.)</td><td>seien</td><td>hätten*</td><td>würden*</td><td>könnten*</td><td>kämen*</td></tr></table>
 <p class="muted">* Unde forma coincide cu indicativul, se ia Konjunktiv II.</p>
-<ul class="ex"><li>Der Kollege sagt, er sei krank. — Colegul spune că e bolnav.</li><li>Der Hersteller teilt mit, das Update komme nächste Woche. — Producătorul anunță că actualizarea vine săptămâna viitoare.</li><li>Sie sagte, sie habe keine Zeit. — Ea a spus că nu are timp.</li><li>Der Chef meint, wir sollten warten. — Șeful zice că ar trebui să așteptăm.</li></ul>` },
+<ul class="ex"><li>Der Kollege sagt, er sei krank. — Colegul spune că e bolnav.</li><li>Der Hersteller teilt mit, das Gerät komme nächste Woche. — Producătorul anunță că aparatul vine săptămâna viitoare.</li><li>Sie sagte, sie habe keine Zeit. — Ea a spus că nu are timp.</li><li>Der Chef meint, wir sollten warten. — Șeful zice că ar trebui să așteptăm.</li></ul>` },
   ],
   exercises: [
     T('Er sagt, er ___ krank. (sein, Konj. I)', 'sei'),
     T('Sie sagte, sie ___ keine Zeit. (haben, Konj. I)', 'habe'),
-    T('Der Hersteller schreibt, das Update ___ bald. (kommen, Konj. I)', 'komme'),
+    T('Der Hersteller schreibt, das Gerät ___ bald. (kommen, Konj. I)', 'komme'),
     T('Er meint, er ___ das schaffen. (können, Konj. I)', 'könne'),
     M('„Er sei im Büro” înseamnă:', ['El ar fi la birou (spune cineva).', 'El a fost la birou.', 'El trebuie să fie la birou.'], 'El ar fi la birou (spune cineva).'),
     M('Vorbire indirectă corectă:', ['Er sagt, dass er kommt morgen.', 'Er sagt, er komme morgen.', 'Er sagt, er kommen morgen.'], 'Er sagt, er komme morgen.'),
@@ -159,7 +159,7 @@ export default [
 <tr><td>-bar</td><td>care se poate</td><td>lesbar, machbar, erreichbar, verfügbar</td></tr>
 <tr><td>-los</td><td>fără</td><td>kostenlos, arbeitslos, fehlerlos, sinnlos</td></tr>
 <tr><td>-lich / -ig</td><td>adjectiv</td><td>täglich, freundlich, wichtig, richtig</td></tr>
-<tr><td>-ung</td><td>verb → substantiv (die)</td><td>sichern → die Sicherung, prüfen → die Prüfung</td></tr>
+<tr><td>-ung</td><td>verb → substantiv (die)</td><td>wohnen → die Wohnung, prüfen → die Prüfung</td></tr>
 <tr><td>-heit / -keit</td><td>adjectiv → substantiv (die)</td><td>sicher → die Sicherheit, möglich → die Möglichkeit</td></tr>
 <tr><td>-er</td><td>cine face (der)</td><td>entwickeln → der Entwickler, nutzen → der Nutzer</td></tr>
 <tr><td>verb → das (infinitiv)</td><td>acțiunea</td><td>das Laden, das Speichern, das Lernen</td></tr></table>
@@ -169,7 +169,7 @@ export default [
     T('möglich → ne-: ___', 'unmöglich'),
     T('erreichen → care se poate atinge: ___', 'erreichbar'),
     T('Kosten → fără costuri: ___', 'kostenlos'),
-    T('sichern → substantiv: die ___', 'Sicherung'),
+    T('wohnen → substantiv: die ___', 'Wohnung'),
     T('sicher → substantiv: die ___', 'Sicherheit'),
     T('möglich → substantiv: die ___', 'Möglichkeit'),
     T('entwickeln → cine dezvoltă: der ___', 'Entwickler'),
@@ -211,7 +211,7 @@ export default [
 <li><b>Informație:</b> Hiermit teile ich Ihnen mit, dass … / Leider muss ich Ihnen mitteilen, dass … / Im Anhang finden Sie …</li>
 <li><b>Rugăminte:</b> Könnten Sie bitte … ? / Ich wäre Ihnen dankbar, wenn … / Bitte geben Sie mir bis Freitag Bescheid.</li>
 <li><b>Încheiere:</b> Für Rückfragen stehe ich Ihnen gern zur Verfügung. / Ich freue mich auf Ihre Antwort. / Mit freundlichen Grüßen (formal) · Viele Grüße / Beste Grüße (neutru)</li></ul>` },
-    { h: 'Exemplu', html: `<div class="note">Sehr geehrter Herr Weber,<br>hiermit teile ich Ihnen mit, dass die Datenbank am Samstag von 22 bis 2 Uhr gewartet wird. Während dieser Zeit ist das System nicht erreichbar.<br>Für Rückfragen stehe ich Ihnen gern zur Verfügung.<br>Mit freundlichen Grüßen<br>Julia Schneider</div>` },
+    { h: 'Exemplu', html: `<div class="note">Sehr geehrter Herr Weber,<br>hiermit teile ich Ihnen mit, dass der Aufzug am Samstag von 8 bis 14 Uhr repariert wird. Während dieser Zeit kann er nicht benutzt werden.<br>Für Rückfragen stehe ich Ihnen gern zur Verfügung.<br>Mit freundlichen Grüßen<br>Julia Schneider</div>` },
   ],
   exercises: [
     T('Sehr ___ Herr Weber, (salut formal)', 'geehrter'),
@@ -233,18 +233,18 @@ export default [
 <li><b>Dezacord:</b> Das sehe ich anders. · Da bin ich nicht sicher. · Ich bin dagegen, weil …</li>
 <li><b>Argumente:</b> Einerseits …, andererseits … · Ein Vorteil ist, dass … · Ein Nachteil ist … · Außerdem … · Zum Beispiel …</li>
 <li><b>Concluzie:</b> Zusammenfassend kann man sagen, dass … · Deshalb bin ich für …</li></ul>
-<div class="note"><b>Meiner Meinung nach</b> ocupă poziția 1 → urmează verbul: <i>Meiner Meinung nach <b>ist</b> PostgreSQL die bessere Wahl.</i></div>
-<ul class="ex"><li>Einerseits ist die Cloud flexibel, andererseits ist sie teuer. — Pe de o parte cloud-ul e flexibil, pe de altă parte e scump.</li><li>Ein Vorteil von Homeoffice ist, dass man keine Fahrzeit hat. — Un avantaj al muncii de acasă e că nu pierzi timp pe drum.</li></ul>` },
+<div class="note"><b>Meiner Meinung nach</b> ocupă poziția 1 → urmează verbul: <i>Meiner Meinung nach <b>ist</b> der Zug die bessere Wahl.</i></div>
+<ul class="ex"><li>Einerseits ist die Wohnung schön, andererseits ist sie teuer. — Pe de o parte apartamentul e frumos, pe de altă parte e scump.</li><li>Ein Vorteil von Homeoffice ist, dass man keine Fahrzeit hat. — Un avantaj al muncii de acasă e că nu pierzi timp pe drum.</li></ul>` },
   ],
   exercises: [
     M('Meiner Meinung nach ___ das eine gute Idee.', ['ist', 'das ist', 'sein'], 'ist'),
-    T('___ ist die Cloud flexibel, andererseits teuer. (pe de o parte)', 'Einerseits'),
+    T('___ ist die Wohnung schön, andererseits teuer. (pe de o parte)', 'Einerseits'),
     T('Da hast du ___. (dreptate)', 'recht'),
     T('Das sehe ich ___. (altfel)', 'anders'),
     T('Ich ___ dir zu. (sunt de acord)', 'stimme'),
     T('Ein ___ ist, dass man keine Fahrzeit hat. (avantaj)', 'Vorteil'),
     T('Ein ___ ist der hohe Preis. (dezavantaj)', 'Nachteil'),
-    O('Din punctul meu de vedere, PostgreSQL e alegerea mai bună.', 'Meiner Meinung nach ist PostgreSQL die bessere Wahl.'),
+    O('Din punctul meu de vedere, trenul e alegerea mai bună.', 'Meiner Meinung nach ist der Zug die bessere Wahl.'),
     O('Văd lucrurile altfel.', 'Das sehe ich anders.'),
   ],
 },

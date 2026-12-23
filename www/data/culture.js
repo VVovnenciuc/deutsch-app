@@ -78,7 +78,7 @@ export const CULTURE = [
   sections: [
     { h: 'Reguli nescrise', html: `<ul>
 <li><b>Punctualitatea</b> contează: 5 minute întârziere la o ședință înseamnă un mesaj de scuze înainte.</li>
-<li><b>Sie</b> cu șefii și clienții până îți propun ei <b>du</b>. În IT și startup-uri se trece repede la <i>du</i>.</li>
+<li><b>Sie</b> cu șefii și clienții până îți propun ei <b>du</b>. În firmele tinere se trece repede la <i>du</i>.</li>
 <li>Comunicare <b>directă</b>: „Das funktioniert so nicht” nu e jignire, e feedback despre lucru, nu despre persoană.</li>
 <li><b>Feierabend</b> e sfânt: după program, mulți nu răspund la e-mailuri.</li>
 <li>La prânz, în unele regiuni colegii își spun <b>„Mahlzeit!”</b>.</li>
@@ -260,7 +260,7 @@ export const CULTURE = [
 <li><b>Grundschule</b>: 4 ani (6 în Berlin și Brandenburg). Apoi copiii merg la <b>Gymnasium</b> (până la <b>Abitur</b>), <b>Realschule</b>, <b>Hauptschule</b> sau <b>Gesamtschule</b>.</li>
 <li><b>Duale Ausbildung</b>: formare profesională de 2–3,5 ani — câteva zile pe săptămână în firmă (cu salariu) și restul la <b>Berufsschule</b>. Ex.: <i>Fachinformatiker</i>.</li>
 <li>Universitățile publice sunt în mare parte <b>fără taxă de școlarizare</b>; plătești doar o contribuție pe semestru (cu abonament de transport inclus des).</li></ul>` },
-    { h: 'Diplome din străinătate', html: `<p>Diplomele obținute în afara Germaniei trebuie uneori <b>recunoscute</b> (<b>Anerkennung</b>) — mai ales la profesiile reglementate (medici, ingineri cu titlul protejat, profesori). Portalul oficial: <i>anerkennung-in-deutschland.de</i>. În IT, de obicei, contează mai ales experiența și certificările.</p>` },
+    { h: 'Diplome din străinătate', html: `<p>Diplomele obținute în afara Germaniei trebuie uneori <b>recunoscute</b> (<b>Anerkennung</b>) — mai ales la profesiile reglementate (medici, ingineri cu titlul protejat, profesori). Portalul oficial: <i>anerkennung-in-deutschland.de</i>. La profesiile nereglementate, de obicei, contează mai ales experiența și certificările.</p>` },
   ],
   quiz: [
     M('Câți ani durează de obicei Grundschule?', ['4', '8', '2'], '4'),

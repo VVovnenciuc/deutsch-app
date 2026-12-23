@@ -54,7 +54,7 @@ Bis Samstag!` },
   ro: 'Ești bolnav și nu poți veni la serviciu. Scrie-i șefului un e-mail.',
   points: ['Was haben Sie?', 'Wie lange bleiben Sie zu Hause?', 'Was ist mit der Arbeit?'],
   model: `Sehr geehrter Herr Weber,
-leider bin ich krank. Ich habe Fieber und Kopfschmerzen. Ich gehe heute zum Arzt und bleibe bis Mittwoch zu Hause. Die Backups laufen automatisch. Mein Kollege Andrei hilft bei Problemen.
+leider bin ich krank. Ich habe Fieber und Kopfschmerzen. Ich gehe heute zum Arzt und bleibe bis Mittwoch zu Hause. Die Liste für die Kunden ist fertig. Mein Kollege Andrei hilft bei Problemen.
 Viele Grüße
 Lukas Meyer` },
 { id: 'w-a1-9', ch: 'k-a1-9', level: 'A1', title: 'Mein Beruf', words: [25, 40],
@@ -97,11 +97,11 @@ viele Grüße aus Wien! Ich bin mit dem Zug gefahren, die Reise hat zwölf Stund
 Bis bald!
 Mia` },
 { id: 'w-a2-6', ch: 'k-a2-6', level: 'A2', title: 'Kurze Bewerbung', words: [40, 60],
-  de: 'Sie haben eine Anzeige für eine Stelle als IT-Mitarbeiter gelesen. Schreiben Sie eine kurze E-Mail.',
-  ro: 'Ai citit un anunț pentru un post de angajat IT. Scrie un e-mail scurt.',
+  de: 'Sie haben eine Anzeige für eine Stelle am Empfang gelesen. Schreiben Sie eine kurze E-Mail.',
+  ro: 'Ai citit un anunț pentru un post la recepție. Scrie un e-mail scurt.',
   points: ['Warum schreiben Sie?', 'Ihre Erfahrung', 'Fragen Sie nach einem Gespräch.'],
   model: `Sehr geehrte Frau Becker,
-ich habe Ihre Anzeige im Internet gelesen und interessiere mich für die Stelle als IT-Mitarbeiter. Ich habe zehn Jahre Erfahrung mit Datenbanken und Servern. Ich arbeite gern im Team und lerne schnell. Gern möchte ich mich persönlich vorstellen. Wann hätten Sie Zeit für ein Gespräch?
+ich habe Ihre Anzeige im Internet gelesen und interessiere mich für die Stelle am Empfang. Ich habe zehn Jahre Erfahrung in Hotels und Büros. Ich arbeite gern im Team und lerne schnell. Gern möchte ich mich persönlich vorstellen. Wann hätten Sie Zeit für ein Gespräch?
 Mit freundlichen Grüßen
 Fatma Yilmaz` },
 { id: 'w-a2-7', ch: 'k-a2-7', level: 'A2', title: 'Ohne Handy?', words: [40, 60],
@@ -136,15 +136,15 @@ Emil` },
   ro: 'De săptămâni întregi trebuie să faci multe ore suplimentare. Scrie un e-mail team leader-ului.',
   points: ['Beschreiben Sie die Situation.', 'Welche Folgen hat das für Sie?', 'Machen Sie einen Vorschlag.'],
   model: `Liebe Frau Hoffmann,
-ich möchte mit Ihnen über meine Arbeitszeiten sprechen. Seit dem Beginn des Migrationsprojekts arbeite ich fast jeden Tag zwei Stunden länger und oft auch am Wochenende. Ich mache die Arbeit gern, aber ich merke, dass ich müde und weniger konzentriert bin. Außerdem habe ich kaum noch Zeit für meine Familie. Wäre es möglich, eine zusätzliche Person für das Projekt einzusetzen oder einige Aufgaben zu verschieben? Ich würde mich über ein Gespräch freuen.
+ich möchte mit Ihnen über meine Arbeitszeiten sprechen. Seit dem Beginn des neuen Projekts arbeite ich fast jeden Tag zwei Stunden länger und oft auch am Wochenende. Ich mache die Arbeit gern, aber ich merke, dass ich müde und weniger konzentriert bin. Außerdem habe ich kaum noch Zeit für meine Familie. Wäre es möglich, eine zusätzliche Person für das Projekt einzusetzen oder einige Aufgaben zu verschieben? Ich würde mich über ein Gespräch freuen.
 Viele Grüße
 Lena` },
 { id: 'w-b1-3', ch: 'k-b1-3', level: 'B1', title: 'Anleitung schreiben', words: [70, 100],
-  de: 'Ein neuer Kollege soll lernen, wie man ein Backup prüft. Schreiben Sie ihm eine kurze Anleitung.',
-  ro: 'Un coleg nou trebuie să învețe cum se verifică un backup. Scrie-i un ghid scurt.',
+  de: 'Ein neuer Kollege soll lernen, wie man abends das Geschäft schließt. Schreiben Sie ihm eine kurze Anleitung.',
+  ro: 'Un coleg nou trebuie să învețe cum se închide seara magazinul. Scrie-i un ghid scurt.',
   points: ['Was muss er zuerst machen?', 'die einzelnen Schritte (zuerst, dann, danach…)', 'Was macht er bei Problemen?'],
   model: `Hallo Daniel,
-hier ist eine kurze Anleitung für die Kontrolle der Backups. Zuerst meldest du dich jeden Morgen am Backup-Server an. Dann öffnest du die Logdatei der letzten Nacht und prüfst, ob das Backup ohne Fehler beendet wurde. Danach kontrollierst du die Größe der Datei: Sie sollte ungefähr so groß sein wie am Vortag. Einmal pro Woche stellen wir ein Backup auf dem Testserver wieder her. Wenn du einen Fehler findest, schreib bitte sofort ein Ticket und ruf mich an.
+hier ist eine kurze Anleitung für den Abend. Zuerst prüfst du, ob noch Kunden im Geschäft sind. Dann zählst du das Geld in der Kasse und schreibst den Betrag in die Liste. Danach kontrollierst du die Kühlschränke: Die Türen müssen gut geschlossen sein. Zum Schluss machst du das Licht aus, schaltest den Alarm ein und schließt die Tür zweimal ab. Einmal pro Woche wird auch das Lager kontrolliert. Wenn etwas nicht stimmt, ruf mich bitte sofort an.
 Viele Grüße` },
 { id: 'w-b1-4', ch: 'k-b1-4', level: 'B1', title: 'Rat für einen Freund', words: [70, 100],
   de: 'Ein Freund hat Streit mit seinem Mitbewohner. Er bittet Sie um Rat. Schreiben Sie ihm.',
@@ -181,23 +181,23 @@ Olga Petrova` },
   de: 'Wo möchten Sie lieber leben: in der Stadt oder auf dem Land? Schreiben Sie einen Beitrag für ein Forum.',
   ro: 'Unde ai prefera să trăiești: la oraș sau la țară? Scrie o postare pe un forum.',
   points: ['Ihre Wahl', 'Vorteile', 'Nachteile', 'Ihre Erfahrung'],
-  model: `Ich bin in einer kleinen Stadt aufgewachsen und lebe gern in der Stadt. Ein großer Vorteil ist, dass alles in der Nähe ist: Geschäfte, Ärzte, Kinos und gute Jobs, besonders in der IT. Außerdem gibt es öffentliche Verkehrsmittel, sodass man kein Auto braucht. Natürlich hat die Stadt auch Nachteile: Es ist laut, die Luft ist schlechter und die Mieten sind hoch. Auf dem Land ist es ruhiger, aber dort würde ich mich wahrscheinlich langweilen. Für die Wochenenden fahre ich aber sehr gern aufs Land.` },
+  model: `Ich bin in einer kleinen Stadt aufgewachsen und lebe gern in der Stadt. Ein großer Vorteil ist, dass alles in der Nähe ist: Geschäfte, Ärzte, Kinos und gute Jobs, auch für junge Leute. Außerdem gibt es öffentliche Verkehrsmittel, sodass man kein Auto braucht. Natürlich hat die Stadt auch Nachteile: Es ist laut, die Luft ist schlechter und die Mieten sind hoch. Auf dem Land ist es ruhiger, aber dort würde ich mich wahrscheinlich langweilen. Für die Wochenenden fahre ich aber sehr gern aufs Land.` },
 // ---------------- B2 (120–150)
 { id: 'w-b2-1', ch: 'k-b2-1', level: 'B2', title: 'Vier-Tage-Woche: Stellungnahme', words: [120, 150],
   de: 'Ihre Firma diskutiert die Einführung der Vier-Tage-Woche. Schreiben Sie eine Stellungnahme für die Mitarbeiterzeitung.',
   ro: 'Firma ta discută introducerea săptămânii de patru zile. Scrie o luare de poziție pentru revista angajaților.',
   points: ['Ihre Position', 'Vorteile und Nachteile abwägen', 'Bedingungen für eine erfolgreiche Einführung', 'Fazit'],
   model: `Die Diskussion über die Vier-Tage-Woche wird in unserer Firma intensiv geführt, und ich möchte meine Sicht darlegen. Grundsätzlich halte ich das Modell für eine große Chance. Erfahrungen aus anderen Unternehmen zeigen, dass Beschäftigte ausgeruhter und motivierter sind und dass die Produktivität häufig nicht sinkt. Zudem würden wir als Arbeitgeber attraktiver, was angesichts des Fachkräftemangels entscheidend ist.
-Allerdings darf man die Risiken nicht unterschätzen. Gerade im IT-Betrieb muss die Erreichbarkeit bei Störungen jederzeit gewährleistet sein. Deshalb wäre ein rotierendes System sinnvoll, bei dem nicht alle am selben Tag frei haben. Außerdem sollten wir zunächst eine Testphase von sechs Monaten vereinbaren.
+Allerdings darf man die Risiken nicht unterschätzen. Gerade im Kundendienst muss die Erreichbarkeit bei Störungen jederzeit gewährleistet sein. Deshalb wäre ein rotierendes System sinnvoll, bei dem nicht alle am selben Tag frei haben. Außerdem sollten wir zunächst eine Testphase von sechs Monaten vereinbaren.
 Mein Fazit: Mit klaren Regeln kann die Vier-Tage-Woche allen nützen.` },
 { id: 'w-b2-2', ch: 'k-b2-2', level: 'B2', title: 'Auf Kritik reagieren', words: [120, 150],
-  de: 'Ein Kunde hat sich per E-Mail beschwert, dass ein Systemausfall zu spät gemeldet wurde. Antworten Sie ihm.',
-  ro: 'Un client s-a plâns pe e-mail că o cădere a sistemului a fost anunțată prea târziu. Răspunde-i.',
+  de: 'Ein Kunde hat sich per E-Mail beschwert, dass ein Lieferausfall zu spät gemeldet wurde. Antworten Sie ihm.',
+  ro: 'Un client s-a plâns pe e-mail că o livrare anulată a fost anunțată prea târziu. Răspunde-i.',
   points: ['Bedanken Sie sich für die Rückmeldung.', 'Erklären Sie sachlich, was passiert ist.', 'Entschuldigen Sie sich angemessen.', 'Nennen Sie konkrete Maßnahmen.'],
   model: `Sehr geehrter Herr Krämer,
-vielen Dank für Ihre offene Rückmeldung. Sie haben völlig recht: Über den Ausfall am Dienstag hätten wir Sie früher informieren müssen. Dafür möchte ich mich ausdrücklich entschuldigen.
-Zur Erklärung: Gegen 9 Uhr kam es aufgrund eines Hardwaredefekts zu einem Ausfall des Datenbankservers. Unser Team hat sich zunächst ausschließlich auf die Wiederherstellung konzentriert, sodass die Benachrichtigung der Kunden zu spät erfolgte. Nach etwa 50 Minuten war das System wieder verfügbar; Daten gingen nicht verloren.
-Wir haben daraus gelernt: Künftig informiert eine fest zuständige Person die Kunden spätestens 15 Minuten nach Beginn einer Störung. Zudem richten wir eine Statusseite ein, auf der Sie den aktuellen Stand jederzeit sehen können.
+vielen Dank für Ihre offene Rückmeldung. Sie haben völlig recht: Über den Ausfall der Lieferung am Dienstag hätten wir Sie früher informieren müssen. Dafür möchte ich mich ausdrücklich entschuldigen.
+Zur Erklärung: Gegen 9 Uhr kam es aufgrund eines Motorschadens zu einem Ausfall unseres Lieferwagens. Unser Team hat sich zunächst ausschließlich auf die Suche nach einem Ersatzfahrzeug konzentriert, sodass die Benachrichtigung der Kunden zu spät erfolgte. Am Nachmittag konnte die Ware ausgeliefert werden; beschädigt wurde nichts.
+Wir haben daraus gelernt: Künftig informiert eine fest zuständige Person die Kunden spätestens 15 Minuten nach Bekanntwerden einer Verzögerung. Zudem erhalten Sie einen Link, über den Sie den aktuellen Stand jederzeit sehen können.
 Mit freundlichen Grüßen
 Pierre Martin` },
 { id: 'w-b2-3', ch: 'k-b2-3', level: 'B2', title: 'Bargeld abschaffen?', words: [120, 150],
@@ -215,11 +215,11 @@ Laura Fischer` },
   de: 'Ihr Abteilungsleiter möchte wissen, ob Ihr Team KI-Werkzeuge nutzen sollte. Schreiben Sie einen kurzen Bericht.',
   ro: 'Șeful de departament vrea să știe dacă echipa ar trebui să folosească unelte IA. Scrie un raport scurt.',
   points: ['Ausgangslage', 'Chancen', 'Risiken', 'Empfehlung'],
-  model: `Bericht: Einsatz von KI-Werkzeugen im Datenbankteam
-Ausgangslage: In den letzten Monaten haben mehrere Kollegen privat KI-Assistenten getestet, etwa zur Erstellung von Skripten oder zur Analyse von Fehlermeldungen.
-Chancen: Routineaufgaben wie das Schreiben von Wartungsskripten oder Dokumentation ließen sich deutlich beschleunigen. Besonders neue Kollegen könnten schneller eingearbeitet werden.
+  model: `Bericht: Einsatz von KI-Werkzeugen im Kundenservice
+Ausgangslage: In den letzten Monaten haben mehrere Kollegen privat KI-Assistenten getestet, etwa zur Formulierung von E-Mails oder zur Übersetzung von Anfragen.
+Chancen: Routineaufgaben wie das Schreiben von Standardantworten oder Protokollen ließen sich deutlich beschleunigen. Besonders neue Kollegen könnten schneller eingearbeitet werden.
 Risiken: Die Systeme liefern gelegentlich fehlerhafte Ergebnisse, die überzeugend wirken. Zudem dürfen vertrauliche Daten, etwa Kundendaten oder Zugangsdaten, keinesfalls in externe Dienste gelangen.
-Empfehlung: Ich empfehle eine dreimonatige Testphase mit einem datenschutzkonformen Werkzeug. Alle generierten Skripte müssen vor dem Einsatz geprüft und getestet werden. Danach sollte das Team die Erfahrungen gemeinsam auswerten.` },
+Empfehlung: Ich empfehle eine dreimonatige Testphase mit einem datenschutzkonformen Werkzeug. Alle generierten Texte müssen vor dem Versand geprüft und korrigiert werden. Danach sollte das Team die Erfahrungen gemeinsam auswerten.` },
 { id: 'w-b2-5', ch: 'k-b2-5', level: 'B2', title: 'Ehrenamt – ja oder nein?', words: [120, 150],
   de: 'Sollte ein soziales Jahr für alle jungen Menschen Pflicht werden? Schreiben Sie einen argumentativen Text.',
   ro: 'Ar trebui un an de serviciu social să devină obligatoriu pentru toți tinerii? Scrie un text argumentativ.',
@@ -245,7 +245,7 @@ Kenji Tanaka` },
   points: ['Ihre Position', 'Folgen ständiger Erreichbarkeit', 'Ausnahmen', 'Vorschlag'],
   model: `Ständige Erreichbarkeit ist in vielen Berufen zur Normalität geworden. Ich halte ein Recht auf Nichterreichbarkeit für dringend notwendig.
 Wer abends und am Wochenende E-Mails beantwortet, kann nie wirklich abschalten. Studien zeigen, dass dies auf Dauer zu Schlafstörungen und Erschöpfung führen kann. Letztlich schadet das auch den Unternehmen, denn erschöpfte Mitarbeiter sind häufiger krank.
-Natürlich gibt es Ausnahmen. In Krankenhäusern oder in der IT müssen Notfälle auch nachts bearbeitet werden. Dafür gibt es jedoch einen geregelten Bereitschaftsdienst, der klar begrenzt und zusätzlich bezahlt wird.
+Natürlich gibt es Ausnahmen. In Krankenhäusern oder bei der Feuerwehr müssen Notfälle auch nachts bearbeitet werden. Dafür gibt es jedoch einen geregelten Bereitschaftsdienst, der klar begrenzt und zusätzlich bezahlt wird.
 Mein Vorschlag wäre daher, dass Unternehmen verbindliche Regeln festlegen: Außerhalb der Arbeitszeit sollte niemand verpflichtet sein zu antworten, außer im vereinbarten Bereitschaftsdienst.` },
 { id: 'w-b2-8', ch: 'k-b2-8', level: 'B2', title: 'Lernen im Erwachsenenalter', words: [120, 150],
   de: 'Schreiben Sie für einen Blog einen Beitrag darüber, wie Erwachsene erfolgreich eine Fremdsprache lernen können.',
@@ -343,14 +343,14 @@ Meiner Ansicht nach ist der Gegensatz konstruiert. Innovation verschafft uns Zei
 Befürworter argumentieren, dass eine hohe Beteiligung die Legitimität gewählter Regierungen stärkt. Wenn alle wählen, sind auch sozial benachteiligte Gruppen angemessen vertreten, die heute besonders oft fernbleiben. Zudem müssten Parteien um die gesamte Bevölkerung werben und nicht nur um ihre treuen Anhänger.
 Kritiker halten dagegen, dass zur Freiheit der Wahl auch die Freiheit gehört, nicht zu wählen. Wer aus Zwang abstimmt, entscheidet womöglich uninformiert oder zufällig. Außerdem beseitigt eine Pflicht nicht die Ursachen der Politikverdrossenheit, sondern verdeckt sie lediglich.
 Ich halte eine Wahlpflicht für kein Allheilmittel. Wirksamer wäre es, politische Bildung zu stärken, Bürgerbeteiligung auszubauen und das Wählen zu erleichtern. Eine Demokratie lebt davon, dass Menschen sich aus Überzeugung beteiligen – nicht aus Angst vor einem Bußgeld.` },
-{ id: 'w-c1-9', ch: 'k-c1-9', level: 'C1', title: 'Post-Mortem nach einem Ausfall', words: [180, 220],
-  de: 'Ein Online-Shop war vier Stunden nicht erreichbar, weil ein fehlerhaftes Zertifikat-Update ausgerollt wurde. Verfassen Sie als IT-Verantwortliche/r einen Bericht (Post-Mortem) für die Geschäftsleitung.',
-  ro: 'Un magazin online a fost indisponibil patru ore din cauza unei actualizări greșite de certificat. Scrie, ca responsabil IT, un raport post-incident pentru conducere.',
+{ id: 'w-c1-9', ch: 'k-c1-9', level: 'C1', title: 'Bericht nach einem Ausfall', words: [180, 220],
+  de: 'Ein Online-Shop war vier Stunden nicht erreichbar, weil eine Rechnung des Internetanbieters nicht bezahlt wurde. Verfassen Sie als Verantwortliche/r einen Bericht für die Geschäftsleitung.',
+  ro: 'Un magazin online a fost indisponibil patru ore pentru că nu s-a plătit o factură a furnizorului de internet. Scrie, ca responsabil, un raport pentru conducere.',
   points: ['Zusammenfassung des Vorfalls', 'zeitlicher Ablauf und Ursache', 'Auswirkungen', 'Maßnahmen zur Vermeidung'],
   model: `Am Dienstag war unser Online-Shop zwischen 9:10 und 13:05 Uhr für Kunden nicht erreichbar. Personenbezogene Daten waren zu keinem Zeitpunkt gefährdet.
-Ursache war ein automatisiertes Update der TLS-Zertifikate, bei dem versehentlich ein Zertifikat für die falsche Domain eingespielt wurde. Die Browser der Kunden lehnten daraufhin jede Verbindung ab. Da unsere Überwachung nur prüfte, ob die Server laufen, nicht aber, ob das Zertifikat gültig ist, fiel der Fehler erst durch Kundenbeschwerden auf. Nach der Eingrenzung wurde das alte Zertifikat wiederhergestellt.
+Ursache war eine nicht beglichene Rechnung unseres Internetanbieters. Die Mahnungen gingen an die Adresse einer Kollegin, die das Unternehmen bereits im Frühjahr verlassen hat, und wurden daher von niemandem gelesen. Nach Ablauf der letzten Frist schaltete der Anbieter den Zugang ab. Da niemand die Seite regelmäßig kontrolliert, fiel der Ausfall erst durch Kundenbeschwerden auf. Nach der Überweisung des offenen Betrags wurde der Shop wieder freigeschaltet.
 Nach unserer Schätzung entgingen uns rund 1.200 Bestellungen; zudem mussten zahlreiche Anfragen beim Kundenservice bearbeitet werden.
-Um ein erneutes Auftreten zu verhindern, haben wir folgende Maßnahmen ergriffen: Zertifikate werden künftig zunächst auf einem Testsystem geprüft, die Überwachung kontrolliert nun auch Gültigkeit und Domain, und für Änderungen am Zertifikat gilt das Vier-Augen-Prinzip. Darüber hinaus wird der Wiederanlaufplan um dieses Szenario ergänzt. Wir gehen davon aus, dass sich ein vergleichbarer Vorfall damit weitgehend ausschließen lässt.` },
+Um ein erneutes Auftreten zu verhindern, haben wir folgende Maßnahmen ergriffen: Rechnungen und Mahnungen gehen künftig an ein gemeinsames Postfach, wiederkehrende Beträge werden automatisch abgebucht, und für alle wichtigen Verträge gibt es eine feste Vertretung. Darüber hinaus wird bei jedem Austritt geprüft, welche Aufgaben neu verteilt werden müssen. Wir gehen davon aus, dass sich ein vergleichbarer Vorfall damit weitgehend ausschließen lässt.` },
 { id: 'w-c1-10', ch: 'k-c1-10', level: 'C1', title: 'Homeoffice: Fluch oder Segen?', words: [180, 220],
   de: 'Verfassen Sie eine Erörterung zum Thema Homeoffice. Verwenden Sie mindestens fünf Nomen-Verb-Verbindungen (z. B. in Kauf nehmen, zur Folge haben) und drei formale Konnektoren (z. B. gleichwohl, mithin, ungeachtet).',
   ro: 'Scrie o argumentare despre munca de acasă. Folosește cel puțin cinci construcții verb-substantiv și trei conectori formali.',

@@ -140,21 +140,21 @@ Uniunea Europeană a creat cu regulamentul său privind IA un prim cadru, care c
   ],
   dict: ['Das geltende Recht stößt hier an seine Grenzen.', 'Doch Regeln allein genügen nicht.', 'Wer trägt in solchen Fällen die Verantwortung?'] },
 
-{ id: 't-c1-9', ch: 'k-c1-9', level: 'C1', kind: 'Fachartikel', title: 'Chaos Engineering',
-  de: `Die meisten Unternehmen setzen alles daran, Ausfälle ihrer Systeme zu verhindern. Einige gehen einen scheinbar widersinnigen Weg: Sie verursachen Störungen absichtlich. Unter dem Begriff „Chaos Engineering" schalten sie im laufenden Betrieb gezielt Server ab, verzögern Netzwerkverbindungen oder simulieren den Ausfall eines ganzen Rechenzentrums.
-Der Gedanke dahinter: Komplexe, verteilte Systeme verhalten sich im Ernstfall oft anders, als es Architekturdiagramme vermuten lassen. Ob die Lastverteilung tatsächlich funktioniert oder ob ein vergessener Single Point of Failure das gesamte System lahmlegt, zeigt sich erst unter realen Bedingungen.
-Entscheidend ist ein kontrolliertes Vorgehen. Experimente beginnen klein, haben eine klar formulierte Hypothese und lassen sich jederzeit abbrechen. Jedes Experiment wird anschließend ausgewertet, ähnlich wie bei einem Post-Mortem – allerdings ohne dass Kunden zu Schaden gekommen sind. Wer so arbeitet, entdeckt Schwachstellen, bevor sie zu echten Vorfällen werden.`,
-  ro: `Majoritatea companiilor fac tot posibilul să prevină căderile sistemelor. Unele aleg o cale aparent absurdă: provoacă perturbări intenționat. Sub denumirea de „chaos engineering”, ele opresc țintit servere în timpul funcționării, întârzie conexiuni de rețea sau simulează căderea unui întreg centru de date.
-Ideea din spate: sistemele complexe, distribuite, se comportă adesea în situații reale altfel decât sugerează diagramele de arhitectură. Dacă echilibrarea încărcării funcționează cu adevărat sau dacă un punct unic de defectare uitat paralizează întregul sistem se vede abia în condiții reale.
-Decisiv e un mod de lucru controlat. Experimentele încep mic, au o ipoteză clar formulată și pot fi oprite oricând. Fiecare experiment e evaluat ulterior, similar unei analize post-incident – însă fără ca clienții să fi fost afectați. Cine lucrează așa descoperă vulnerabilitățile înainte să devină incidente reale.`,
+{ id: 't-c1-9', ch: 'k-c1-9', level: 'C1', kind: 'Fachartikel', title: 'Üben für den Ernstfall',
+  de: `Die meisten Unternehmen setzen alles daran, Störungen zu verhindern. Einige gehen einen scheinbar widersinnigen Weg: Sie verursachen sie absichtlich. In sogenannten Krisenübungen schalten sie unangekündigt den Strom ab, legen das Telefonnetz lahm oder verschicken gefälschte E-Mails an die eigene Belegschaft.
+Der Gedanke dahinter: Menschen und Technik verhalten sich im Ernstfall oft anders, als es Notfallpläne vermuten lassen. Ob die Vertretung tatsächlich erreichbar ist oder ob ein einziger verlorener Schlüssel den gesamten Betrieb zum Stillstand bringt, zeigt sich erst unter realen Bedingungen.
+Entscheidend ist ein kontrolliertes Vorgehen. Übungen beginnen klein, verfolgen ein klar formuliertes Ziel und lassen sich jederzeit abbrechen. Jede Übung wird anschließend gemeinsam ausgewertet – ohne Schuldzuweisungen und ohne dass Kunden zu Schaden gekommen sind. Wer so arbeitet, entdeckt Schwachstellen, bevor sie zu echten Krisen werden.`,
+  ro: `Majoritatea companiilor fac tot posibilul să prevină perturbările. Unele aleg o cale aparent absurdă: le provoacă intenționat. În așa-numitele exerciții de criză, ele opresc curentul fără să anunțe, blochează rețeaua telefonică sau trimit e-mailuri false propriilor angajați.
+Ideea din spate: oamenii și tehnica se comportă adesea în situații reale altfel decât sugerează planurile de urgență. Dacă înlocuitorul poate fi contactat cu adevărat sau dacă o singură cheie pierdută oprește întreaga activitate se vede abia în condiții reale.
+Decisiv e un mod de lucru controlat. Exercițiile încep mic, urmăresc un scop clar formulat și pot fi oprite oricând. Fiecare exercițiu e evaluat apoi împreună – fără a căuta vinovați și fără ca clienții să fi fost afectați. Cine lucrează așa descoperă punctele slabe înainte să devină crize reale.`,
   q: [
-    ['mc', 'Was tun Unternehmen beim Chaos Engineering?', 'Ce fac companiile în chaos engineering?', ['Sie verursachen absichtlich Störungen.', 'Sie verbieten alle Änderungen.', 'Sie kaufen mehr Server.']],
-    ['tf', 'Architekturdiagramme zeigen immer genau, wie sich Systeme im Ernstfall verhalten.', 'Diagramele de arhitectură arată întotdeauna exact cum se comportă sistemele în situații reale.', false],
-    ['mc', 'Wie sollen Experimente beginnen?', 'Cum ar trebui să înceapă experimentele?', ['klein und mit klarer Hypothese', 'mit dem Ausfall aller Rechenzentren', 'ohne Planung']],
-    ['tf', 'Experimente müssen jederzeit abgebrochen werden können.', 'Experimentele trebuie să poată fi oprite oricând.', true],
-    ['mc', 'Was ist das Ziel?', 'Care e scopul?', ['Schwachstellen vor echten Vorfällen entdecken', 'Kunden testen', 'Kosten erhöhen']],
+    ['mc', 'Was tun Unternehmen bei Krisenübungen?', 'Ce fac companiile la exercițiile de criză?', ['Sie verursachen absichtlich Störungen.', 'Sie verbieten alle Änderungen.', 'Sie entlassen Mitarbeiter.']],
+    ['tf', 'Notfallpläne zeigen immer genau, wie sich Menschen im Ernstfall verhalten.', 'Planurile de urgență arată întotdeauna exact cum se comportă oamenii în situații reale.', false],
+    ['mc', 'Wie sollen Übungen beginnen?', 'Cum ar trebui să înceapă exercițiile?', ['klein und mit klarem Ziel', 'mit dem Ausfall aller Systeme', 'ohne Planung']],
+    ['tf', 'Übungen müssen jederzeit abgebrochen werden können.', 'Exercițiile trebuie să poată fi oprite oricând.', true],
+    ['mc', 'Was ist das Ziel?', 'Care e scopul?', ['Schwachstellen vor echten Krisen entdecken', 'Kunden testen', 'Kosten erhöhen']],
   ],
-  dict: ['Entscheidend ist ein kontrolliertes Vorgehen.', 'Experimente beginnen klein, haben eine klar formulierte Hypothese und lassen sich jederzeit abbrechen.', 'Einige gehen einen scheinbar widersinnigen Weg.'] },
+  dict: ['Entscheidend ist ein kontrolliertes Vorgehen.', 'Sie verursachen sie absichtlich.', 'Jede Übung wird anschließend gemeinsam ausgewertet.'] },
 
 { id: 't-c1-10', ch: 'k-c1-10', level: 'C1', kind: 'Essay', title: 'Lob der Langsamkeit',
   de: `Wir leben in einer Zeit, in der Schnelligkeit nahezu als Tugend gilt. Nachrichten werden in Sekunden beantwortet, Entscheidungen im Minutentakt getroffen, und wer zögert, gilt als unentschlossen. Nichtsdestotrotz mehren sich die Stimmen, die eine Rückbesinnung auf die Langsamkeit fordern.

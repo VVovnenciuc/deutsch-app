@@ -14,16 +14,16 @@ export default [
 <tr><td><b>obwohl</b> es Kritik gab</td><td><b>trotz</b> der Kritik</td></tr>
 <tr><td><b>nachdem</b> das Projekt abgeschlossen war</td><td><b>nach</b> Abschluss des Projekts</td></tr>
 <tr><td><b>bevor</b> der Vertrag unterzeichnet wird</td><td><b>vor</b> der Unterzeichnung des Vertrags</td></tr>
-<tr><td><b>während</b> die Daten migriert werden</td><td><b>während</b> der Migration der Daten</td></tr>
+<tr><td><b>während</b> die Straße gesperrt ist</td><td><b>während</b> der Sperrung der Straße</td></tr>
 <tr><td><b>damit / um … zu</b> Kosten zu senken</td><td><b>zur</b> Senkung der Kosten</td></tr>
 <tr><td><b>indem</b> man Prozesse automatisiert</td><td><b>durch</b> die Automatisierung von Prozessen</td></tr>
 <tr><td><b>sobald</b> die Genehmigung vorliegt</td><td><b>nach</b> Vorliegen der Genehmigung</td></tr></table>` },
     { h: 'Cum transformi', html: `<ol><li>Verbul devine substantiv: <i>ausfallen → der Ausfall, prüfen → die Prüfung, abschließen → der Abschluss</i>.</li>
 <li>Subiectul devine <b>genitiv</b> sau <b>durch</b> + acuzativ: <i>der Kunde beschwert sich → die Beschwerde <b>des Kunden</b></i>.</li>
-<li>Complementul direct devine genitiv sau <b>von</b>: <i>Daten sichern → die Sicherung <b>der Daten</b></i>.</li>
+<li>Complementul direct devine genitiv sau <b>von</b>: <i>Kosten senken → die Senkung <b>der Kosten</b></i>.</li>
 <li>Adverbul devine adjectiv: <i>schnell reagieren → eine <b>schnelle</b> Reaktion</i>.</li></ol>
 <div class="tip">Nu exagera: trei-patru substantive în genitiv la rând („die Prüfung der Einhaltung der Vorschriften der …”) fac textul greu de citit.</div>
-<ul class="ex"><li>Bei Rückfragen stehe ich Ihnen gern zur Verfügung. — Pentru întrebări suplimentare vă stau la dispoziție.</li><li>Nach Rücksprache mit dem Team wurde die Migration verschoben. — După consultarea echipei, migrarea a fost amânată.</li><li>Zur Vermeidung von Datenverlust werden täglich Sicherungen erstellt. — Pentru evitarea pierderii de date se fac zilnic copii de siguranță.</li></ul>` },
+<ul class="ex"><li>Bei Rückfragen stehe ich Ihnen gern zur Verfügung. — Pentru întrebări suplimentare vă stau la dispoziție.</li><li>Nach Rücksprache mit dem Team wurde die Reise verschoben. — După consultarea echipei, călătoria a fost amânată.</li><li>Zur Vermeidung von Unfällen werden täglich Kontrollen durchgeführt. — Pentru evitarea accidentelor se fac zilnic controale.</li></ul>` },
   ],
   exercises: [
     M('Varianta nominală pentru „weil die Preise gestiegen sind”:', ['wegen der gestiegenen Preise', 'trotz der gestiegenen Preise', 'bei den gestiegenen Preisen'], 'wegen der gestiegenen Preise'),
@@ -36,7 +36,7 @@ export default [
     T('Die Beschwerde ___ Kunden wurde bearbeitet. (der Kunde, genitiv)', 'des'),
     M('Care e varianta verbală pentru „bei schlechtem Wetter”?', ['wenn das Wetter schlecht ist', 'weil das Wetter schlecht war', 'obwohl das Wetter schlecht ist'], 'wenn das Wetter schlecht ist'),
     O('Pentru întrebări suplimentare vă stau la dispoziție.', 'Bei Rückfragen stehe ich Ihnen gern zur Verfügung.'),
-    O('După consultarea echipei, migrarea a fost amânată.', 'Nach Rücksprache mit dem Team wurde die Migration verschoben.'),
+    O('După consultarea echipei, călătoria a fost amânată.', 'Nach Rücksprache mit dem Team wurde die Reise verschoben.'),
   ],
 },
 {

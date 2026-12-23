@@ -8,7 +8,7 @@ export default [
   id: 'c1-09', level: 'C1', title: 'Ordinea cuvintelor avansată', sub: 'Vorfeld · Mittelfeld · Nachfeld · poziția lui nicht și a pronumelor',
   sections: [
     { h: 'Câmpurile propoziției', html: `<table><tr><th>Vorfeld</th><th>verb 1</th><th>Mittelfeld</th><th>verb 2</th><th>Nachfeld</th></tr>
-<tr><td>Gestern</td><td>hat</td><td>der Admin den Server neu</td><td>gestartet,</td><td>weil er abgestürzt war.</td></tr></table>
+<tr><td>Gestern</td><td>hat</td><td>der Techniker den Aufzug</td><td>repariert,</td><td>weil er stehen geblieben war.</td></tr></table>
 <ul><li><b>Vorfeld</b> (locul 1): orice element pe care vrei să-l <b>scoți în evidență</b> sau care face legătura cu propoziția anterioară.</li>
 <li><b>Mittelfeld</b>: <b>pronumele</b> vin primele (<i>Ich habe <b>es ihm</b> gestern gegeben</i>), apoi substantivele: dativ înaintea acuzativului (<i>dem Kunden die Rechnung</i>), dar pronume acuzativ înaintea celui dativ (<i>es ihm</i>).</li>
 <li>Complementele circumstanțiale: <b>Te-Ka-Mo-Lo</b> — temporal, cauzal, modal, local: <i>Ich fahre <b>morgen wegen des Termins mit dem Zug nach Wien</b>.</i></li>

@@ -29,7 +29,7 @@ export default [
 <li><b>ü</b> ≈ i cu buzele rotunjite (ca „u” francez): <i>Tür, müde</i></li></ul>
 <div class="tip">Pe tastatură, dacă nu ai umlaut, poți scrie ae / oe / ue / ss — aplicația îți arată butoane cu ä ö ü ß sub fiecare câmp.</div>
 <ul class="ex"><li>Guten Morgen! — Bună dimineața!</li><li>Ich heiße Lukas. — Mă numesc Lukas.</li><li>Schön, dich zu sehen. — Mă bucur să te văd.</li><li>Die Straße ist lang. — Strada e lungă.</li></ul>` },
-    { h: 'Litere mari', html: `<p><b>Toate substantivele se scriu cu literă mare</b>, nu doar numele proprii: <i>der Tisch, die Datenbank, das Wasser</i>. Și pronumele de politețe <b>Sie</b> (dumneavoastră) se scrie mereu cu S mare.</p>` },
+    { h: 'Litere mari', html: `<p><b>Toate substantivele se scriu cu literă mare</b>, nu doar numele proprii: <i>der Tisch, die Lampe, das Wasser</i>. Și pronumele de politețe <b>Sie</b> (dumneavoastră) se scrie mereu cu S mare.</p>` },
   ],
   exercises: [
     M('Cum se citește „ei” în <b>mein</b>?', ['ai', 'ei', 'i'], 'ai', '„ei” se citește mereu „ai”: mein, drei, Zeit.'),
@@ -54,7 +54,7 @@ export default [
 <tr><td>er / sie / es</td><td>el / ea / el, ea (neutru)</td></tr>
 <tr><td>wir</td><td>noi</td></tr><tr><td>ihr</td><td>voi</td></tr>
 <tr><td>sie</td><td>ei / ele</td></tr><tr><td><b>Sie</b></td><td>dumneavoastră (politețe, sg. și pl.)</td></tr></table>
-<div class="note"><b>du</b> = cu prieteni, familie, colegi (în IT se folosește des). <b>Sie</b> = cu necunoscuți, la oficii, la interviu. <b>Sie</b> se conjugă ca „sie” (ei).</div>` },
+<div class="note"><b>du</b> = cu prieteni, familie, copii, adesea și între colegi. <b>Sie</b> = cu necunoscuți, la oficii, la interviu. <b>Sie</b> se conjugă ca „sie” (ei).</div>` },
     { h: 'Verbul sein (a fi)', html: `<table><tr><td>ich <b>bin</b></td><td>wir <b>sind</b></td></tr>
 <tr><td>du <b>bist</b></td><td>ihr <b>seid</b></td></tr>
 <tr><td>er/sie/es <b>ist</b></td><td>sie/Sie <b>sind</b></td></tr></table>
@@ -92,7 +92,7 @@ export default [
 <div class="tip">Truc: forma pentru <b>wir</b> și <b>sie/Sie</b> e mereu identică cu infinitivul (excepție: sein → sind).</div>` },
     { h: 'Cazuri speciale', html: `<p><b>Rădăcina în -t, -d, -n după consoană</b> → se adaugă un <b>-e-</b>: du arbeit<b>e</b>st, er arbeit<b>e</b>t, er find<b>e</b>t, er öffn<b>e</b>t.</p>
 <p><b>Rădăcina în -s, -ß, -z</b> → la du doar <b>-t</b>: du heißt, du tanzt, du reist.</p>
-<ul class="ex"><li>Ich arbeite in der IT. — Lucrez în IT.</li><li>Arbeitest du heute? — Lucrezi azi?</li><li>Sie lernt Deutsch. — Ea învață germana.</li><li>Wir kommen aus Mexiko. — Venim din Mexic.</li><li>Wie heißt du? — Cum te numești?</li></ul>` },
+<ul class="ex"><li>Ich arbeite in einem Hotel. — Lucrez într-un hotel.</li><li>Arbeitest du heute? — Lucrezi azi?</li><li>Sie lernt Deutsch. — Ea învață germana.</li><li>Wir kommen aus Mexiko. — Venim din Mexic.</li><li>Wie heißt du? — Cum te numești?</li></ul>` },
     { h: 'Prezentul = și viitor', html: `<p>Prezentul german se folosește și pentru viitorul apropiat: <i>Morgen arbeite ich.</i> = Mâine lucrez. Nu există forme continue: <i>ich lerne</i> = învăț / învăț acum.</p>` },
   ],
   exercises: [
@@ -149,19 +149,19 @@ export default [
 <div class="note">De aceea învață <b>mereu substantivul cu articolul</b>: nu „Tisch”, ci „<b class="g-m">der</b> Tisch”. În aplicație culorile te ajută: albastru = der, roșu = die, verde = das.</div>` },
     { h: 'Articolul hotărât și nehotărât', html: `<table><tr><th></th><th>hotărât</th><th>nehotărât</th><th>exemplu</th></tr>
 <tr><td class="g-m">masculin</td><td>der</td><td>ein</td><td>der / ein Computer</td></tr>
-<tr><td class="g-f">feminin</td><td>die</td><td>eine</td><td>die / eine Datenbank</td></tr>
+<tr><td class="g-f">feminin</td><td>die</td><td>eine</td><td>die / eine Lampe</td></tr>
 <tr><td class="g-n">neutru</td><td>das</td><td>ein</td><td>das / ein Programm</td></tr>
 <tr><td>plural</td><td>die</td><td>— (nimic)</td><td>die / — Computer</td></tr></table>
-<ul class="ex"><li>Das ist ein Server. — Acesta e un server.</li><li>Der Server ist neu. — Serverul e nou.</li><li>Das ist eine Tabelle. — Acesta e un tabel.</li><li>Die Tabelle ist groß. — Tabelul e mare.</li></ul>` },
+<ul class="ex"><li>Das ist ein Tisch. — Aceasta e o masă.</li><li>Der Tisch ist neu. — Masa e nouă.</li><li>Das ist eine Tabelle. — Acesta e un tabel.</li><li>Die Tabelle ist groß. — Tabelul e mare.</li></ul>` },
     { h: 'Reguli care ajută', html: `<ul>
-<li><b class="g-f">die</b>: terminațiile <b>-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei</b> → die Sicherung, die Freiheit, die Version, die Universität, die Informatik. Majoritatea în <b>-e</b>: die Lampe, die Tasse.</li>
+<li><b class="g-f">die</b>: terminațiile <b>-ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei</b> → die Wohnung, die Freiheit, die Version, die Universität, die Informatik. Majoritatea în <b>-e</b>: die Lampe, die Tasse.</li>
 <li><b class="g-m">der</b>: zilele, lunile, anotimpurile (der Montag, der Mai), terminațiile <b>-er</b> pentru persoane (der Lehrer), <b>-ismus, -ling</b>.</li>
 <li><b class="g-n">das</b>: diminutivele <b>-chen, -lein</b> (das Mädchen), verbele substantivate (das Essen), <b>-um, -ment</b> (das Zentrum, das Dokument).</li>
-<li>Cuvintele compuse iau genul <b>ultimului</b> cuvânt: das Daten + <b class="g-f">die</b> Bank → <b class="g-f">die</b> Datenbank.</li></ul>` },
+<li>Cuvintele compuse iau genul <b>ultimului</b> cuvânt: das Haus + <b class="g-f">die</b> Tür → <b class="g-f">die</b> Haustür.</li></ul>` },
   ],
   exercises: [
-    M('___ Datenbank', ['der', 'die', 'das'], 'die', 'Compus: genul ultimului cuvânt (die Bank).'),
-    M('___ Sicherung (backup)', ['der', 'die', 'das'], 'die', '-ung → mereu die.'),
+    M('___ Haustür', ['der', 'die', 'das'], 'die', 'Compus: genul ultimului cuvânt (die Tür).'),
+    M('___ Wohnung (apartament)', ['der', 'die', 'das'], 'die', '-ung → mereu die.'),
     M('___ Mädchen', ['der', 'die', 'das'], 'das', '-chen → mereu das.'),
     M('___ Montag', ['der', 'die', 'das'], 'der', 'Zilele săptămânii sunt masculine.'),
     M('___ Information', ['der', 'die', 'das'], 'die', '-ion → die.'),
@@ -170,7 +170,7 @@ export default [
     T('Das ist ___ Computer. (un)', 'ein', 'masculin → ein.'),
     T('Das ist ___ Lampe. (o)', 'eine', 'feminin → eine.'),
     T('Das ist ___ Programm. (un)', 'ein', 'neutru → ein.'),
-    T('Das ist ein Server. ___ Server ist schnell.', 'Der', 'Prima dată „ein” (nou, necunoscut), apoi „der” (cunoscut).'),
+    T('Das ist ein Park. ___ Park ist schön.', 'Der', 'Prima dată „ein” (nou, necunoscut), apoi „der” (cunoscut).'),
     M('___ Universität', ['der', 'die', 'das'], 'die', '-tät → die.'),
     M('___ Passwort', ['der', 'die', 'das'], 'das', 'das Wort → das Passwort.'),
     T('Tradu: Aceasta e o tabelă.', ['Das ist eine Tabelle'], 'die Tabelle → eine.'),
@@ -181,13 +181,13 @@ export default [
   sections: [
     { h: 'Articolul la plural', html: `<p>La plural articolul hotărât este <b>mereu die</b>, indiferent de gen: der Tisch → <b>die</b> Tische, das Kind → <b>die</b> Kinder.</p>` },
     { h: 'Tipuri de plural', html: `<table><tr><th>terminație</th><th>cine</th><th>exemple</th></tr>
-<tr><td>-(e)n</td><td>aproape toate femininele</td><td>die Lampe → Lampen, die Tabelle → Tabellen, die Frau → Frauen, die Sicherung → Sicherungen</td></tr>
+<tr><td>-(e)n</td><td>aproape toate femininele</td><td>die Lampe → Lampen, die Tabelle → Tabellen, die Frau → Frauen, die Wohnung → Wohnungen</td></tr>
 <tr><td>-e (uneori + umlaut)</td><td>multe masculine</td><td>der Tisch → Tische, der Tag → Tage, der Stuhl → Stühle</td></tr>
 <tr><td>-er (+ umlaut dacă se poate)</td><td>multe neutre scurte</td><td>das Kind → Kinder, das Buch → Bücher, das Haus → Häuser</td></tr>
 <tr><td>— (+ uneori umlaut)</td><td>în -er, -el, -en, -chen</td><td>der Computer → Computer, der Lehrer → Lehrer, das Mädchen → Mädchen, der Vater → Väter</td></tr>
 <tr><td>-s</td><td>cuvinte străine, terminate în vocală</td><td>das Auto → Autos, das Handy → Handys, der Chef → Chefs</td></tr></table>
 <div class="note">Nu există o regulă 100% sigură: învață pluralul împreună cu cuvântul. Pe cartonașe îl vezi mereu sub cuvânt.</div>
-<ul class="ex"><li>Wir haben drei Server. — Avem trei servere.</li><li>Die Tabellen sind groß. — Tabelele sunt mari.</li><li>Ich habe zwei Kinder. — Am doi copii.</li></ul>` },
+<ul class="ex"><li>Wir haben drei Lehrer. — Avem trei profesori.</li><li>Die Tabellen sind groß. — Tabelele sunt mari.</li><li>Ich habe zwei Kinder. — Am doi copii.</li></ul>` },
   ],
   exercises: [
     T('die Lampe → die ___', 'Lampen', 'Femininele în -e → -n.'),
@@ -197,11 +197,11 @@ export default [
     T('das Buch → die ___', 'Bücher', '-er + umlaut: u → ü.'),
     T('das Auto → die ___', 'Autos', 'Cuvinte străine / terminate în vocală → -s.'),
     T('der Computer → die ___', 'Computer', 'În -er → fără terminație.'),
-    T('die Datenbank → die ___', 'Datenbanken', 'die Bank (instituție) → Banken.'),
+    T('die Bank (instituția) → die ___', 'Banken', 'die Bank (instituție) → Banken; die Bank (de stat jos) → Bänke.'),
     T('der Stuhl → die ___', 'Stühle', '-e + umlaut.'),
     T('das Haus → die ___', 'Häuser', 'au → äu + -er.'),
     M('Articolul la plural este mereu:', ['der', 'die', 'das'], 'die'),
-    M('Pluralul de la „die Sicherung”:', ['die Sicherungs', 'die Sicherungen', 'die Sicherunge'], 'die Sicherungen', '-ung → -ungen.'),
+    M('Pluralul de la „die Wohnung”:', ['die Wohnungs', 'die Wohnungen', 'die Wohnunge'], 'die Wohnungen', '-ung → -ungen.'),
     O('Tabelele sunt mari.', 'Die Tabellen sind groß.'),
   ],
 },
@@ -244,24 +244,24 @@ export default [
 <table><tr><th></th><th>m</th><th>f</th><th>n</th><th>pl</th></tr>
 <tr><td>Nominativ</td><td>kein</td><td>keine</td><td>kein</td><td>keine</td></tr>
 <tr><td>Acuzativ</td><td>keinen</td><td>keine</td><td>kein</td><td>keine</td></tr></table>
-<ul class="ex"><li>Das ist kein Problem. — Nu e nicio problemă.</li><li>Ich habe keine Zeit. — Nu am timp.</li><li>Wir haben keinen Server. — Nu avem server.</li><li>Er hat keine Kinder. — El nu are copii.</li></ul>` },
+<ul class="ex"><li>Das ist kein Problem. — Nu e nicio problemă.</li><li>Ich habe keine Zeit. — Nu am timp.</li><li>Wir haben keinen Garten. — Nu avem grădină.</li><li>Er hat keine Kinder. — El nu are copii.</li></ul>` },
     { h: 'nicht = „nu”', html: `<p><b>nicht</b> neagă verbul, adjectivul, adverbul sau un substantiv cu articol hotărât / nume propriu.</p>
 <ul><li>la final, după verb și obiect: <i>Ich arbeite <b>nicht</b>. Ich verstehe das <b>nicht</b>.</i></li>
 <li>înaintea adjectivului / adverbului / locului: <i>Das ist <b>nicht</b> gut. Ich wohne <b>nicht</b> in Berlin.</i></li></ul>
-<ul class="ex"><li>Der Server funktioniert nicht. — Serverul nu funcționează.</li><li>Das ist nicht mein Laptop. — Nu e laptopul meu.</li><li>Ich komme heute nicht. — Azi nu vin.</li></ul>
+<ul class="ex"><li>Der Aufzug funktioniert nicht. — Liftul nu funcționează.</li><li>Das ist nicht mein Laptop. — Nu e laptopul meu.</li><li>Ich komme heute nicht. — Azi nu vin.</li></ul>
 <div class="tip">Întrebare de control: în afirmație e „ein” sau nimic înaintea substantivului? → <b>kein</b>. Altfel → <b>nicht</b>.</div>` },
   ],
   exercises: [
     M('Ich habe ___ Zeit.', ['nicht', 'kein', 'keine'], 'keine', 'die Zeit, fără articol → keine.'),
     M('Das ist ___ Problem.', ['nicht', 'kein', 'keine'], 'kein', 'das Problem (neutru) → kein.'),
     M('Ich verstehe das ___.', ['nicht', 'kein', 'keine'], 'nicht', 'Negăm verbul → nicht la final.'),
-    M('Der Server funktioniert ___.', ['nicht', 'kein', 'keinen'], 'nicht'),
+    M('Der Aufzug funktioniert ___.', ['nicht', 'kein', 'keinen'], 'nicht'),
     M('Wir haben ___ Drucker. (der Drucker, Acuzativ)', ['kein', 'keinen', 'nicht'], 'keinen', 'Masculin la acuzativ → keinen.'),
     M('Das ist ___ gut.', ['nicht', 'kein', 'keine'], 'nicht', 'Negăm un adjectiv → nicht.'),
     T('Er hat ___ Kinder. (niciun)', 'keine', 'Plural → keine.'),
     T('Ich trinke ___ Kaffee. (der Kaffee)', 'keinen', 'Acuzativ masculin.'),
     T('Ich komme heute ___.', 'nicht'),
-    T('Das ist ___ Datenbank, das ist eine Tabelle.', 'keine', 'die Datenbank → keine.'),
+    T('Das ist ___ Suppe, das ist eine Soße.', 'keine', 'die Suppe → keine.'),
     O('Nu am timp azi.', 'Ich habe heute keine Zeit.'),
     O('Nu locuiesc în Berlin.', 'Ich wohne nicht in Berlin.'),
     T('Tradu: Nu e nicio problemă.', ['Das ist kein Problem', 'Kein Problem'], ''),
@@ -291,7 +291,7 @@ export default [
     M('___ Chef ist nett. (subiect)', ['Der', 'Den', 'Einen'], 'Der', 'Subiect → nominativ.'),
     M('Ich frage ___ Chef.', ['der', 'den', 'dem'], 'den', 'fragen + acuzativ.'),
     O('Am nevoie de un laptop nou.', 'Ich brauche einen neuen Laptop.', 'Adjectivul după „einen” primește -en (vei învăța la A2).'),
-    T('Tradu: Caut serverul.', ['Ich suche den Server'], 'der Server → den Server.'),
+    T('Tradu: Caut cheia.', ['Ich suche den Schlüssel'], 'der Schlüssel → den Schlüssel.'),
   ],
 },
 {

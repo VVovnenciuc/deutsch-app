@@ -24,23 +24,23 @@ export default [
   ],
   dict: ['Sie sparen Zeit, weil sie nicht pendeln müssen.', 'Allerdings gibt es auch Nachteile.', 'Viele Firmen setzen inzwischen auf ein Mischmodell.'] },
 
-{ id: 't-b1-3', ch: 'k-b1-3', level: 'B1', kind: 'E-Mail', title: 'Geplante Wartung',
+{ id: 't-b1-3', ch: 'k-b1-3', level: 'B1', kind: 'E-Mail', title: 'Geplante Reparatur',
   de: `Liebe Kolleginnen und Kollegen,
-am Samstag, den 18. November, führen wir eine geplante Wartung der Datenbankserver durch. Die Arbeiten beginnen um 22 Uhr und dauern voraussichtlich vier Stunden. In dieser Zeit sind das Buchhaltungsprogramm und das Intranet nicht erreichbar. Wir installieren wichtige Sicherheitsupdates und erweitern den Speicher. Vorher erstellen wir natürlich eine vollständige Sicherung aller Daten. Bitte speichern Sie Ihre Arbeit rechtzeitig und melden Sie sich bis 21:45 Uhr ab. Falls nach der Wartung Probleme auftreten, wenden Sie sich bitte an den IT-Support unter der Durchwahl 300.
+am Samstag, den 18. November, wird die Heizung in unserem Gebäude repariert. Die Arbeiten beginnen um 8 Uhr und dauern voraussichtlich vier Stunden. In dieser Zeit wird auch der Strom abgeschaltet, deshalb können der Aufzug und die Küche nicht benutzt werden. Alte Rohre werden ausgetauscht und zwei neue Geräte werden eingebaut. Vorher wird das ganze Gebäude kontrolliert. Bitte schalten Sie am Freitag alle Computer aus und schließen Sie die Fenster. Falls es am Montag noch kalt ist, wenden Sie sich bitte an den Hausmeister unter der Durchwahl 300.
 Vielen Dank für Ihr Verständnis!
-Ihr IT-Team`,
+Ihre Hausverwaltung`,
   ro: `Dragi colegi,
-sâmbătă, 18 noiembrie, efectuăm o mentenanță planificată a serverelor de baze de date. Lucrările încep la ora 22 și durează probabil patru ore. În acest timp, programul de contabilitate și intranetul nu sunt accesibile. Instalăm actualizări importante de securitate și extindem memoria. Înainte facem, desigur, o copie de siguranță completă a tuturor datelor. Vă rugăm să vă salvați lucrul la timp și să vă deconectați până la 21:45. Dacă apar probleme după mentenanță, vă rugăm să vă adresați suportului IT la interiorul 300.
+sâmbătă, 18 noiembrie, se repară încălzirea din clădirea noastră. Lucrările încep la ora 8 și durează probabil patru ore. În acest timp se oprește și curentul, de aceea liftul și bucătăria nu pot fi folosite. Se înlocuiesc țevile vechi și se montează două aparate noi. Înainte se verifică toată clădirea. Vă rugăm ca vineri să opriți toate calculatoarele și să închideți ferestrele. Dacă luni e încă frig, vă rugăm să vă adresați administratorului la interiorul 300.
 Vă mulțumim pentru înțelegere!
-Echipa IT`,
+Administrația clădirii`,
   q: [
-    ['mc', 'Wie lange dauert die Wartung voraussichtlich?', 'Cât durează probabil mentenanța?', ['vier Stunden', 'zwei Stunden', 'den ganzen Tag']],
-    ['tf', 'Während der Wartung kann man das Intranet benutzen.', 'În timpul mentenanței se poate folosi intranetul.', false],
-    ['mc', 'Was macht das IT-Team vor der Wartung?', 'Ce face echipa IT înainte de mentenanță?', ['eine vollständige Sicherung', 'einen Neustart aller PCs', 'eine Schulung']],
-    ['mc', 'Bis wann sollen sich die Kollegen abmelden?', 'Până când trebuie să se deconecteze colegii?', ['bis 21:45 Uhr', 'bis 22 Uhr', 'bis Mitternacht']],
-    ['tf', 'Bei Problemen soll man den IT-Support anrufen.', 'La probleme trebuie sunat suportul IT.', true],
+    ['mc', 'Wie lange dauern die Arbeiten voraussichtlich?', 'Cât durează probabil lucrările?', ['vier Stunden', 'zwei Stunden', 'den ganzen Tag']],
+    ['tf', 'Während der Arbeiten kann man den Aufzug benutzen.', 'În timpul lucrărilor se poate folosi liftul.', false],
+    ['mc', 'Was passiert vor der Reparatur?', 'Ce se întâmplă înainte de reparație?', ['Das Gebäude wird kontrolliert.', 'Die Küche wird geputzt.', 'Die Türen werden gestrichen.']],
+    ['mc', 'Was sollen die Kollegen am Freitag tun?', 'Ce trebuie să facă vineri colegii?', ['die Computer ausschalten', 'die Heizung ausschalten', 'zu Hause bleiben']],
+    ['tf', 'Bei Problemen soll man den Hausmeister anrufen.', 'La probleme trebuie sunat administratorul.', true],
   ],
-  dict: ['Die Arbeiten beginnen um 22 Uhr.', 'Wir installieren wichtige Sicherheitsupdates.', 'Vielen Dank für Ihr Verständnis!'] },
+  dict: ['Die Arbeiten beginnen um 8 Uhr.', 'Alte Rohre werden ausgetauscht.', 'Vielen Dank für Ihr Verständnis!'] },
 
 { id: 't-b1-4', ch: 'k-b1-4', level: 'B1', kind: 'Forum', title: 'Ärger mit dem Nachbarn',
   de: `Frage von Lena_88: Mein Nachbar hört jeden Abend bis Mitternacht laute Musik. Ich habe schon zweimal geklingelt und ihn freundlich gebeten, leiser zu sein. Er hat sich entschuldigt, aber nichts hat sich geändert. Was soll ich tun?
@@ -61,26 +61,26 @@ Răspuns de la Karl: Înainte să te plângi, invită-l odată la o cafea. Când
   dict: ['Er hat sich entschuldigt, aber nichts hat sich geändert.', 'Schreib ihm einen höflichen Brief.', 'Wenn man sich besser kennt, nimmt man mehr Rücksicht.'] },
 
 { id: 't-b1-5', ch: 'k-b1-5', level: 'B1', kind: 'Interview', title: 'Mit 40 noch einmal lernen',
-  de: `Reporterin: Herr Moraru, Sie haben mit 41 Jahren eine Weiterbildung zum Cloud-Administrator gemacht. Warum?
-Herr Moraru: Ich habe fünfzehn Jahre als Techniker gearbeitet. Aber ich habe gemerkt, dass sich die IT schnell verändert. Ohne neue Kenntnisse hätte ich bald keine Chancen mehr gehabt.
+  de: `Reporterin: Herr Moraru, Sie haben mit 41 Jahren eine Weiterbildung zum Krankenpfleger gemacht. Warum?
+Herr Moraru: Ich habe fünfzehn Jahre als Techniker gearbeitet. Aber ich habe gemerkt, dass mir der Kontakt mit Menschen fehlt. In der Pflege werden außerdem überall Leute gesucht.
 Reporterin: War es schwierig, wieder zu lernen?
 Herr Moraru: Am Anfang schon. Ich habe abends nach der Arbeit gelernt und am Wochenende Online-Kurse besucht. Meine Familie hat mich zum Glück sehr unterstützt.
 Reporterin: Hat es sich gelohnt?
 Herr Moraru: Auf jeden Fall. Nach dem Zertifikat habe ich eine neue Stelle bekommen. Ich verdiene mehr und die Arbeit macht mir mehr Spaß. Ich kann jedem nur raten: Für das Lernen ist man nie zu alt.`,
-  ro: `Reportera: Domnule Moraru, la 41 de ani ați făcut un curs de perfecționare ca administrator cloud. De ce?
-Domnul Moraru: Am lucrat cincisprezece ani ca tehnician. Dar mi-am dat seama că IT-ul se schimbă repede. Fără cunoștințe noi, curând nu aș mai fi avut nicio șansă.
+  ro: `Reportera: Domnule Moraru, la 41 de ani ați făcut un curs de calificare ca asistent medical. De ce?
+Domnul Moraru: Am lucrat cincisprezece ani ca tehnician. Dar mi-am dat seama că îmi lipsește contactul cu oamenii. În plus, în îngrijire se caută oameni peste tot.
 Reportera: A fost greu să învățați din nou?
 Domnul Moraru: La început, da. Am învățat seara după muncă și în weekend am urmat cursuri online. Familia m-a susținut din fericire foarte mult.
 Reportera: A meritat?
 Domnul Moraru: Absolut. După certificat am primit un post nou. Câștig mai mult și munca îmi place mai mult. Nu pot decât să-i sfătuiesc pe toți: pentru învățat nu ești niciodată prea bătrân.`,
   q: [
     ['mc', 'Was hat Herr Moraru vorher gemacht?', 'Ce a făcut domnul Moraru înainte?', ['Er war Techniker.', 'Er war Lehrer.', 'Er war Student.']],
-    ['mc', 'Warum hat er die Weiterbildung gemacht?', 'De ce a făcut cursul?', ['weil sich die IT schnell verändert', 'weil sein Chef es verlangt hat', 'weil er arbeitslos war']],
+    ['mc', 'Warum hat er die Weiterbildung gemacht?', 'De ce a făcut cursul?', ['weil ihm der Kontakt mit Menschen gefehlt hat', 'weil sein Chef es verlangt hat', 'weil er arbeitslos war']],
     ['mc', 'Wann hat er gelernt?', 'Când a învățat?', ['abends und am Wochenende', 'nur im Urlaub', 'während der Arbeitszeit']],
     ['tf', 'Seine Familie war gegen die Weiterbildung.', 'Familia lui a fost împotriva cursului.', false],
     ['tf', 'Nach dem Zertifikat hat er eine neue Stelle gefunden.', 'După certificat și-a găsit un post nou.', true],
   ],
-  dict: ['Aber ich habe gemerkt, dass sich die IT schnell verändert.', 'Meine Familie hat mich zum Glück sehr unterstützt.', 'Für das Lernen ist man nie zu alt.'] },
+  dict: ['Aber ich habe gemerkt, dass mir der Kontakt mit Menschen fehlt.', 'Meine Familie hat mich zum Glück sehr unterstützt.', 'Für das Lernen ist man nie zu alt.'] },
 
 { id: 't-b1-6', ch: 'k-b1-6', level: 'B1', kind: 'Ratgeber', title: 'Besser schlafen',
   de: `Fast jeder dritte Erwachsene schläft schlecht. Die Folgen sind Müdigkeit, schlechte Konzentration und auf Dauer sogar ein höheres Risiko für Krankheiten. Was hilft? Gehen Sie möglichst jeden Tag zur gleichen Zeit ins Bett, auch am Wochenende. Verzichten Sie am Abend auf Kaffee und schweres Essen. Das blaue Licht von Handy und Laptop stört die Produktion des Schlafhormons, deshalb sollte man eine Stunde vor dem Schlafen keine Bildschirme mehr benutzen. Das Schlafzimmer sollte kühl, dunkel und ruhig sein. Wer trotzdem länger als vier Wochen schlecht schläft, sollte zum Arzt gehen.`,

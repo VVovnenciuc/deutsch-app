@@ -3,8 +3,8 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.5** (vocabular general pentru toți + 10 domenii la alegere, aplicație nepersonalizată).
-- Conținut: 5148 cuvinte (A1 645 · A2 924 · B1 1224 · B2 1621 · C1 734), din care 4358 generale și 790 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
+- Ultimul release: **v2.0.6** (domenii de 107–115 cuvinte, cu nivel C1; +682 cuvinte uzuale A2–B1; exemple generale în loc de cele IT).
+- Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
 ## Reguli fixe (de la Victor)
@@ -51,7 +51,7 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `irregular.js`: `inf|ro|er|prt|perf|level|group|k2`, `·` = verb separabil
   - texte noi `texts2_*` (format compact, `textdsl.js`), exerciții `ex3_*` (`ex3dsl.js`), `oral.js`, `phrases2.js`
   - grammar_*, texts_*, exams, chapters, tables, speaking, traps, culture, pronunciation.
-- **Domenii de vocabular** (cerința lui Victor: general pentru toți + domenii bifate de fiecare): lista în `data/domains.js`, cuvintele în `data/dom_*.js` (A1–B2) și `vocab_it_*.js` (A1–C1). `w.pack` = `daily` (general, mereu activ) sau id de domeniu; `settings.packs[id] === true` = bifat; la instalare nouă niciunul.
+- **Domenii de vocabular** (cerința lui Victor: general pentru toți + domenii bifate de fiecare): lista în `data/domains.js`, cuvintele în `data/dom_*.js` (A1–C1, minimum 100 pe domeniu, verificat în teste) și `vocab_it_*.js` (A1–C1). `w.pack` = `daily` (general, mereu activ) sau id de domeniu; `settings.packs[id] === true` = bifat; la instalare nouă niciunul.
   - Un cuvânt din `dom_*` care există deja nu se dublează: se leagă prin `w.doms[id] = nivel`. Alt sens → notă în paranteză (`der Maler (Handwerker)`).
   - `general: [teme]` în `vocab_it_*` = teme mutate în vocabularul general; id-urile rămân `it:…` (progresul vechi).
   - Capitolele au doar vocabular general. `unseenWords(scope)`: fără scope amestecă domeniile după `itShare` %, fără să treacă de nivelul la care e vocabularul general; `dom:id` = doar domeniul.
@@ -68,11 +68,9 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - Play Store: cont, 12 testeri/14 zile, AAB, politică de confidențialitate, Data safety, buton de raportare a conținutului AI, fără mărcile „Goethe” / „Menschen”.
 
 ## Idei viitoare
+- Texte și role-play pe domeniu (acum domeniile au doar vocabular). Lista Goethe B1 a putut fi citită doar A–„Gegenteil”; restul cuvintelor uzuale sunt alese fără listă.
 - Export progres ca PDF.
-- Încă ~650 de cuvinte uzuale A2–B1 (candidați după comparația cu lista Goethe, din care s-a putut citi doar A–„Gegenteil”).
 - Mai mult vocabular C1 (tranșa 4).
-- Domenii: mai multe cuvinte (cele 9 noi au 42–50 fiecare, fără C1), texte și role-play pe domeniu.
-- Exemplele cu servere / baze de date din lecțiile de gramatică și din câteva texte și sarcini de scriere, înlocuite cu exemple generale.
 
 ## Istoric release-uri
 | Versiune | Conținut |
@@ -90,3 +88,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.3 | repetări aleatorii cu altă variantă după greșeală, regulile der/die/das la exersare, exerciții noi A1–C1, capcane, cultură |
 | v2.0.4 | înregistrare și „Am fost înțeles?”, vorbire zilnică, dialoguri cu rol și două voci, ascultare pe drum, întrebări orale, cuvinte înainte de text, recapitulări, „Pot deja…”, 2 seturi de examen cu Sprechen, plasare până la C1, +565 cuvinte, +104 texte, +409 exerciții, pictograme ca fișiere, voce în exercițiile cu AI |
 | v2.0.5 | vocabular general mereu activ + 10 domenii de bifat (9 noi + IT), ecran „Domeniile mele”, +307 cuvinte, profesor AI și capitole fără accent pe IT |
+| v2.0.6 | +682 cuvinte uzuale A2–B1 (`vocab_a2e`, `vocab_b1k`), cele 9 domenii mărite la 107–115 cuvinte cu nivel C1, exemplele cu servere/baze de date înlocuite cu unele generale; în domeniu apar întâi cuvintele proprii |

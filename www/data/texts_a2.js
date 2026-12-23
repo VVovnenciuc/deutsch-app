@@ -1,16 +1,16 @@
 // Texte de citit / ascultat — A2
 export default [
 { id: 't-a2-1', ch: 'k-a2-1', level: 'A2', kind: 'Blog', title: 'Mein erster Job',
-  de: `Nach der Schule habe ich in Lissabon Informatik studiert. Das Studium hat fünf Jahre gedauert. Mein erster Job war in einer kleinen Firma. Dort habe ich Programme getestet und Kunden geholfen. Am Anfang war alles neu und ich war oft nervös. Aber meine Kollegen waren sehr nett und haben mir viel erklärt. Nach zwei Jahren bin ich zu einer größeren Firma gewechselt. Dort habe ich mit Datenbanken gearbeitet. Das hat mir sofort gefallen.`,
-  ro: `După școală am studiat informatica la Lisabona. Studiile au durat cinci ani. Primul meu job a fost într-o firmă mică. Acolo am testat programe și am ajutat clienți. La început totul era nou și eram des emoționat. Dar colegii mei au fost foarte drăguți și mi-au explicat multe. După doi ani m-am mutat la o firmă mai mare. Acolo am lucrat cu baze de date. Asta mi-a plăcut imediat.`,
+  de: `Nach der Schule habe ich in Lissabon Tourismus studiert. Das Studium hat fünf Jahre gedauert. Mein erster Job war in einer kleinen Firma. Dort habe ich Reisen verkauft und Kunden geholfen. Am Anfang war alles neu und ich war oft nervös. Aber meine Kollegen waren sehr nett und haben mir viel erklärt. Nach zwei Jahren bin ich zu einer größeren Firma gewechselt. Dort habe ich Gruppenreisen organisiert. Das hat mir sofort gefallen.`,
+  ro: `După școală am studiat turismul la Lisabona. Studiile au durat cinci ani. Primul meu job a fost într-o firmă mică. Acolo am vândut excursii și am ajutat clienți. La început totul era nou și eram des emoționat. Dar colegii mei au fost foarte drăguți și mi-au explicat multe. După doi ani m-am mutat la o firmă mai mare. Acolo am organizat excursii de grup. Asta mi-a plăcut imediat.`,
   q: [
     ['mc', 'Wie lange hat das Studium gedauert?', 'Cât au durat studiile?', ['fünf Jahre', 'zwei Jahre', 'drei Jahre']],
     ['tf', 'Der erste Job war in einer großen Firma.', 'Primul job a fost într-o firmă mare.', false],
-    ['mc', 'Was hat er im ersten Job gemacht?', 'Ce a făcut la primul job?', ['Programme getestet und Kunden geholfen', 'Datenbanken verwaltet', 'Kurse gegeben']],
+    ['mc', 'Was hat er im ersten Job gemacht?', 'Ce a făcut la primul job?', ['Reisen verkauft und Kunden geholfen', 'Hotels gebaut', 'Kurse gegeben']],
     ['tf', 'Die Kollegen haben ihm geholfen.', 'Colegii l-au ajutat.', true],
     ['mc', 'Wann hat er die Firma gewechselt?', 'Când a schimbat firma?', ['nach zwei Jahren', 'nach fünf Jahren', 'nach einem Jahr']],
   ],
-  dict: ['Mein erster Job war in einer kleinen Firma.', 'Am Anfang war alles neu.', 'Dort habe ich mit Datenbanken gearbeitet.'] },
+  dict: ['Mein erster Job war in einer kleinen Firma.', 'Am Anfang war alles neu.', 'Dort habe ich Gruppenreisen organisiert.'] },
 
 { id: 't-a2-2', ch: 'k-a2-2', level: 'A2', kind: 'Aushang', title: 'Information für alle Mieter',
   de: `Liebe Mieterinnen und Mieter,
@@ -80,25 +80,25 @@ Und eine weitere Information: Der Zug nach Berlin fährt heute nicht von Gleis 3
   ],
   dict: ['Grund ist eine technische Störung.', 'Wir bitten um Entschuldigung.', 'Bitte beachten Sie die Änderung.'] },
 
-{ id: 't-a2-6', ch: 'k-a2-6', level: 'A2', kind: 'Stellenanzeige', title: 'IT-Mitarbeiter gesucht',
-  de: `Wir suchen ab sofort einen IT-Mitarbeiter (m/w/d) in Vollzeit.
-Ihre Aufgaben: Sie betreuen unsere Server und Datenbanken, machen Backups und helfen den Kollegen bei Problemen.
-Sie haben: eine Ausbildung oder ein Studium in Informatik und zwei Jahre Berufserfahrung. Sie sprechen gut Englisch, Deutsch auf Niveau B1 ist ein Vorteil.
-Wir bieten: ein gutes Gehalt, flexible Arbeitszeiten und zwei Tage Homeoffice pro Woche.
-Bitte schicken Sie Ihre Bewerbung mit Lebenslauf per E-Mail an jobs@datafirma.de.`,
-  ro: `Căutăm de urgență un angajat IT (b/f/d) cu normă întreagă.
-Sarcinile dvs.: vă ocupați de serverele și bazele noastre de date, faceți backup-uri și ajutați colegii cu problemele.
-Aveți: o calificare sau studii în informatică și doi ani de experiență profesională. Vorbiți bine engleza, germana la nivel B1 e un avantaj.
-Oferim: un salariu bun, program flexibil și două zile de lucru de acasă pe săptămână.
-Vă rugăm să trimiteți candidatura cu CV pe e-mail la jobs@datafirma.de.`,
+{ id: 't-a2-6', ch: 'k-a2-6', level: 'A2', kind: 'Stellenanzeige', title: 'Mitarbeiter für den Empfang gesucht',
+  de: `Wir suchen ab sofort einen Mitarbeiter (m/w/d) für den Empfang in Vollzeit.
+Ihre Aufgaben: Sie begrüßen unsere Gäste, beantworten Anrufe und E-Mails und helfen den Kollegen im Büro.
+Sie haben: eine Ausbildung im Büro oder im Hotel und zwei Jahre Berufserfahrung. Sie sprechen gut Deutsch, Englisch ist ein Vorteil.
+Wir bieten: ein gutes Gehalt, flexible Arbeitszeiten und 30 Tage Urlaub pro Jahr.
+Bitte schicken Sie Ihre Bewerbung mit Lebenslauf per E-Mail an Frau Becker.`,
+  ro: `Căutăm imediat un angajat (b/f/d) pentru recepție, cu normă întreagă.
+Sarcinile dvs.: întâmpinați oaspeții, răspundeți la telefoane și e-mailuri și ajutați colegii din birou.
+Aveți: o calificare de birou sau hotelieră și doi ani de experiență profesională. Vorbiți bine germana, engleza e un avantaj.
+Oferim: un salariu bun, program flexibil și 30 de zile de concediu pe an.
+Vă rugăm să trimiteți candidatura cu CV pe e-mail doamnei Becker.`,
   q: [
     ['tf', 'Die Stelle ist in Teilzeit.', 'Postul e cu jumătate de normă.', false],
-    ['mc', 'Was gehört zu den Aufgaben?', 'Ce face parte din sarcini?', ['Backups machen', 'Kunden besuchen', 'Rechnungen schreiben']],
+    ['mc', 'Was gehört zu den Aufgaben?', 'Ce face parte din sarcini?', ['Gäste begrüßen', 'Zimmer putzen', 'Rechnungen schreiben']],
     ['mc', 'Wie viel Berufserfahrung braucht man?', 'De câtă experiență e nevoie?', ['zwei Jahre', 'fünf Jahre', 'keine']],
-    ['tf', 'Deutsch B1 ist Pflicht.', 'Germana B1 e obligatorie.', false],
-    ['mc', 'Wie viele Tage Homeoffice gibt es?', 'Câte zile de lucru de acasă sunt?', ['zwei pro Woche', 'fünf pro Woche', 'keine']],
+    ['tf', 'Englisch ist Pflicht.', 'Engleza e obligatorie.', false],
+    ['mc', 'Wie viel Urlaub gibt es?', 'Cât concediu este?', ['30 Tage pro Jahr', '20 Tage pro Jahr', '14 Tage pro Jahr']],
   ],
-  dict: ['Wir suchen ab sofort einen IT-Mitarbeiter.', 'Sie sprechen gut Englisch.', 'Wir bieten ein gutes Gehalt.'] },
+  dict: ['Wir suchen ab sofort einen Mitarbeiter.', 'Sie sprechen gut Deutsch.', 'Wir bieten ein gutes Gehalt.'] },
 
 { id: 't-a2-7', ch: 'k-a2-7', level: 'A2', kind: 'Text', title: 'Ohne Handy?',
   de: `Letzten Monat hat Sophie ein Experiment gemacht: eine Woche ohne Smartphone. Am ersten Tag war es sehr schwer. Sie wollte immer ihre Nachrichten lesen. Am zweiten Tag hat sie einen Wecker gekauft, denn ihr Handy war auch ihr Wecker. Nach drei Tagen hat sie gemerkt: Sie hat mehr Zeit. Sie hat zwei Bücher gelesen und mit ihren Freunden telefoniert – mit dem alten Telefon zu Hause. Nach einer Woche hat sie das Handy wieder benutzt, aber jetzt macht sie es abends um neun Uhr aus.`,

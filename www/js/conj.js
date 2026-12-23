@@ -145,7 +145,7 @@ export const TENSES = [
     notes: ['La <b>du</b>, schimbarea e → i/ie se păstrează: <i>nimm! gib! lies! hilf! sprich!</i> — dar a → ä nu: <i>fahr! schlaf!</i>', 'Rădăcină în -t/-d: <i>arbeite! warte! finde!</i>', 'sein: <i>sei! seid! seien Sie!</i>', 'Cu <b>bitte</b> și <b>mal</b> sună mai politicos: <i>Komm bitte mal her.</i>'],
     signal: 'bitte, mal, doch' },
   { id: 'passiv', name: 'Pasivul', ro: 'diateza pasivă', level: 'B1', group: 'Pasiv', passive: true, lessons: ['b1-03', 'b1-04', 'b2-03'],
-    use: 'Când contează <b>acțiunea</b>, nu cine o face: <i>Die Datenbank wird jede Nacht gesichert.</i> Foarte frecvent în texte tehnice, știri, instrucțiuni.',
+    use: 'Când contează <b>acțiunea</b>, nu cine o face: <i>Das Brot wird jeden Morgen gebacken.</i> Foarte frecvent în texte tehnice, știri, instrucțiuni.',
     form: '<b>werden</b> (în timpul dorit) + <b>Partizip II</b>',
     notes: ['Präsens: wird gebaut · Präteritum: wurde gebaut · Perfekt: <b>ist</b> gebaut <b>worden</b> (nu „geworden”!) · Plusquamperfekt: war gebaut worden · Futur: wird gebaut werden · cu modal: muss gebaut werden.', 'Cine face acțiunea: <b>von</b> + dativ (persoane), <b>durch</b> + acuzativ (mijloace).', 'Pasivul de stare (Zustandspassiv): <b>sein + Partizip II</b> = rezultatul: <i>Die Tür ist geschlossen.</i>'],
     signal: 'von, durch, man (alternativa activă)' },

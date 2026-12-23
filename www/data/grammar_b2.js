@@ -10,23 +10,23 @@ export default [
     { h: 'Recapitulare', html: `<p><b>Prezent:</b> würde + infinitiv sau formele proprii (wäre, hätte, könnte, müsste, dürfte, wüsste, käme, ginge, gäbe). <b>Trecut:</b> hätte/wäre + participiu II.</p>
 <table><tr><th>funcție</th><th>exemplu</th></tr>
 <tr><td>dorință ireală</td><td>Wenn ich doch mehr Zeit hätte! · Hätte ich das bloß gewusst!</td></tr>
-<tr><td>condiție ireală</td><td>Wäre der Index vorhanden, liefe die Abfrage schneller.</td></tr>
+<tr><td>condiție ireală</td><td>Wäre das Wetter besser, gingen wir spazieren.</td></tr>
 <tr><td>politețe</td><td>Wären Sie so freundlich, mir das zu schicken?</td></tr>
 <tr><td>presupunere prudentă</td><td>Das dürfte das Problem sein.</td></tr></table>
 <p class="note">Fără <b>wenn</b>, verbul trece pe <b>locul 1</b>: <i>Hätte ich Zeit, käme ich mit.</i></p>` },
     { h: 'Comparații ireale', html: `<ul><li><b>als ob / als wenn</b> + verb la final: <i>Er tut so, als ob er alles wüsste.</i></li>
 <li><b>als</b> + verb imediat după: <i>Er tut so, als wüsste er alles.</i></li>
 <li>Trecut: <i>Sie sieht aus, als hätte sie die ganze Nacht gearbeitet.</i></li></ul>
-<ul class="ex"><li>Es sieht so aus, als ob der Server überlastet wäre. — Pare că serverul ar fi supraîncărcat.</li><li>Er redet, als wäre er der Chef. — Vorbește de parcă ar fi șeful.</li><li>Hätten wir früher getestet, wäre das nicht passiert. — Dacă am fi testat mai devreme, nu s-ar fi întâmplat.</li></ul>` },
+<ul class="ex"><li>Es sieht so aus, als ob das Geschäft geschlossen wäre. — Pare că magazinul ar fi închis.</li><li>Er redet, als wäre er der Chef. — Vorbește de parcă ar fi șeful.</li><li>Hätten wir früher gefragt, wäre das nicht passiert. — Dacă am fi întrebat mai devreme, nu s-ar fi întâmplat.</li></ul>` },
   ],
   exercises: [
     T('Er tut so, als ob er alles ___. (wissen, K II)', 'wüsste'),
     T('Er tut so, als ___ er alles. (wissen, K II, fără ob)', 'wüsste'),
     T('Sie sieht aus, als ___ sie nicht geschlafen. (haben)', 'hätte'),
     T('___ ich Zeit, käme ich mit. (haben, fără wenn)', 'Hätte'),
-    T('Wenn der Index vorhanden ___, wäre die Abfrage schneller. (sein)', 'wäre'),
+    T('Wenn das Wetter besser ___, gingen wir spazieren. (sein)', 'wäre'),
     T('Das ___ das Problem sein. (dürfen, presupunere)', 'dürfte'),
-    T('Wenn es keine Backups ___, hätten wir alles verloren. (geben)', 'gäbe'),
+    T('Wenn es keine Ampeln ___, hätten wir viel mehr Unfälle. (geben)', 'gäbe'),
     M('„De parcă n-ar fi auzit nimic.”', ['Als ob er nichts gehört hätte.', 'Als ob er nichts gehört hat.', 'Als hätte er nichts hören.'], 'Als ob er nichts gehört hätte.'),
     O('Vorbește de parcă ar fi șeful.', 'Er redet, als wäre er der Chef.'),
     O('Dacă am fi testat mai devreme, nu s-ar fi întâmplat.', 'Hätten wir früher getestet, wäre das nicht passiert.'),
@@ -37,11 +37,11 @@ export default [
   sections: [
     { h: 'Forme', html: `<table><tr><th>timp</th><th>formă</th><th>exemplu</th></tr>
 <tr><td>prezent</td><td>rădăcină + -e</td><td>Er sagt, er <b>habe</b> keine Zeit / er <b>komme</b> später.</td></tr>
-<tr><td>trecut</td><td>habe / sei + participiu</td><td>Sie sagt, sie <b>habe</b> das Backup <b>gemacht</b> / sie <b>sei</b> krank <b>gewesen</b>.</td></tr>
+<tr><td>trecut</td><td>habe / sei + participiu</td><td>Sie sagt, sie <b>habe</b> die Arbeit <b>gemacht</b> / sie <b>sei</b> krank <b>gewesen</b>.</td></tr>
 <tr><td>viitor</td><td>werde + infinitiv</td><td>Er sagt, er <b>werde</b> das morgen <b>erledigen</b>.</td></tr></table>
 <p>Unde Konjunktiv I e identic cu indicativul (mai ales la plural și ich), se folosește <b>Konjunktiv II</b>: <i>Sie sagen, sie <b>hätten</b> keine Zeit.</i></p>
-<ul><li>Întrebări indirecte: <i>Er fragt, <b>ob</b> der Server laufe / <b>wann</b> das Update komme.</i></li><li>Imperativ indirect: <b>sollen / mögen</b>: <i>Er sagt, ich <b>solle</b> warten.</i></li></ul>
-<ul class="ex"><li>Der Sprecher erklärte, die Störung sei behoben. — Purtătorul de cuvânt a explicat că defecțiunea ar fi remediată.</li><li>Laut Hersteller werde das Update nächste Woche veröffentlicht. — Potrivit producătorului, actualizarea va fi publicată săptămâna viitoare.</li></ul>` },
+<ul><li>Întrebări indirecte: <i>Er fragt, <b>ob</b> der Zug fahre / <b>wann</b> der Bus komme.</i></li><li>Imperativ indirect: <b>sollen / mögen</b>: <i>Er sagt, ich <b>solle</b> warten.</i></li></ul>
+<ul class="ex"><li>Der Sprecher erklärte, die Störung sei behoben. — Purtătorul de cuvânt a explicat că defecțiunea ar fi remediată.</li><li>Laut Verlag werde das Buch nächste Woche veröffentlicht. — Potrivit editurii, cartea va fi publicată săptămâna viitoare.</li></ul>` },
   ],
   exercises: [
     T('Er sagt, er ___ keine Zeit. (haben, K I)', 'habe'),
@@ -49,8 +49,8 @@ export default [
     T('Er sagt, er ___ das morgen erledigen. (werden, K I)', 'werde'),
     T('Sie sagen, sie ___ keine Zeit. (haben — K II, pentru că K I = indicativ)', 'hätten'),
     T('Der Chef sagt, ich ___ warten. (sollen, K I)', 'solle'),
-    T('Er fragt, ob der Server ___. (laufen, K I)', 'laufe'),
-    T('Sie erklärte, sie ___ das Backup gemacht. (haben, K I)', 'habe'),
+    T('Er fragt, ob der Zug pünktlich ___. (fahren, K I)', 'fahre'),
+    T('Sie erklärte, sie ___ die Arbeit gemacht. (haben, K I)', 'habe'),
     M('„Spune că a venit ieri.” (vorbire indirectă)', ['Er sagt, er sei gestern gekommen.', 'Er sagt, er habe gestern gekommen.', 'Er sagt, er ist gestern kommen.'], 'Er sagt, er sei gestern gekommen.'),
     O('Purtătorul de cuvânt a explicat că defecțiunea ar fi remediată.', 'Der Sprecher erklärte, die Störung sei behoben.'),
     T('Tradu (K I): Spune că va suna mâine.', ['Er sagt, er werde morgen anrufen'], ''),
@@ -65,7 +65,7 @@ export default [
 <tr><td>Das kann man nicht erklären.</td><td>Das ist nicht <b>erklärbar</b> / unerklärlich.</td></tr>
 <tr><td>Die Tür wird geöffnet.</td><td><b>Man</b> öffnet die Tür.</td></tr></table>
 <div class="note"><b>sein + zu</b> = poate fi / trebuie (din context): <i>Die Formulare sind bis Freitag abzugeben.</i> (trebuie depuse) · <i>Der Fehler ist leicht zu finden.</i> (poate fi găsită)</div>
-<ul class="ex"><li>Die Datenbank lässt sich problemlos migrieren. — Baza de date se poate migra fără probleme.</li><li>Die Anweisungen sind genau zu befolgen. — Instrucțiunile trebuie urmate exact.</li><li>Der Fehler ist reproduzierbar. — Eroarea poate fi reprodusă.</li></ul>` },
+<ul class="ex"><li>Das Fenster lässt sich problemlos öffnen. — Fereastra se poate deschide fără probleme.</li><li>Die Anweisungen sind genau zu befolgen. — Instrucțiunile trebuie urmate exact.</li><li>Der Fehler ist reproduzierbar. — Eroarea poate fi reprodusă.</li></ul>` },
   ],
   exercises: [
     T('Das Problem ___ sich leicht lösen.', 'lässt'),
@@ -75,7 +75,7 @@ export default [
     T('Die Formulare ___ bis Freitag abzugeben. (sein)', 'sind'),
     M('„Datele pot fi restaurate.” fără pasiv:', ['Die Daten lassen sich wiederherstellen.', 'Die Daten lässt wiederherstellen.', 'Die Daten sind wiederherstellen.'], 'Die Daten lassen sich wiederherstellen.'),
     M('„Der Fehler ist leicht zu finden” înseamnă:', ['Eroarea poate fi găsită ușor.', 'Eroarea trebuie găsită ușor.', 'Eroarea a fost găsită.'], 'Eroarea poate fi găsită ușor.'),
-    O('Baza de date se poate migra fără probleme.', 'Die Datenbank lässt sich problemlos migrieren.'),
+    O('Fereastra se poate deschide fără probleme.', 'Das Fenster lässt sich problemlos öffnen.'),
     O('Instrucțiunile trebuie urmate exact.', 'Die Anweisungen sind genau zu befolgen.'),
     T('Transformă: Das kann man nicht reparieren → Das ist nicht ___.', 'reparierbar'),
   ],
@@ -86,22 +86,22 @@ export default [
     { h: 'Propoziția relativă „comprimată”', html: `<p>În textele scrise, o propoziție relativă se poate transforma într-un <b>atribut înaintea substantivului</b>, cu participiul la final:</p>
 <table><tr><th>relativă</th><th>atribut extins</th></tr>
 <tr><td>die Kosten, <b>die seit Jahren steigen</b></td><td>die <b>seit Jahren steigenden</b> Kosten (part. I = activ, simultan)</td></tr>
-<tr><td>das Backup, <b>das gestern erstellt wurde</b></td><td>das <b>gestern erstellte</b> Backup (part. II = pasiv / încheiat)</td></tr>
-<tr><td>der Server, <b>der nachts ausgefallen ist</b></td><td>der <b>nachts ausgefallene</b> Server</td></tr>
+<tr><td>das Haus, <b>das neu gebaut wurde</b></td><td>das <b>neu gebaute</b> Haus (part. II = pasiv / încheiat)</td></tr>
+<tr><td>der Zug, <b>der gestern ausgefallen ist</b></td><td>der <b>gestern ausgefallene</b> Zug</td></tr>
 <tr><td>die Aufgabe, <b>die noch zu erledigen ist</b></td><td>die <b>noch zu erledigende</b> Aufgabe (zu + part. I = trebuie făcut)</td></tr></table>
 <p>Participiul se declină ca un adjectiv. Citește atributul <b>de la substantiv înapoi</b>.</p>
 <ul class="ex"><li>Die von uns entwickelte Lösung spart Zeit. — Soluția dezvoltată de noi economisește timp.</li><li>Die ständig wachsende Datenmenge ist ein Problem. — Volumul de date în continuă creștere e o problemă.</li><li>Die zu prüfenden Daten liegen im Ordner. — Datele de verificat sunt în folder.</li></ul>` },
   ],
   exercises: [
     T('die Kosten, die steigen → die ___ Kosten (part. I)', 'steigenden'),
-    T('das Backup, das gestern erstellt wurde → das gestern ___ Backup', 'erstellte'),
-    T('der Server, der ausgefallen ist → der ___ Server', 'ausgefallene'),
+    T('das Dokument, das gestern erstellt wurde → das gestern ___ Dokument', 'erstellte'),
+    T('der Zug, der ausgefallen ist → der ___ Zug', 'ausgefallene'),
     T('die Daten, die zu prüfen sind → die zu ___ Daten', 'prüfenden'),
     T('die Lösung, die von uns entwickelt wurde → die von uns ___ Lösung', 'entwickelte'),
     M('„die ständig wachsende Datenmenge” =', ['volumul de date în continuă creștere', 'volumul de date care a crescut', 'volumul de date care trebuie să crească'], 'volumul de date în continuă creștere'),
     M('„die noch zu erledigende Aufgabe” =', ['sarcina încă de făcut', 'sarcina deja făcută', 'sarcina care se face acum'], 'sarcina încă de făcut'),
     O('Soluția dezvoltată de noi economisește timp.', 'Die von uns entwickelte Lösung spart Zeit.'),
-    T('der Server, der seit Tagen läuft → der seit Tagen ___ Server', 'laufende'),
+    T('der Film, der gerade läuft → der gerade ___ Film', 'laufende'),
   ],
 },
 {
@@ -114,7 +114,7 @@ export default [
 <tr><td>Wenn ein Fehler auftritt, …</td><td><b>Bei Auftreten</b> eines Fehlers …</td></tr>
 <tr><td>Obwohl es Probleme gab, …</td><td><b>Trotz</b> der Probleme …</td></tr>
 <tr><td>Damit die Daten geschützt werden, …</td><td><b>Zum Schutz</b> der Daten …</td></tr>
-<tr><td>Während wir migrieren, …</td><td><b>Während der Migration</b> …</td></tr></table>
+<tr><td>Während wir umziehen, …</td><td><b>Während des Umzugs</b> …</td></tr></table>
 <div class="tip">Conjuncție → prepoziție: weil → wegen/aufgrund · wenn → bei · nachdem → nach · bevor → vor · obwohl → trotz · damit/um…zu → zu/für · während → während. Complementul verbului devine <b>genitiv</b>: die Daten schützen → der Schutz <b>der Daten</b>.</div>` },
   ],
   exercises: [
@@ -123,10 +123,10 @@ export default [
     T('Wenn ein Fehler auftritt → ___ Auftreten eines Fehlers', 'Bei'),
     T('Obwohl es Probleme gab → ___ der Probleme', 'Trotz'),
     T('Damit die Daten geschützt werden → Zum ___ der Daten', 'Schutz'),
-    T('Bevor wir das Update einspielen → ___ dem Einspielen des Updates', 'Vor'),
-    M('Nominal: „Weil der Server ausgefallen ist, …”', ['Wegen des Ausfalls des Servers …', 'Wegen der Server ausgefallen …', 'Bei Ausfall dem Server …'], 'Wegen des Ausfalls des Servers …'),
+    T('Bevor wir den Vertrag unterschreiben → ___ dem Unterschreiben des Vertrags', 'Vor'),
+    M('Nominal: „Weil der Zug ausgefallen ist, …”', ['Wegen des Ausfalls des Zuges …', 'Wegen der Zug ausgefallen …', 'Bei Ausfall dem Zug …'], 'Wegen des Ausfalls des Zuges …'),
     M('Verbal: „Nach Abschluss der Arbeiten …”', ['Nachdem die Arbeiten abgeschlossen waren, …', 'Weil die Arbeiten abgeschlossen sind, …', 'Obwohl die Arbeiten abgeschlossen waren, …'], 'Nachdem die Arbeiten abgeschlossen waren, …'),
-    O('În timpul migrării sistemul e offline.', 'Während der Migration ist das System offline.'),
+    O('În timpul renovării magazinul e închis.', 'Während der Renovierung ist das Geschäft geschlossen.'),
     T('Nominal: um Kosten zu sparen → zur ___ von Kosten', 'Einsparung'),
   ],
 },
@@ -152,7 +152,7 @@ export default [
   ],
   exercises: [
     T('Wir müssen eine Entscheidung ___.', 'treffen'),
-    T('Die Firma stellt uns die Server zur ___.', 'Verfügung'),
+    T('Die Firma stellt uns die Geräte zur ___.', 'Verfügung'),
     T('Das Gesetz tritt im Januar in ___.', 'Kraft'),
     T('Diese Lösung kommt nicht in ___.', 'Frage'),
     T('Ich möchte einen Antrag ___.', 'stellen'),
@@ -168,32 +168,32 @@ export default [
   sections: [
     { h: 'Mod, consecință, condiție', html: `<table><tr><th>conj.</th><th>sens</th><th>exemplu</th></tr>
 <tr><td>indem</td><td>prin faptul că (mod)</td><td>Man spart Zeit, indem man Aufgaben automatisiert.</td></tr>
-<tr><td>dadurch, dass</td><td>prin faptul că</td><td>Dadurch, dass wir Indizes angelegt haben, ist die Abfrage schneller.</td></tr>
-<tr><td>sodass / so …, dass</td><td>astfel încât</td><td>Der Server war so überlastet, dass er abstürzte.</td></tr>
+<tr><td>dadurch, dass</td><td>prin faptul că</td><td>Dadurch, dass wir früh gebucht haben, war die Reise billiger.</td></tr>
+<tr><td>sodass / so …, dass</td><td>astfel încât</td><td>Der Koffer war so schwer, dass er riss.</td></tr>
 <tr><td>sofern / falls</td><td>cu condiția să / în caz că</td><td>Sofern keine Fehler auftreten, sind wir um 22 Uhr fertig.</td></tr>
-<tr><td>je nachdem, ob/wie</td><td>în funcție de</td><td>Je nachdem, wie groß die Datenbank ist, dauert das Backup lange.</td></tr>
-<tr><td>wobei</td><td>deși / iar (restricție)</td><td>Das Update war erfolgreich, wobei es ein paar Warnungen gab.</td></tr>
+<tr><td>je nachdem, ob/wie</td><td>în funcție de</td><td>Je nachdem, wie groß die Wohnung ist, dauert der Umzug lange.</td></tr>
+<tr><td>wobei</td><td>deși / iar (restricție)</td><td>Das Fest war schön, wobei es ein paar kleine Pannen gab.</td></tr>
 <tr><td>ohne dass</td><td>fără ca</td><td>Er hat das geändert, ohne dass jemand es wusste.</td></tr>
 <tr><td>(an)statt dass</td><td>în loc ca</td><td>Statt dass er hilft, beschwert er sich.</td></tr>
-<tr><td>soweit / soviel</td><td>din câte</td><td>Soweit ich weiß, ist das Backup fertig.</td></tr></table>` },
+<tr><td>soweit / soviel</td><td>din câte</td><td>Soweit ich weiß, ist das Büro geschlossen.</td></tr></table>` },
   ],
   exercises: [
     M('Man spart Zeit, ___ man Aufgaben automatisiert.', ['indem', 'sodass', 'sofern'], 'indem'),
-    M('Der Server war so überlastet, ___ er abstürzte.', ['dass', 'indem', 'wobei'], 'dass'),
+    M('Der Koffer war so schwer, ___ er riss.', ['dass', 'indem', 'wobei'], 'dass'),
     M('___ keine Fehler auftreten, sind wir um 22 Uhr fertig.', ['Sofern', 'Indem', 'Wobei'], 'Sofern'),
-    M('___ wie groß die Datenbank ist, dauert es lange.', ['Je nachdem,', 'Sodass', 'Indem'], 'Je nachdem,'),
+    M('___ wie groß die Wohnung ist, dauert es lange.', ['Je nachdem,', 'Sodass', 'Indem'], 'Je nachdem,'),
     M('Er hat das geändert, ___ jemand es wusste.', ['ohne dass', 'indem', 'sodass'], 'ohne dass'),
-    M('___ ich weiß, ist das Backup fertig.', ['Soweit', 'Sodass', 'Indem'], 'Soweit'),
-    T('___, dass wir Indizes angelegt haben, ist die Abfrage schneller. (prin faptul că)', 'Dadurch'),
+    M('___ ich weiß, ist das Büro geschlossen.', ['Soweit', 'Sodass', 'Indem'], 'Soweit'),
+    T('___, dass wir früh gebucht haben, war die Reise billiger. (prin faptul că)', 'Dadurch'),
     O('Economisești timp automatizând sarcinile.', 'Man spart Zeit, indem man Aufgaben automatisiert.'),
-    O('Din câte știu, backup-ul e gata.', 'Soweit ich weiß, ist das Backup fertig.'),
+    O('Din câte știu, biroul e închis.', 'Soweit ich weiß, ist das Büro geschlossen.'),
   ],
 },
 {
   id: 'b2-08', level: 'B2', title: 'Concesie și opoziție', sub: 'obwohl · dennoch · zwar … aber · während · wohingegen',
   sections: [
     { h: 'Opoziție și concesie', html: `<table><tr><th>tip</th><th>cuvinte</th><th>exemplu</th></tr>
-<tr><td>conjuncții (verb final)</td><td>obwohl, obgleich, wenngleich, während, wohingegen</td><td>Während MySQL weit verbreitet ist, bietet PostgreSQL mehr Funktionen.</td></tr>
+<tr><td>conjuncții (verb final)</td><td>obwohl, obgleich, wenngleich, während, wohingegen</td><td>Während der Bus billiger ist, bietet der Zug mehr Komfort.</td></tr>
 <tr><td>adverbe (verb poz. 2)</td><td>trotzdem, dennoch, allerdings, jedoch, dagegen, hingegen</td><td>Das System ist alt, dennoch läuft es stabil.</td></tr>
 <tr><td>prepoziții (gen.)</td><td>trotz, ungeachtet</td><td>Trotz intensiver Tests trat der Fehler auf.</td></tr>
 <tr><td>perechi</td><td>zwar … aber · auch wenn · selbst wenn</td><td>Die Lösung ist zwar teuer, aber effektiv. · Selbst wenn wir sofort anfangen, schaffen wir es nicht.</td></tr></table>
@@ -219,7 +219,7 @@ export default [
 <tr><td>angesichts</td><td>având în vedere</td><td>angesichts der hohen Kosten</td></tr>
 <tr><td>hinsichtlich / bezüglich</td><td>în ceea ce privește</td><td>bezüglich Ihrer Anfrage</td></tr>
 <tr><td>infolge</td><td>ca urmare a</td><td>infolge eines Stromausfalls</td></tr>
-<tr><td>mithilfe</td><td>cu ajutorul</td><td>mithilfe eines Skripts</td></tr>
+<tr><td>mithilfe</td><td>cu ajutorul</td><td>mithilfe eines Wörterbuchs</td></tr>
 <tr><td>anhand</td><td>pe baza (unor date)</td><td>anhand der Protokolle</td></tr>
 <tr><td>zugunsten</td><td>în favoarea</td><td>zugunsten der Kunden</td></tr>
 <tr><td>innerhalb / außerhalb</td><td>în interiorul / în afara</td><td>innerhalb von 24 Stunden / außerhalb der Geschäftszeiten</td></tr>
@@ -232,7 +232,7 @@ export default [
     T('___ der hohen Kosten verzichten wir darauf. (având în vedere)', 'Angesichts'),
     T('___ Ihrer Anfrage teile ich Ihnen mit … (în legătură cu)', ['Bezüglich', 'Hinsichtlich']),
     T('___ eines Stromausfalls fiel das System aus. (ca urmare a)', 'Infolge'),
-    T('___ eines Skripts automatisieren wir das. (cu ajutorul)', 'Mithilfe'),
+    T('___ eines Wörterbuchs übersetzen wir den Text. (cu ajutorul)', 'Mithilfe'),
     T('___ der Protokolle fanden wir die Ursache. (pe baza)', 'Anhand'),
     T('Aufgrund ___ Fehlers (ein) ist die Seite offline.', 'eines'),
     M('„conform contractului”:', ['laut Vertrag', 'angesichts Vertrag', 'mithilfe Vertrag'], 'laut Vertrag'),
@@ -254,14 +254,14 @@ export default [
 <tr><td>enttäuscht von</td><td>Dat</td><td>dezamăgit de</td></tr>
 <tr><td>bereit zu</td><td>Dat</td><td>pregătit să</td></tr></table>` },
     { h: 'Substantive', html: `<p>das Interesse an (Dat) · die Angst vor (Dat) · die Lust auf (Akk) · die Erfahrung mit (Dat) · der Grund für (Akk) · die Frage nach (Dat) · die Kritik an (Dat) · der Einfluss auf (Akk) · die Voraussetzung für (Akk) · die Bitte um (Akk)</p>
-<ul class="ex"><li>Ich bin für die Datenbanken verantwortlich. — Răspund de bazele de date.</li><li>Ich habe viel Erfahrung mit PostgreSQL. — Am multă experiență cu PostgreSQL.</li><li>Was ist der Grund für den Ausfall? — Care e motivul căderii?</li><li>Ich bin gespannt auf das Ergebnis. — Sunt curios de rezultat.</li></ul>` },
+<ul class="ex"><li>Ich bin für die Kasse verantwortlich. — Răspund de casă.</li><li>Ich habe viel Erfahrung mit Kindern. — Am multă experiență cu copiii.</li><li>Was ist der Grund für die Verspätung? — Care e motivul întârzierii?</li><li>Ich bin gespannt auf das Ergebnis. — Sunt curios de rezultat.</li></ul>` },
   ],
   exercises: [
     T('Das ist ___ Wetter abhängig. (von + dem)', 'vom'),
     T('Ich bin stolz ___ mein Team.', 'auf'),
     T('Sie ist an dem Projekt ___. (interesat)', 'interessiert'),
-    T('Ich bin ___ die Backups verantwortlich.', 'für'),
-    T('Ich habe viel Erfahrung ___ PostgreSQL.', 'mit'),
+    T('Ich bin ___ die Kasse verantwortlich.', 'für'),
+    T('Ich habe viel Erfahrung ___ Kindern.', 'mit'),
     T('Was ist der Grund ___ den Ausfall?', 'für'),
     T('Er hat Angst ___ Fehlern.', 'vor'),
     T('Ich bin gespannt ___ das Ergebnis.', 'auf'),

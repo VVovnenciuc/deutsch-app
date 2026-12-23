@@ -47,7 +47,9 @@ for (const src of VOCAB_SOURCES) {
 export const DOMAIN = {};
 DOMAINS.forEach((d) => {
   DOMAIN[d.id] = d;
-  d.words = WORDS.filter((w) => w.doms?.[d.id]).sort((a, b) => a.doms[d.id].localeCompare(b.doms[d.id]));
+  // pe fiecare nivel, întâi cuvintele proprii domeniului, apoi cele comune cu vocabularul general
+  d.words = WORDS.filter((w) => w.doms?.[d.id])
+    .sort((a, b) => a.doms[d.id].localeCompare(b.doms[d.id]) || (a.pack !== d.id) - (b.pack !== d.id));
 });
 
 // A doua propoziție exemplu pentru cuvintele mai vechi (fișiere separate: germană|exemplu|traducere)

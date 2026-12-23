@@ -56,7 +56,7 @@ export const FRIENDS = [
   { de: 'das Personal', right: 'personalul (angajații)', wrong: 'personal, privat (EN personal)', instead: ['persönlich'], src: 'EN', ex: 'Das Personal ist sehr freundlich.', exRo: 'Personalul e foarte amabil.' },
   { de: 'brav', right: 'cuminte', wrong: 'curajos (EN brave)', instead: ['mutig'], src: 'EN', ex: 'Die Kinder waren heute sehr brav.', exRo: 'Copiii au fost foarte cuminți azi.' },
   { de: 'das Kind', right: 'copilul', wrong: 'amabil (EN kind)', instead: ['freundlich', 'nett'], src: 'EN', ex: 'Das Kind spielt im Garten.', exRo: 'Copilul se joacă în grădină.' },
-  { de: 'der Mist', right: 'gunoiul / prostia („rahat”)', wrong: 'ceața (EN mist)', instead: ['der Nebel'], src: 'EN', ex: 'So ein Mist! Der Server ist wieder down.', exRo: 'Ce naiba! Serverul iar a căzut.' },
+  { de: 'der Mist', right: 'gunoiul / prostia („rahat”)', wrong: 'ceața (EN mist)', instead: ['der Nebel'], src: 'EN', ex: 'So ein Mist! Der Bus ist schon weg.', exRo: 'Ce naiba! Autobuzul a plecat deja.' },
 ];
 
 // Greșeli tipice — lecții scurte (aceleași componente ca lecțiile de gramatică)
@@ -70,7 +70,7 @@ export const TRAP_LESSONS = [
 <tr><td>Am Montag</td><td><b>habe</b></td><td>ich ein Meeting.</td></tr>
 <tr><td>Leider</td><td><b>kann</b></td><td>ich nicht kommen.</td></tr></table>
 <div class="tip">❌ Heute ich gehe ins Büro. ✅ Heute gehe ich ins Büro.</div>
-<ul class="ex"><li>Morgen arbeite ich von zu Hause. — Mâine lucrez de acasă.</li><li>Dann starte ich den Server neu. — Apoi repornesc serverul.</li><li>Deshalb bin ich müde. — De aceea sunt obosit.</li></ul>` },
+<ul class="ex"><li>Morgen arbeite ich von zu Hause. — Mâine lucrez de acasă.</li><li>Dann rufe ich den Arzt an. — Apoi îl sun pe medic.</li><li>Deshalb bin ich müde. — De aceea sunt obosit.</li></ul>` },
     { h: 'Excepții: und, aber, oder, denn, sondern', html: `<p>Conjuncțiile <b>und, aber, oder, denn, sondern</b> stau pe „locul 0” — nu schimbă ordinea: <i>Ich bin müde, <b>aber</b> ich arbeite weiter.</i> Dar <b>deshalb, trotzdem, dann, danach</b> ocupă locul 1: <i>Ich bin müde, <b>deshalb gehe ich</b> nach Hause.</i></p>` },
   ],
   exercises: [
@@ -80,8 +80,8 @@ export const TRAP_LESSONS = [
     M('Care e corect?', ['Ich bin krank, deshalb bleibe ich zu Hause.', 'Ich bin krank, deshalb ich bleibe zu Hause.', 'Ich bin krank, deshalb ich zu Hause bleibe.'], 'Ich bin krank, deshalb bleibe ich zu Hause.', '„deshalb” ocupă locul 1 → verb, apoi subiect.'),
     M('Care e corect?', ['Ich bin müde, aber ich arbeite weiter.', 'Ich bin müde, aber arbeite ich weiter.'], 'Ich bin müde, aber ich arbeite weiter.', '„aber” nu ocupă loc — ordinea rămâne normală.'),
     T('Completează: Am Wochenende ___ ich meine Eltern. (besuchen)', 'besuche', 'Verbul pe locul 2: Am Wochenende besuche ich…'),
-    O('Apoi verific backup-ul.', 'Dann prüfe ich das Backup.'),
-    O('În birou lucrăm cu Linux.', 'Im Büro arbeiten wir mit Linux.'),
+    O('Apoi verific factura.', 'Dann prüfe ich die Rechnung.'),
+    O('În birou lucrăm cu clienți.', 'Im Büro arbeiten wir mit Kunden.'),
   ] },
 { id: 'tr-02', title: 'Verbul la final (weil, dass, wenn, ob)', sub: '…, weil ich arbeiten muss',
   sections: [
@@ -90,20 +90,20 @@ export const TRAP_LESSONS = [
 <table><tr><th>Propoziția</th><th>Ultimul cuvânt</th></tr>
 <tr><td>…, weil ich heute arbeiten <b>muss</b>.</td><td>modalul la final</td></tr>
 <tr><td>…, dass er gestern gekommen <b>ist</b>.</td><td>auxiliarul la final</td></tr>
-<tr><td>…, ob der Server <b>läuft</b>.</td><td>verbul simplu la final</td></tr>
+<tr><td>…, ob der Laden <b>öffnet</b>.</td><td>verbul simplu la final</td></tr>
 <tr><td>…, wenn du Zeit <b>hast</b>.</td><td></td></tr></table>
-<ul class="ex"><li>Ich weiß nicht, ob das Backup fertig ist. — Nu știu dacă backup-ul e gata.</li><li>Ich glaube, dass er recht hat. — Cred că are dreptate.</li><li>Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. — Învăț germana pentru că vreau să lucrez în Germania.</li></ul>` },
+<ul class="ex"><li>Ich weiß nicht, ob das Essen fertig ist. — Nu știu dacă mâncarea e gata.</li><li>Ich glaube, dass er recht hat. — Cred că are dreptate.</li><li>Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. — Învăț germana pentru că vreau să lucrez în Germania.</li></ul>` },
     { h: 'Bonus: denn = weil, dar fără inversare', html: `<p><i>Ich bleibe zu Hause, <b>denn</b> ich bin krank.</i> = <i>…, <b>weil</b> ich krank <b>bin</b>.</i> Dacă nu ești sigur, folosește <b>denn</b> — ordinea rămâne normală.</p>` },
   ],
   exercises: [
     O('Nu vin pentru că sunt bolnav.', 'Ich komme nicht, weil ich krank bin.'),
-    O('Cred că serverul e prea lent.', 'Ich glaube, dass der Server zu langsam ist.'),
+    O('Cred că autobuzul e prea lent.', 'Ich glaube, dass der Bus zu langsam ist.'),
     M('Care e corect?', ['…, weil ich keine Zeit habe.', '…, weil ich habe keine Zeit.', '…, weil habe ich keine Zeit.'], '…, weil ich keine Zeit habe.'),
     M('Care e corect?', ['Ich weiß nicht, ob er heute kommt.', 'Ich weiß nicht, ob er kommt heute.', 'Ich weiß nicht, ob kommt er heute.'], 'Ich weiß nicht, ob er heute kommt.'),
     T('Completează: Ich lerne viel, weil ich die Prüfung bestehen ___. (vreau — wollen)', 'will', 'Modalul conjugat merge la final.'),
     T('Completează: Er sagt, dass er gestern lange gearbeitet ___.', 'hat'),
     O('Sună-mă dacă ai timp.', 'Ruf mich an, wenn du Zeit hast.'),
-    O('Știi dacă baza de date rulează?', 'Weißt du, ob die Datenbank läuft?'),
+    O('Știi dacă farmacia e deschisă?', 'Weißt du, ob die Apotheke offen ist?'),
   ] },
 { id: 'tr-03', title: 'seit, vor, für, in (timp)', sub: '„de 3 ani” = seit drei Jahren',
   sections: [
@@ -125,7 +125,7 @@ export const TRAP_LESSONS = [
     T('„Învăț germana de 3 luni.” — Ich lerne ___ drei Monaten Deutsch.', 'seit'),
     T('Completează forma: seit zwei ___ (Woche, plural dativ)', 'Wochen'),
     O('Locuiesc în Hamburg de 10 ani.', 'Ich wohne seit zehn Jahren in Hamburg.'),
-    O('Acum două zile serverul a căzut.', 'Vor zwei Tagen ist der Server ausgefallen.'),
+    O('Acum două zile s-a întrerupt curentul.', 'Vor zwei Tagen ist der Strom ausgefallen.'),
   ] },
 { id: 'tr-04', title: 'wenn, als, wann, ob', sub: '„când” și „dacă” au câte două traduceri',
   sections: [
@@ -152,7 +152,7 @@ export const TRAP_LESSONS = [
   sections: [
     { h: 'Capcana', html: `<table><tr><th>Română</th><th>Germană</th><th>Exemplu</th></tr>
 <tr><td>a ști un fapt, o informație</td><td><b>wissen</b></td><td>Ich <b>weiß</b>, wo er wohnt. Ich <b>weiß</b> es nicht.</td></tr>
-<tr><td>a cunoaște o persoană, un loc, un lucru</td><td><b>kennen</b></td><td>Ich <b>kenne</b> ihn. Ich <b>kenne</b> Berlin. Kennst du PostgreSQL?</td></tr>
+<tr><td>a cunoaște o persoană, un loc, un lucru</td><td><b>kennen</b></td><td>Ich <b>kenne</b> ihn. Ich <b>kenne</b> Berlin. Kennst du das Lied?</td></tr>
 <tr><td>a ști să faci ceva (abilitate)</td><td><b>können</b></td><td>Ich <b>kann</b> schwimmen. Ich <b>kann</b> Deutsch.</td></tr></table>
 <div class="tip">❌ Ich weiß ihn. ✅ Ich kenne ihn. · ❌ Ich weiß schwimmen. ✅ Ich kann schwimmen.</div>
 <p><b>wissen</b> e neregulat: ich weiß, du weißt, er weiß, wir wissen.</p>` },
@@ -231,7 +231,7 @@ export const TRAP_LESSONS = [
     T('Ich warte ___ deine Antwort.', 'auf'),
     T('Er denkt oft ___ seine Familie.', 'an'),
     T('Sie hat Angst ___ der Prüfung.', 'vor'),
-    T('Ich interessiere mich ___ Datenbanken.', 'für'),
+    T('Ich interessiere mich ___ Geschichte.', 'für'),
     T('Wir freuen uns ___ das Wochenende. (care urmează)', 'auf'),
     T('Das hängt ___ dem Budget ab.', 'von'),
     T('Ich nehme ___ der Schulung teil.', 'an'),
@@ -360,7 +360,7 @@ export const TRAP_LESSONS = [
     M('„Ne căsătorim în iunie.”', ['Wir heiraten im Juni.', 'Wir heiraten uns im Juni.', 'Wir verheiraten uns im Juni.'], 'Wir heiraten im Juni.'),
     M('„Ce s-a întâmplat?”', ['Was ist passiert?', 'Was hat sich passiert?', 'Was hat passiert?'], 'Was ist passiert?'),
     T('Ich habe ___ erkältet. (am răcit)', 'mich'),
-    T('Er bewirbt ___ bei einer IT-Firma. (aplică)', 'sich'),
+    T('Er bewirbt ___ bei einer großen Firma. (aplică)', 'sich'),
     M('„Am întârziat 10 minute.”', ['Ich habe mich um zehn Minuten verspätet.', 'Ich habe um zehn Minuten verspätet.', 'Ich bin zehn Minuten verspätet.'], 'Ich habe mich um zehn Minuten verspätet.'),
     M('„Mă trezesc la 6.”', ['Ich wache um sechs auf.', 'Ich wache mich um sechs auf.'], 'Ich wache um sechs auf.'),
     T('Hast du ___ schon entschieden? (te-ai decis)', 'dich'),
@@ -383,12 +383,12 @@ export const TRAP_LESSONS = [
   ],
   exercises: [
     T('Wir müssen heute eine Entscheidung ___.', 'treffen'),
-    T('Die Migration ___ etwa drei Stunden. (ia, durează)', 'dauert'),
+    T('Die Reise ___ etwa drei Stunden. (ia, durează)', 'dauert'),
     T('Darf ich eine Frage ___?', 'stellen'),
     T('Ich hole dich um 8 vom Bahnhof ___.', 'ab'),
     T('Ich habe die Prüfung ___! (am trecut)', 'bestanden'),
     M('„Urmez un curs de germană.”', ['Ich besuche einen Deutschkurs.', 'Ich folge einem Deutschkurs.', 'Ich nehme einen Deutschkurs.'], 'Ich besuche einen Deutschkurs.'),
-    T('Morgen ___ ich eine Präsentation über PostgreSQL.', 'halte'),
+    T('Morgen ___ ich eine Präsentation über meine Stadt.', 'halte'),
     M('„Nu-ți face griji!”', ['Mach dir keine Sorgen!', 'Mach keine Sorgen!', 'Hab keine Sorgen!'], 'Mach dir keine Sorgen!'),
   ] },
 ];
