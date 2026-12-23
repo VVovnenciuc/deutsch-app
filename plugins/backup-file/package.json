@@ -1,0 +1,7 @@
+{
+  "name": "deutsch-backup-file",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plugin Capacitor local: salvează și citește un text într-un fișier ales de utilizator (ferestrele Android)",
+  "capacitor": { "android": { "src": "android" } }
+}

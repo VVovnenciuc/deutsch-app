@@ -1,0 +1,96 @@
+name: Test backup Android
+
+on:
+  push:
+    branches: [test-backup-android]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK (preinstalat pe runner) — licențe
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Teste conținut și logică
+        run: node tests/run.mjs
+
+      - name: Instalare dependențe
+        run: npm ci
+
+      - name: Generare proiect Android
+        run: npx cap add android
+
+      - name: Permisiuni pentru microfon (înregistrarea și recunoașterea vocii)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n</manifest>#' $M
+          grep -c "RECORD_AUDIO\|MODIFY_AUDIO_SETTINGS" $M | grep -qx 2 || { echo "Permisiunile lipsesc"; exit 1; }
+
+      - name: Iconiță și ecran de pornire
+        continue-on-error: true
+        run: npx @capacitor/assets generate --android --iconBackgroundColor '#1f3a5f' --splashBackgroundColor '#1f3a5f'
+
+      - name: Versiune (2.0.x — crește automat)
+        run: |
+          VER="2.0.$(( ${{ github.run_number }} + 0 ))"
+          echo "VER=$VER" >> $GITHUB_ENV
+          echo "export default '$VER';" > www/js/version.js
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"$VER\"/" android/app/build.gradle
+          grep -n "versionCode\|versionName" android/app/build.gradle
+
+      - name: Cheie de semnare fixă (ca actualizările să se instaleze peste versiunea veche)
+        run: |
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file("${rootDir}/../keystore/debug.keystore")
+                      storePassword "android"
+                      keyAlias "androiddebugkey"
+                      keyPassword "android"
+                  }
+              }
+          }
+          GRADLE
+          tail -12 android/app/build.gradle
+
+      - name: Sincronizare
+        run: npx cap sync android
+
+      - name: Construire APK
+        run: cd android && ./gradlew assembleDebug --no-daemon
+
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: adb install android/app/build/outputs/apk/debug/app-debug.apk && python3 -u tests/android/e2e.py
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fail
+          path: fail.png

@@ -157,11 +157,35 @@ export function levelOf(xp) {
   return { n, cur: xp - base, need: 100 * n };
 }
 
-export function exportData() { return JSON.stringify(state); }
+// ---------------------------------------------------------------- backup
+const APP_ID = 'md.victor.deutsch';
+const isObj = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+export const backupName = (t = Date.now()) => `DeutschLernen-backup-${dayKey(t)}.json`;
+// conținutul fișierului de backup; cheia AI nu se scrie în fișier (poate ajunge pe Drive, e-mail…)
+export function exportData(version = '') {
+  const { aiKey, ...rest } = state.settings;
+  return JSON.stringify({ app: APP_ID, version, savedAt: Date.now(), state: { ...state, settings: rest } });
+}
+// citește un backup fără să schimbe nimic: fișierul nou ({app, savedAt, state}) sau textul vechi (starea direct)
+export function readBackup(txt) {
+  let data; const t = String(txt).replace(/^\uFEFF/, '').trim();
+  if (!t) throw new Error('Telefonul a dat aplicației un fișier gol. Dacă e în Drive, descarcă-l întâi pe telefon.');
+  try { data = JSON.parse(t); } catch (e) {
+    throw new Error(t[0] === '{' ? `Backupul e incomplet: se oprește după ${t.length} de caractere. Salvează-l sau copiază-l din nou.`
+      : 'Acesta nu e un backup Deutsch Lernen, ci alt tip de fișier.');
+  }
+  if (isObj(data) && data.app && data.app !== APP_ID) throw new Error('Backupul e din altă aplicație, nu din Deutsch Lernen.');
+  const st = isObj(data) && data.app ? data.state : data;
+  const ok = isObj(st) && isObj(st.cards) && ['rules', 'lessons', 'chapters', 'days', 'miss', 'ai', 'game', 'settings'].every((k) => st[k] === undefined || isObj(st[k])) && (st.mistakes === undefined || Array.isArray(st.mistakes));
+  if (!ok) throw new Error('Acesta nu e un backup Deutsch Lernen.');
+  return { state: st, savedAt: (data.app && +data.savedAt) || 0, words: Object.keys(st.cards).length, xp: +st.game?.xp || 0, days: Object.values(st.days || {}).filter(isActive).length };
+}
 export function importData(txt) {
-  const data = JSON.parse(txt);
-  if (!data || typeof data !== 'object' || !data.cards) throw new Error('Fișier invalid');
-  state = merge(structuredClone(DEFAULTS), data);
-  save(true);
+  const { state: data } = readBackup(txt);
+  const next = merge(structuredClone(DEFAULTS), data);
+  if (!next.settings.aiKey) next.settings.aiKey = state.settings.aiKey;
+  // scrie întâi pe telefon: dacă nu încape, progresul de acum rămâne neatins
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch (e) { throw new Error('Backupul nu a putut fi scris pe telefon (nu mai e loc). Progresul de acum a rămas neschimbat.'); }
+  clearTimeout(saveTimer); state = next;
 }
 export function resetAll() { state = structuredClone(DEFAULTS); save(true); }
