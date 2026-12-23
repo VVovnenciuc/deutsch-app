@@ -1,0 +1,70 @@
+# PROGRESS — DeutschLernen
+
+Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
+
+## Stare actuală
+- Ultimul release: **v2.0.1** (Vorbire, „Explică-mi greșeala”, glosar AI, versiuni 2.0.x).
+- Conținut: 4276 cuvinte (A1 614 · A2 530 · B1 877 · B2 1521 · C1 734) · 96 lecții de gramatică · 1051 exerciții · 52 texte · 37 capitole + 15 C1 · 182+29 verbe · 16 tabele · 12 role-play · 10 sarcini Sprechen · examene A1–C1.
+- Toate testele node și UI trec.
+
+## Reguli fixe (de la Victor)
+- Interfață și explicații în **română** (nu engleză).
+- Exemple **generice** (persoane/țări diferite, ca în manuale), nepersonalizate.
+- La fiecare release: link APK
+  `https://github.com/VVovnenciuc/deutsch-app/releases/download/v2.0.N/DeutschLernen-2.0.N.apk`
+- Toate modificările cerute într-un mesaj = un singur release.
+
+## Build și release
+- Push pe `main` → `.github/workflows/build-apk.yml`: teste, build Capacitor 8, release.
+- Versiune: `VER=2.0.$((run_number-30))`, scrisă în `www/js/version.js`; tag `v$VER`; `versionCode=run_number`.
+- Semnare: `keystore/debug.keystore` (fix, ca update-urile să se instaleze peste).
+- Commit fără release: pune `[skip ci]` în mesaj.
+- Push: `git -c push.negotiate=true push`. Urmărire: `gh api repos/VVovnenciuc/deutsch-app/actions/runs --jq '.workflow_runs[0]|{id,status,conclusion}'`, apoi `gh api repos/VVovnenciuc/deutsch-app/releases/latest`.
+- Eșec tranzitoriu CI: `gh run rerun <id> --failed`.
+
+## Teste
+- `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
+- `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, exam, trap, cult, pron, feat, right, b1.
+
+## Arhitectură (pe scurt)
+- `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
+- `www/js/app.js` (~3100 rânduri): toate ecranele. Flux exerciții: `runSession` → `askItem` → `endScreen` / `finishWithEnd`.
+- `store.js`: stare în localStorage `deutsch_state_v1` (salvare debounced); gamificare (`addXP`, `bonusOnce`, `applyFreezes`, `isActive`, `levelOf`).
+- `fsrs.js`: FSRS-5. `check.js`: `check()` + `dictCheck`. `gen.js`: exerciții generate. `data.js`: încărcare date, `ruleTitle`, gen/plural.
+- `conj.js`: motor de conjugare (11 timpuri + pasiv). `lexicon.js`: formă flexionată → cuvânt (dicționar la atingere).
+- `ai.js`: `AI.ask(system, msgs, {json,maxTokens})`, `AI.parseJSON`, `AI.configured()`; Claude sau Gemini cu cheia utilizatorului.
+- `native.js`: TTS, notificări (`@capacitor/local-notifications`).
+- Date în `www/data/`, registrate în `index.js`:
+  - vocab `de|info|ro|ex|exRo|ex2|ex2Ro`
+  - `irregular.js`: `inf|ro|er|prt|perf|level|group|k2`, `·` = verb separabil
+  - grammar_*, texts_*, exams, chapters, tables, speaking, traps, culture, pronunciation.
+- CSS: `www/css/app.css`.
+
+## Capcane cunoscute
+- Cuvinte noi: verifică duplicatele față de headword-urile existente (testul le prinde).
+- Substantive cu headword scris cu literă mică: format `maschinelles Lernen (das)`.
+- Clasa `.tiles` e ocupată; pentru grila de gramatică folosește `.gtiles`.
+- Role-play: primul mesaj către AI trebuie să fie de la user (se adaugă automat „Beginn des Rollenspiels”).
+
+## Amânat (doar la cererea lui Victor)
+- Securitate: cheie de semnare nouă în GitHub Secrets, scoaterea `keystore/debug.keystore`, repo privat + repo public doar pentru APK, ofuscare, notă de copyright.
+- Play Store: cont, 12 testeri/14 zile, AAB, politică de confidențialitate, Data safety, buton de raportare a conținutului AI, fără mărcile „Goethe” / „Menschen”.
+
+## Idei viitoare
+- Export progres ca PDF.
+- Recunoaștere vocală la pronunție / shadowing.
+- Mai mult conținut C1 (vocabular tranșa 4, texte suplimentare).
+
+## Istoric release-uri
+| Versiune | Conținut |
+|---|---|
+| v1.0.20–22 | C1 vocabular tranșele 2–3, alegere nivel la citire, țintit cu scriere/dictare |
+| v1.0.23 | verbe neregulate, timpuri, hub gramatică |
+| v1.0.24–25 | texte C1, examen C1, gramatică C1 |
+| v1.0.26 | statistici |
+| v1.0.27 | interfață nouă în 5 tab-uri |
+| v1.0.28 | puncte, serie, insigne, notificări |
+| v1.0.29 | bibliotecă + dicționar la atingere |
+| v1.0.30 | tabele de gramatică + căutare |
+| v2.0.1 | vorbire, explică greșeala, glosar AI |
