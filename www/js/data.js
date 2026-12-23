@@ -1,7 +1,7 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA } from '../data/index.js';
 
-export { VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
+export { EXTRA, VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
 
 export const WORDS = [];
 export const WORD = {};
@@ -48,6 +48,10 @@ for (const src of (EX2_SOURCES || [])) {
   }
 }
 
+// substantive folosite doar la plural — „die” e aici articol de plural, nu gen
+const PLURAL_ONLY = /^(Eltern|Geschwister|Leute|Ferien|Daten|Möbel|Lebensmittel|Drittmittel|Unterlagen|Bewerbungsunterlagen|Kenntnisse|Sprachkenntnisse|Öffnungszeiten|Schmerzen|Nudeln|Nachrichten|Zinsen|Gebühren|Personalien|Spesen|Sozialversicherungsbeiträge|Schulden|Bedenken|Menschenrechte|Wartungsarbeiten|Behördengänge|Ersparnisse|Abwehrkräfte|Fake News)$|(kosten|schmerzen|bedingungen)$/i;
+export const pluralOnly = (w) => PLURAL_ONLY.test(w.noun || '');
+
 // Pluralul afișabil
 export function pluralOf(w) {
   if (!w.noun || !w.info) return '';
@@ -61,6 +65,7 @@ export const GITEM = {}; // id -> exercițiu de gramatică
 for (const src of LESSON_SOURCES) {
   for (const l of src) {
     LESSONS.push(l); LESSON[l.id] = l;
+    l.exercises.push(...(EXTRA[l.id] || []));
     l.exercises.forEach((e, i) => {
       e.id = `g:${l.id}:${i}`;
       e.rule = e.rule || l.id;
@@ -95,11 +100,11 @@ export function ruleTitle(rule) {
 }
 
 // Găsește forma cuvântului în propoziția exemplu (pentru exerciții cu spațiu liber)
-export function clozeOf(w) {
-  if (!w.ex) return null;
+export function clozeOf(w, ex = w.ex) {
+  if (!ex) return null;
   const base = (w.noun || w.de).replace(/^sich /, '');
   if (base.includes(' ')) return null;
-  const tokens = w.ex.split(/(\s+|[.,!?;:„“"()])/);
+  const tokens = ex.split(/(\s+|[.,!?;:„“"()])/);
   const lw = base.toLowerCase();
   const stem = w.type === 'v' ? lw.replace(/(en|n)$/, '') : lw;
   if (stem.length < 3) {
@@ -142,11 +147,11 @@ CHAPTERS.forEach((ch) => { ch.writing = ch.writing || []; });
 
 // Capcane RO→DE
 export const TRAP = {};
-TRAP_LESSONS.forEach((l) => { TRAP[l.id] = l; l.exercises.forEach((e, i) => { e.id = `${l.id}:${i}`; e.rule = 'tr:' + l.id; }); });
+TRAP_LESSONS.forEach((l) => { TRAP[l.id] = l; l.exercises.push(...(EXTRA[l.id] || [])); l.exercises.forEach((e, i) => { e.id = `${l.id}:${i}`; e.rule = 'tr:' + l.id; }); });
 
 // Cultură DE/AT/CH
 export const CULT = {};
-CULTURE.forEach((c) => { CULT[c.id] = c; c.quiz.forEach((e, i) => { e.id = `${c.id}:${i}`; e.rule = 'cu:' + c.id; }); });
+CULTURE.forEach((c) => { CULT[c.id] = c; c.quiz.push(...(EXTRA[c.id] || [])); c.quiz.forEach((e, i) => { e.id = `${c.id}:${i}`; e.rule = 'cu:' + c.id; }); });
 
 // Pronunție
 export const PRONL = {};

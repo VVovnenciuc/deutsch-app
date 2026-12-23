@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA, pluralOnly } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -36,6 +36,19 @@ for (const l of LESSONS) {
     if (e.t === 'order' && e.a[0].split(' ').length < 2) err('order prea scurt ' + tag);
     if (e.t === 'type') for (const a of e.a) if (check(a, e.a).res !== 'ok') err('răspunsul propriu nu trece verificarea ' + tag);
   });
+}
+// variante: destule exerciții pe lecție, fără dubluri, fără opțiuni repetate
+const pools = [...LESSONS.map((l) => [l.id, l.exercises, 14]), ...TRAP_LESSONS.map((l) => [l.id, l.exercises, 11]), ...CULTURE.map((c) => [c.id, c.quiz, 8])];
+for (const id of Object.keys(EXTRA)) if (!pools.some((p) => p[0] === id)) err('exerciții suplimentare fără lecție: ' + id);
+const bag = (s) => norm(s).toLowerCase().split(' ').sort().join(' ');
+for (const [id, exs, min] of pools) {
+  if (exs.length < min) err(`prea puține exerciții ${id}: ${exs.length}`);
+  const seen = new Set();
+  for (const e of exs) {
+    const k = e.q + '|' + e.a[0]; if (seen.has(k)) err(`exercițiu dublat ${id}: ${e.q}`); seen.add(k);
+    if (e.t === 'mc' && new Set(e.opts).size !== e.opts.length) err(`opțiuni duplicate ${id}: ${e.q}`);
+    if (e.t === 'order' && e.a.some((a) => bag(a) !== bag(e.a[0]))) wrn(`ordine alternativă cu alte cuvinte ${id}: ${e.a}`);
+  }
 }
 console.log(`Lecții: ${LESSONS.length}, exerciții gramatică: ${Object.keys(GITEM).length}`);
 
@@ -167,6 +180,27 @@ const gens = [...Gen.articleItems(50), ...Gen.pluralItems(50), ...Gen.conjItems(
 for (const g of gens) { if (!g.a[0]) err('generator fără răspuns'); if (g.t === 'mc' && !g.opts.includes(g.a[0])) err('art greșit ' + g.q); }
 for (const w of WORDS) { const it = Gen.vocabTypingItem(w); if (check(w.de, it.a).res !== 'ok') err('tastare imposibilă ' + w.de); }
 console.log(`Generate OK: ${gens.length}`);
+
+// variante la repetare: niciodată exercițiul greșit, cât timp există altul
+{
+  const { articleForms, pluralForms, conjForms, pickVariant, pickFresh, itemKey } = Gen;
+  for (const w of WORDS.filter((x) => x.noun && !pluralOnly(x))) {
+    const f = articleForms(w);
+    if (f.length !== 3 || f.some((x) => !x.opts.includes(x.a[0])) || new Set(f.map(itemKey)).size !== 3) err('forme de articol greșite ' + w.de);
+    if (w.info && w.info !== '—' && w.info !== '-') for (const p of pluralForms(w)) if (p.t === 'mc' && (p.opts.length < 3 || !p.opts.includes(p.a[0]) || new Set(p.opts).size !== p.opts.length)) err('plural mc greșit ' + w.de + ' ' + p.opts);
+  }
+  if (new Set(conjForms(VERBS[0].inf).map(itemKey)).size !== 6) err('conjForms: 6 persoane distincte');
+  const exs = LESSON['b1-01'].exercises; const bad = exs[0];
+  St.noteMiss(itemKey(bad), true);
+  for (let k = 0; k < 200; k++) {
+    if (pickFresh(exs, 12).includes(bad)) err('pickFresh a ales exercițiul greșit data trecută');
+    if (pickVariant(exs, new Set(), true) === bad) err('pickVariant a ales exercițiul greșit');
+  }
+  if (pickVariant([bad], new Set()) !== bad) err('fără alternative, exercițiul greșit trebuie să poată reveni');
+  if (pickVariant([bad], new Set([itemKey(bad)])) !== null) err('exercițiu deja folosit ales din nou');
+  St.noteMiss(itemKey(bad), false);
+  if (St.isMissed(itemKey(bad))) err('răspunsul corect nu șterge greșeala');
+}
 
 // verbe neregulate + timpuri
 {

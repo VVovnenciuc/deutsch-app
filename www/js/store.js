@@ -9,6 +9,7 @@ const DEFAULTS = {
   chapters: {},     // chapterId -> {best, last} (test de capitol)
   days: {},         // 'YYYY-MM-DD' -> {time, rev, newc, ok, bad, steps:{}}
   mistakes: [],     // ultimele greșeli {t, q, given, exp, rule}
+  miss: {},         // cheia exercițiului greșit ultima dată -> momentul (la repetare se dă altă variantă)
   ai: { chat: [] },
   game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
   settings: {
@@ -91,6 +92,17 @@ export function recordAttempt(rule, ok, info) {
   }
   save();
 }
+// Ține minte exact ce exercițiu a fost greșit; un răspuns corect îl scoate din listă.
+export function noteMiss(key, wrong) {
+  if (!key) return;
+  const m = state.miss;
+  if (!wrong) { if (m[key]) { delete m[key]; save(); } return; }
+  m[key] = Date.now();
+  const ks = Object.keys(m);
+  if (ks.length > 600) ks.sort((a, b) => m[a] - m[b]).slice(0, ks.length - 500).forEach((k) => delete m[k]);
+  save();
+}
+export const isMissed = (key) => !!state.miss[key];
 export function ruleAcc(rule) {
   const r = state.rules[rule];
   if (!r || !r.hist.length) return null;

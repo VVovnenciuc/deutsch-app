@@ -3,8 +3,8 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.2** (pronunția nu mai pierde începutul cuvântului).
-- Conținut: 4276 cuvinte (A1 614 · A2 530 · B1 877 · B2 1521 · C1 734) · 96 lecții de gramatică · 1051 exerciții · 52 texte · 37 capitole + 15 C1 · 182+29 verbe · 16 tabele · 12 role-play · 10 sarcini Sprechen · examene A1–C1.
+- Ultimul release: **v2.0.3** (repetări variate, regulile der/die/das, ~640 de exerciții noi).
+- Conținut: 4276 cuvinte (A1 614 · A2 530 · B1 877 · B2 1521 · C1 734) · 96 lecții de gramatică · 1589 exerciții de gramatică (16–18 pe lecție) + 178 capcane + 102 cultură · 52 texte · 37 capitole + 15 C1 · 182+29 verbe · 16 tabele · 12 role-play · 10 sarcini Sprechen · examene A1–C1.
 - Toate testele node și UI trec.
 
 ## Reguli fixe (de la Victor)
@@ -25,7 +25,8 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, exam, trap, cult, pron, feat, right, b1, warm.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, exam, trap, cult, pron, feat, right, b1, warm, variants.
+  `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Alt Chromium decât cel al Playwright: doar `warm.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
@@ -36,6 +37,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - `conj.js`: motor de conjugare (11 timpuri + pasiv). `lexicon.js`: formă flexionată → cuvânt (dicționar la atingere).
 - `ai.js`: `AI.ask(system, msgs, {json,maxTokens})`, `AI.parseJSON`, `AI.configured()`; Claude sau Gemini cu cheia utilizatorului.
 - `native.js`: TTS, notificări (`@capacitor/local-notifications`). `warmAudio()` ține ieșirea audio trează (zgomot inaudibil prin WebAudio, 20 s după ultima atingere); la pornire „rece” `speak()` așteaptă până la 350 ms (`WARM_MS`).
+- **Variante la repetare** (regula lui Victor: aleatoriu, dar nu exact exercițiul greșit, decât dacă nu există altul): `itemKey` identifică un exercițiu; `St.noteMiss` ține în `state.miss` ce a fost greșit ultima dată; `siblings(it)` din app.js dă alte exerciții pe același cuvânt / regulă / text; `Gen.pickVariant` și `Gen.pickFresh` aleg. `runSession` le aplică automat tuturor sesiunilor (nu la examene). Un tip nou de exerciții cu întrebare identică (ex. audio) are nevoie de `key` propriu și de o ramură în `siblings`.
+- Sesiuni: lecție 12 exerciții, capcană 8, quiz cultură 6 (`LESSON_N`, `TRAP_N`, `QUIZ_N`), alese din toate, întâi cele nefăcute.
+- Articole: `data/article_rules.js` (indicii după terminație + fereastra „Reguli”), forme der/dieser/er în `Gen.ART_FORMS`; `pluralOnly(w)` exclude cuvintele doar la plural.
+- Exerciții suplimentare: `data/extra_*.js`, id lecție → listă, adăugate după cele de bază. Se adaugă doar la final (id-urile depind de poziție).
 - Date în `www/data/`, registrate în `index.js`:
   - vocab `de|info|ro|ex|exRo|ex2|ex2Ro`
   - `irregular.js`: `inf|ro|er|prt|perf|level|group|k2`, `·` = verb separabil
@@ -70,3 +75,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v1.0.30 | tabele de gramatică + căutare |
 | v2.0.1 | vorbire, explică greșeala, glosar AI |
 | v2.0.2 | pronunția: începutul cuvântului nu se mai taie după răspuns |
+| v2.0.3 | repetări aleatorii cu altă variantă după greșeală, regulile der/die/das la exersare, exerciții noi A1–C1, capcane, cultură |

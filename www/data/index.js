@@ -81,12 +81,19 @@ import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
 import { CULTURE, REGIONAL } from './culture.js';
 import { PRON } from './pronunciation.js';
+import extraA from './extra_a.js';
+import extraB1 from './extra_b1.js';
+import extraB2 from './extra_b2.js';
+import extraC1 from './extra_c1.js';
+import extraMisc from './extra_misc.js';
 import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
 
 export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w, vocabC1a, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabItC1, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabItC1b];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
+// exerciții suplimentare: id lecție / capcană / cultură → listă (adăugate după cele de bază)
+export const EXTRA = { ...extraA, ...extraB1, ...extraB2, ...extraC1, ...extraMisc };
 export const VERBS = verbs;
 export const CHAPTERS = chapters;
 export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];

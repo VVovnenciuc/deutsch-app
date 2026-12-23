@@ -1,13 +1,14 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
+import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
 import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
 import * as Lex from './lexicon.js';
 import TABLES from '../data/tables.js';
+import { ARTICLE_RULES, ARTICLE_USE } from '../data/article_rules.js';
 import APP_VERSION from './version.js';
 import { ROLEPLAYS, SPRECHEN } from '../data/speaking.js';
 const { IRREG } = C;
@@ -40,7 +41,7 @@ function draw() {
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === (top.fn.tab || stack[0].fn.tab)));
   top.fn(...top.args);
 }
-function back() { stopSpeech(); if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
+function back() { const ov = $('.rules-ov'); if (ov) { ov.remove(); return true; } stopSpeech(); if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
 function setTitle(t) { $('#title').textContent = t; }
 // Glisare stânga/dreapta: ecranul curent setează view._swipe = (dir) => …  ('prev' = glisare spre dreapta, 'next' = spre stânga)
 (() => {
@@ -97,20 +98,7 @@ function exampleHTML(w) {
   const one = (de, ro) => `<div class="example say" data-say="${esc(de)}">🔊 ${esc(de)}<div class="muted">${esc(ro)}</div></div>`;
   return (w.ex ? one(w.ex, w.exRo) : '') + (w.ex2 ? one(w.ex2, w.ex2Ro) : '');
 }
-// Regulă de gen după terminație (ajutor la articole)
-const GENDER_RULES = [
-  [/(ung|heit|keit|schaft|ion|tät|ik|ei|ur|enz|anz|ie)$/, 'f', 'Terminațiile -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ei, -ur, -enz, -anz, -ie → de regulă die'],
-  [/(chen|lein|ment|um|tum)$/, 'n', 'Terminațiile -chen, -lein, -ment, -um, -tum → de regulă das'],
-  [/(ling|ismus|or|ig|ich|ist|ant)$/, 'm', 'Terminațiile -ling, -ismus, -or, -ig, -ich, -ist, -ant → de regulă der'],
-  [/(e)$/, 'f', 'Cuvintele în -e sunt cel mai des feminine (die) — dar există multe excepții (der Junge, das Auge)'],
-];
-function articleHint(w) {
-  const n = (w.noun || '').split(' ').pop().toLowerCase();
-  for (const [re, g, txt] of GENDER_RULES) {
-    if (re.test(n)) return g === w.gender ? `💡 ${txt}.` : `⚠️ Excepție de la regula: ${txt}.`;
-  }
-  return n.length >= 9 ? '💡 La cuvintele compuse, articolul e dat de ULTIMUL cuvânt (die Daten + die Bank → die Datenbank).' : '';
-}
+const articleHint = Gen.articleHint;
 const packOn = (w) => St.settings().packs[w.pack] !== false;
 const now = () => Date.now();
 
@@ -309,24 +297,69 @@ function askItem(tok, item, prog) {
   });
 }
 
-// Rulează o serie de exerciții; greșelile revin la final (până la 2 reîncercări).
+// Alte exerciții pentru același lucru (același cuvânt, aceeași regulă, același text).
+function siblings(it) {
+  if (it.mk || it.exam) return [];
+  const tag = (e) => ({ ...e, tag: it.tag });
+  const others = (list) => list.filter((e) => e.id !== it.id).map(tag);
+  if (it.wid && WORD[it.wid]) return it.rule === 'vocab' ? roDeForms(WORD[it.wid]) : meaningForms(WORD[it.wid]);
+  if (it.nid && WORD[it.nid]) return it.rule === 'gen-pl' ? Gen.pluralForms(WORD[it.nid]) : Gen.articleForms(WORD[it.nid]);
+  if (it.vinf) return Gen.conjForms(it.vinf);
+  if (it.vid && C.VERB[it.vid]) return irvForms(C.VERB[it.vid]);
+  if (it.ph) return phraseForms(CHAPTER[it.ph[0]], CHAPTER[it.ph[0]].phrases[it.ph[1]]);
+  if (it.id && GITEM[it.id]) return others(LESSON[GITEM[it.id].rule]?.exercises || LESSON[it.id.split(':')[1]].exercises);
+  const [k, id] = String(it.rule || '').split(/:(.*)/);
+  if (k === 'ff') return FRIENDS.filter((f) => f.de === it.fid).flatMap(friendForms);
+  if (k === 'rg') return REGIONAL.filter((r) => r.ro === it.rid).flatMap(regionalForms);
+  if (k === 'mp') return allPairs().map(({ p }) => pairItem(p, 'mp'));
+  if (k === 'pr' && PRONL[id]) return it.id ? others(PRONL[id].exercises) : PRONL[id].pairs.map((p) => pairItem(p, it.rule));
+  if (k === 'tr' && TRAP[id]) return others(TRAP[id].exercises);
+  if (k === 'cu' && CULT[id]) return others(CULT[id].quiz);
+  if (k === 'tp') return tenseItems(id === 'passiv' ? 'passiv' : id, 6);
+  if (k === 'tx' && TEXT[id]) return textQuestions(TEXT[id], !!it.ctx);
+  if (k === 'dc' && TEXT[id]) return TEXT[id].dict.map((x) => dictItem(TEXT[id], x, it.tag));
+  return [];
+}
+
+// Rulează o serie de exerciții. Ce ai greșit revine peste câteva întrebări (până la 2 reîncercări),
+// dar în altă variantă; exercițiul identic se repetă doar când nu există altul.
+// La fel între sesiuni: un exercițiu greșit data trecută e înlocuit cu altul pe aceeași temă.
 async function runSession(tok, items, { label = '', onFirst, exam = false } = {}) {
-  const queue = items.map((it) => ({ it, tries: 0 }));
+  const used = new Set(items.map(Gen.itemKey));
+  const variant = (it, strict) => {
+    const v = Gen.pickVariant(siblings(it), used, strict);
+    if (v) used.add(Gen.itemKey(v));
+    return v;
+  };
+  const queue = items.map((it) => {
+    const v = !exam && St.isMissed(Gen.itemKey(it)) ? variant(it, true) : null;
+    return { it: v ? { ...v, orig: it } : it, tries: 0 };
+  });
   const sum = { total: items.length, ok: 0, almost: 0, wrong: 0, mist: [] };
   let done = 0;
   while (queue.length) {
     const q = queue.shift();
-    const r = await askItem(tok, q.it, { i: done, n: done + queue.length + 1, label: label + (q.tries ? ' · din nou' : '') });
+    const r = await askItem(tok, q.it, { i: done, n: done + queue.length + 1, label: label + (q.tries ? (q.alt ? ' · altă variantă' : ' · din nou') : '') });
     done++;
+    const bad = r.res === 'wrong';
+    if (!exam && (bad || q.tries === 0)) St.noteMiss(Gen.itemKey(q.it), bad);
     if (q.tries === 0) {
       sum[r.res]++;
-      if (r.res !== 'wrong') { sum.xp = (sum.xp || 0) + 1; St.addXP(1); }
-      if (r.res === 'wrong') sum.mist.push({ it: q.it, given: r.given });
-      St.recordAttempt(q.it.rule, r.res !== 'wrong',
-        r.res === 'wrong' ? { q: strip(q.it.q), given: r.given || '(gol)', exp: q.it.a[0] } : null);
+      if (!bad) { sum.xp = (sum.xp || 0) + 1; St.addXP(1); }
+      if (bad) sum.mist.push({ it: q.it, given: r.given });
+      St.recordAttempt(q.it.rule, !bad, bad ? { q: strip(q.it.q), given: r.given || '(gol)', exp: q.it.a[0] } : null);
       if (onFirst) onFirst(q.it, r.res);
+      const o = q.it.orig;
+      if (o) { // varianta ține locul exercițiului programat: îi mută și lui scadența
+        if (!bad) St.noteMiss(Gen.itemKey(o), false);
+        const oc = o.id && GITEM[o.id] && St.card(o.id);
+        if (oc && oc.due <= now()) St.setCard(o.id, schedule(oc, grade(r.res)));
+      }
     }
-    if (!exam && r.res === 'wrong' && q.tries < 2) queue.splice(Math.min(queue.length, 3), 0, { it: q.it, tries: q.tries + 1 });
+    if (!exam && bad && q.tries < 2) {
+      const v = variant(q.it, false);
+      queue.splice(Math.min(queue.length, 3), 0, { it: v || q.it, tries: q.tries + 1, alt: !!v });
+    }
   }
   St.save();
   return sum;
@@ -576,13 +609,32 @@ function meaningItem(w) {
   const distract = shuffle(same.length >= 3 ? same : pool).slice(0, 3).map((x) => x.ro);
   return { t: 'mc', rule: null, wid: w.id, q: `Ce înseamnă?<br>${wordHTML(w)}`, opts: [w.ro, ...distract], a: [w.ro], sayFirst: w.de };
 }
-function clozeItem(w) {
-  const cz = clozeOf(w);
+// Același cuvânt, întrebat altfel (DE → RO)
+function meaningForms(w) {
+  const m = meaningItem(w);
+  const ctx = (ex, ro) => ex && { ...m, sayFirst: ex, q: `Ce înseamnă <b>${esc(w.de)}</b> aici?<br><span class="big">${esc(ex)}</span>`, ex: `${ex} — ${ro}` };
+  return [m, ctx(w.ex, w.exRo), ctx(w.ex2, w.ex2Ro),
+    { ...m, forceSay: true, key: `aud|${w.id}`, ex: w.de, q: `Ascultă. Ce înseamnă?<div class="row playbar"><button class="primary say" data-say="${esc(w.de)}">▶ Din nou</button></div>` }].filter(Boolean);
+}
+// Același cuvânt, întrebat altfel (RO → DE): tastare, două propoziții cu spațiu liber, ascultare, alegere, ordonare
+function typedForms(w) {
+  return [Gen.vocabTypingItem(w), clozeItem(w), clozeItem(w, true),
+    { t: 'type', rule: 'vocab', wid: w.id, key: `lis|${w.id}`, sayFirst: w.de, forceSay: true, a: [w.de], say: w.de, ex: `${w.de} = ${w.ro}`,
+      q: `Ascultă și scrie${w.noun ? ' (cu articol)' : ''}:<div class="row playbar"><button class="primary say" data-say="${esc(w.de)}">▶ Redă</button><button class="ghost say" data-say="${esc(w.de)}" data-rate="0.6">🐢 Încet</button></div>` }].filter(Boolean);
+}
+function roDeForms(w) {
+  const short = (ex) => ex && ex.split(' ').length <= 9;
+  return [...typedForms(w), mcDeItem(w), short(w.ex) && orderItem(w), short(w.ex2) && orderItem(w, true)].filter(Boolean);
+}
+const oneOf = (a) => a[Math.floor(Math.random() * a.length)];
+function clozeItem(w, second) {
+  const ex = second ? w.ex2 : w.ex; const exRo = second ? w.ex2Ro : w.exRo;
+  const cz = clozeOf(w, ex || '');
   if (!cz) return null;
   return {
     t: 'type', rule: 'vocab', wid: w.id,
     q: `Completează propoziția <span class="muted">(${esc(w.ro)})</span>:<br><span class="big">${esc(cz.q)}</span>`,
-    ro: w.exRo, a: [cz.answer], hint: w.de, say: w.ex, ex: `${w.ex} — ${w.exRo}`,
+    ro: exRo, a: [cz.answer], hint: w.de, say: ex, ex: `${ex} — ${exRo}`,
   };
 }
 
@@ -625,7 +677,7 @@ function roDeItem(w, mode, final) {
   const m = mode === 'mix' ? ['type', 'mc', 'sentence'][Math.floor(Math.random() * 3)] : mode;
   if (m === 'mc') return mcDeItem(w);
   if (m === 'sentence') return orderItem(w, final);
-  return final ? (clozeItem(w) || Gen.vocabTypingItem(w)) : Gen.vocabTypingItem(w);
+  return final ? (clozeItem(w, Math.random() < 0.5) || clozeItem(w) || Gen.vocabTypingItem(w)) : Gen.vocabTypingItem(w);
 }
 
 async function NewWords(extra, chapterId) {
@@ -683,7 +735,7 @@ async function NewWords(extra, chapterId) {
 async function VocabReview() {
   setTitle('Repetare');
   const tok = navToken; const st = St.settings(); const t = St.today();
-  const queue = dueWords();
+  const queue = shuffle(dueWords());
   if (!queue.length) {
     const c = St.S().cards;
     const nextDue = WORDS.map((w) => c[w.id]).filter((x) => x && x.reps && !x.known).map((x) => x.due).sort((a, b) => a - b)[0];
@@ -699,9 +751,11 @@ async function VocabReview() {
     if (g === 'known') { St.setCard(h.w.id, { ...h.before }); St.markKnown(h.w.id); } else St.setCard(h.w.id, schedule(h.before, g));
     const inQ = queue.indexOf(h.w);
     if (h.g === 1 && g !== 1 && inQ >= 0) queue.splice(inQ, 1);
-    if (h.g !== 1 && g === 1 && inQ < 0) queue.splice(Math.min(queue.length, 4), 0, h.w);
+    if (h.g !== 1 && g === 1 && inQ < 0 && hist.filter((x) => x.w === h.w && x.g === 1).length < 2) queue.splice(Math.min(queue.length, 4), 0, h.w);
+    if (h.key) St.noteMiss(h.key, g === 1);
     h.g = g;
   };
+  const used = new Set();
   const browse = async () => { // istoric: glisare spre dreapta
     let hi = hist.length - 1;
     while (hi >= 0 && hi < hist.length) {
@@ -713,21 +767,26 @@ async function VocabReview() {
   };
   while (queue.length) {
     const w = queue[0]; const c = St.card(w.id);
-    const typing = c.reps >= 2 && Math.random() * 100 < (st.typingInReview ?? 35);
-    let g;
-    const prog = { i: Math.min(hist.length, total), n: total, label: typing ? 'Repetare · tastare' : 'Repetare' };
+    // cartonașul la care ai apăsat „Nu știu” nu revine identic: data viitoare cuvântul vine ca exercițiu
+    const failed = St.isMissed('fc|' + w.id);
+    const typing = failed || (c.reps >= 2 && Math.random() * 100 < (st.typingInReview ?? 35));
+    let g; let key;
+    const prog = { i: Math.min(hist.length, total), n: total, label: failed ? 'Repetare · altă variantă' : typing ? 'Repetare · tastare' : 'Repetare' };
     if (typing) {
-      const it = { ...Gen.vocabTypingItem(w), canPrev: hist.length > 0 };
+      const it = { ...(Gen.pickVariant(failed ? roDeForms(w) : typedForms(w), used) || Gen.vocabTypingItem(w)), canPrev: hist.length > 0 };
       const r = await askItem(tok, it, prog);
       if (r.prev) { await browse(); continue; }
+      key = Gen.itemKey(it); used.add(key);
       g = grade(r.res);
+      if (failed && g !== 1) St.noteMiss('fc|' + w.id, false);
       St.recordAttempt('vocab', r.res !== 'wrong', r.res === 'wrong' ? { q: w.ro, given: r.given || '(gol)', exp: w.de } : null);
     } else {
       g = await flashcard(tok, w, c, prog, hist.length > 0);
       if (g === 'prev') { await browse(); continue; }
+      key = 'fc|' + w.id;
     }
     queue.shift();
-    const h = { w, before: { ...c }, g: null };
+    const h = { w, before: { ...c }, g: null, key };
     hist.push(h); t.rev++;
     applyGrade(h, g); if (g !== 1) St.addXP(1);
   }
@@ -749,7 +808,7 @@ async function TypingPractice() {
   // cuvintele mai slabe au prioritate
   const weighted = learned.map((w) => ({ w, k: (c[w.id].lapses || 0) * 3 + 10 / Math.max(0.5, c[w.id].s || 1) + Math.random() * 2 }))
     .sort((a, b) => b.k - a.k).slice(0, 20).map((x) => x.w);
-  const items = shuffle(weighted.map((w) => (Math.random() < 0.4 && clozeItem(w)) || Gen.vocabTypingItem(w)));
+  const items = shuffle(weighted.map((w) => Gen.pickVariant(typedForms(w), new Set()) || Gen.vocabTypingItem(w)));
   const sum = await runSession(tok, items, {
     label: 'Tastare',
     onFirst: (it, res) => { if (res === 'wrong') { const cc = St.card(it.wid); if (cc) St.setCard(it.wid, schedule(cc, 1)); } },
@@ -832,11 +891,9 @@ function wordSheet(w, onChange) {
 
 // ---------------------------------------------------------------- ANTRENAMENT ARTICOLE (der/die/das)
 const artId = (w) => 'art:' + w.id;
-// substantive folosite doar la plural — „die” aici e articol de plural, nu gen
-const PLURAL_ONLY = /^(Eltern|Geschwister|Leute|Ferien|Kosten|Nebenkosten|Daten|Möbel|Lebensmittel|Unterlagen|Kenntnisse|Öffnungszeiten|Schmerzen|Kopfschmerzen|Bauchschmerzen|Nudeln|Nachrichten|Zinsen|Gebühren|Personalien|Spesen|Sozialversicherungsbeiträge)$/;
 function articleNouns() {
   const avail = LEVELS.filter((l) => l.vocab).map((l) => l.id);
-  return WORDS.filter((w) => w.noun && packOn(w) && avail.includes(w.level) && !PLURAL_ONLY.test(w.noun));
+  return WORDS.filter((w) => w.noun && packOn(w) && avail.includes(w.level) && !pluralOnly(w));
 }
 function articleTodo() {
   const c = St.S().cards; const t = St.today();
@@ -858,18 +915,27 @@ async function ArticleTrainer() {
   let queue = shuffle([...due, ...fresh.slice(0, newCount)]);
   if (!queue.length) {
     view.innerHTML = `<div class="card center"><div class="big-emoji">🎉</div><p>Nimic de repetat la articole acum.</p>
-      ${fresh.length ? '<button id="more" class="primary wide">+ Încă 20 de substantive</button>' : ''}</div>`;
+      ${fresh.length ? '<button id="more" class="primary wide">+ Încă 20 de substantive</button>' : ''}</div>${RULES_BTN}`;
+    bindRules();
     const m = $('#more'); if (m) m.onclick = () => { t.artNew = (t.artNew || 0) - 20; St.save(); stack.pop(); go(ArticleTrainer); };
     return;
   }
+  // prima întâlnire: der/die/das; apoi aleatoriu der/dieser/er, dar nu forma greșită ultima dată
+  const used = new Set();
+  const modeOf = (w, cc) => {
+    const keys = Object.keys(Gen.ART_FORMS).map((k) => ({ k, key: `art|${w.id}|${k}` }));
+    const m = !cc && !used.has(keys[0].key) ? keys[0] : Gen.pickVariant(keys, used) || oneOf(keys);
+    used.add(m.key); return m;
+  };
   const sum = { total: 0, ok: 0, almost: 0, wrong: 0, mist: [] };
   const seenFirst = new Set(); const reps = new Map();
   let i = 0; const total = queue.length;
   while (queue.length) {
     const w = queue.shift();
     const first = !seenFirst.has(w.id); seenFirst.add(w.id);
-    const r = await articleCard(tok, w, { i: i++, n: total, label: first ? 'Articole' : 'Articole · din nou' });
-    const cc = St.card(artId(w));
+    const cc = St.card(artId(w)); const m = modeOf(w, cc);
+    const r = await articleCard(tok, w, { i: i++, n: total, label: first ? 'Articole' : 'Articole · altă variantă' }, m.k);
+    if (!r.correct || first) St.noteMiss(m.key, !r.correct);
     if (first) {
       if (!cc) t.artNew = (t.artNew || 0) + 1;
       sum.total++; sum[r.correct ? (r.g >= 3 ? 'ok' : 'almost') : 'wrong']++;
@@ -883,26 +949,45 @@ async function ArticleTrainer() {
   St.save();
   await finishWithEnd(tok, sum, { title: 'Articole exersate', againItems: false, note: 'Cuvintele marcate „Am ghicit” sau „Nu cunosc” revin curând.' });
 }
-function articleCard(tok, w, prog) {
+const RULES_BTN = '<button id="arules" class="ghost wide">📏 Regulile der / die / das</button>';
+function bindRules() { const b = $('#arules'); if (b) b.onclick = articleRulesSheet; }
+function articleRulesSheet() {
+  const ov = document.createElement('div');
+  ov.className = 'overlay rules-ov';
+  const sayable = (list) => list.split(', ').map((x) => `<span class="say tap" data-say="${esc(x.replace(/ \(.*\)$/, ''))}">${esc(x)}</span>`).join(', ');
+  ov.innerHTML = `<div class="sheet card"><h2>📏 der, die sau das?</h2>
+    <p class="muted small">Învață fiecare substantiv cu articolul lui. Regulile de mai jos te ajută la cele noi. Atinge un exemplu ca să-l auzi.</p>
+    ${ARTICLE_RULES.map((s) => `<section class="arule ar-${s.g}"><h3 class="g-${s.g}-t">${s.title}</h3>${s.rows.map(([r, ex, exc]) => `<div class="arow"><b>${r}</b><div>${sayable(ex)}</div>${exc ? `<div class="muted small">⚠️ dar: ${sayable(exc)}</div>` : ''}</div>`).join('')}</section>`).join('')}
+    <section class="arule"><h3>Cum le folosești</h3>${ARTICLE_USE.map(([t, x]) => `<div class="arow"><b>${t}</b><div>${x}</div></div>`).join('')}</section>
+    <section class="arule"><h3>Articolul se schimbă după caz</h3>${tableHTML(TABLES.find((t) => t.id === 'art-def'))}</section>
+    <button id="arcl" class="primary wide">Închide</button></div>`;
+  document.body.appendChild(ov);
+  ov.onclick = (e) => { if (e.target === ov) ov.remove(); };
+  $('#arcl', ov).onclick = () => ov.remove();
+}
+function articleCard(tok, w, prog, mode = 'art') {
+  const f = Gen.ART_FORMS[mode];
   return screen(tok, `
     ${progressHTML(prog)}
     <div class="card flash art-card">
       <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
-      <div class="word" id="aw">___ ${esc(w.noun)}</div>
+      <div class="word" id="aw">${esc(f.q(w.noun))}</div>
       <div class="muted">${esc(w.ro)}</div>
+      ${mode === 'art' ? '' : `<div class="muted small">${f.ask}</div>`}
       <div id="afb"></div>
     </div>
     <div id="aact" class="art-btns">
-      <button class="ab ab-m" data-a="der">der</button>
-      <button class="ab ab-f" data-a="die">die</button>
-      <button class="ab ab-n" data-a="das">das</button>
-    </div>`, (done) => {
+      <button class="ab ab-m" data-a="der">${f.opts[0]}</button>
+      <button class="ab ab-f" data-a="die">${f.opts[1]}</button>
+      <button class="ab ab-n" data-a="das">${f.opts[2]}</button>
+    </div>${RULES_BTN}`, (done) => {
+    bindRules();
     const right = w.de.split(' ')[0];
     $$('.ab').forEach((b) => b.onclick = () => {
       const chosen = b.dataset.a; const correct = chosen === right;
       $('#aw').outerHTML = wordHTML(w);
       say(w.de);
-      $('#afb').innerHTML = `<div class="fb ${correct ? 'ok' : 'wrong'}"><div class="fb-h">${correct ? '✅ Corect!' : `❌ Greșit — ai ales „${chosen}”`}</div>
+      $('#afb').innerHTML = `<div class="fb ${correct ? 'ok' : 'wrong'}"><div class="fb-h">${correct ? '✅ Corect!' : `❌ Greșit — ai ales „${b.textContent}”`}</div>
         ${articleHint(w) ? `<div class="expl">${articleHint(w)}</div>` : ''}</div>${infoHTML(w)}${exampleHTML(w)}`;
       if (correct) {
         $('#aact').innerHTML = `
@@ -1154,12 +1239,18 @@ function ChapterWords(id) {
 }
 ChapterWords.tab = 'lessons';
 
+function phraseForms(ch, p) {
+  const ph = [ch.id, ch.phrases.indexOf(p)]; const rule = 'ph:' + ch.id;
+  const others = shuffle(CHAPTERS.filter((x) => x.level === ch.level).flatMap((x) => x.phrases).filter((x) => x.de !== p.de && x.ro !== p.ro)).slice(0, 3);
+  const out = [
+    { t: 'mc', rule, ph, q: `Care e fraza potrivită?<br><span class="big">${esc(p.ro)}</span>`, opts: [p.de, ...others.map((x) => x.de)], a: [p.de], say: p.de },
+    { t: 'mc', rule, ph, q: `Ce înseamnă?<br><span class="big">${esc(p.de)}</span>`, opts: [p.ro, ...others.map((x) => x.ro)], a: [p.ro], say: p.de },
+  ];
+  if (p.de.split(' ').length >= 3) out.unshift({ t: 'order', rule, ph, q: `Spune în germană:<br><span class="big">${esc(p.ro)}</span>`, a: [p.de.replace(/…/g, '').trim()], say: p.de });
+  return out;
+}
 function phraseItems(ch, n) {
-  return shuffle(ch.phrases).slice(0, n).map((p, i) => {
-    if (i % 2 === 0 && p.de.split(' ').length >= 3) return { t: 'order', rule: 'ph:' + ch.id, q: `Spune în germană:<br><span class="big">${esc(p.ro)}</span>`, a: [p.de.replace(/…/g, '').trim()], say: p.de };
-    const others = shuffle(CHAPTERS.filter((x) => x.level === ch.level).flatMap((x) => x.phrases).filter((x) => x.de !== p.de)).slice(0, 3).map((x) => x.de);
-    return { t: 'mc', rule: 'ph:' + ch.id, q: `Care e fraza potrivită?<br><span class="big">${esc(p.ro)}</span>`, opts: [p.de, ...others], a: [p.de], say: p.de };
-  });
+  return shuffle(ch.phrases).slice(0, n).map((p) => oneOf(phraseForms(ch, p)));
 }
 async function PhrasePractice(id) {
   const ch = CHAPTER[id]; setTitle(`Fraze · ${ch.title}`);
@@ -1429,7 +1520,7 @@ async function TextListen(id) {
 TextListen.tab = 'lessons';
 function dictItem(t, x, tag = 'Dictare') {
   return {
-    t: 'type', rule: 'dc:' + t.id, tag, a: [x], say: x, sayFirst: x, forceSay: true,
+    t: 'type', rule: 'dc:' + t.id, key: `dc:${t.id}|${x}`, tag, a: [x], say: x, sayFirst: x, forceSay: true,
     q: `Ascultă și scrie propoziția:<div class="row playbar"><button class="primary say" data-say="${esc(x)}">▶ Redă</button><button class="ghost say" data-say="${esc(x)}" data-rate="0.6">🐢 Încet</button></div>`,
     hint: x.split(' ').map((w, i) => (i === 0 ? w : w[0] + '…')).join(' '),
     checker: (g) => dictCheck(g, x),
@@ -1827,16 +1918,21 @@ function FriendsList() {
 }
 FriendsList.tab = 'lessons';
 
+function friendForms(f) {
+  const others = shuffle(FRIENDS.filter((x) => x !== f)).slice(0, 2);
+  const base = { rule: 'ff', tag: 'Fals prieten', fid: f.de };
+  const wrongRo = esc(f.wrong.replace(/ \(.*\)$/, ''));
+  return [
+    { ...base, t: 'mc', q: `Ce înseamnă <span class="big">${esc(f.de)}</span>?`, opts: [...new Set([f.right, f.wrong, ...others.map((x) => x.right)])], a: [f.right], say: f.de,
+      ex: `${f.ex} — ${f.exRo}. „${f.wrong}” = ${f.instead.join(' / ')}.` },
+    { ...base, t: 'type', q: `Cum spui în germană <span class="big">„${wrongRo}”</span>?<br><span class="muted small">Atenție: nu „${esc(f.de)}” (= ${esc(f.right)})</span>`,
+      a: f.instead, say: f.instead[0], hint: f.instead[0].split(' ').map((w, k) => (k === 0 && /^(der|die|das)$/.test(w) ? w : w[0] + '…')).join(' ') },
+    { ...base, t: 'mc', q: `Alege varianta germană pentru <span class="big">„${wrongRo}”</span>`, opts: [...new Set([f.instead[0], f.de, ...others.map((x) => x.instead[0])])], a: [f.instead[0]], say: f.instead[0],
+      ex: `„${f.de}” = ${f.right}. ${f.ex} — ${f.exRo}` },
+  ];
+}
 function friendItems(n) {
-  return shuffle(FRIENDS).slice(0, n).map((f, i) => {
-    if (i % 2 === 0) {
-      const others = shuffle(FRIENDS.filter((x) => x !== f)).slice(0, 2).map((x) => x.right);
-      return { t: 'mc', rule: 'ff', tag: 'Fals prieten', q: `Ce înseamnă <span class="big">${esc(f.de)}</span>?`, opts: [f.right, f.wrong, ...others], a: [f.right], say: f.de,
-        ex: `${f.ex} — ${f.exRo}. „${f.wrong}” = ${f.instead.join(' / ')}.` };
-    }
-    return { t: 'type', rule: 'ff', tag: 'Fals prieten', q: `Cum spui în germană <span class="big">„${esc(f.wrong.replace(/ \(.*\)$/, ''))}”</span>?<br><span class="muted small">Atenție: nu „${esc(f.de)}” (= ${esc(f.right)})</span>`,
-      a: f.instead, say: f.instead[0], hint: f.instead[0].split(' ').map((w, k) => (k === 0 && /^(der|die|das)$/.test(w) ? w : w[0] + '…')).join(' ') };
-  });
+  return shuffle(FRIENDS).slice(0, n).map((f) => oneOf(friendForms(f)));
 }
 async function FriendsPractice() {
   setTitle('🎯 Falși prieteni'); const tok = navToken;
@@ -1851,14 +1947,14 @@ function TrapLesson(id) {
   const l = TRAP[id];
   setTitle(`🪤 ${l.title}`);
   view.innerHTML = `<div class="lesson">${l.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}</div>
-    <div class="sticky"><button id="start" class="primary wide">✍️ Exerciții (${l.exercises.length})</button></div>`;
+    <div class="sticky"><button id="start" class="primary wide">✍️ Exerciții (${nOf(l.exercises.length, TRAP_N)})</button></div>`;
   $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0]); });
   $('#start').onclick = () => go(TrapEx, id);
 }
 TrapLesson.tab = 'lessons';
 async function TrapEx(id) {
   const l = TRAP[id]; setTitle(`Exerciții · ${l.title}`); const tok = navToken;
-  const sum = await runSession(tok, l.exercises.map((e) => ({ ...e, tag: l.title })), { label: '🪤 ' + l.title });
+  const sum = await runSession(tok, Gen.pickFresh(l.exercises, TRAP_N, { ordered: true }).map((e) => ({ ...e, tag: l.title })), { label: '🪤 ' + l.title });
   const all = St.S().traps || (St.S().traps = {}); const sc = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
   all[id] = { best: Math.max(all[id]?.best || 0, sc), last: sc, t: Date.now() }; St.save();
   await finishWithEnd(tok, sum, { title: l.title });
@@ -1896,23 +1992,20 @@ function RegionalList() {
 RegionalList.tab = 'lessons';
 
 const COUNTRY = { de: 'Germania', at: 'Austria', ch: 'Elveția' };
+function regionalForms(r) {
+  return ['at', 'ch'].filter((k) => r[k] !== r.de).flatMap((k) => {
+    const oth = shuffle(REGIONAL.filter((x) => x !== r)).slice(0, 2);
+    const base = { t: 'mc', rule: 'rg', tag: 'DE · AT · CH', rid: r.ro, say: r[k] };
+    return [
+      { ...base, q: `Cum se spune <b>${esc(r.ro)}</b> în <b>${COUNTRY[k]}</b>?`, opts: [...new Set([r[k], r.de, ...oth.map((x) => (x[k] !== x.de ? x[k] : x.at))])], a: [r[k]],
+        ex: `🇩🇪 ${r.de} · 🇦🇹 ${r.at} · 🇨🇭 ${r.ch}` },
+      { ...base, q: `<span class="big">${esc(r[k])}</span><br>Ce înseamnă în germana din Germania?`, opts: [...new Set([r.de, ...oth.map((x) => x.de)])], a: [r.de],
+        ex: `${r[k]} (${COUNTRY[k]}) = ${r.de} = ${r.ro}` },
+    ];
+  });
+}
 function regionalItems(n) {
-  const items = [];
-  for (const r of shuffle(REGIONAL)) {
-    if (items.length >= n) break;
-    const var_ = ['at', 'ch'].filter((k) => r[k] !== r.de);
-    if (!var_.length) continue;
-    const k = var_[Math.floor(Math.random() * var_.length)];
-    if (Math.random() < 0.5) {
-      const others = shuffle(REGIONAL.filter((x) => x !== r)).slice(0, 2).map((x) => x[k] !== x.de ? x[k] : x.at);
-      items.push({ t: 'mc', rule: 'rg', tag: 'DE · AT · CH', q: `Cum se spune <b>${esc(r.ro)}</b> în <b>${COUNTRY[k]}</b>?`, opts: [...new Set([r[k], r.de, ...others])], a: [r[k]], say: r[k],
-        ex: `🇩🇪 ${r.de} · 🇦🇹 ${r.at} · 🇨🇭 ${r.ch}` });
-    } else {
-      items.push({ t: 'mc', rule: 'rg', tag: 'DE · AT · CH', q: `<span class="big">${esc(r[k])}</span><br>Ce înseamnă în germana din Germania?`, opts: [...new Set([r.de, ...shuffle(REGIONAL.filter((x) => x !== r)).slice(0, 2).map((x) => x.de)])], a: [r.de], say: r[k],
-        ex: `${r[k]} (${COUNTRY[k]}) = ${r.de} = ${r.ro}` });
-    }
-  }
-  return items;
+  return shuffle(REGIONAL).map(regionalForms).filter((x) => x.length).slice(0, n).map(oneOf);
 }
 async function RegionalQuiz() {
   setTitle('🎯 DE · AT · CH'); const tok = navToken;
@@ -1926,14 +2019,14 @@ function CultureTopic(id) {
   const c = CULT[id];
   setTitle(`${c.flag} ${c.title}`);
   view.innerHTML = `<div class="lesson">${c.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}</div>
-    <div class="sticky"><button id="start" class="primary wide">🎯 Quiz (${c.quiz.length})</button></div>`;
+    <div class="sticky"><button id="start" class="primary wide">🎯 Quiz (${nOf(c.quiz.length, QUIZ_N)})</button></div>`;
   $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0]); });
   $('#start').onclick = () => go(CultureQuiz, id);
 }
 CultureTopic.tab = 'lessons';
 async function CultureQuiz(id) {
   const c = CULT[id]; setTitle(`Quiz · ${c.title}`); const tok = navToken;
-  const sum = await runSession(tok, c.quiz.map((e) => ({ ...e, tag: c.title })), { label: `${c.flag} ${c.title}` });
+  const sum = await runSession(tok, Gen.pickFresh(c.quiz, QUIZ_N).map((e) => ({ ...e, tag: c.title })), { label: `${c.flag} ${c.title}` });
   cuSave(id, (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total));
   await finishWithEnd(tok, sum, { title: c.title });
 }
@@ -1946,7 +2039,7 @@ function prSave(id, sc) { const all = St.S().pron || (St.S().pron = {}); all[id]
 function pairItem(p, rule) {
   const k = Math.random() < 0.5 ? 0 : 1; const w = p[k];
   const opts = [`${p[0]} (${p[2]})`, `${p[1]} (${p[3]})`];
-  return { t: 'mc', rule, tag: '🎧 Pereche minimală', fixedOrder: true, sayFirst: w, forceSay: true,
+  return { t: 'mc', rule, key: `mp|${p[0]}|${p[1]}`, tag: '🎧 Pereche minimală', fixedOrder: true, sayFirst: w, forceSay: true,
     q: `Ce cuvânt auzi?<div class="row playbar"><button class="primary say" data-say="${esc(w)}">▶ Din nou</button><button class="ghost say" data-say="${esc(w)}" data-rate="0.6">🐢 Încet</button></div>`,
     opts, a: [opts[k]], ex: `${p[0]} = ${p[2]} · ${p[1]} = ${p[3]}` };
 }
@@ -2198,6 +2291,13 @@ function irvItems(v) {
   it.push({ ...base, tag: 'Perfekt', q: `Perfekt · <b>${esc(v.inf)}</b> <span class="muted">(${esc(v.ro)})</span><br><span class="big">er _____</span><br><span class="muted small">cu hat sau ist</span>`, a: [v.perf], say: `er ${v.perf}` });
   return it;
 }
+// + invers: de la forma de trecut înapoi la infinitiv
+function irvForms(v) {
+  const base = { t: 'type', rule: 'iv', vid: v.id, ex: irvLine(v), tag: 'Infinitiv', a: [v.inf], say: v.inf };
+  return [...irvItems(v),
+    { ...base, q: `Care e infinitivul? <span class="muted">(${esc(v.ro)})</span><br><span class="big">er ${esc(v.prt)} → _____</span>` },
+    { ...base, q: `Care e infinitivul? <span class="muted">(${esc(v.ro)})</span><br><span class="big">er ${esc(v.perf)} → _____</span>` }];
+}
 function pickIrv(f, n) {
   const s = irv(); const now = Date.now();
   const pool = C.IRREG.filter((v) => (!f.lv || f.lv === 'all' || v.level === f.lv) && (!f.group || v.group === f.group));
@@ -2231,6 +2331,9 @@ async function IrregPractice(f = {}) {
 IrregPractice.tab = 'lessons';
 
 
+// câte exerciții intră într-o sesiune; restul rămân pentru data viitoare și pentru variante
+const LESSON_N = 12, TRAP_N = 8, QUIZ_N = 6;
+const nOf = (total, n) => (total > n ? `${n} din ${total}` : total);
 function Lesson(id) {
   const l = LESSON[id];
   setTitle(`${l.level} · ${l.title}`);
@@ -2238,7 +2341,7 @@ function Lesson(id) {
     <div class="lesson">
       ${l.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}
     </div>
-    <div class="sticky"><button id="start" class="primary wide">✍️ Exerciții (${l.exercises.length})</button></div>`;
+    <div class="sticky"><button id="start" class="primary wide">✍️ Exerciții (${nOf(l.exercises.length, LESSON_N)})</button></div>`;
   $$('.lesson ul.ex li, .lesson .say').forEach((li) => {
     li.classList.add('tap');
     li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0]);
@@ -2250,7 +2353,7 @@ async function LessonEx(id) {
   const l = LESSON[id];
   setTitle(`Exerciții · ${l.title}`);
   const tok = navToken;
-  const items = l.exercises.map((e) => ({ ...e }));
+  const items = Gen.pickFresh(l.exercises, LESSON_N, { ordered: true }).map((e) => ({ ...e }));
   const sum = await runSession(tok, items, {
     label: l.title,
     onFirst: (it, res) => St.setCard(it.id, schedule(St.card(it.id), grade(res))),
@@ -2296,7 +2399,7 @@ function leechWords() {
   return Gen.learnedWords().filter((w) => c[w.id] && !c[w.id].known && ((c[w.id].lapses || 0) >= 2 || (c[w.id].reps && c[w.id].ivl === 0)));
 }
 function itemsForRule(rule, n) {
-  if (LESSON[rule]) return shuffle(LESSON[rule].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
+  if (LESSON[rule]) return Gen.pickFresh(LESSON[rule].exercises, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule === 'gen-art') return Gen.articleItems(n);
   if (rule === 'gen-pl') return Gen.pluralItems(n);
   if (rule === 'gen-conj') return Gen.conjItems(n, unlockedLevels());
@@ -2306,8 +2409,8 @@ function itemsForRule(rule, n) {
   if (rule === 'rg') return regionalItems(n);
   if (rule === 'mp') return shuffle(allPairs()).slice(0, n).map(({ p }) => pairItem(p, 'mp'));
   if (rule.startsWith('pr:') && PRONL[rule.slice(3)]) return shuffle(pronItems(PRONL[rule.slice(3)])).slice(0, n);
-  if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return shuffle(CULT[rule.slice(3)].quiz).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
-  if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return shuffle(TRAP[rule.slice(3)].exercises).slice(0, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
+  if (rule.startsWith('cu:') && CULT[rule.slice(3)]) return Gen.pickFresh(CULT[rule.slice(3)].quiz, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
+  if (rule.startsWith('tr:') && TRAP[rule.slice(3)]) return Gen.pickFresh(TRAP[rule.slice(3)].exercises, n).map((e) => ({ ...e, tag: ruleTitle(rule) }));
   if (rule.startsWith('wr:') || rule.startsWith('sp:')) return mistakeItems((r) => r === rule, n);
   if (rule === 'iv') { const s = irv(); return shuffle(C.IRREG.filter((v) => s[v.id] && s[v.id].b <= 1)).slice(0, Math.ceil(n / 2)).flatMap(irvItems).slice(0, n); }
   if (rule.startsWith('tp:') && (C.TENSE[rule.slice(3)])) return tenseItems(rule.slice(3), n);
@@ -2918,9 +3021,9 @@ function tableHTML(t) {
 function GrammarTables(open) {
   setTitle('Tabele de gramatică');
   view.innerHTML = `<p class="muted small">Consultare rapidă. Atinge o formă ca s-o auzi. Timpurile verbale și verbele neregulate au paginile lor.</p>
-    <div class="row"><button class="ghost" id="tn">⏱️ Timpurile verbale</button><button class="ghost" id="iv">🔤 Verbe neregulate</button></div>
+    <div class="row"><button class="ghost" id="tn">⏱️ Timpurile verbale</button><button class="ghost" id="iv">🔤 Verbe neregulate</button></div>${RULES_BTN}
     ${TABLES.map((t) => `<details class="card" id="t-${t.id}" ${open === t.id ? 'open' : ''}><summary><b>${esc(t.title)}</b></summary>${tableHTML(t)}</details>`).join('')}`;
-  bindSay();
+  bindSay(); bindRules();
   $('#tn').onclick = () => go(TenseHub); $('#iv').onclick = () => go(IrregHub);
   if (open) setTimeout(() => $('#t-' + open)?.scrollIntoView({ block: 'start' }), 50);
 }
