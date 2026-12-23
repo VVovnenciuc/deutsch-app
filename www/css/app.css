@@ -47,7 +47,7 @@ button:disabled { opacity: .55; }
 .hero-row { display: flex; justify-content: space-between; margin-bottom: 10px; }
 .hero-n { font-size: 20px; font-weight: 700; }
 .bar { height: 8px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 6px 0; }
-.bar > div { height: 100%; background: var(--ok); border-radius: 6px; transition: width .3s; }
+.bar > div, .bar > i { display: block; height: 100%; background: var(--ok); border-radius: 6px; transition: width .3s; }
 .bar > div.mid { background: var(--mid); } .bar > div.bad { background: var(--bad); }
 .bar2 { display: flex; height: 10px; background: var(--line); border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
 .b-known { background: var(--ok); } .b-learn { background: var(--primary); }
@@ -329,3 +329,28 @@ button.big .sub { display: block; font-size: 14px; font-weight: 400; opacity: .9
 .phr .chip { font-size: 14px; }
 .expl.ai { background: #eef4ff; border-left: 4px solid var(--primary); padding: 8px 10px; border-radius: 8px; margin-top: 8px; }
 .gl { padding: 7px 0; border-bottom: 1px solid var(--line); gap: 8px; align-items: center; }
+/* vorbire: înregistrare, recunoaștere, dialoguri, ascultare pe drum */
+.vbox { margin-top: 12px; } .vbox .row { flex-wrap: wrap; }
+.recording { border-color: var(--bad) !important; color: var(--bad) !important; animation: recp 1.2s ease-in-out infinite; }
+@keyframes recp { 50% { opacity: .55; } }
+.heard { font-size: 18px; line-height: 1.6; } .heard .miss { color: var(--bad); text-decoration: underline wavy; text-underline-offset: 4px; }
+.tx .who { font-size: 13px; color: var(--primary); } .tx .who.w1 { color: var(--n); } .tx .who.w2 { color: var(--f); }
+.tx p.now { background: var(--midbg); border-radius: 8px; box-shadow: 0 0 0 5px var(--midbg); }
+.msg .tr { opacity: .75; }
+.chat:has(+ .card), .chat:has(+ button) { padding-bottom: 12px; }
+.seg.s3, #who.seg { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.exlv { display: flex; align-items: center; gap: 10px; } .exlv > b { width: 30px; } .exlv.on > b { color: var(--primary); }
+.exsets { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.step.recap { border-style: dashed; }
+.drive { min-height: 46vh; display: flex; flex-direction: column; justify-content: center; }
+.drv button { min-height: 64px; font-size: 24px; }
+body.driving { background: #000; } body.driving #nav { opacity: .25; }
+body.driving .drive { background: #0b0e13; color: #cfd6e1; }
+/* pictograme din www/img/icons */
+.pic { width: 32px; height: 32px; display: block; margin: 0 auto; }
+.tn .pic { width: 30px; height: 30px; } .big-emoji .pic { width: 72px; height: 72px; }
+.pic.sm { display: inline-block; width: 22px; height: 22px; margin: 0 7px 0 0; vertical-align: -5px; }
+#nav img { width: 24px; height: 24px; margin-bottom: 2px; filter: grayscale(1); opacity: .6; } #nav .on img { filter: none; opacity: 1; }
+.icon img { width: 22px; height: 22px; display: block; }
+.rate.r3c { grid-template-columns: repeat(3, 1fr); }
+body.driving #view { min-height: 100vh; } body.driving .drv .ghost { color: #cfd6e1; border-color: #39414d; } body.driving .drv button { font-size: 22px; }

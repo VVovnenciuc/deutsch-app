@@ -59,6 +59,8 @@ import vocabC1k from './vocab_c1k.js';
 import vocabC1l from './vocab_c1l.js';
 import vocabC1m from './vocab_c1m.js';
 import vocabItC1b from './vocab_it_c1b.js';
+import vocabA2d from './vocab_a2d.js';
+import vocabB1j from './vocab_b1j.js';
 import grammarA1 from './grammar_a1.js';
 import grammarA1b from './grammar_a1b.js';
 import grammarA2 from './grammar_a2.js';
@@ -76,7 +78,12 @@ import textsA2 from './texts_a2.js';
 import textsB1 from './texts_b1.js';
 import textsB2 from './texts_b2.js';
 import textsC1 from './texts_c1.js';
-import exams from './exams.js';
+import texts2A1 from './texts2_a1.js';
+import texts2A2 from './texts2_a2.js';
+import texts2B1 from './texts2_b1.js';
+import texts2B2 from './texts2_b2.js';
+import texts2C1 from './texts2_c1.js';
+import exams from './examsets.js';
 import writing from './writing.js';
 import { FRIENDS, TRAP_LESSONS } from './traps.js';
 import { CULTURE, REGIONAL } from './culture.js';
@@ -86,17 +93,30 @@ import extraB1 from './extra_b1.js';
 import extraB2 from './extra_b2.js';
 import extraC1 from './extra_c1.js';
 import extraMisc from './extra_misc.js';
+import ex3A from './ex3_a.js';
+import ex3B1 from './ex3_b1.js';
+import ex3B2 from './ex3_b2.js';
+import ex3C1 from './ex3_c1.js';
+import { ORAL } from './oral.js';
+import { PHRASES2 } from './phrases2.js';
 import ex2A1 from './ex2_a1.js';
 import ex2A2 from './ex2_a2.js';
 import ex2It from './ex2_it.js';
 
-export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w, vocabC1a, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabItC1, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabItC1b];
+export const VOCAB_SOURCES = [vocabA1, vocabA1b, vocabItA1, vocabA2, vocabA2b, vocabA2c, vocabItA2, vocabA2d, vocabB1, vocabB1b, vocabItB1, vocabB1c, vocabB1d, vocabB1e, vocabItB1b, vocabB1f, vocabB1g, vocabItB1c, vocabB1h, vocabB1i, vocabB1j, vocabB2a, vocabB2b, vocabB2c, vocabB2d, vocabItB2a, vocabB2e, vocabB2f, vocabB2g, vocabB2h, vocabItB2b, vocabB2i, vocabB2j, vocabB2k, vocabB2l, vocabB2m, vocabB2n, vocabB2o, vocabB2p, vocabB2q, vocabB2r, vocabB2s, vocabItB2c, vocabB2t, vocabB2u, vocabB2v, vocabB2w, vocabC1a, vocabC1b, vocabC1c, vocabC1d, vocabC1e, vocabC1f, vocabC1g, vocabC1h, vocabItC1, vocabC1i, vocabC1j, vocabC1k, vocabC1l, vocabC1m, vocabItC1b];
 export const LESSON_SOURCES = [grammarA1, grammarA1b, grammarA2, grammarA2b, grammarB1, grammarB1b, grammarB2, grammarB2b, grammarC1, grammarC1b];
 // exerciții suplimentare: id lecție / capcană / cultură → listă (adăugate după cele de bază)
-export const EXTRA = { ...extraA, ...extraB1, ...extraB2, ...extraC1, ...extraMisc };
+// (seriile noi se adaugă MEREU la sfârșit: id-ul exercițiului depinde de poziție)
+export const EXTRA = {};
+for (const src of [extraA, extraB1, extraB2, extraC1, extraMisc, ex3A, ex3B1, ex3B2, ex3C1]) {
+  for (const id in src) EXTRA[id] = [...(EXTRA[id] || []), ...src[id]];
+}
 export const VERBS = verbs;
-export const CHAPTERS = chapters;
-export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1];
+export const CHAPTERS = chapters.map((c) => ({ ...c, phrases: [...c.phrases, ...(PHRASES2[c.id] || [])], oral: ORAL[c.id] || [] }));
+// în ordinea capitolelor; în capitol, textul vechi rămâne primul
+const chPos = Object.fromEntries(chapters.map((c, i) => [c.id, i]));
+export const TEXTS = [...textsA1, ...textsA2, ...textsB1, ...textsB2, ...textsC1, ...texts2A1, ...texts2A2, ...texts2B1, ...texts2B2, ...texts2C1]
+  .sort((a, b) => chPos[a.ch] - chPos[b.ch]);
 export const EXAMS = exams;
 export const WRITING = writing;
 export { FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };

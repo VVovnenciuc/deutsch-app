@@ -15,7 +15,8 @@ export const PRON = [
   ],
   pairs: [['schon', 'schön', 'deja', 'frumos'], ['Bruder', 'Brüder', 'frate', 'frați'], ['zahlen', 'zählen', 'a plăti', 'a număra'], ['wurde', 'würde', 'a devenit', 'ar (condițional)'],
     ['konnte', 'könnte', 'putea', 'ar putea'], ['drucken', 'drücken', 'a printa', 'a apăsa'], ['Kuchen', 'Küchen', 'prăjitură', 'bucătării'], ['vier', 'für', 'patru', 'pentru'],
-    ['kennen', 'können', 'a cunoaște', 'a putea'], ['lesen', 'lösen', 'a citi', 'a rezolva'], ['Tier', 'Tür', 'animal', 'ușă'], ['Kissen', 'küssen', 'pernă', 'a săruta']],
+    ['kennen', 'können', 'a cunoaște', 'a putea'], ['lesen', 'lösen', 'a citi', 'a rezolva'], ['Tier', 'Tür', 'animal', 'ușă'], ['Kissen', 'küssen', 'pernă', 'a săruta'],
+    ['Mutter', 'Mütter', 'mamă', 'mame'], ['Vogel', 'Vögel', 'pasăre', 'păsări'], ['fordern', 'fördern', 'a cere', 'a sprijini']],
   exercises: [
     M('Cum formezi sunetul <b>ü</b>?', ['spui „i” cu buzele rotunjite', 'spui „u” cu buzele întinse', 'spui „iu”'], 'spui „i” cu buzele rotunjite'),
     M('Cum formezi sunetul <b>ö</b>?', ['spui „e” cu buzele rotunjite', 'spui „o” mai lung', 'spui „eo”'], 'spui „e” cu buzele rotunjite'),
@@ -32,7 +33,8 @@ export const PRON = [
     { h: 'Ascultă și repetă', html: `<ul class="ex"><li>Staat — Stadt</li><li>Miete — Mitte</li><li>Ofen — offen</li><li>Beet — Bett</li><li>den — denn</li><li>ihn — in</li></ul>` },
   ],
   pairs: [['Staat', 'Stadt', 'stat', 'oraș'], ['Miete', 'Mitte', 'chirie', 'mijloc'], ['Ofen', 'offen', 'cuptor', 'deschis'], ['Beet', 'Bett', 'strat de flori', 'pat'],
-    ['Höhle', 'Hölle', 'peșteră', 'iad'], ['bieten', 'bitten', 'a oferi', 'a ruga'], ['den', 'denn', 'pe (articol)', 'pentru că'], ['ihn', 'in', 'pe el', 'în'], ['Saat', 'satt', 'sămânță', 'sătul']],
+    ['Höhle', 'Hölle', 'peșteră', 'iad'], ['bieten', 'bitten', 'a oferi', 'a ruga'], ['den', 'denn', 'pe (articol)', 'pentru că'], ['ihn', 'in', 'pe el', 'în'], ['Saat', 'satt', 'sămânță', 'sătul'],
+    ['fühlen', 'füllen', 'a simți', 'a umple'], ['Schal', 'Schall', 'fular', 'sunet'], ['stehlen', 'stellen', 'a fura', 'a pune']],
   exercises: [
     M('Vocala din <b>Bett</b> e:', ['scurtă (două consoane)', 'lungă', 'nu se pronunță'], 'scurtă (două consoane)'),
     M('Vocala din <b>fahren</b> e:', ['lungă (h mut)', 'scurtă', 'dublă „aa-h”'], 'lungă (h mut)'),
@@ -49,7 +51,8 @@ export const PRON = [
 <div class="tip">Greșeala clasică: „iș” în loc de „ich”. Sunetul nu e „ș”: limba nu se rotunjește, aerul trece pe la mijlocul limbii.</div>` },
     { h: 'Ascultă și repetă', html: `<ul class="ex"><li>ich — ach</li><li>Bach — Bäche</li><li>Buch — Bücher</li><li>Ich möchte Milch. — Aș vrea lapte.</li><li>Das ist richtig. — E corect.</li></ul>` },
   ],
-  pairs: [['Kirche', 'Kirsche', 'biserică', 'cireașă'], ['mich', 'misch', 'pe mine', 'amestecă!'], ['Buch', 'Bücher', 'carte', 'cărți']],
+  pairs: [['Kirche', 'Kirsche', 'biserică', 'cireașă'], ['mich', 'misch', 'pe mine', 'amestecă!'], ['Buch', 'Bücher', 'carte', 'cărți'],
+    ['nicht', 'nickt', 'nu', 'dă din cap'], ['Löcher', 'locker', 'găuri', 'lejer'], ['dich', 'dick', 'pe tine', 'gros'], ['Dach', 'Tag', 'acoperiș', 'zi'], ['Nacht', 'nackt', 'noapte', 'gol'], ['acht', 'Akt', 'opt', 'act'], ['Fichte', 'fischte', 'molid', 'pescuia'], ['Männchen', 'Menschen', 'omuleț', 'oameni'], ['wach', 'wag', 'treaz', 'îndrăznește!'], ['Loch', 'Lok', 'gaură', 'locomotivă'], ['reich', 'Reis', 'bogat', 'orez'], ['Wache', 'Waage', 'pază', 'cântar']],
   exercises: [
     M('<b>ch</b> în <span class="say">Buch</span> se citește:', ['h aspru (ach-Laut)', 'h moale (ich-Laut)', 'k'], 'h aspru (ach-Laut)'),
     M('<b>ch</b> în <span class="say">Milch</span> se citește:', ['h moale (ich-Laut)', 'h aspru (ach-Laut)', 'ș'], 'h moale (ich-Laut)'),
@@ -65,7 +68,8 @@ export const PRON = [
 <div class="tip">R-ul rulat românesc e înțeles în Germania (și e normal în unele regiuni, în Austria, Elveția), dar terminația <b>-er</b> spusă „-er” sună foarte străin. Exersează „-er” → „-ă”.</div>` },
     { h: 'Ascultă și repetă', html: `<ul class="ex"><li>Mutter — Vater — Bruder — Schwester</li><li>Der Lehrer ist hier. — Profesorul e aici.</li><li>Das Wetter ist besser. — Vremea e mai bună.</li><li>Rote Rosen — Trandafiri roșii</li></ul>` },
   ],
-  pairs: [['Lehrer', 'Lehre', 'profesor', 'ucenicie / învățătură'], ['dieser', 'diese', 'acesta', 'aceasta'], ['kleiner', 'kleine', 'mic (m.)', 'mică']],
+  pairs: [['Lehrer', 'Lehre', 'profesor', 'ucenicie / învățătură'], ['dieser', 'diese', 'acesta', 'aceasta'], ['kleiner', 'kleine', 'mic (m.)', 'mică'],
+    ['Rand', 'Land', 'margine', 'țară'], ['Reise', 'leise', 'călătorie', 'încet'], ['Rose', 'lose', 'trandafir', 'desprins'], ['Rippe', 'Lippe', 'coastă', 'buză'], ['rot', 'Lot', 'roșu', 'fir cu plumb'], ['braten', 'baten', 'a prăji', 'rugau'], ['warten', 'waten', 'a aștepta', 'a merge prin apă'], ['führen', 'fühlen', 'a conduce', 'a simți'], ['Herr', 'hell', 'domn', 'luminos'], ['Schüler', 'Schule', 'elev', 'școală'], ['Ohr', 'Uhr', 'ureche', 'ceas']],
   exercises: [
     M('Cum sună finalul cuvântului <span class="say">Lehrer</span>?', ['ca un „ă” scurt', 'cu r rulat puternic', 'ca „-e”'], 'ca un „ă” scurt'),
     M('Unde se formează r-ul german standard la început de cuvânt?', ['în gât (uvular)', 'cu vârful limbii', 'pe buze'], 'în gât (uvular)'),
@@ -78,7 +82,8 @@ export const PRON = [
 <li><b>h</b> după vocală e <b>mut</b> și doar lungește vocala: <span class="say">gehen</span>, <span class="say">Sohn</span>, <span class="say">Bahn</span>.</li></ul>
 <div class="tip">Româna nu aspiră h-ul atât de puternic. Fără h, <i>Haus</i> (casă) devine <i>aus</i> (din, afară) și <i>heiß</i> (fierbinte) devine <i>Eis</i> (gheață).</div>` },
   ],
-  pairs: [['Haus', 'aus', 'casă', 'din, afară'], ['Hund', 'und', 'câine', 'și'], ['heiß', 'Eis', 'fierbinte', 'gheață / înghețată'], ['Halle', 'alle', 'hală', 'toți'], ['Hände', 'Ende', 'mâini', 'sfârșit'], ['hier', 'ihr', 'aici', 'voi']],
+  pairs: [['Haus', 'aus', 'casă', 'din, afară'], ['Hund', 'und', 'câine', 'și'], ['heiß', 'Eis', 'fierbinte', 'gheață / înghețată'], ['Halle', 'alle', 'hală', 'toți'], ['Hände', 'Ende', 'mâini', 'sfârșit'], ['hier', 'ihr', 'aici', 'voi'],
+    ['halt', 'alt', 'stai!', 'vechi'], ['Hecke', 'Ecke', 'gard viu', 'colț'], ['heilen', 'eilen', 'a vindeca', 'a se grăbi'], ['hoffen', 'offen', 'a spera', 'deschis']],
   exercises: [
     M('Se aude h-ul în <span class="say">gehen</span>?', ['nu, e mut', 'da, clar', 'da, ca „ch”'], 'nu, e mut'),
     M('Se aude h-ul în <span class="say">heute</span>?', ['da, aspirat', 'nu', 'doar în sudul Germaniei'], 'da, aspirat'),
@@ -93,7 +98,8 @@ export const PRON = [
 <tr><td>sp, st la început de cuvânt / silabă</td><td><b>șp, șt</b></td><td><span class="say">sprechen</span>, <span class="say">Stadt</span>, <span class="say">verstehen</span></td></tr>
 <tr><td>st în interior / la final</td><td><b>st</b></td><td><span class="say">Fenster</span>, <span class="say">ist</span>, <span class="say">Gast</span></td></tr></table>` },
   ],
-  pairs: [['seit', 'Zeit', 'de (timp)', 'timp'], ['reißen', 'reizen', 'a rupe', 'a irita'], ['Kasse', 'Katze', 'casă de marcat', 'pisică'], ['Masse', 'Matze', 'masă (cantitate)', 'azimă']],
+  pairs: [['seit', 'Zeit', 'de (timp)', 'timp'], ['reißen', 'reizen', 'a rupe', 'a irita'], ['Kasse', 'Katze', 'casă de marcat', 'pisică'], ['Masse', 'Matze', 'masă (cantitate)', 'azimă'],
+    ['Sohn', 'schon', 'fiu', 'deja'], ['selten', 'schelten', 'rar', 'a certa'], ['so', 'Zoo', 'așa', 'grădină zoologică'], ['Tasse', 'Tasche', 'ceașcă', 'geantă'], ['Soll', 'Zoll', 'obligație', 'vamă'], ['weise', 'weiße', 'înțelept', 'albă']],
   exercises: [
     M('Cum se citește <b>s</b> în <span class="say">Sonne</span>?', ['z', 's', 'ș'], 'z'),
     M('Cum se citește <b>z</b> în <span class="say">Zeit</span>?', ['ț', 'z', 's'], 'ț'),
@@ -110,7 +116,8 @@ export const PRON = [
 <tr><td><b>au</b></td><td><b>au</b></td><td><span class="say">Haus</span>, <span class="say">auch</span></td></tr></table>
 <div class="tip">Regula sigură: <b>ie = i lung</b>, <b>ei = ai</b>. <i>Wien</i> (Viena) se citește „Vin”, <i>Wein</i> (vin) se citește „Vain”.</div>` },
   ],
-  pairs: [['Wein', 'Wien', 'vin', 'Viena'], ['Leid', 'Lied', 'suferință', 'cântec'], ['Bein', 'Biene', 'picior', 'albină'], ['leider', 'Lieder', 'din păcate', 'cântece']],
+  pairs: [['Wein', 'Wien', 'vin', 'Viena'], ['Leid', 'Lied', 'suferință', 'cântec'], ['Bein', 'Biene', 'picior', 'albină'], ['leider', 'Lieder', 'din păcate', 'cântece'],
+    ['Eile', 'Eule', 'grabă', 'bufniță'], ['leiten', 'läuten', 'a conduce', 'a suna (clopot)'], ['Reihe', 'Reue', 'rând', 'căință'], ['bleiben', 'blieben', 'a rămâne', 'au rămas'], ['Zeile', 'Ziele', 'rând de text', 'ținte'], ['heiser', 'Häuser', 'răgușit', 'case']],
   exercises: [
     M('Cum se citește <b>Euro</b> în germană?', ['Oiro', 'Euro', 'Iuro'], 'Oiro'),
     M('Cum se citește <b>Bier</b>?', ['Bir (i lung)', 'Biăr', 'Baier'], 'Bir (i lung)'),
@@ -123,7 +130,8 @@ export const PRON = [
 <li>Dar în plural, când consoana trece la silaba următoare, se aude iar sonor: <span class="say">Tage</span>, <span class="say">Hunde</span>, <span class="say">Kinder</span>.</li></ul>
 <div class="tip">De aceea <i>Rad</i> (roată) și <i>Rat</i> (sfat) se pronunță <b>identic</b>!</div>` },
   ],
-  pairs: [['Hund', 'Hunde', 'câine', 'câini'], ['Tag', 'Tage', 'zi', 'zile'], ['Kind', 'Kinder', 'copil', 'copii']],
+  pairs: [['Hund', 'Hunde', 'câine', 'câini'], ['Tag', 'Tage', 'zi', 'zile'], ['Kind', 'Kinder', 'copil', 'copii'],
+    ['Weg', 'weck', 'drum', 'trezește!'], ['Rad', 'Räder', 'roată', 'roți'], ['Lob', 'Lobe', 'laudă', '(eu) laud'], ['Berg', 'Berge', 'munte', 'munți'], ['lügt', 'Lücke', 'minte', 'gol'], ['Dieb', 'Diebe', 'hoț', 'hoți'], ['Freund', 'Freunde', 'prieten', 'prieteni'], ['Zug', 'Züge', 'tren', 'trenuri'], ['gelb', 'gelbe', 'galben', 'galbenă']],
   exercises: [
     M('Cum se aude finalul lui <span class="say">Tag</span>?', ['k', 'g', 'h'], 'k'),
     M('Cum se aude <b>d</b> în <span class="say">Abend</span>?', ['t', 'd', 'nu se aude'], 't'),
@@ -137,7 +145,8 @@ export const PRON = [
 <li><b>v</b> = <b>f</b> în cuvintele germane: <span class="say">Vater</span>, <span class="say">viel</span>, <span class="say">vier</span>, <span class="say">Vogel</span>. În cuvinte străine = v: <span class="say">Vase</span>, <span class="say">Video</span>.</li>
 <li><b>pf</b> = p + f rapid, ambele se aud: <span class="say">Pferd</span>, <span class="say">Apfel</span>, <span class="say">Kopf</span>.</li></ul>` },
   ],
-  pairs: [['Wein', 'fein', 'vin', 'fin'], ['wir', 'vier', 'noi', 'patru'], ['Pfund', 'Fund', 'livră', 'descoperire'], ['Pfad', 'fad', 'cărare', 'fad']],
+  pairs: [['Wein', 'fein', 'vin', 'fin'], ['wir', 'vier', 'noi', 'patru'], ['Pfund', 'Fund', 'livră', 'descoperire'], ['Pfad', 'fad', 'cărare', 'fad'],
+    ['Vetter', 'Wetter', 'văr', 'vreme'], ['Fall', 'Wall', 'caz', 'val de pământ'], ['vier', 'Bier', 'patru', 'bere'], ['Wald', 'bald', 'pădure', 'curând'], ['Pfeil', 'feil', 'săgeată', 'de vânzare'], ['Pflaume', 'Flaum', 'prună', 'puf'], ['Pferd', 'fährt', 'cal', 'merge (vehicul)'], ['Kopf', 'Koffer', 'cap', 'valiză']],
   exercises: [
     M('Cum se citește <b>v</b> în <span class="say">Vater</span>?', ['f', 'v', 'u'], 'f'),
     M('Cum se citește <b>w</b> în <span class="say">Wasser</span>?', ['v', 'u', 'f'], 'v'),
@@ -171,7 +180,8 @@ export const PRON = [
 <li><b>-en</b> final e redus, se aude aproape doar <b>n</b>: <span class="say">machen</span> ≈ „mahn”, <span class="say">gehen</span> ≈ „geen”, <span class="say">haben</span> ≈ „haabm”.</li>
 <li><b>-el</b> final: ca „l” silabic: <span class="say">Apfel</span>, <span class="say">Tafel</span>.</li></ul>` },
   ],
-  pairs: [['bitte', 'bitter', 'te rog', 'amar'], ['Liebe', 'lieber', 'iubire', 'mai bine / dragă'], ['Schule', 'Schulen', 'școală', 'școli']],
+  pairs: [['bitte', 'bitter', 'te rog', 'amar'], ['Liebe', 'lieber', 'iubire', 'mai bine / dragă'], ['Schule', 'Schulen', 'școală', 'școli'],
+    ['Reise', 'Reis', 'călătorie', 'orez'], ['Tasche', 'Taschen', 'geantă', 'genți'], ['Liebe', 'lieb', 'iubire', 'drag'], ['Kanne', 'kann', 'cană', 'poate'], ['müde', 'müder', 'obosit', 'mai obosit']],
   exercises: [
     M('Cum se termină <span class="say">Name</span>?', ['cu un „ă” scurt', 'cu „e” clar', 'fără vocală'], 'cu un „ă” scurt'),
     M('Cum sună <b>-en</b> în <span class="say">machen</span>, în vorbirea normală?', ['aproape doar „n”', '„en” clar', '„ăm”'], 'aproape doar „n”'),

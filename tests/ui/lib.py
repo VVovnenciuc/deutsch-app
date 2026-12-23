@@ -10,7 +10,9 @@ async def main():
         await pg.goto('http://localhost:8104/index.html'); await pg.wait_for_timeout(400)
         await pg.click('#nav [data-tab=cards]'); await pg.click('#alltx'); await pg.wait_for_timeout(300)
         await pg.screenshot(path='l1_lib.png', full_page=True)
-        await pg.click('[data-lv=B1]'); await pg.click('[data-tx] >> nth=0'); await pg.click('#m-read'); await pg.wait_for_timeout(300)
+        await pg.click('[data-lv=B1]'); await pg.click('[data-tx] >> nth=0'); await pg.click('#m-read'); await pg.wait_for_timeout(150)
+        if 'Cuvinte de știut' in await pg.locator('#view').inner_text(): await pg.click('#go')  # ecranul cu cuvinte grele
+        await pg.wait_for_timeout(300)
         await pg.screenshot(path='l2_read.png', full_page=True)
         await pg.locator('.w.n').nth(3).click(); await pg.wait_for_timeout(200); await pg.screenshot(path='l3_sheet.png')
         w = await pg.locator('.lk .big').first.inner_text()

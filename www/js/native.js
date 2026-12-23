@@ -38,34 +38,145 @@ if (isNative) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) coolAudio(); });
 }
 
-export async function speak(text, rate = 0.9) {
-  const t = String(text || '').replace(/[|_]/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!t) return;
-  try {
-    if (TTS) {
-      const my = ++seq;
-      warmAudio();
-      const wait = warmAt ? warmAt + WARM_MS - Date.now() : 0;
-      try { await TTS.stop(); } catch (e) { /* ignore */ }
-      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-      if (my !== seq) return; // între timp s-a cerut alt cuvânt sau oprirea
-      await TTS.speak({ text: t, lang: 'de-DE', rate, pitch: 1.0, volume: 1.0, category: 'playback' });
-      return;
-    }
-    if ('speechSynthesis' in window) {
-      speechSynthesis.cancel();
+// ---- vocea
+// `stop()` din pluginul TTS lasă promisiunea lui `speak` neîncheiată, de aceea fiecare rostire se întrece cu un semnal de oprire.
+let cancelCurrent = null;
+function newTurn() { seq++; const f = cancelCurrent; cancelCurrent = null; if (f) f(); return seq; }
+const clean = (text) => String(text || '').replace(/[|_]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Rostește un text; true = s-a terminat, false = a fost oprit între timp.
+async function utter(my, text, { rate = 0.9, lang = 'de-DE', pitch = 1, voice = null } = {}) {
+  const t = clean(text); if (!t) return my === seq;
+  const cancelled = new Promise((r) => { cancelCurrent = () => r(false); });
+  warmAudio();
+  const wait = warmAt ? warmAt + WARM_MS - Date.now() : 0;
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  if (my !== seq) return false;
+  let run;
+  if (TTS) {
+    const o = { text: t, lang, rate, pitch, volume: 1.0, category: 'playback' };
+    if (voice && Number.isInteger(voice.i)) o.voice = voice.i;
+    run = TTS.speak(o).then(() => true, (e) => { console.warn('TTS', e); return true; });
+  } else if ('speechSynthesis' in window) {
+    run = new Promise((r) => {
       const u = new SpeechSynthesisUtterance(t);
-      u.lang = 'de-DE'; u.rate = rate;
-      const v = speechSynthesis.getVoices().find((x) => x.lang && x.lang.startsWith('de'));
+      u.lang = lang; u.rate = rate; u.pitch = pitch;
+      const vs = speechSynthesis.getVoices(); const v = (voice && vs[voice.i]) || vs.find((x) => x.lang && x.lang.startsWith(lang.slice(0, 2)));
       if (v) u.voice = v;
+      u.onend = () => r(true); u.onerror = () => r(true);
       speechSynthesis.speak(u);
-    }
-  } catch (e) { console.warn('TTS', e); }
+      if (!vs.length) setTimeout(() => r(true), 300 + t.length * 20); // browser fără voci: nu rămânem blocați
+    });
+  } else return true;
+  return (await Promise.race([run, cancelled])) && my === seq;
+}
+async function hush() {
+  try { if (TTS) await TTS.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
 
-export async function stopSpeech() {
-  seq++;
-  try { if (TTS) await TTS.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+export async function speak(text, rate = 0.9) {
+  if (!clean(text)) return false;
+  const my = newTurn();
+  await hush();
+  return my === seq ? utter(my, text, { rate }) : false;
+}
+// Rostește mai multe replici la rând: [{text, rate, lang, pitch, voice, pause}] ; onItem(i) înainte de fiecare.
+export async function speakSeq(items, onItem) {
+  const my = newTurn();
+  await hush();
+  for (let i = 0; i < items.length; i++) {
+    if (my !== seq) return false;
+    if (onItem) onItem(i);
+    if (items[i].text && !(await utter(my, items[i].text, items[i]))) return false;
+    const p = items[i].pause ?? 250;
+    if (p) await new Promise((r) => { const t = setTimeout(r, p); cancelCurrent = () => { clearTimeout(t); r(); }; });
+  }
+  return my === seq;
+}
+export async function stopSpeech() { newTurn(); await hush(); }
+
+// Vocile germane instalate: [{i, name, lang, local}] (i = poziția cerută de plugin)
+let voiceCache = null;
+export async function germanVoices() {
+  if (voiceCache?.length) return voiceCache;
+  let list = [];
+  try {
+    if (TTS) list = (await TTS.getSupportedVoices()).voices || [];
+    else if ('speechSynthesis' in window) list = speechSynthesis.getVoices();
+  } catch (e) { console.warn('voices', e); }
+  voiceCache = list.map((v, i) => ({ i, name: v.name || v.voiceURI || '', lang: v.lang || '', local: v.localService !== false }))
+    .filter((v) => /^de/i.test(v.lang));
+  return voiceCache;
+}
+
+// ---- microfonul: înregistrare (rămâne doar în memoria telefonului) și recunoașterea vorbirii
+let rec = null;
+export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+export async function startRecording() {
+  await stopSpeech(); stopPlayback();
+  if (rec) await stopRecording();
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const mr = new MediaRecorder(stream); const chunks = [];
+  mr.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
+  rec = { mr, stream, chunks }; mr.start();
+}
+export function stopRecording() {
+  const r = rec; rec = null;
+  if (!r) return Promise.resolve(null);
+  return new Promise((res) => {
+    r.mr.onstop = () => { r.stream.getTracks().forEach((t) => t.stop()); res(r.chunks.length ? URL.createObjectURL(new Blob(r.chunks, { type: r.mr.mimeType || 'audio/webm' })) : null); };
+    try { r.mr.stop(); } catch (e) { r.stream.getTracks().forEach((t) => t.stop()); res(null); }
+  });
+}
+let player = null;
+export function stopPlayback() { if (player) { player.pause(); const f = player._end; player = null; if (f) f(); } }
+export function playRecording(url) {
+  stopPlayback();
+  const a = new Audio(url); player = a;
+  return new Promise((res) => { a._end = res; a.onended = res; a.onerror = res; a.play().catch(res); });
+}
+
+const SR = isNative ? registerPlugin('SpeechRecognition') : null;
+const WebSR = !isNative && (window.SpeechRecognition || window.webkitSpeechRecognition);
+export const canListen = () => !!(SR || WebSR);
+let listening = 0;
+// Ascultă o dată și întoarce variantele auzite. Aruncă Error cu mesaj pentru utilizator.
+export async function listen(lang = 'de-DE') {
+  await stopSpeech(); stopPlayback(); if (rec) await stopRecording();
+  if (SR) {
+    if (!(await SR.available()).available) throw new Error('Telefonul nu are recunoaștere vocală. Instalează aplicația „Google” sau „Speech Services”.');
+    let p = await SR.checkPermissions();
+    if (p.speechRecognition !== 'granted') p = await SR.requestPermissions();
+    if (p.speechRecognition !== 'granted') throw new Error('Permite accesul la microfon în setările telefonului.');
+    listening++;
+    try { const r = await SR.start({ language: lang, maxResults: 5, partialResults: false, popup: false }); return r.matches || []; }
+    catch (e) {
+      const m = String(e?.message || e);
+      if (/no match|no speech|understand/i.test(m)) return [];
+      if (/network|server/i.test(m)) throw new Error('Recunoașterea vocală are nevoie de internet sau de limba germană descărcată pe telefon.');
+      if (/busy|client/i.test(m)) throw new Error('Microfonul e ocupat. Încearcă din nou.');
+      throw new Error('Recunoașterea vocală nu a mers: ' + m);
+    } finally { listening--; }
+  }
+  if (WebSR) {
+    return new Promise((res, rej) => {
+      const r = new WebSR(); r.lang = lang; r.maxAlternatives = 5; let out = [];
+      r.onresult = (e) => { out = [...e.results[0]].map((x) => x.transcript); };
+      r.onerror = (e) => (e.error === 'no-speech' ? res([]) : rej(new Error('Recunoașterea vocală nu e disponibilă aici.')));
+      r.onend = () => res(out); r.start();
+    });
+  }
+  throw new Error('Recunoașterea vocală merge doar în aplicația Android.');
+}
+export async function stopListening() { if (SR && listening) { try { await SR.stop(); } catch (e) { /* ignore */ } } }
+
+// ține ecranul aprins (ascultare pe drum); întoarce funcția care îl eliberează
+export async function keepAwake() {
+  let lock = null, on = true;
+  const ask = async () => { try { lock = await navigator.wakeLock?.request('screen'); } catch (e) { /* nu e disponibil */ } };
+  const again = () => { if (on && !document.hidden) ask(); };
+  document.addEventListener('visibilitychange', again); await ask();
+  return () => { on = false; document.removeEventListener('visibilitychange', again); lock?.release().catch(() => {}); };
 }
 
 export async function openVoiceInstall() {

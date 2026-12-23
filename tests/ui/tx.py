@@ -20,7 +20,9 @@ async def main():
         await pg.screenshot(path='t0_home.png', full_page=True)
         await pg.click('#nav [data-tab=cards]'); await pg.click('#alltx'); await pg.wait_for_timeout(150); await pg.screenshot(path='t1_list.png')
         await pg.click('[data-tx="t-a1-4"]'); await pg.wait_for_timeout(150); await pg.screenshot(path='t2_view.png')
-        await pg.click('#m-read'); await pg.wait_for_timeout(150); await pg.click('#tr'); await pg.screenshot(path='t3_read.png', full_page=True)
+        await pg.click('#m-read'); await pg.wait_for_timeout(150)
+        if 'Cuvinte de știut' in await pg.locator('#view').inner_text(): await pg.click('#go')  # ecranul cu cuvinte grele
+        await pg.wait_for_timeout(150); await pg.click('#tr'); await pg.screenshot(path='t3_read.png', full_page=True)
         await pg.click('#go'); await pg.wait_for_timeout(100); await pg.click('.ctx summary'); await pg.screenshot(path='t4_q.png', full_page=True)
         print('read steps', await answer_all(pg)); await pg.screenshot(path='t5_end.png'); await pg.click('#fin'); await pg.wait_for_timeout(100)
         await pg.click('#m-listen'); await pg.wait_for_timeout(150); await pg.screenshot(path='t6_listen.png', full_page=True)

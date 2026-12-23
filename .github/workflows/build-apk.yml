@@ -37,6 +37,12 @@ jobs:
       - name: Generare proiect Android
         run: npx cap add android
 
+      - name: Permisiuni pentru microfon (înregistrarea și recunoașterea vocii)
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n</manifest>#' $M
+          grep -c "RECORD_AUDIO\|MODIFY_AUDIO_SETTINGS" $M | grep -qx 2 || { echo "Permisiunile lipsesc"; exit 1; }
+
       - name: Iconiță și ecran de pornire
         continue-on-error: true
         run: npx @capacitor/assets generate --android --iconBackgroundColor '#1f3a5f' --splashBackgroundColor '#1f3a5f'

@@ -2,12 +2,13 @@
   "name": "deutsch-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Aplicație pentru învățarea limbii germane (A1–B2, vocabular până la C1) pentru vorbitori de română",
+  "description": "Aplicație pentru învățarea limbii germane (A1–C1) pentru vorbitori de română",
   "scripts": {
     "serve": "python3 -m http.server 8080 --directory www",
     "test": "node tests/run.mjs"
   },
   "dependencies": {
+    "@capacitor-community/speech-recognition": "^8.0.0",
     "@capacitor-community/text-to-speech": "^8.0.2",
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.0.0",

@@ -6,6 +6,7 @@ const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
 const St = await import('../www/js/store.js');
+const { SPRECHEN } = await import('../www/data/speaking.js');
 
 let fail = 0, warn = 0;
 const err = (m) => { fail++; console.log('❌', m); };
@@ -93,8 +94,8 @@ if (chNoText.length) wrn('capitole fără text: ' + chNoText.map((c) => c.id).jo
 const dc = [['Ich wohne in Iasi', 'Ich wohne in Iași.', 'almost'], ['ich heiße victor', 'Ich heiße Victor.', 'almost'], ['Ich heiße', 'Ich heiße Victor.', 'wrong'], ['Ich heisse Victor!', 'Ich heiße Victor.', 'almost'], ['Das Konto kostet fünf Euro im Monat', 'Das Konto kostet fünf Euro im Monat.', 'ok']];
 for (const [i, a, exp] of dc) { const r = dictCheck(i, a).res; if (r !== exp) err(`dictCheck("${i}") = ${r}, așteptat ${exp}`); }
 // examene
-for (const [lv, X] of Object.entries(EXAMS)) {
-  if (!X.mins || !X.plays || !X.lesen?.length || !X.hoeren?.length || !X.schreiben?.model) err('examen incomplet ' + lv);
+for (const [lv, E] of Object.entries(EXAMS)) for (const X of E.sets) {
+  if (!E.mins || E.sets.length < 2 || X.sprechen?.length !== 2 || X.hoeren?.some((t) => !t.plays) || !X.lesen?.length || !X.hoeren?.length || !X.schreiben?.model) err('examen incomplet ' + lv);
   for (const t of [...X.lesen, ...X.hoeren]) {
     if (TEXTS.some((x) => x.id === t.id)) err('id examen duplicat cu text ' + t.id);
     if (!t.de || !t.ro || t.q.length < 3) err('text examen incomplet ' + t.id);
@@ -200,6 +201,29 @@ console.log(`Generate OK: ${gens.length}`);
   if (pickVariant([bad], new Set([itemKey(bad)])) !== null) err('exercițiu deja folosit ales din nou');
   St.noteMiss(itemKey(bad), false);
   if (St.isMissed(itemKey(bad))) err('răspunsul corect nu șterge greșeala');
+}
+
+// vorbire: dialoguri cu personaje, compararea a ceea ce s-a auzit, întrebări orale
+{
+  const { dialogLines, compareSpeech } = await import('../www/js/speech.js');
+  const d = dialogLines('Anna: Hallo!\nBen: Guten Tag! Wie geht es dir?\nAnna: Gut, danke.');
+  if (!d || d.length !== 3 || d[0].n !== d[2].n || d[0].n === d[1].n || /Anna|Ben/.test(d.map((x) => x.text).join())) err('dialogLines: personaje greșite');
+  if (dialogLines('Heute ist Montag. Ich gehe zur Arbeit.')) err('dialogLines: textul simplu nu e dialog');
+  if (compareSpeech('Ich möchte einen Kaffee, bitte.', ['ich möchte einen kaffee bitte']).score !== 1) err('compareSpeech: punctuația nu trebuie să conteze');
+  const c = compareSpeech('Ich möchte einen Kaffee.', ['ich möchte einen tee']);
+  if (c.score >= 1 || c.words.filter((w) => !w.ok).map((w) => w.w.replace(/\W/g, '')).join() !== 'Kaffee') err('compareSpeech: cuvântul greșit nu e marcat');
+  let n = 0;
+  for (const ch of CHAPTERS) { if ((ch.oral || []).length < 2) err(`capitol fără întrebări orale: ${ch.id}`); for (const q of ch.oral || []) { n++; if (!q.de || !q.ro || !q.model) err(`întrebare orală incompletă: ${ch.id}`); } }
+  for (const [lv, E] of Object.entries(EXAMS)) for (const id of E.sets.flatMap((x) => x.sprechen)) if (!SPRECHEN.some((x) => x.id === id && x.level === lv && x.model)) err(`Sprechen lipsă: ${id}`);
+  for (const l of Object.values(LESSON)) if (l.exercises.length < 20) err(`sub 20 de exerciții: ${l.id}`);
+  console.log(`Vorbire: ${n} întrebări orale, ${TEXTS.filter((t) => dialogLines(t.de)).length} dialoguri cu personaje`);
+}
+
+// pictograme: fiecare emoji are fișierul lui
+{
+  const fs = await import('node:fs'); const { ICONS } = await import('../www/js/icons.js');
+  for (const [e, n] of Object.entries(ICONS)) if (!fs.existsSync(new URL(`../www/img/icons/${n}.svg`, import.meta.url))) err(`pictogramă lipsă: ${e} ${n}.svg`);
+  for (const ch of CHAPTERS) if (ch.icon && !ICONS[ch.icon]) wrn(`capitol fără pictogramă: ${ch.id} ${ch.icon}`);
 }
 
 // verbe neregulate + timpuri

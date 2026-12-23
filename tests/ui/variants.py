@@ -36,7 +36,8 @@ async def main():
         seen=[]
         while await pg.locator('.ex').count() and len(seen)<60: seen.append(await answer_wrong(pg))
         first=[q for q,_ in seen]; rep=len(first)-len(set(first))
-        assert len(set(first))==16, ('nu s-au folosit toate cele 16 exerciții', len(set(first)))
+        total=await pg.evaluate("async()=>(await import('./js/data.js')).LESSON['b2-14'].exercises.length")
+        assert len(set(first))==total, ('nu s-au folosit toate exercițiile', len(set(first)), total)
         assert len(set(first[:7]))==7, 'repetare identică înainte de epuizarea celor 4 exerciții de rezervă'
         print('lecție: pași', len(first), 'distincte', len(set(first)), 'repetate după epuizare', rep)
         # 2) cartonaș „Nu știu” → revine ca exercițiu, nu identic

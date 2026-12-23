@@ -2,7 +2,9 @@ import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
 import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
-import { speak, stopSpeech, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
+import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
+import { dialogLines, plainLines, compareSpeech } from './speech.js';
+import { watchIcons } from './icons.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
@@ -22,7 +24,27 @@ function toast(msg) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = (h) => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const view = $('#view');
-const say = (t) => speak(t, St.settings().ttsRate || 0.9);
+const say = (t) => sayAt(t, St.settings().ttsRate || 0.9);
+// Dialogurile („Nume: replică”) se aud cu voci diferite, fără numele vorbitorilor; restul, cu vocea obișnuită.
+async function sayAt(t, rate) {
+  const d = dialogLines(t);
+  if (!d) return speak(t, rate);
+  const v = await dialogVoices();
+  const ps = $$('.tx p'); const mark = ps.length === d.length;
+  const ok = await speakSeq(d.map((l) => ({ text: l.text, rate, ...v[l.n] })), (i) => { if (mark) ps.forEach((x, k) => x.classList.toggle('now', k === i)); });
+  if (mark && ok) ps.forEach((x) => x.classList.remove('now'));
+  return ok;
+}
+// Vocile pentru vorbitorul 1, 2, 3: cele alese în Setări, altfel două voci germane diferite; dacă telefonul are una singură, schimbăm înălțimea.
+async function dialogVoices() {
+  const st = St.settings(); const all = await germanVoices();
+  const loc = all.filter((v) => v.local && !/language$/i.test(v.name)); const pool = loc.length > 1 ? loc : all;
+  const byName = (n) => all.find((v) => v.name === n);
+  const a = byName(st.voiceA) || pool.find((v) => /nfh|dea/i.test(v.name)) || pool[0] || null;
+  const b = byName(st.voiceB) || pool.find((v) => v !== a && /deb|deg/i.test(v.name)) || pool.find((v) => v !== a) || null;
+  if (!a || !b || a === b) return [{ pitch: 1.12 }, { pitch: 0.82 }, { pitch: 1.3 }];
+  return [{ voice: a }, { voice: b }, { voice: a, pitch: 0.8 }];
+}
 const sayAuto = (t) => { if (St.settings().autoAudio !== false) say(t); };
 const { shuffle } = Gen;
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
@@ -33,7 +55,7 @@ let navToken = 0;
 function go(fn, ...args) { stack.push({ fn, args }); draw(); }
 function root(fn, ...args) { stack = [{ fn, args }]; draw(); }
 function draw() {
-  navToken++;
+  navToken++; hushAll();
   const top = stack[stack.length - 1];
   $('#back').hidden = stack.length < 2;
   view.innerHTML = '';
@@ -41,6 +63,9 @@ function draw() {
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === (top.fn.tab || stack[0].fn.tab)));
   top.fn(...top.args);
 }
+// la părăsirea ecranului: oprește vocea, înregistrarea și ascultarea
+function micOff() { stopRecording(); stopPlayback(); stopListening(); }
+function hushAll() { stopSpeech(); micOff(); }
 function back() { const ov = $('.rules-ov'); if (ov) { ov.remove(); return true; } stopSpeech(); if (stack.length > 1) { stack.pop(); draw(); return true; } return false; }
 function setTitle(t) { $('#title').textContent = t; }
 // Glisare stânga/dreapta: ecranul curent setează view._swipe = (dir) => …  ('prev' = glisare spre dreapta, 'next' = spre stânga)
@@ -73,7 +98,7 @@ function bindNav(onPrev, onNext) {
 }
 function screen(tok, html, setup) {
   if (tok !== navToken) return new Promise(() => {}); // ecran părăsit
-  view._swipe = null;
+  view._swipe = null; micOff();
   view.innerHTML = html;
   if (slideIn) { const c = $('.flash', view); if (c) c.classList.add(slideIn); slideIn = ''; }
   window.scrollTo(0, 0);
@@ -146,7 +171,7 @@ function nextLesson() {
 }
 function currentLevel() {
   const nl = nextLesson();
-  return nl ? nl.level : 'B2';
+  return nl ? nl.level : 'C1';
 }
 
 // ---------------------------------------------------------------- componente exerciții
@@ -418,6 +443,8 @@ function sessionBlocks() {
       done: !dueV && !dueG, run: () => go(dueV ? VocabReview : GrammarReview) },
     { k: 'new', ic: '✨', t: 'Învață ceva nou', s: [newLeft && unseen ? `${newLeft} cuvinte noi` : '', goal >= 30 && !lesToday ? `lecția „${nl.title}”` : ''].filter(Boolean).join(' + ') || 'gata pentru azi',
       done: !(newLeft && unseen) && (goal < 30 || lesToday), run: () => (newLeft && unseen ? go(NewWords, 0) : go(Lesson, nl.id)) },
+    { k: 'say', ic: '🗣️', t: 'Vorbește', s: `4 propoziții + o întrebare din „${curChapter().title}” · 3–5 min`, min: 30,
+      done: !!t.steps.speak, run: () => go(DailySpeak) },
     { k: 'in', ic: '📰', t: 'Înțelege', s: nt ? `${nt.level} · ${nt.title} — citește sau ascultă` : 'alege un text', min: 60,
       done: !!t.steps.text, run: () => (nt ? go(TextView, nt.id) : go(TextList)) },
     { k: 'out', ic: '✍️', t: 'Exprimă-te', s: weak.length || mist ? `antrenament țintit${mist ? ` · ${mist} greșeli de recuperat` : ''}` : wNext ? `scriere: ${wNext.title}` : 'antrenament țintit', min: 30,
@@ -452,7 +479,7 @@ function Home() {
     ${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
       <span class="st"><b>${i + 1}. ${esc(b.t)}</b><span class="muted">${esc(b.s)}</span></span><span class="chev">›</span></button>`).join('')}
     ${sk && sk.v < 0.8 ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Punctul tău slab: ${esc(sk.name)}</b><span class="muted">${Math.round(sk.v * 100)}% — atinge ca să exersezi</span></span><span class="chev">›</span></button>` : ''}
-    <p class="muted small center">Restul exercițiilor: 🗺️ Curs (capitolele) · 💪 Antrenament (pe abilități)</p>`;
+    <p class="muted small center">Restul exercițiilor: Curs (capitolele) · Antrenament (pe abilități)</p>`;
   $$('[data-b]').forEach((el) => el.onclick = () => blocks[+el.dataset.b].run());
   if (next) $('#go').onclick = () => next.run();
   else $('#more').onclick = () => { const l = nextLesson(); if (l) go(Lesson, l.id); else go(NewWords, 10); };
@@ -499,10 +526,11 @@ function Cards() {
     ${practiceRow('irv', '🔤', 'Verbe neregulate', `${iv.mastered}/${IRREG.length} stăpânite${iv.due ? ` · ${iv.due} de repetat` : ''}`)}
     <h3 class="sec">👂 Înțelegere</h3>
     ${practiceRow('alltx', '📚', 'Biblioteca: citire și ascultare', `${TEXTS.length} texte + textele tale · atingi un cuvânt → traducere`)}
-    ${practiceRow('pron', '🗣️', 'Pronunție și auz', `${PRON.length} lecții · perechi minimale`)}
+    ${practiceRow('drive', '🚗', 'Ascultare pe drum', 'fără mâini: română → pauză → germană')}
+    ${practiceRow('pron', '👂', 'Pronunție și auz', `${PRON.length} lecții · ${allPairs().length} perechi minimale · te înregistrezi`)}
     <h3 class="sec">✍️ Exprimare</h3>
     ${practiceRow('allwr', '📝', 'Scriere', `${WRITING.length} sarcini + scriere liberă${AI.configured() ? ' · corectare AI' : ''}`)}
-    ${practiceRow('speak', '🗣️', 'Vorbire', `shadowing · ${ROLEPLAYS.length} role-play-uri · ${SPRECHEN.length} sarcini de examen oral`)}
+    ${practiceRow('speak', '🗣️', 'Vorbire', 'zilnic, dialoguri cu roluri, întrebări orale, examen oral')}
     ${practiceRow('tchr', '🧑‍🏫', 'Conversație cu Profesorul AI', AI.configured() ? 'IT sau zi cu zi, cu corectură' : 'necesită cheie API (Setări)')}
     <h3 class="sec">🎯 Puncte slabe</h3>
     ${practiceRow('tgt', '🎯', 'Antrenament țintit', weak.length ? `${esc(ruleTitle(weak[0].rule))}${mist ? ` · ${mist} greșeli din scriere/dictare` : ''}` : 'exerciții alese după greșelile tale')}
@@ -511,7 +539,7 @@ function Cards() {
     ${practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Goethe A1–C1 · află-ți nivelul')}
     ${practiceRow('cult', '🇩🇪', 'Cultură DE · AT · CH', `${CULTURE.length} teme practice + cuvinte regionale`)}`;
   const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(ArticleTrainer), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList),
-    allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), pron: () => go(PronHub),
+    allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), drive: () => go(DriveHub), pron: () => go(PronHub),
     allwr: () => go(WritingList), speak: () => go(SpeakHub), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
   for (const [id, fn] of Object.entries(on)) $('#' + id).onclick = fn;
 }
@@ -1153,6 +1181,33 @@ function chStats(ch) {
   return { words: words.length, learned, les: les.length, lesDone, test };
 }
 function chPct(ch) { const s = chStats(ch); return (s.words ? s.learned / s.words : 1) * 0.5 + (s.les ? s.lesDone / s.les : 1) * 0.3 + (s.test ? s.test.best : 0) * 0.2; }
+// Recapitulare după fiecare 3 capitole (ultimul grup poate avea 4): cheia = ultimul capitol din grup
+function recapGroup(lastId) {
+  const last = CHAPTER[lastId]; const chs = CHAPTERS.filter((c) => c.level === last.level); const i = chs.indexOf(last);
+  const n = Math.floor(chs.length / 3); const g = Math.min(n - 1, Math.floor(i / 3));
+  const grp = chs.slice(g * 3, g === n - 1 ? chs.length : g * 3 + 3);
+  return grp[grp.length - 1] === last ? grp : null;
+}
+function recapHTML(ch) {
+  const g = recapGroup(ch.id); if (!g) return '';
+  const r = St.S().recap?.[ch.id]; const chs = CHAPTERS.filter((c) => c.level === ch.level);
+  return `<button class="step recap ${r?.best >= 0.8 ? 'done' : ''}" data-rc="${ch.id}"><span class="ic">${r?.best >= 0.8 ? '✅' : '🔄'}</span><span class="st"><b>Recapitulare · capitolele ${chs.indexOf(g[0]) + 1}–${chs.indexOf(ch) + 1}</b><span class="muted">24 de întrebări amestecate${r ? ` · cel mai bun ${Math.round(r.best * 100)}%` : ''}</span></span><span class="chev">›</span></button>`;
+}
+async function RecapTest(lastId) {
+  const g = recapGroup(lastId); setTitle('🔄 Recapitulare'); const tok = navToken; const c = St.S().cards;
+  const words = g.flatMap((ch) => ch.words).filter(packOn);
+  const seen = shuffle(words.filter((w) => c[w.id]?.reps || c[w.id]?.known)); const rest = shuffle(words.filter((w) => !seen.includes(w)));
+  const vocab = [...seen.slice(0, 10).map((w) => roDeItem(w, 'mix', true)), ...rest.map(meaningItem)].slice(0, 10);
+  const gram = g.flatMap((ch) => shuffle(ch.lessons.filter((x) => LESSON[x]).flatMap((x) => LESSON[x].exercises)).slice(0, 4)).map((e) => ({ ...e, tag: ruleTitle(e.rule) }));
+  const phr = shuffle(g.flatMap((ch) => phraseItems(ch, 4)));
+  const base = [...vocab, ...shuffle(gram).slice(0, 9)]; const items = shuffle([...base, ...phr.slice(0, 24 - base.length)]);
+  const sum = await runSession(tok, items, { label: 'Recapitulare', onFirst: (it, res) => { if (it.id && GITEM[it.id]) St.setCard(it.id, schedule(St.card(it.id), grade(res))); } });
+  const score = (sum.ok + sum.almost * 0.5) / Math.max(1, sum.total);
+  const all = St.S().recap || (St.S().recap = {}); all[lastId] = { best: Math.max(all[lastId]?.best || 0, score), last: score, t: Date.now() };
+  if (score >= 0.8) St.bonusOnce('rc:' + lastId, 30, 'recapitulare trecută'); St.save();
+  await finishWithEnd(tok, sum, { title: 'Recapitulare', note: score >= 0.8 ? 'Capitolele vechi sunt încă proaspete.' : 'Ce ai greșit a intrat la repetare. Mai încearcă peste câteva zile.' });
+}
+RecapTest.tab = 'lessons';
 function Lessons(lvArg) {
   setTitle('Curs');
   const st = St.settings();
@@ -1166,7 +1221,7 @@ function Lessons(lvArg) {
     ${nextCh ? `<button class="step next" id="cont"><span class="ic">▶</span><span class="st"><b>Continuă cursul</b><span class="muted">${nextCh.level} · ${esc(nextCh.title)}</span></span><span class="chev">›</span></button>` : ''}
     <div class="chips lvchips">${levels.map((l) => `<button class="chip ${l.id === L.id ? 'on' : ''}" data-lv="${l.id}">${l.id}</button>`).join('')}</div>
     <div class="card"><div class="row-sb"><b>${L.id} — ${esc(L.name)}</b><span>${Math.round(lvPct * 100)}%</span></div><div class="bar"><div style="width:${Math.round(lvPct * 100)}%"></div></div>
-      <p class="muted small">Ca în manuale: fiecare capitol are vocabularul temei, gramatica, fraze utile, un text, o temă de scriere și un test.</p></div>
+      <p class="muted small">Ca în manuale: fiecare capitol are vocabularul temei, gramatica, fraze utile, trei texte, vorbire, scriere și un test. După câteva capitole urmează o recapitulare amestecată.</p></div>
     <div class="path">${chs.map((ch, i) => {
       const s = chStats(ch); const pct = chPct(ch); const done = pct >= 0.8;
       return `<button class="step chap ${done ? 'done' : ''} ${ch === nextCh ? 'next' : ''}" data-id="${ch.id}">
@@ -1174,14 +1229,15 @@ function Lessons(lvArg) {
           <span class="st"><b>${i + 1}. ${esc(ch.title)}</b>
             <span class="muted">📚 ${s.learned}/${s.words}${s.les ? ` · 📘 ${s.lesDone}/${s.les}` : ''}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
             <span class="bar thin"><span style="width:${Math.round(pct * 100)}%"></span></span></span>
-          <span class="chev">›</span></button>`;
+          <span class="chev">›</span></button>${recapHTML(ch)}`;
     }).join('')}
     ${EXAMS[L.id] ? `<button class="step" id="lvexam"><span class="ic">🎓</span><span class="st"><b>Examenul de nivel ${L.id}</b><span class="muted">simulare Goethe-Zertifikat ${L.id}</span></span><span class="chev">›</span></button>` : ''}</div>
-    <p class="muted small center">Exersarea pe abilități (gramatică, verbe, texte, scriere, examen) e în 💪 Antrenament.</p>`;
+    <p class="muted small center">Exersarea pe abilități (gramatică, verbe, texte, scriere, examen) e în Antrenament.</p>`;
   if (nextCh) $('#cont').onclick = () => go(Chapter, nextCh.id);
   $$('.chap').forEach((b) => b.onclick = () => go(Chapter, b.dataset.id));
   $$('[data-lv]').forEach((b) => b.onclick = () => { st.courseLevel = b.dataset.lv; St.save(); Lessons(b.dataset.lv); });
-  const ex = $('#lvexam'); if (ex) ex.onclick = () => go(ExamRun, L.id);
+  $$('[data-rc]').forEach((b) => b.onclick = () => go(RecapTest, b.dataset.rc));
+  const ex = $('#lvexam'); if (ex) ex.onclick = () => go(ExamHub, L.id);
 }
 Lessons.tab = 'lessons';
 
@@ -1206,10 +1262,16 @@ function Chapter(id) {
     <div class="card">${ch.phrases.map((p) => `<div class="phrase say" data-say="${esc(p.de)}">🔊 <b>${esc(p.de)}</b><div class="muted">${esc(p.ro)}</div></div>`).join('')}
       <button id="cph" class="primary wide">💬 Exersează frazele</button></div>
     ${ch.texts.length ? `<h3 class="sec">${N()} · Citire și ascultare</h3>${ch.texts.map(textStepHTML).join('')}` : ''}
+    ${ch.oral.length ? `<h3 class="sec">${N()} · Vorbire</h3><button class="step ${oralItems(ch).every((q) => oralStat()[q.key]) ? 'done' : ''}" id="coral"><span class="ic">🎤</span><span class="st"><b>${ch.oral.length} întrebări orale</b><span class="muted">${esc(ch.oral[0].de)}</span></span><span class="chev">›</span></button>` : ''}
     ${ch.writing.length ? `<h3 class="sec">${N()} · Scriere</h3>${ch.writing.map(writeStepHTML).join('')}` : ''}
     <h3 class="sec">${N()} · Test de capitol</h3>
     <div class="card"><p class="muted small">Vocabular + gramatică + fraze din acest capitol.${s.test ? ` Cel mai bun rezultat: <b>${Math.round(s.test.best * 100)}%</b>.` : ''}</p>
-      <button id="ctest" class="primary wide">🏁 Începe testul</button></div>`;
+      <button id="ctest" class="primary wide">🏁 Începe testul</button></div>
+    <h3 class="sec">✔ Pot deja…</h3>
+    <div class="card form"><p class="muted small">Bifează sincer ce poți face fără ajutor. Ce rămâne nebifat merită repetat.</p>
+      ${ch.goals.map((g, i) => `<label class="chk"><input type="checkbox" data-can="${i}" ${St.S().cando?.[id]?.[i] ? 'checked' : ''}> ${esc(g)}</label>`).join('')}</div>`;
+  $$('[data-can]').forEach((b) => b.onchange = () => { const all = St.S().cando || (St.S().cando = {}); (all[id] || (all[id] = {}))[b.dataset.can] = b.checked; St.save(); });
+  const co = $('#coral'); if (co) co.onclick = () => go(OralRun, id);
   $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
   $('#cdeck').onclick = () => { const ids = shuffle(ch.words.filter(packOn)).slice(0, 30).map((w) => w.id); if (ids.length) go(DeckRun, ids); };
   $('#clist').onclick = () => go(ChapterWords, id);
@@ -1452,15 +1514,15 @@ TextList.tab = 'lessons';
 
 function sentences(p) { return p.match(/[^.!?]+[.!?]+["“”»]*\s*|[^.!?]+$/g) || [p]; }
 function textBodyHTML(t, withRo, lookup = false) {
-  const paras = t.de.split('\n');
-  return `<div class="tx ${lookup ? 'rich' : ''} ${lookup && St.settings().hlNew !== false ? 'hl' : ''}">${paras.map((p) => `<p>${sentences(p).map((x) => (lookup
+  const dlg = dialogLines(t.de); const paras = plainLines(t.de);
+  return `<div class="tx ${lookup ? 'rich' : ''} ${lookup && St.settings().hlNew !== false ? 'hl' : ''}">${paras.map((p, i) => `<p>${dlg ? `<b class="who w${dlg[i].n}">${esc(dlg[i].who)}</b> ` : ''}${sentences(p).map((x) => (lookup
     ? `<span class="sent" data-s="${esc(x.trim())}">${richSentence(x)}</span>`
     : `<span class="sent say" data-say="${esc(x.trim())}">${esc(x)}</span>`)).join('')}</p>`).join('')}</div>
     ${withRo ? `<div class="tx-ro" hidden>${t.ro.split('\n').map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}`;
 }
 function playBarHTML(t) {
   return `<div class="row playbar"><button class="primary say" data-say="${esc(t.de)}">▶ Ascultă</button>
-    <button class="ghost say" data-say="${esc(t.de)}" data-rate="0.65" title="încet">🐢</button><button class="ghost say" data-say="${esc(t.de)}" data-rate="1.15" title="viteză normală">⚡ Normal</button><button class="ghost" id="stop">⏹</button></div>`;
+    <button class="ghost say" data-say="${esc(t.de)}" data-rate="0.65" title="încet">🐢</button><button class="ghost say" data-say="${esc(t.de)}" data-rate="1.15" title="viteză normală">⚡ Normal</button><button class="ghost" id="stop">⏹</button></div>${dialogLines(t.de) ? '<p class="muted small center">Dialogul se aude cu voci diferite.</p>' : ''}`;
 }
 function TextView(id) {
   const t = TEXT[id]; const s = txStat(id);
@@ -1471,7 +1533,9 @@ function TextView(id) {
     <button class="step" id="m-read"><span class="ic">📖</span><span class="st"><b>Citește</b><span class="muted">textul + traducere la cerere, apoi întrebări${s.read !== undefined ? ` · cel mai bun ${Math.round(s.read * 100)}%` : ''}</span></span><span class="chev">›</span></button>
     <button class="step" id="m-listen"><span class="ic">🎧</span><span class="st"><b>Ascultă</b><span class="muted">fără text, ca la examen; textul apare la final${s.listen !== undefined ? ` · cel mai bun ${Math.round(s.listen * 100)}%` : ''}</span></span><span class="chev">›</span></button>
     <button class="step" id="m-dict"><span class="ic">✍️</span><span class="st"><b>Dictare</b><span class="muted">asculți propoziția și o scrii${s.dict !== undefined ? ` · cel mai bun ${Math.round(s.dict * 100)}%` : ''}</span></span><span class="chev">›</span></button>
+    ${dialogLines(t.de) ? `<button class="step" id="m-role"><span class="ic">🎭</span><span class="st"><b>Joacă un rol</b><span class="muted">telefonul spune celelalte replici, tu le spui pe ale tale${s.role ? ' · ✓ jucat' : ''}</span></span><span class="chev">›</span></button>` : ''}
     <p class="muted small">Sfat: întâi 🎧 Ascultă (înțelegere globală), apoi 📖 Citește (detalii și cuvinte noi), la final ✍️ Dictare.</p>`;
+  const mr = $('#m-role'); if (mr) mr.onclick = () => go(DialogRole, id);
   $('#m-read').onclick = () => go(TextRead, id);
   $('#m-listen').onclick = () => go(TextListen, id);
   $('#m-dict').onclick = () => go(TextDictation, id);
@@ -1496,8 +1560,31 @@ async function textQuiz(tok, t, mode, withCtx) {
   txSave(t.id, mode, score);
   return { sum, score };
 }
+// Înainte de citit: cuvintele din text pe care nu le știi încă (cel mult 8, întâi cele de nivelul textului)
+function newWordsOf(t) {
+  const c = St.S().cards; const seen = new Set(); const out = [];
+  const lvl = LEVEL_ORDER.indexOf(t.level);
+  for (const tk of plainLines(t.de).flatMap((p) => Lex.tokens(p))) {
+    if (!Lex.isWord(tk)) continue;
+    const w = Lex.lookup(tk).find((x) => x.id); if (!w || seen.has(w.id)) continue;
+    seen.add(w.id); if (!c[w.id]) out.push(w);
+  }
+  return out.sort((a, b) => Math.abs(LEVEL_ORDER.indexOf(a.level) - lvl) - Math.abs(LEVEL_ORDER.indexOf(b.level) - lvl)).slice(0, 8);
+}
+async function preTeach(tok, t) {
+  const ws = newWordsOf(t); if (ws.length < 3) return;
+  const r = await screen(tok, `<div class="card"><h2>Cuvinte de știut înainte</h2><p class="muted small">Apar în text și nu le-ai învățat încă. Ascultă-le o dată, spune-le cu voce tare.</p>
+      ${ws.map((w) => `<div class="wrow say" data-say="${esc(w.de)}">${wordHTML(w, false)}<span class="wro">${esc(w.ro)}</span><span class="muted">🔊</span></div>`).join('')}</div>
+    <button id="fix" class="primary wide">🎯 Fixează-le rapid (${ws.length})</button>
+    <div class="row"><button id="addall" class="ghost">➕ La repetare</button><button id="go" class="ghost">Direct la text →</button></div>`, (done) => {
+    $('#fix').onclick = () => done('fix'); $('#go').onclick = () => done('go');
+    $('#addall').onclick = (e) => { ws.forEach((w) => St.setCard(w.id, schedule(null, 1))); St.save(); toast(`➕ ${ws.length} cuvinte intră în repetarea ta`); e.target.disabled = true; };
+  });
+  if (r === 'fix') await runSession(tok, ws.map(meaningItem), { label: 'Cuvintele textului' });
+}
 async function TextRead(id) {
   const t = TEXT[id]; setTitle(`📖 ${t.title}`); const tok = navToken;
+  await preTeach(tok, t);
   await screen(tok, `<div class="card"><div class="tag">${esc(t.kind)}</div><h2>${esc(t.title)}</h2>
       <p class="muted small">Atinge un cuvânt pentru traducere. <span class="hlk n">galben</span> = nou pentru tine · <span class="hlk l">subliniat</span> = în învățare. ${hlBtn()}</p>${playBarHTML(t)}${textBodyHTML(t, true, true)}
       <button id="tr" class="linkbtn">🇷🇴 Arată traducerea</button></div>
@@ -1536,21 +1623,31 @@ async function TextDictation(id) {
 TextDictation.tab = 'lessons';
 
 // ---------------------------------------------------------------- EXAMEN ȘI TEST DE PLASARE
-const EX_SECT = { lesen: '📖 Lesen', hoeren: '🎧 Hören', sprache: '🧩 Sprachbausteine', schreiben: '✍️ Schreiben' };
-function ExamHub() {
+const EX_SECT = { lesen: '📖 Lesen', hoeren: '🎧 Hören', sprache: '🧩 Sprachbausteine', schreiben: '✍️ Schreiben', sprechen: '🗣️ Sprechen' };
+function ExamHub(focus) {
   setTitle('Examen și test de plasare');
   const hist = (St.S().exams || []).slice().reverse();
   const pl = St.S().placement;
   view.innerHTML = `
-    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~10 min · gramatică + vocabular A1→B2${pl ? ` · ultimul rezultat: <b>${pl.level}</b>` : ''}</span></span><span class="chev">›</span></button>
+    <button class="step" id="plc"><span class="ic">🧭</span><span class="st"><b>Test de plasare</b><span class="muted">~15 min · gramatică, vocabular, citit, ascultat · A1→C1${pl ? ` · ultimul rezultat: <b>${pl.level}</b>` : ''}</span></span><span class="chev">›</span></button>
     <h3 class="sec">Simulare examen (model Goethe-Zertifikat)</h3>
-    <p class="muted small">4 părți: Lesen, Hören, Sprachbausteine (gramatică + vocabular), Schreiben. Fără feedback pe parcurs, cu cronometru; rezultatul la final. Promovat: ≥ 60% la fiecare parte.</p>
-    ${Object.keys(EXAMS).map((l) => { const last = hist.find((h) => h.level === l); return `<button class="step" data-ex="${l}"><span class="ic">🎓</span><span class="st"><b>Goethe-Zertifikat ${l}</b><span class="muted">${EXAMS[l].mins} min${last ? ` · ultima dată ${last.total}% ${last.pass ? '✅' : '❌'}` : ''}</span></span><span class="chev">›</span></button>`; }).join('')}
-    ${hist.length ? `<h3 class="sec">Istoric</h3><div class="card">${hist.slice(0, 10).map((h) => `<div class="row-line"><b>${h.level}</b> · ${new Date(h.date).toLocaleDateString('ro-RO')} · ${h.total}% ${h.pass ? '✅' : '❌'} <span class="muted small">(${Object.entries(h.sec).map(([k, v]) => `${EX_SECT[k].split(' ')[0]} ${v}%`).join(' · ')})</span></div>`).join('')}</div>` : ''}`;
+    <p class="muted small">4 module ca la examen: Lesen, Hören, Schreiben, Sprechen. Fără feedback pe parcurs, cu cronometru; textele se aud de câte ori se aud și la Goethe. Promovat: ≥ 60% la fiecare modul. Textele sunt originale, mai scurte decât la examenul real.</p>
+    ${Object.keys(EXAMS).map((l) => `<div class="exlv ${l === focus ? 'on' : ''}"><b>${l}</b><div class="exsets">${EXAMS[l].sets.map((_, i) => { const last = hist.find((h) => h.level === l && (h.set || 0) === i); return `<button class="step" data-ex="${l}" data-set="${i}"><span class="ic">🎓</span><span class="st"><b>Setul ${i + 1}</b><span class="muted">${last ? `${last.total}% ${last.pass ? '✅' : '❌'}` : `${EXAMS[l].mins} min`}</span></span></button>`; }).join('')}</div></div>`).join('')}
+    <h3 class="sec">Exercițiu separat (telc)</h3>
+    <p class="muted small">„Sprachbausteine” (gramatică + vocabular) e o parte din examenele telc B1–C1, nu din Goethe.</p>
+    <div class="chips">${Object.keys(EXAMS).map((l) => `<button class="chip" data-sb="${l}">🧩 ${l}</button>`).join('')}</div>
+    ${hist.length ? `<h3 class="sec">Istoric</h3><div class="card">${hist.slice(0, 10).map((h) => `<div class="row-line"><b>${h.level}</b> · ${new Date(h.date).toLocaleDateString('ro-RO')} · ${h.total}% ${h.pass ? '✅' : '❌'} <span class="muted small">(${Object.entries(h.sec).map(([k, v]) => `${EX_SECT[k].split(' ')[0]} ${v}%`).join(' · ')})</span>${h.set ? ' <span class="muted small">setul 2</span>' : ''}</div>`).join('')}</div>` : ''}`;
   $('#plc').onclick = () => go(Placement);
-  $$('[data-ex]').forEach((b) => b.onclick = () => go(ExamRun, b.dataset.ex));
+  $$('[data-ex]').forEach((b) => b.onclick = () => go(ExamRun, b.dataset.ex, +b.dataset.set));
+  $$('[data-sb]').forEach((b) => b.onclick = () => go(BausteineRun, b.dataset.sb));
 }
 ExamHub.tab = 'lessons';
+async function BausteineRun(level) {
+  setTitle(`🧩 Sprachbausteine ${level}`); const tok = navToken;
+  const sum = await runSession(tok, shuffle([...examGrammarItems(level, 12), ...examVocabItems(level, 8)]).map((x) => ({ ...x, exam: false })), { label: '🧩 Sprachbausteine' });
+  await finishWithEnd(tok, sum, { title: `Sprachbausteine ${level}` });
+}
+BausteineRun.tab = 'cards';
 
 let examTimer = null;
 function examClock(deadline, tok) {
@@ -1592,20 +1689,20 @@ function listenOnce(tok, t, plays, idx, total) {
     $('#play').onclick = () => {
       if (used >= plays) return; used++; $('#left').textContent = plays - used;
       if (used >= plays) $('#play').disabled = true;
-      speak(t.de, Math.min(0.95, St.settings().ttsRate || 0.9));
+      sayAt(t.de, Math.min(0.95, St.settings().ttsRate || 0.9));
     };
     $('#go').onclick = () => { stopSpeech(); done(); };
   });
 }
 
-async function ExamRun(level) {
-  const X = EXAMS[level]; setTitle(`🎓 Examen ${level}`); const tok = navToken;
+async function ExamRun(level, set = 0) {
+  const X = { mins: EXAMS[level].mins, ...EXAMS[level].sets[set] }; setTitle(`🎓 Examen ${level} · setul ${set + 1}`); const tok = navToken;
   await screen(tok, `<div class="card"><h2>Goethe-Zertifikat ${level} — simulare</h2>
       <ol class="qlist">
         <li><b>Lesen</b>: ${X.lesen.length} texte, ${X.lesen.reduce((n, t) => n + t.q.length, 0)} întrebări</li>
-        <li><b>Hören</b>: ${X.hoeren.length} texte, ascultare de ${X.plays === 1 ? 'o dată' : X.plays + ' ori'}</li>
-        <li><b>Sprachbausteine</b>: 10 gramatică + 8 vocabular</li>
+        <li><b>Hören</b>: ${X.hoeren.length} texte, ascultare ${X.hoeren.map((t) => (t.plays === 1 ? 'o dată' : 'de 2 ori')).join(' / ')}</li>
         <li><b>Schreiben</b>: ${X.schreiben.words[0]}–${X.schreiben.words[1]} cuvinte${AI.configured() ? ', corectat de AI' : ', autoevaluare cu text model'}</li>
+        <li><b>Sprechen</b>: 2 sarcini cu voce tare, autoevaluare cu răspuns-model</li>
       </ol>
       <p class="muted small">Timp recomandat: ${X.mins} min. Nu primești feedback pe parcurs. Nu ieși din aplicație în timpul ascultării.</p></div>
     <button id="go" class="primary wide">Încep examenul</button>`, (done) => { $('#go').onclick = () => done(); });
@@ -1622,21 +1719,20 @@ async function ExamRun(level) {
   // Hören
   s = emptySum();
   for (const [i, t] of X.hoeren.entries()) {
-    await listenOnce(tok, t, X.plays, i + 1, X.hoeren.length);
+    await listenOnce(tok, t, t.plays, i + 1, X.hoeren.length);
     s = addSum(s, await runSession(tok, examTextItems(t, level, false), { label: '🎧 Hören', exam: true }));
   }
   sec.hoeren = pctOf(s); all = addSum(all, s);
-  // Sprachbausteine
-  s = await runSession(tok, [...examGrammarItems(level, 10), ...examVocabItems(level, 8)], { label: '🧩 Sprachbausteine', exam: true });
-  sec.sprache = pctOf(s); all = addSum(all, s);
   // Schreiben
   sec.schreiben = await examWriting(tok, level, X.schreiben);
+  // Sprechen
+  sec.sprechen = await examSpeaking(tok, X.sprechen);
   const mins = Math.round((Date.now() - t0) / 60000);
   stopExamClock();
   const vals = Object.values(sec); const total = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
   const pass = vals.every((v) => v >= 60);
-  (St.S().exams || (St.S().exams = [])).push({ level, date: Date.now(), sec, total, pass, mins });
-  St.bonusOnce('exam:' + level, pass ? 70 : 40, pass ? 'examen promovat' : 'examen terminat');
+  (St.S().exams || (St.S().exams = [])).push({ level, set, date: Date.now(), sec, total, pass, mins });
+  St.bonusOnce('exam:' + level + (set || ''), pass ? 70 : 40, pass ? 'examen promovat' : 'examen terminat');
   St.today().steps.text = 1; St.save();
   await screen(tok, `<div class="card center"><div class="big-emoji">${pass ? '🏆' : '💪'}</div>
       <h2>${pass ? 'Promovat!' : 'Încă nu — dar ești pe drum'}</h2><div class="score">${total}%</div>
@@ -1648,6 +1744,30 @@ async function ExamRun(level) {
   back();
 }
 ExamRun.tab = 'lessons';
+
+// Sprechen: vorbești, te asculți, apoi te notezi după punctele sarcinii (fără AI)
+async function examSpeaking(tok, ids) {
+  const scores = [];
+  for (const [i, t] of ids.map((id) => SPRECHEN.find((x) => x.id === id)).entries()) {
+    const url = await screen(tok, `<div class="card"><div class="tag">Sprechen · ${i + 1}/${ids.length} · ${esc(t.teil)}</div><p><b>${esc(t.de)}</b></p><p class="muted small">${esc(t.ro)}</p>
+        <ul>${t.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        <p class="muted small">Pregătește-te 1–2 minute, apoi vorbește liber. La sarcinile cu partener spune ambele roluri.</p><div id="vb"></div></div>
+      <button id="go" class="primary wide">Am terminat de vorbit</button>`, (done) => { const vb = voiceBox($('#vb')); $('#go').onclick = async () => { const last = await stopRecording(); done(last || vb.url()); }; });
+    const sc = await screen(tok, `<div class="card"><h2>Cum a fost?</h2>${url ? '<button id="me" class="ghost wide">▶ Ascultă-te</button>' : ''}
+        <h4>Ce ai atins?</h4><div class="form">${t.points.map((p, k) => `<label class="chk"><input type="checkbox" data-p="${k}"> ${esc(p)}</label>`).join('')}</div>
+        ${[['flu', 'Ai vorbit fără pauze lungi?'], ['cor', 'A fost corect (verb, cazuri, ordine)?']].map(([k, q]) => `<h4>${q}</h4><div class="seg s3" data-k="${k}"><button data-v="30">puțin</button><button data-v="65">destul</button><button data-v="100">da</button></div>`).join('')}</div>
+      <details class="card"><summary><b>Răspuns-model</b></summary>${t.model.split('\n').map((p) => `<p class="say" data-say="${esc(p)}">${esc(p)}</p>`).join('')}</details>
+      <button id="go" class="primary wide">Mai departe →</button>`, (done) => {
+      const v = {};
+      const me = $('#me'); if (me) me.onclick = () => { stopSpeech(); playRecording(url); };
+      $$('.s3 button').forEach((b) => b.onclick = () => { v[b.parentNode.dataset.k] = +b.dataset.v; $$('button', b.parentNode).forEach((x) => x.classList.toggle('on', x === b)); });
+      $('#go').onclick = () => { if (!v.flu || !v.cor) { toast('Răspunde la cele două întrebări.'); return; } const hit = $$('[data-p]').filter((x) => x.checked).length; done(hit ? Math.round(50 * hit / t.points.length + 0.25 * v.flu + 0.25 * v.cor) : 0); };
+    });
+    scores.push(sc); spStat()[t.id] = { ...(spStat()[t.id] || {}), done: 1, t: Date.now() };
+  }
+  St.today().steps.speak = 1;
+  return Math.round(scores.reduce((a, b) => a + b, 0) / Math.max(1, scores.length));
+}
 
 async function examWriting(tok, level, W) {
   const text = await screen(tok, `<div class="card"><div class="tag">Schreiben</div>
@@ -1857,20 +1977,27 @@ async function selfGradeWriting(tok, W, text, nWords) {
 async function Placement() {
   setTitle('🧭 Test de plasare'); const tok = navToken;
   await screen(tok, `<div class="card"><h2>Test de plasare</h2>
-      <p>Întrebări de gramatică și vocabular, de la A1 în sus. Testul se oprește singur când devine prea greu. Fără feedback pe parcurs.</p>
+      <p>La fiecare nivel: gramatică, vocabular, un text de citit și unul de ascultat, de la A1 până la C1. Testul se oprește singur când devine prea greu. Fără feedback pe parcurs.</p>
       <p class="muted small">Răspunde sincer — dacă nu știi, apasă „Nu știu”. Nu ghici la întâmplare.</p></div>
     <button id="go" class="primary wide">Încep</button>`, (done) => { $('#go').onclick = () => done(); });
   const res = {};
-  for (const lv of ['A1', 'A2', 'B1', 'B2']) {
-    const items = shuffle([...examGrammarItems(lv, 6), ...examVocabItems(lv, 4)]).map((it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' }));
-    const sum = await runSession(tok, items, { label: `🧭 ${lv}`, exam: true });
+  for (const lv of LEVEL_ORDER) {
+    const mark = (it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' });
+    const items = shuffle([...examGrammarItems(lv, 5), ...examVocabItems(lv, 3)]).map(mark);
+    let sum = await runSession(tok, items, { label: `🧭 ${lv}`, exam: true });
+    // două texte scurte pe care nu le-ai făcut încă: unul de citit, unul de ascultat
+    const pool = TEXTS.filter((t) => t.level === lv); const free = pool.filter((t) => !Object.keys(txStat(t.id)).length);
+    const [rd, hr] = shuffle(free.length > 1 ? free : pool).slice(0, 2); const qs = (t, ctx) => shuffle(textQuestions(t, ctx)).slice(0, 3).map((it) => mark({ ...it, exam: true, ctxOpen: true }));
+    sum = addSum(sum, await runSession(tok, qs(rd, true), { label: `📖 ${lv}`, exam: true }));
+    await listenOnce(tok, hr, LEVEL_ORDER.indexOf(lv) < 3 ? 2 : 1, 1, 1);
+    sum = addSum(sum, await runSession(tok, qs(hr, false), { label: `🎧 ${lv}`, exam: true }));
     res[lv] = pctOf(sum);
     if (res[lv] < 50) break;
   }
   let reached = null;
-  for (const lv of ['A1', 'A2', 'B1', 'B2']) { if ((res[lv] ?? 0) >= 60) reached = lv; else break; }
-  const order = ['A1', 'A2', 'B1', 'B2'];
-  const start = !reached ? 'A1' : reached === 'B2' ? 'B2' : order[order.indexOf(reached) + 1];
+  for (const lv of LEVEL_ORDER) { if ((res[lv] ?? 0) >= 60) reached = lv; else break; }
+  const order = LEVEL_ORDER;
+  const start = !reached ? 'A1' : order[order.indexOf(reached) + 1] || 'C1';
   St.S().placement = { date: Date.now(), res, level: reached || '< A1', start }; St.save();
   await screen(tok, `<div class="card center"><div class="big-emoji">🧭</div>
       <h2>Nivelul tău: ${reached ? reached + ' (stăpânit)' : 'începător'}</h2>
@@ -2061,9 +2188,14 @@ function PronLesson(id) {
   const l = PRONL[id];
   setTitle(`🗣️ ${l.title}`);
   view.innerHTML = `<div class="lesson">${l.sections.map((s) => `<section class="card"><h2>${s.h}</h2>${s.html}</section>`).join('')}
+      ${l.pairs.length ? `<section class="card"><h2>Acum spune tu</h2><p class="muted small">Alege un cuvânt, ascultă-l, înregistrează-te și vezi dacă telefonul aude cuvântul corect, nu perechea lui.</p>
+        <div class="chips" id="prw">${shuffle(l.pairs).slice(0, 4).flat().filter((_, i) => i % 4 < 2).map((w, i) => `<button class="chip ${i ? '' : 'on'}" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><div id="vb"></div></section>` : ''}
       ${l.pairs.length ? `<section class="card"><h2>Perechi minimale</h2><div class="pairs">${l.pairs.map((p) => `<div class="pair"><span class="say" data-say="${esc(p[0])}">🔊 ${esc(p[0])}</span><span class="muted small">${esc(p[2])}</span><span class="say" data-say="${esc(p[1])}">🔊 ${esc(p[1])}</span><span class="muted small">${esc(p[3])}</span></div>`).join('')}</div></section>` : ''}</div>
     <div class="sticky"><button id="start" class="primary wide">🎧 Exerciții (${l.pairs.length + l.exercises.length})</button></div>`;
   $$('.lesson ul.ex li, .lesson .say').forEach((li) => { li.classList.add('tap'); li.onclick = () => say(li.dataset.say || li.textContent.split(' — ')[0].replace(/^🔊 /, '')); });
+  const chips = $$('#prw .chip');
+  chips.forEach((b) => b.onclick = () => { chips.forEach((x) => x.classList.toggle('on', x === b)); micOff(); say(b.dataset.w); voiceBox($('#vb'), { text: b.dataset.w }); });
+  if (chips.length) voiceBox($('#vb'), { text: chips[0].dataset.w });
   $('#start').onclick = () => go(PronEx, id);
 }
 PronLesson.tab = 'lessons';
@@ -2522,13 +2654,14 @@ function Teacher() {
     <div id="chat" class="chat">${chat.length ? chat.map(bubble).join('') : '<div class="muted center">Întreabă orice despre germană sau alege o acțiune de mai sus.</div>'}</div>
     <div class="composer">
       <div class="uml">${['ä', 'ö', 'ü', 'ß', 'é'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
-      <div class="row"><textarea id="msg" rows="2" placeholder="Scrie (în română sau germană)…" autocapitalize="sentences"></textarea><button id="send" class="primary">➤</button></div>
+      <div class="row"><textarea id="msg" rows="2" placeholder="Scrie (în română sau germană)…" autocapitalize="sentences"></textarea>${canListen() ? '<button id="mic" class="ghost" aria-label="Vorbește">🎙</button>' : ''}<button id="send" class="primary">➤</button></div>
     </div>`;
   const box = $('#chat');
   box.scrollTop = box.scrollHeight;
   setTimeout(() => window.scrollTo(0, document.body.scrollHeight), 50);
   const msg = $('#msg');
   $$('.composer .uml button').forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => { msg.setRangeText(b.dataset.c, msg.selectionStart, msg.selectionEnd, 'end'); msg.focus(); }; });
+  const mic = $('#mic'); if (mic) mic.onclick = () => dictate(mic, (x) => { msg.value = (msg.value.trim() + ' ' + x).trim(); }, { once: true });
   $('#send').onclick = () => { const t = msg.value.trim(); if (t) { msg.value = ''; send(t); } };
   $$('.quick button').forEach((b) => b.onclick = () => action(b.dataset.a));
 }
@@ -2756,7 +2889,7 @@ function Settings() {
       <label>Proporția cuvintelor IT în cele noi <select id="its">${[0, 15, 25, 35, 50].map((v) => `<option value="${v}" ${v === st.itShare ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
       <label class="chk"><input id="pd" type="checkbox" ${st.packs.daily !== false ? 'checked' : ''}> Pachet „Zi cu zi”</label>
       <label class="chk"><input id="pi" type="checkbox" ${st.packs.it !== false ? 'checked' : ''}> Pachet „IT”</label>
-      <label>Încep de la nivelul <select id="slev">${['A1', 'A2', 'B1', 'B2'].map((l) => `<option ${(st.startLevel || 'A1') === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label>Încep de la nivelul <select id="slev">${LEVEL_ORDER.map((l) => `<option ${(st.startLevel || 'A1') === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Direcția la repetare <select id="rdir"><option value="rode" ${(st.reviewDir || 'rode') === 'rode' ? 'selected' : ''}>RO → DE (vezi româna, spui germana)</option><option value="dero" ${st.reviewDir === 'dero' ? 'selected' : ''}>DE → RO</option></select></label>
       <label>Exercițiul RO → DE la cuvinte noi <select id="nmode">
         <option value="ask" ${!st.newModeRemember ? 'selected' : ''}>Întreabă de fiecare dată</option>
@@ -2768,7 +2901,9 @@ function Settings() {
       <h3>Audio</h3>
       <label class="chk"><input id="aa" type="checkbox" ${st.autoAudio !== false ? 'checked' : ''}> Pronunție automată</label>
       <label>Viteză voce <select id="rate">${[0.6, 0.75, 0.9, 1.0, 1.1].map((v) => `<option value="${v}" ${v === st.ttsRate ? 'selected' : ''}>${v}×</option>`).join('')}</select></label>
-      <div class="row"><button id="tts" class="ghost">🔊 Test voce</button>${isNative ? '<button id="inst" class="ghost">Instalează voce germană</button>' : ''}</div>
+      <label>Vocea 1 în dialoguri <select id="vA"><option value="">automat</option></select></label>
+      <label>Vocea 2 în dialoguri <select id="vB"><option value="">automat</option></select></label>
+      <div class="row"><button id="ttsd" class="ghost">🎭 Test dialog</button><button id="tts" class="ghost">🔊 Test voce</button>${isNative ? '<button id="inst" class="ghost">Instalează voce germană</button>' : ''}</div>
       <p class="muted small">Dacă nu se aude nimic: Setări Android → Sistem → Limbi → Ieșire text-în-vorbire → descarcă limba germană.</p>
     </div>
     <div class="card form">
@@ -2807,6 +2942,10 @@ function Settings() {
   $('#aa').onchange = (e) => { st.autoAudio = e.target.checked; St.save(); };
   $('#rate').onchange = (e) => { st.ttsRate = +e.target.value; St.save(); };
   $('#tts').onclick = () => say('Guten Tag! Ich lerne Deutsch.');
+  germanVoices().then((vs) => { for (const [k, key] of [['vA', 'voiceA'], ['vB', 'voiceB']]) { const el = $('#' + k); if (!el) return;
+    el.insertAdjacentHTML('beforeend', vs.map((v) => `<option value="${esc(v.name)}" ${st[key] === v.name ? 'selected' : ''}>${esc(v.name)}${v.local ? '' : ' (internet)'}</option>`).join(''));
+    el.onchange = () => { st[key] = el.value; St.save(); const v = vs.find((x) => x.name === el.value); if (v) speakSeq([{ text: 'Guten Tag, so klinge ich.', voice: v }]); }; } });
+  $('#ttsd').onclick = () => say('Anna: Hallo, wie geht es dir?\nBen: Danke, gut. Und dir?\nAnna: Auch gut, danke!');
   const inst = $('#inst'); if (inst) inst.onclick = openVoiceInstall;
   $('#prov').onchange = (e) => { st.aiProvider = e.target.value; St.save(); $('#model').placeholder = AI.DEFAULT_MODELS[st.aiProvider]; };
   $('#key').onchange = (e) => { st.aiKey = e.target.value.trim(); St.save(); };
@@ -2814,7 +2953,7 @@ function Settings() {
   $('#aitest').onclick = async () => {
     st.aiKey = $('#key').value.trim(); st.aiModel = $('#model').value.trim(); St.save();
     $('#aires').textContent = 'Se testează…';
-    try { const r = await AI.ask('Răspunde foarte scurt.', [{ role: 'user', content: 'Spune „Hallo Victor!” și nimic altceva.' }], { maxTokens: 50 }); $('#aires').textContent = '✅ Funcționează: ' + r.slice(0, 80); }
+    try { const r = await AI.ask('Răspunde foarte scurt.', [{ role: 'user', content: 'Spune „Hallo!” și nimic altceva.' }], { maxTokens: 50 }); $('#aires').textContent = '✅ Funcționează: ' + r.slice(0, 80); }
     catch (e) { $('#aires').textContent = '❌ ' + e.message; }
   };
   $('#exp').onclick = async () => {
@@ -2848,8 +2987,11 @@ function SpeakHub() {
   const s = spStat(); const ai = AI.configured();
   const lvl = currentLevel();
   view.innerHTML = `<p class="muted small">Vorbirea se învață vorbind. Spune totul <b>cu voce tare</b>, chiar și când scrii răspunsul.</p>
-    <h3 class="sec">🔁 Shadowing <span class="muted small">(fără AI)</span></h3>
-    <div class="card"><p class="small">Asculți o propoziție, o repeți imediat cu voce tare, imitând ritmul și intonația. Cea mai simplă metodă pentru pronunție și fluență.</p>
+    ${practiceRow('dsp', '🗣️', 'Vorbirea de azi', 'repeți 4 propoziții, te înregistrezi, răspunzi la o întrebare · 3–5 min')}
+    ${practiceRow('orl', '🎤', 'Întrebări orale pe capitole', `${Object.keys(oralStat()).length}/${CHAPTERS.reduce((n, c) => n + c.oral.length, 0)} · cu răspuns-model`)}
+    ${practiceRow('dlg', '🎭', 'Joacă un rol într-un dialog', `${TEXTS.filter((t) => dialogLines(t.de)).length} dialoguri · telefonul e partenerul tău`)}
+    <h3 class="sec">🔁 Shadowing</h3>
+    <div class="card"><p class="small">Asculți o propoziție, o repeți imediat cu voce tare, te înregistrezi și te compari cu modelul. Telefonul îți arată și ce cuvinte a înțeles.</p>
       <div class="chips lvchips">${LEVEL_ORDER.map((l) => `<button class="chip ${l === lvl ? 'on' : ''}" data-sh="${l}">${l}</button>`).join('')}</div>
       <p class="muted small">${s.shadow ? `${s.shadow} propoziții repetate până acum` : 'Alege nivelul ca să începi (10 propoziții).'}</p></div>
     <h3 class="sec">🎭 Role-play cu Profesorul AI</h3>
@@ -2857,43 +2999,45 @@ function SpeakHub() {
     ${ROLEPLAYS.map((r) => `<button class="step" data-rp="${r.id}"><span class="ic">${r.icon}</span><span class="st"><b>${r.level} · ${esc(r.title)}</b><span class="muted">${s[r.id] ? `cel mai bun: ${s[r.id].best}%` : esc(r.goals.length + ' obiective')}</span></span><span class="chev">›</span></button>`).join('')}
     <h3 class="sec">🎓 Examen oral (Goethe Sprechen)</h3>
     ${SPRECHEN.map((t) => `<button class="step" data-sp="${t.id}"><span class="ic">${t.level}</span><span class="st"><b>${esc(t.title)}</b><span class="muted">${esc(t.teil)}${s[t.id] ? ` · ${s[t.id].best !== undefined ? `cel mai bun: ${s[t.id].best}%` : 'exersat'}` : ''}</span></span><span class="chev">›</span></button>`).join('')}`;
+  $('#dsp').onclick = () => go(DailySpeak); $('#orl').onclick = () => go(OralHub); $('#dlg').onclick = () => go(DialogHub);
   $$('[data-sh]').forEach((b) => b.onclick = () => go(ShadowRun, b.dataset.sh));
   $$('[data-rp]').forEach((b) => b.onclick = () => go(RolePlay, b.dataset.rp));
   $$('[data-sp]').forEach((b) => b.onclick = () => go(SprechenTask, b.dataset.sp));
 }
 SpeakHub.tab = 'cards';
 
-function shadowPool(level) {
+function shadowPool(level, chId) {
   const out = [];
-  for (const t of TEXTS.filter((x) => x.level === level)) {
-    const ro = t.ro.split('\n').flatMap(sentences);
-    t.de.split('\n').flatMap(sentences).forEach((s, i) => { const x = s.trim(); const n = x.split(/\s+/).length; if (n >= 4 && n <= 16 && !/[„“"]/.test(x)) out.push({ de: x, ro: (ro[i] || '').trim() }); });
+  for (const t of TEXTS.filter((x) => x.level === level && (!chId || x.ch === chId))) {
+    const ro = plainLines(t.ro).flatMap(sentences);
+    plainLines(t.de).flatMap(sentences).forEach((s, i) => { const x = s.trim(); const n = x.split(/\s+/).length; if (n >= 4 && n <= 16 && !/[„“"]/.test(x)) out.push({ de: x, ro: (ro[i] || '').trim() }); });
   }
-  for (const ch of CHAPTERS.filter((c) => c.level === level)) for (const p of ch.phrases || []) if (p.de.split(/\s+/).length >= 3) out.push({ de: p.de, ro: p.ro });
+  for (const ch of CHAPTERS.filter((c) => c.level === level && (!chId || c.id === chId))) for (const p of ch.phrases || []) if (!/…/.test(p.de) && p.de.split(/\s+/).length >= 3) out.push({ de: p.de, ro: p.ro });
   return out;
+}
+// O propoziție de repetat: ascultă → repetă → înregistrează-te → compară. Întoarce 1–3 (greu / bine / ușor).
+function shadowStep(tok, it, prog) {
+  say(it.de);
+  return screen(tok, `${progressHTML(prog)}
+      <div class="card center"><div class="tag">Ascultă → repetă cu voce tare</div>
+        <div class="row playbar"><button class="primary say" data-say="${esc(it.de)}">▶ Din nou</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="0.6">🐢</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="1.15">⚡</button></div>
+        <p class="muted small">Ascultă fără să citești și repetă imediat, imitând melodia. Apoi înregistrează-te și compară.</p>
+        <button id="show" class="linkbtn">👁 Arată textul</button>
+        <div id="txt" hidden><p class="big">${esc(it.de)}</p><p class="muted">${esc(it.ro)}</p></div>
+        <div id="vb"></div></div>
+      <p class="center small">Cum a mers?</p>
+      <div class="rate r3c"><button class="r1" data-r="1">😕 Greu</button><button class="r3" data-r="2">🙂 Bine</button><button class="r4" data-r="3">😎 Ușor</button></div>`, (done) => {
+    const reveal = () => { $('#txt').hidden = false; $('#show')?.remove(); };
+    $('#show').onclick = reveal;
+    voiceBox($('#vb'), { text: it.de, onHeard: reveal });
+    $$('[data-r]').forEach((b) => b.onclick = () => { St.addXP(1); spStat().shadow = (spStat().shadow || 0) + 1; done(+b.dataset.r); });
+  });
 }
 async function ShadowRun(level) {
   setTitle(`🔁 Shadowing ${level}`); const tok = navToken;
   const items = shuffle(shadowPool(level)).slice(0, 10);
   let good = 0;
-  for (let i = 0; i < items.length; i++) {
-    const it = items[i];
-    say(it.de);
-    const r = await screen(tok, `${progressHTML({ i, n: items.length, label: 'Shadowing' })}
-      <div class="card center"><div class="tag">Ascultă → repetă cu voce tare</div>
-        <div class="row playbar"><button class="primary say" data-say="${esc(it.de)}">▶ Din nou</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="0.6">🐢</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="1.15">⚡</button></div>
-        <p class="muted small">1. Ascultă fără să citești. 2. Repetă imediat, de 2–3 ori, imitând melodia. 3. Abia apoi verifică textul.</p>
-        <button id="show" class="linkbtn">👁 Arată textul</button>
-        <div id="txt" hidden><p class="big">${esc(it.de)}</p><p class="muted">${esc(it.ro)}</p></div></div>
-      <p class="center small">Cum a mers?</p>
-      <div class="row rate"><button class="r1" data-r="1">😕 Greu</button><button class="r3" data-r="2">🙂 Bine</button><button class="r4" data-r="3">😎 Ușor</button></div>`, (done) => {
-      $('#show').onclick = () => { $('#txt').hidden = false; $('#show').remove(); };
-      $$('[data-r]').forEach((b) => b.onclick = () => done(+b.dataset.r));
-    });
-    if (r === null || r === undefined) return;
-    if (r >= 2) good++;
-    St.addXP(1); spStat().shadow = (spStat().shadow || 0) + 1;
-  }
+  for (let i = 0; i < items.length; i++) if (await shadowStep(tok, items[i], { i, n: items.length, label: 'Shadowing' }) >= 2) good++;
   St.bonusOnce('shadow', 10, 'shadowing'); St.save();
   await screen(tok, `<div class="card center"><div class="big-emoji">🗣️</div><h2>Shadowing gata</h2><p>${good}/${items.length} propoziții ți-au ieșit bine.</p>
     <p class="muted small">Sfat: repetă aceleași propoziții și mâine — fluența vine din repetiție.</p><div class="xpwin">⭐ +${items.length + 10} puncte</div></div>
@@ -2902,6 +3046,226 @@ async function ShadowRun(level) {
 }
 ShadowRun.tab = 'cards';
 
+// ---- microfonul: te înregistrezi și te compari cu modelul; „Am fost înțeles?” = recunoașterea vocală a telefonului
+const micMsg = (e) => (/denied|notallowed|permission/i.test(`${e?.name} ${e?.message}`) ? 'Permite accesul la microfon în setările telefonului.' : /notfound/i.test(String(e?.name)) ? 'Nu găsesc niciun microfon.' : e?.message || 'Microfonul nu merge.');
+function voiceBox(el, { text = '', onHeard } = {}) {
+  let url = null, on = false;
+  el.className = 'vbox';
+  el.innerHTML = `<div class="row">${canRecord() ? '<button class="ghost" data-v="rec">🎙 Înregistrează-te</button>' : ''}<button class="ghost" data-v="me" hidden>▶ Eu</button>${text ? '<button class="ghost" data-v="cmp" hidden>⇄ Model, apoi eu</button>' : ''}</div>
+    ${text && canListen() ? '<button class="ghost wide" data-v="ear">👂 Am fost înțeles?</button>' : ''}<div class="vres small"></div>`;
+  const b = (k) => $(`[data-v="${k}"]`, el); const res = $('.vres', el);
+  const rb = b('rec');
+  if (rb) rb.onclick = async () => {
+    rb.disabled = true;
+    try {
+      if (!on) {
+        await startRecording(); if (!el.isConnected) { stopRecording(); return; }
+        on = true; rb.textContent = '⏹ Oprește'; rb.classList.add('recording');
+      } else {
+        url = await stopRecording(); on = false; rb.textContent = '🎙 Din nou'; rb.classList.remove('recording');
+        if (url) { b('me').hidden = false; if (b('cmp')) b('cmp').hidden = false; if (!text) playRecording(url); else b('cmp').click(); }
+      }
+    } catch (e) { on = false; rb.textContent = '🎙 Înregistrează-te'; rb.classList.remove('recording'); toast('⚠️ ' + micMsg(e)); }
+    rb.disabled = false;
+  };
+  b('me').onclick = () => { if (url) { stopSpeech(); playRecording(url); } };
+  if (b('cmp')) b('cmp').onclick = async () => { stopPlayback(); if (await say(text) && el.isConnected && url && !on) playRecording(url); };
+  const eb = b('ear');
+  if (eb) eb.onclick = async () => {
+    if (eb.classList.contains('recording')) { stopListening(); return; }
+    if (on && rb) { stopRecording(); on = false; rb.textContent = '🎙 Înregistrează-te'; rb.classList.remove('recording'); }
+    eb.classList.add('recording'); eb.textContent = '👂 Vorbește acum…'; res.innerHTML = '';
+    try {
+      const heard = await listen(); if (!el.isConnected) return;
+      if (!heard.length) res.innerHTML = '<p>Nu am auzit nimic. Vorbește mai aproape de telefon și încearcă din nou.</p>';
+      else {
+        const r = compareSpeech(text, heard); const pct = Math.round(r.score * 100);
+        const s = spStat(); s.said = (s.said || 0) + 1; St.save();
+        res.innerHTML = `<p><b class="${pct >= 80 ? 'okc' : pct >= 50 ? '' : 'badc'}">${pct >= 95 ? '🏆 Perfect înțeles' : pct >= 80 ? '✅ Înțeles bine' : pct >= 50 ? '🟡 Înțeles pe jumătate' : '❌ Greu de înțeles'} · ${pct}%</b></p>
+          <p class="heard">${r.words.map((w) => (w.ok ? `<span class="okc">${esc(w.w)}</span>` : `<span class="miss say" data-say="${esc(w.w.replace(/[^\p{L}\d-]/gu, ''))}">${esc(w.w)}</span>`)).join(' ')}</p>
+          <p class="muted">Telefonul a auzit: „${esc(r.heard)}”.${pct < 95 ? ' Atinge un cuvânt roșu ca să-l auzi, apoi mai încearcă.' : ''}</p>`;
+        if (onHeard) onHeard(r);
+      }
+    } catch (e) { if (el.isConnected) res.innerHTML = `<p>⚠️ ${esc(e.message)}</p>`; }
+    eb.classList.remove('recording'); eb.textContent = '👂 Încă o dată';
+  };
+  return { url: () => url };
+}
+// Dictează într-un câmp de text (recunoașterea telefonului, fără AI). once = o singură replică.
+async function dictate(btn, onText, { once = false } = {}) {
+  if (btn._on) { btn._on = false; stopListening(); return; }
+  const label = btn.textContent; btn._on = true; btn.classList.add('recording'); btn.textContent = once ? '👂 Vorbește…' : '⏹ Gata';
+  let empty = 0;
+  try {
+    while (btn._on && btn.isConnected && empty < 2) {
+      const h = await listen(); if (!btn.isConnected) break;
+      if (h.length) { empty = 0; onText(h[0]); if (once) break; } else { empty++; if (once) { toast('Nu am auzit nimic. Încearcă din nou.'); break; } }
+    }
+  } catch (e) { toast('⚠️ ' + micMsg(e)); }
+  btn._on = false; btn.classList.remove('recording'); btn.textContent = label;
+}
+
+// ---- întrebări orale pe tema capitolului
+const curChapter = () => CHAPTERS.find((c) => LEVEL_ORDER.indexOf(c.level) >= startIdx() && chPct(c) < 0.8) || CHAPTERS.find((c) => chPct(c) < 0.8) || CHAPTERS[CHAPTERS.length - 1];
+const oralStat = () => spStat().oral || (spStat().oral = {});
+const oralItems = (ch) => ch.oral.map((q, i) => ({ ...q, key: `${ch.id}:${i}` }));
+function askOral(tok, q, prog) {
+  say(q.de);
+  return screen(tok, `${progressHTML(prog)}
+    <div class="card"><div class="tag">Întrebare orală</div><p class="big say" data-say="${esc(q.de)}">${esc(q.de)} 🔊</p>
+      <details class="small"><summary>Traducere</summary><p class="muted">${esc(q.ro)}</p></details>
+      <p class="muted small">Gândește-te 15–20 de secunde, apoi răspunde cu voce tare, 30–60 de secunde. Nu scrie răspunsul înainte.</p>
+      <div id="vb"></div></div>
+    <button id="model" class="ghost wide">👁 Arată un răspuns bun</button><div id="mres"></div>
+    <p class="center small">Cum a mers?</p>
+    <div class="rate r3c"><button class="r1" data-r="1">😕 Greu</button><button class="r3" data-r="2">🙂 Bine</button><button class="r4" data-r="3">😎 Ușor</button></div>`, (done) => {
+    voiceBox($('#vb'));
+    $('#model').onclick = () => { $('#model').remove(); $('#mres').innerHTML = `<div class="card"><h3>Un răspuns bun</h3><p class="say" data-say="${esc(q.model)}">${esc(q.model)} 🔊</p><p class="muted small">Ce ai spus altfel? Ia o propoziție care îți place și mai spune o dată răspunsul.</p></div>`; };
+    $$('[data-r]').forEach((b) => b.onclick = () => { const o = oralStat(); o[q.key] = { r: +b.dataset.r, t: Date.now() }; St.addXP(3); St.save(); done(+b.dataset.r); });
+  });
+}
+async function OralRun(chId) {
+  const ch = CHAPTER[chId]; setTitle(`🎤 ${ch.title}`); const tok = navToken; const qs = oralItems(ch);
+  for (let i = 0; i < qs.length; i++) await askOral(tok, qs[i], { i, n: qs.length, label: 'Vorbire' });
+  St.today().steps.speak = 1; St.save(); back();
+}
+OralRun.tab = 'cards';
+function OralHub(lvArg) {
+  setTitle('🎤 Întrebări orale'); const lv = lvArg || currentLevel(); const o = oralStat();
+  view.innerHTML = `<p class="muted small">Câte două întrebări pe tema fiecărui capitol. Răspunzi cu voce tare, te asculți și compari cu un răspuns bun.</p>
+    <div class="chips lvchips">${LEVEL_ORDER.map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l}</button>`).join('')}</div>
+    ${CHAPTERS.filter((c) => c.level === lv).map((c) => { const n = oralItems(c).filter((q) => o[q.key]).length; return `<button class="step ${n === c.oral.length ? 'done' : ''}" data-or="${c.id}"><span class="ic">${c.icon}</span><span class="st"><b>${esc(c.title)}</b><span class="muted">${esc(c.oral[0].de)}</span></span><span class="muted small">${n}/${c.oral.length}</span></button>`; }).join('')}`;
+  $$('[data-lv]').forEach((b) => b.onclick = () => OralHub(b.dataset.lv));
+  $$('[data-or]').forEach((b) => b.onclick = () => go(OralRun, b.dataset.or));
+}
+OralHub.tab = 'cards';
+
+// ---- vorbirea de azi: 4 propoziții repetate + o întrebare orală din capitolul curent (3–5 minute)
+async function DailySpeak() {
+  setTitle('🗣️ Vorbirea de azi'); const tok = navToken; const ch = curChapter();
+  const own = shadowPool(ch.level, ch.id).filter((x) => x.de.split(/\s+/).length <= 12);
+  const items = shuffle(own.length >= 4 ? own : shadowPool(ch.level)).slice(0, 4);
+  const o = oralStat(); const age = (q) => (o[q.key] ? o[q.key].t + o[q.key].r * 864e5 * 5 : 0);
+  const pool = CHAPTERS.filter((c) => c.idx <= ch.idx && c.level === ch.level).flatMap(oralItems);
+  const q = oralItems(ch).find((x) => !o[x.key]) || pool.sort((a, b) => age(a) - age(b))[0];
+  const n = items.length + 1;
+  for (let i = 0; i < items.length; i++) await shadowStep(tok, items[i], { i, n, label: 'Repetă după model' });
+  await askOral(tok, q, { i: n - 1, n, label: 'Răspunde liber' });
+  St.today().steps.speak = 1; St.bonusOnce('dspeak', 10, 'vorbirea de azi'); St.save();
+  await screen(tok, `<div class="card center"><div class="big-emoji">🗣️</div><h2>Ai vorbit germană azi</h2><p class="muted">Câteva minute în fiecare zi fac mai mult decât o oră pe săptămână.</p></div>
+    <button id="fin" class="primary wide">Gata</button>`, (d) => { $('#fin').onclick = d; });
+  back();
+}
+DailySpeak.tab = 'home';
+
+// ---- joacă un rol într-un dialog
+async function DialogRole(id) {
+  const t = TEXT[id]; setTitle(`🎭 ${t.title}`); const tok = navToken;
+  const d = dialogLines(t.de); const ro = plainLines(t.ro); const names = [...new Set(d.map((l) => l.who))];
+  const pick = await screen(tok, `<div class="card"><h2>${esc(t.title)}</h2><p>Telefonul spune celelalte replici, tu le spui pe ale tale.</p>
+      <h4>Cine ești?</h4><div class="seg" id="who">${names.map((n, i) => `<button data-n="${i}" class="${i ? '' : 'on'}">${esc(n)}</button>`).join('')}</div>
+      <h4>Ce vezi?</h4><div class="seg" id="mode"><button data-m="de" class="on">Replica în germană</button><button data-m="ro">Doar traducerea</button></div></div>
+    <button id="go" class="primary wide">▶ Începe</button>`, (done) => {
+    let n = 0, m = 'de';
+    $$('#who button').forEach((b) => b.onclick = () => { n = +b.dataset.n; $$('#who button').forEach((x) => x.classList.toggle('on', x === b)); });
+    $$('#mode button').forEach((b) => b.onclick = () => { m = b.dataset.m; $$('#mode button').forEach((x) => x.classList.toggle('on', x === b)); });
+    $('#go').onclick = () => done({ n, m });
+  });
+  const v = await dialogVoices(); const rate = St.settings().ttsRate || 0.9;
+  const bub = (l, i) => `<div class="msg ${l.n === pick.n ? 'user' : 'assistant'}"><b class="small">${esc(l.who)}</b><br>${esc(l.text)} <span class="say" data-say="${esc(l.text)}">🔊</span><div class="small tr">${esc(ro[i] || '')}</div></div>`;
+  let i = 0;
+  while (i < d.length) {
+    const from = i; while (i < d.length && d[i].n !== pick.n) i++;
+    const heard = d.slice(from, i); const mine = d[i]; const at = i;
+    await screen(tok, `${progressHTML({ i: at, n: d.length, label: 'Dialog' })}
+      <div class="chat">${d.slice(Math.max(0, from - 2), from).map((l, k) => bub(l, Math.max(0, from - 2) + k)).join('')}${heard.map((l, k) => bub(l, from + k)).join('')}</div>
+      ${mine ? `<div class="card"><div class="tag">Rândul tău · ${esc(mine.who)}</div>
+        ${pick.m === 'de' ? `<p class="big">${esc(mine.text)}</p>` : `<p class="big">${esc(ro[at] || '')}</p><button id="show" class="linkbtn">👁 Arată în germană</button><p id="txt" class="big" hidden>${esc(mine.text)}</p>`}
+        <button class="ghost say" data-say="${esc(mine.text)}">🔊 Cum sună</button><div id="vb"></div></div>` : ''}
+      <button id="go" class="primary wide">${at + 1 < d.length ? 'Mai departe →' : 'Gata'}</button>`, (done) => {
+      if (heard.length) speakSeq(heard.map((l) => ({ text: l.text, rate, ...v[l.n] })));
+      const reveal = () => { const x = $('#txt'); if (x) x.hidden = false; $('#show')?.remove(); };
+      const sh = $('#show'); if (sh) sh.onclick = reveal;
+      if (mine) voiceBox($('#vb'), { text: mine.text, onHeard: reveal });
+      $('#go').onclick = () => { stopSpeech(); done(); };
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+    i++;
+  }
+  txSave(id, 'role', 1); St.today().steps.speak = 1; St.addXP(5); St.save();
+  await screen(tok, `<div class="card center"><div class="big-emoji">🎭</div><h2>Dialog jucat</h2><p class="muted">Schimbă rolul sau încearcă doar cu traducerea: așa trece din citit în vorbit.</p></div>
+    <div class="row"><button id="again" class="ghost">↻ Alt rol</button><button id="fin" class="primary">Gata</button></div>`, (done) => { $('#fin').onclick = () => done(); $('#again').onclick = () => draw(); });
+  back();
+}
+DialogRole.tab = 'cards';
+function DialogHub(lvArg) {
+  setTitle('🎭 Dialoguri'); const lv = lvArg || currentLevel();
+  view.innerHTML = `<p class="muted small">Alegi un personaj și porți conversația cu telefonul. Fără AI, fără internet.</p>
+    <div class="chips lvchips">${LEVEL_ORDER.map((l) => `<button class="chip ${l === lv ? 'on' : ''}" data-lv="${l}">${l}</button>`).join('')}</div>
+    ${TEXTS.filter((t) => t.level === lv && dialogLines(t.de)).map((t) => `<button class="step ${txStat(t.id).role ? 'done' : ''}" data-dl="${t.id}"><span class="ic">${txStat(t.id).role ? '✅' : '🎭'}</span><span class="st"><b>${esc(t.title)}</b><span class="muted">${esc([...new Set(dialogLines(t.de).map((l) => l.who))].join(' · '))}</span></span><span class="chev">›</span></button>`).join('')}`;
+  $$('[data-lv]').forEach((b) => b.onclick = () => DialogHub(b.dataset.lv));
+  $$('[data-dl]').forEach((b) => b.onclick = () => go(DialogRole, b.dataset.dl));
+}
+DialogHub.tab = 'cards';
+
+// ---- ascultare pe drum: română → pauză (spui tu) → germană de două ori → exemplu, fără să atingi telefonul
+function driveItems(src) {
+  const rate = St.settings().ttsRate || 0.9; const c = St.S().cards; const ch = curChapter();
+  const word = (w) => ({ top: w.ro, main: w.de, sub: w.ex, seq: [{ text: strip(w.ro).replace(/\([^)]*\)/g, ''), lang: 'ro-RO', rate: 1, pause: 2800 }, { text: w.de, rate, pause: 1200 }, { text: w.de, rate, pause: 700 }, ...(w.ex ? [{ text: w.ex, rate, pause: 1500 }] : [])] });
+  const phr = (p) => ({ top: p.ro, main: p.de, sub: '', seq: [{ text: p.ro.replace(/…/g, ''), lang: 'ro-RO', rate: 1, pause: 1500 + p.de.length * 60 }, { text: p.de, rate, pause: 1500 }, { text: p.de, rate, pause: 1500 }] });
+  if (src === 'words') {
+    const l = shuffle(WORDS.filter((w) => packOn(w) && c[w.id]?.reps && !c[w.id].known));
+    return (l.length >= 10 ? l : [...l, ...shuffle(ch.words.filter((w) => packOn(w) && !l.includes(w)))]).slice(0, 40).map(word);
+  }
+  if (src === 'phrases') return shuffle(CHAPTERS.filter((x) => x.level === ch.level && x.idx <= ch.idx).flatMap((x) => x.phrases).filter((p) => !/…/.test(p.de))).slice(0, 40).map(phr);
+  return null;
+}
+function DriveHub() {
+  setTitle('🚗 Ascultare pe drum');
+  view.innerHTML = `<div class="card"><p>Pornești și pui telefonul deoparte. Auzi în română, ai o pauză în care spui tu în germană, apoi auzi varianta corectă de două ori și un exemplu.</p>
+      <p class="muted small">Ecranul trebuie să rămână aprins (aplicația îl ține aprins și îl întunecă). La volan nu atinge telefonul.</p></div>
+    ${practiceRow('d-words', '📚', 'Cuvintele tale', 'cele în învățare, amestecate')}
+    ${practiceRow('d-phrases', '💬', 'Fraze utile', 'din capitolele parcurse la nivelul tău')}
+    ${practiceRow('d-texts', '🎧', 'Dialoguri și texte', 'unul după altul, la nivelul tău')}`;
+  for (const k of ['words', 'phrases', 'texts']) $('#d-' + k).onclick = () => go(DriveRun, k);
+}
+DriveHub.tab = 'cards';
+async function DriveRun(src) {
+  setTitle('🚗 Ascultare pe drum'); const tok = navToken; const rate = St.settings().ttsRate || 0.9;
+  let items = driveItems(src);
+  if (!items) {
+    const v = await dialogVoices(); const lv = curChapter().level;
+    items = shuffle(TEXTS.filter((t) => t.level === lv)).slice(0, 12).map((t) => { const d = dialogLines(t.de);
+      return { top: `${t.kind}`, main: t.title, sub: '', seq: [{ text: t.title, rate, pause: 900 }, ...(d ? d.map((l) => ({ text: l.text, rate, pause: 350, ...v[l.n] })) : t.de.split('\n').flatMap(sentences).map((x) => ({ text: x, rate, pause: 300 }))), { text: '', pause: 1800 }] }; });
+  }
+  if (tok !== navToken) return;
+  const release = await keepAwake(); if (tok !== navToken) { release(); return; }
+  let i = 0, run = 0, playing = true;
+  view.innerHTML = `<div class="card drive center"><div class="muted" id="dn"></div><p id="dt" class="big"></p><p id="dm" class="word"></p><p id="ds" class="muted"></p></div>
+    <div class="row drv"><button id="pv" class="ghost" aria-label="Înapoi">⏮</button><button id="pp" class="primary">⏸</button><button id="nx" class="ghost" aria-label="Înainte">⏭</button></div>`;
+  document.body.classList.add('driving');
+  const show = () => { const x = items[i]; $('#dn').textContent = `${i + 1} / ${items.length}`; $('#dt').textContent = x.top; $('#dm').textContent = x.main; $('#ds').textContent = x.sub || ''; };
+  const quit = setInterval(() => { if (tok !== navToken) { clearInterval(quit); document.body.classList.remove('driving'); release(); } }, 300);
+  const play = async () => {
+    const my = ++run; playing = true; $('#pp').textContent = '⏸';
+    while (my === run && tok === navToken && i < items.length) {
+      show(); lastAct = Date.now();
+      const ok = await speakSeq(items[i].seq);
+      if (my !== run || tok !== navToken) return;
+      if (!ok) { pause(); return; }
+      i++; if (i === 10) St.bonusOnce('drive', 10, 'ascultare pe drum');
+    }
+    if (tok !== navToken) return;
+    i = 0; pause(); $('#dm').textContent = 'Gata! 🎉'; $('#dt').textContent = ''; $('#ds').textContent = 'Apasă ▶ ca să reiei.';
+  };
+  const pause = () => { run++; playing = false; stopSpeech(); $('#pp').textContent = '▶'; };
+  $('#pp').onclick = () => (playing ? pause() : play());
+  $('#nx').onclick = () => { i = Math.min(items.length - 1, i + 1); play(); };
+  $('#pv').onclick = () => { i = Math.max(0, i - 1); play(); };
+  play();
+}
+DriveRun.tab = 'cards';
+
 // ---- role-play
 function RolePlay(id) {
   const r = ROLEPLAYS.find((x) => x.id === id); setTitle(`${r.icon} ${r.title}`);
@@ -2909,7 +3273,7 @@ function RolePlay(id) {
   view.innerHTML = `<div class="card"><div class="tag">${r.level} · role-play</div><h2>${esc(r.title)}</h2><p>${esc(r.setting)}</p>
       <h4>Obiectivele tale</h4><ul>${r.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>Fraze utile</h4><div class="phr">${r.phrases.map((p) => `<span class="chip say" data-say="${esc(p)}">${esc(p)}</span>`).join('')}</div>
-      <p class="muted small">Scrie ca și cum ai vorbi — propoziții scurte, naturale. Spune-le și cu voce tare. La final primești o evaluare strictă.</p></div>
+      <p class="muted small">Răspunzi vorbind (telefonul scrie ce ai spus) sau tastând. Partenerul îți răspunde cu voce. La final primești o evaluare strictă.</p></div>
     ${ai ? '<button id="go" class="primary wide">▶ Începe conversația</button>' : '<div class="card muted small">Pentru conversație ai nevoie de cheia API: Setări → Profesor AI.</div>'}`;
   if (ai) $('#go').onclick = () => { back(); go(RolePlayChat, id); };
 }
@@ -2928,6 +3292,7 @@ function RolePlayChat(id) {
     <div id="chat" class="chat"></div>
     <div class="card form"><textarea id="rin" rows="3" placeholder="Răspunde în germană…" spellcheck="false"></textarea>
       <div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map((c) => `<button data-c="${c}">${c}</button>`).join('')}</div>
+      ${canListen() ? '<button id="mic" class="ghost wide">🎙 Răspunde vorbind</button>' : ''}
       <div class="row"><button id="snd" class="primary">Trimite</button><button id="end" class="ghost">🏁 Termină și evaluează</button></div></div>`;
   const box = $('#chat');
   const show = (m) => { box.insertAdjacentHTML('beforeend', m.role === 'assistant' ? `<div class="msg assistant"><span class="say" data-say="${esc(m.content)}">🔊</span> ${esc(m.content)}</div>` : `<div class="msg user">${esc(m.content)}</div>`); };
@@ -2935,6 +3300,7 @@ function RolePlayChat(id) {
   const inp = $('#rin');
   $$('.uml button').forEach((b) => b.onclick = () => { inp.setRangeText(b.dataset.c, inp.selectionStart, inp.selectionEnd, 'end'); inp.focus(); });
   let busy = false;
+  const mic = $('#mic'); if (mic) mic.onclick = () => dictate(mic, (x) => { inp.value = x; if (!busy) $('#snd').click(); }, { once: true });
   $('#snd').onclick = async () => {
     const text = inp.value.trim(); if (!text || busy) return;
     busy = true; inp.value = ''; msgs.push({ role: 'user', content: text }); show(msgs.at(-1));
@@ -2978,10 +3344,13 @@ function SprechenTask(id) {
       <h4>Fraze utile</h4><div class="phr">${t.phrases.map((p) => `<span class="chip say" data-say="${esc(p)}">${esc(p)}</span>`).join('')}</div></div>
     <div class="card"><h3>1. Pregătește-te (1–2 min), apoi vorbește cu voce tare</h3>
       <div class="row"><button id="tmr" class="ghost">⏱ Pornește cronometrul 2:00</button><span id="clk" class="muted"></span></div>
-      <h3>2. Scrie ce ai spus</h3>${editorHTML(s[id]?.draft || '')}
+      <div id="vb"></div>
+      <h3>2. Textul a ceea ce ai spus</h3><p class="muted small">${canListen() ? 'Dictează (telefonul scrie ce aude, fără AI) sau tastează.' : 'Scrie pe scurt ce ai spus.'}</p>
+      ${canListen() ? '<button id="dic" class="ghost wide">🎙 Dictează răspunsul</button>' : ''}${editorHTML(s[id]?.draft || '')}
       <div class="row"><button id="model" class="ghost">👁 Răspunsul-model</button>${ai ? '<button id="eval" class="primary">🧑‍🏫 Evaluează (AI)</button>' : '<button id="self" class="primary">✓ Am exersat</button>'}</div></div>
     <div id="res"></div>`;
-  bindEditor(null, (v) => { s[id] = { ...(s[id] || {}), draft: v }; St.save(); });
+  const ta = bindEditor(null, (v) => { s[id] = { ...(s[id] || {}), draft: v }; St.save(); });
+  voiceBox($('#vb')); const dic = $('#dic'); if (dic) dic.onclick = () => dictate(dic, (x) => { ta.value = (ta.value.trim() + ' ' + x).trim(); ta.oninput(); });
   let iv = null;
   $('#tmr').onclick = () => { clearInterval(iv); let left = 120; const upd = () => { $('#clk').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; }; upd(); iv = setInterval(() => { if (tok !== navToken) { clearInterval(iv); return; } left--; upd(); if (left <= 0) { clearInterval(iv); $('#clk').textContent = '⏰ Timpul a expirat — vorbește!'; } }, 1000); };
   $('#model').onclick = () => { $('#res').innerHTML = `<div class="card"><h3>Răspuns-model</h3>${t.model.split('\n').map((p) => `<p class="say" data-say="${esc(p)}">${esc(p)}</p>`).join('')}<p class="muted small">Atinge un paragraf ca să-l asculți, apoi repetă-l (shadowing).</p></div>`; };
@@ -2991,7 +3360,7 @@ function SprechenTask(id) {
     const text = $('#wr').value.trim(); if (text.split(/\s+/).length < 15) { toast('Scrie mai mult (cel puțin 15 cuvinte).'); return; }
     ev.disabled = true; ev.textContent = 'Se evaluează…';
     try {
-      const raw = await AI.ask(`Du bist ein strenger Prüfer für die mündliche Goethe-Prüfung Niveau ${t.level}. Der Lernende hat seine mündliche Antwort aufgeschrieben. Bewerte wie im Teil „Sprechen“. Antworte nur mit JSON, Erklärungen auf Rumänisch.`,
+      const raw = await AI.ask(`Du bist ein strenger Prüfer für die mündliche Goethe-Prüfung Niveau ${t.level}. Die mündliche Antwort wurde von einer Spracherkennung mitgeschrieben oder abgetippt: Zeichensetzung, Groß- und Kleinschreibung nicht bewerten. Bewerte wie im Teil „Sprechen“. Antworte nur mit JSON, Erklärungen auf Rumänisch.`,
         [{ role: 'user', content: `Aufgabe: ${t.de}\nPunkte: ${t.points.join(', ')}\n\nAntwort:\n${text}\n\nJSON: {"score":0-100,"criteria":{"Aufgabenerfüllung":0-100,"Kohärenz":0-100,"Wortschatz":0-100,"Strukturen":0-100},"missing":["nicht behandelte Punkte"],"corrections":[{"wrong":"…","right":"…","why":"…(ro)"}],"improved":"verbesserte Version auf Niveau ${t.level}","comment":"2–3 propoziții în română"}` }], { json: true, maxTokens: 2000 });
       const e = AI.parseJSON(raw); const sc = Math.max(0, Math.min(100, Math.round(+e.score || 0)));
       s[id] = { ...(s[id] || {}), best: Math.max(s[id]?.best || 0, sc), last: sc, t: Date.now() }; St.bonusOnce('sp:' + id, 20, 'examen oral evaluat'); St.save();
@@ -3178,7 +3547,7 @@ function rescheduleReminders() {
 // ---------------------------------------------------------------- pornire
 document.addEventListener('click', (e) => {
   const el = e.target.closest('.say');
-  if (el && !el.closest('.lesson')) { e.stopPropagation(); const t = el.dataset.say || el.textContent; if (el.dataset.rate) speak(t, +el.dataset.rate); else say(t); }
+  if (el && !el.closest('.lesson')) { e.stopPropagation(); const t = el.dataset.say || el.textContent; if (el.dataset.rate) sayAt(t, +el.dataset.rate); else say(t); }
 }, true);
 
 let lastAct = Date.now();
@@ -3200,6 +3569,7 @@ if (!St.S().game.init) { // puncte inițiale din istoricul existent
 }
 { const fz = St.applyFreezes(); if (fz) setTimeout(() => toast(`🧊 ${fz === 1 ? 'O protecție de serie a fost folosită' : 'Două protecții de serie au fost folosite'} — seria ta continuă!`), 800); }
 updateHud(); rescheduleReminders();
+setTimeout(germanVoices, 1500); // vocile se citesc din timp, ca primul dialog să pornească imediat
 for (const f of [GrammarList, TenseHub, TenseView, TensePractice, IrregHub, IrregPractice, TextList, TextView, TextRead, TextListen, TextDictation, WritingList, ExamHub, TrapHub, PronHub, CultureHub, GrammarReview, Targeted]) f.tab = 'cards';
 const TABS = { home: Home, cards: Cards, lessons: Lessons, ai: Teacher, stats: Stats };
 $$('#nav button').forEach((b) => b.onclick = () => root(TABS[b.dataset.tab]));
@@ -3209,4 +3579,5 @@ onBackButton(() => {
   if (stack[0]?.fn !== Home) { root(Home); return true; }
   return false;
 });
+watchIcons(view);
 root(Home);
