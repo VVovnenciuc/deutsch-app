@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.1** (Vorbire, „Explică-mi greșeala”, glosar AI, versiuni 2.0.x).
+- Ultimul release: **v2.0.2** (pronunția nu mai pierde începutul cuvântului).
 - Conținut: 4276 cuvinte (A1 614 · A2 530 · B1 877 · B2 1521 · C1 734) · 96 lecții de gramatică · 1051 exerciții · 52 texte · 37 capitole + 15 C1 · 182+29 verbe · 16 tabele · 12 role-play · 10 sarcini Sprechen · examene A1–C1.
 - Toate testele node și UI trec.
 
@@ -25,7 +25,8 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, exam, trap, cult, pron, feat, right, b1.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, exam, trap, cult, pron, feat, right, b1, warm.
+  Alt Chromium decât cel al Playwright: doar `warm.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -34,7 +35,7 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - `fsrs.js`: FSRS-5. `check.js`: `check()` + `dictCheck`. `gen.js`: exerciții generate. `data.js`: încărcare date, `ruleTitle`, gen/plural.
 - `conj.js`: motor de conjugare (11 timpuri + pasiv). `lexicon.js`: formă flexionată → cuvânt (dicționar la atingere).
 - `ai.js`: `AI.ask(system, msgs, {json,maxTokens})`, `AI.parseJSON`, `AI.configured()`; Claude sau Gemini cu cheia utilizatorului.
-- `native.js`: TTS, notificări (`@capacitor/local-notifications`).
+- `native.js`: TTS, notificări (`@capacitor/local-notifications`). `warmAudio()` ține ieșirea audio trează (zgomot inaudibil prin WebAudio, 20 s după ultima atingere); la pornire „rece” `speak()` așteaptă până la 350 ms (`WARM_MS`).
 - Date în `www/data/`, registrate în `index.js`:
   - vocab `de|info|ro|ex|exRo|ex2|ex2Ro`
   - `irregular.js`: `inf|ro|er|prt|perf|level|group|k2`, `·` = verb separabil
@@ -68,3 +69,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v1.0.29 | bibliotecă + dicționar la atingere |
 | v1.0.30 | tabele de gramatică + căutare |
 | v2.0.1 | vorbire, explică greșeala, glosar AI |
+| v2.0.2 | pronunția: începutul cuvântului nu se mai taie după răspuns |

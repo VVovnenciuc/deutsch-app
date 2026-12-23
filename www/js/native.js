@@ -5,12 +5,50 @@ export const isNative = Capacitor.isNativePlatform();
 const TTS = isNative ? registerPlugin('TextToSpeech') : null;
 const App = isNative ? registerPlugin('App') : null;
 
+// ---- ieșirea audio „trează”
+// După câteva secunde de liniște telefonul (sau casca Bluetooth) oprește ieșirea audio, iar repornirea
+// înghite începutul primului cuvânt. Cât timp utilizatorul lucrează, redăm un zgomot de fond inaudibil,
+// iar dacă ieșirea abia a pornit, așteptăm puțin înainte de a vorbi.
+const WARM_MS = 350;       // cât durează trezirea ieșirii audio
+const KEEP_MS = 20000;     // cât o ținem trează după ultima atingere
+const NOISE = 0.0001;      // aprox. -80 dB; nu zero, fiindcă liniștea digitală poate fi tratată ca pauză
+let actx = null, warmAt = 0, coolTimer = 0, seq = 0;
+
+function coolAudio() {
+  clearTimeout(coolTimer); warmAt = 0;
+  if (actx) actx.suspend().catch(() => {});
+}
+function warmAudio() {
+  if (!isNative) return;
+  try {
+    if (!actx) {
+      actx = new AudioContext({ latencyHint: 'playback' });
+      const buf = actx.createBuffer(1, actx.sampleRate, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * NOISE;
+      const src = actx.createBufferSource();
+      src.buffer = buf; src.loop = true; src.connect(actx.destination); src.start();
+    }
+    if (!warmAt) { warmAt = Date.now(); actx.resume().catch(() => {}); }
+    clearTimeout(coolTimer); coolTimer = setTimeout(coolAudio, KEEP_MS);
+  } catch (e) { console.warn('audio', e); }
+}
+if (isNative) {
+  for (const ev of ['pointerdown', 'keydown', 'input']) document.addEventListener(ev, warmAudio, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) coolAudio(); });
+}
+
 export async function speak(text, rate = 0.9) {
   const t = String(text || '').replace(/[|_]/g, ' ').replace(/\s+/g, ' ').trim();
   if (!t) return;
   try {
     if (TTS) {
+      const my = ++seq;
+      warmAudio();
+      const wait = warmAt ? warmAt + WARM_MS - Date.now() : 0;
       try { await TTS.stop(); } catch (e) { /* ignore */ }
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+      if (my !== seq) return; // între timp s-a cerut alt cuvânt sau oprirea
       await TTS.speak({ text: t, lang: 'de-DE', rate, pitch: 1.0, volume: 1.0, category: 'playback' });
       return;
     }
@@ -26,6 +64,7 @@ export async function speak(text, rate = 0.9) {
 }
 
 export async function stopSpeech() {
+  seq++;
   try { if (TTS) await TTS.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
 
