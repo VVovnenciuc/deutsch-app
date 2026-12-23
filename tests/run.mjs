@@ -242,6 +242,35 @@ console.log(`Generate OK: ${gens.length}`);
   for (const ch of CHAPTERS) if (ch.icon && !ICONS[ch.icon]) wrn(`capitol fără pictogramă: ${ch.id} ${ch.icon}`);
 }
 
+// susținerea aplicației: când se poate cere, coduri, praguri
+{
+  const Sup = await import('../www/js/support.js'); const D = await import('../www/data/support.js');
+  const T = 1.8e12, day = 864e5;
+  if (!Sup.canAsk({}, T)) err('cererea: prima dată trebuie permisă');
+  if (Sup.canAsk({ asked: T - 29 * day }, T) || !Sup.canAsk({ asked: T - 30 * day }, T)) err('cererea: o dată la 30 de zile');
+  if (Sup.canAsk({ at: T - 180 * day, asked: T - 180 * day }, T) || !Sup.canAsk({ at: T - 183 * day, asked: T - 183 * day }, T)) err('cererea: liniște 6 luni după susținere');
+  if (await Sup.tierByCode('KAFFEE-AAAAA-AAAAA') || await Sup.tierByCode('')) err('cod greșit acceptat');
+  if (new Set(D.TIERS.map((t) => t.hash)).size !== 3 || D.TIERS.some((t) => !/^[0-9a-f]{64}$/.test(t.hash))) err('hash de cod lipsă sau dublat');
+  if (D.KOFI && !/^https:\/\/ko-fi\.com\/\w+$/.test(D.KOFI)) err('link Ko-fi greșit');
+  const s = {}; Sup.applyTier(s, D.TIERS[2], T); Sup.applyTier(s, D.TIERS[0], T); if (s.tier !== D.TIERS[2].id) err('un cod mai mic a scăzut nivelul');
+  const m = Sup.milestones({ streak: 30, levels: ['A1'], examPassed: true });
+  if (m.map((x) => x.id).join() !== 'lvA1,exam,s30,s7' || m.find((x) => x.id === 's7').ask) err('praguri greșite');
+}
+
+// felicitări: texte pentru fiecare eveniment, statistica
+{
+  const { TITLES, CHEERS } = await import('../www/data/cheers.js'); const Pr = await import('../www/js/progress.js');
+  const Sup = await import('../www/js/support.js'); const { dayKey } = await import('../www/js/store.js');
+  for (const k of [...Sup.STREAKS.map(([n]) => 's' + n), 'level', 'exam', 'chapter']) if (!TITLES[k] || !CHEERS[k]?.length) err(`felicitare fără text: ${k}`);
+  const m = Sup.milestones({ streak: 0, levels: [], chapters: ['x'] })[0]; if (m.id !== 'ch:x' || m.ask) err('capitol: felicitare fără cerere');
+  const now = new Date(2026, 5, 20, 12).getTime(); const D = {};
+  for (let i = 0; i < 60; i++) { const d = new Date(now); d.setDate(d.getDate() - i); D[dayKey(d.getTime())] = { time: 600, ok: i < 30 ? 9 : 7, bad: i < 30 ? 1 : 3, newc: 2 }; }
+  const p = Pr.period(D, 7, 0, now); if (p.sec !== 4200 || p.active !== 7 || Pr.accOf(p) !== 90) err('statistica pe perioadă');
+  if (Pr.accGain(D, 30, now) !== 20) err('creșterea preciziei');
+  if (Pr.wordsMonthAgo(D, 100, now) !== 40 || Pr.wordsMonthAgo({}, 100, now) !== null) err('cuvinte acum o lună');
+  if ([1, 5, 20, 101, 120].map((n) => Pr.nr(n, 'cuvânt', 'cuvinte')).join() !== '1 cuvânt,5 cuvinte,20 de cuvinte,101 cuvinte,120 de cuvinte') err('numeral');
+}
+
 // verbe neregulate + timpuri
 {
   const C = await import('../www/js/conj.js');

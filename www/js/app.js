@@ -13,6 +13,10 @@ import TABLES from '../data/tables.js';
 import { ARTICLE_RULES, ARTICLE_USE } from '../data/article_rules.js';
 import APP_VERSION from './version.js';
 import { ROLEPLAYS, SPRECHEN } from '../data/speaking.js';
+import * as Sup from './support.js';
+import * as Pr from './progress.js';
+import { TITLES, CHEERS } from '../data/cheers.js';
+import { STORY, STORY_ASK, STORY_SHORT, TIERS, KOFI, CONTACT, NEXT_FEATURE, THANKS, LABS } from '../data/support.js';
 const { IRREG } = C;
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -62,6 +66,7 @@ function draw() {
   window.scrollTo(0, 0);
   $$('#nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === (top.fn.tab || stack[0].fn.tab)));
   top.fn(...top.args);
+  if ([Home, Cards, Lessons, Stats, Chapter].includes(top.fn)) celebrate(); // doar între activități, niciodată în lecție
 }
 // la părăsirea ecranului: oprește vocea, înregistrarea și ascultarea
 function micOff() { stopRecording(); stopPlayback(); stopListening(); }
@@ -486,7 +491,7 @@ function Home() {
   view.innerHTML = `
     <div class="card hero">
       <div class="hero-row">
-        <div><div class="muted">Serie${St.S().game.freezes ? ` · 🧊${St.S().game.freezes}` : ''}</div><div class="hero-n">🔥 ${St.streak()} ${St.streak() === 1 ? 'zi' : 'zile'}</div></div>
+        <div><div class="muted">Serie${St.S().game.freezes ? ` · 🧊${St.S().game.freezes}` : ''}</div><div class="hero-n">${flame()} ${St.streak()} ${St.streak() === 1 ? 'zi' : 'zile'}</div></div>
         <div class="right"><div class="muted">Azi · ⏱ ${mins} min</div><div class="hero-n">⭐ ${t.xp || 0} / ${xpGoal()}</div></div>
       </div>
       <div class="bar"><div style="width:${Math.min(100, Math.round((t.xp || 0) / xpGoal() * 100))}%"></div></div>
@@ -2985,10 +2990,12 @@ function Settings() {
       <div id="bkres" class="muted small"></div>
       <button id="reset" class="danger wide">Șterge tot progresul</button>
     </div>
+    <button class="step" id="about"><span class="ic">👋</span><span class="st"><b>Despre aplicație</b><span class="muted">cine a făcut-o și de ce${Sup.available() ? ' · ☕ susține aplicația' : ''}</span></span><span class="chev">›</span></button>
     <p class="muted small center">Deutsch Lernen ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții · ${Object.keys(GITEM).length} exerciții de gramatică</p>`;
   const num = (v, d) => (isNaN(+v) ? d : +v);
   $('#npd').onchange = (e) => { st.newPerDay = Math.max(5, Math.min(80, num(e.target.value, 20))); St.save(); };
   bindDomainPicker();
+  $('#about').onclick = () => go(About);
   $('#nmode').onchange = (e) => { const v = e.target.value; if (v === 'ask') st.newModeRemember = false; else { st.newMode = v; st.newModeRemember = true; } St.save(); };
   $('#rdir').onchange = (e) => { st.reviewDir = e.target.value; St.save(); };
   $('#slev').onchange = (e) => { st.startLevel = e.target.value; St.save(); };
@@ -3528,6 +3535,8 @@ function badgeDefs() {
     ['exam', '🎓', 'Examen promovat', 'Promovează o simulare de examen', (s.exams || []).some((e) => e.pass)],
     ...LEVEL_ORDER.map((lv) => ['lv' + lv, LV_NAMES[lv], `Nivelul ${lv}`, `Termină 80% din nivelul ${lv}`, (lp[lv] || 0) >= 0.8]),
   ];
+  const tier = Sup.tierOf(g.support);
+  if (tier) L.push(['sup', tier.icon, tier.name, 'Ai susținut aplicația. Danke!', true]);
   return L.map(([id, ic, name, how, ok]) => ({ id, ic, name, how, ok }));
 }
 function checkBadges(silent) {
@@ -3537,7 +3546,7 @@ function checkBadges(silent) {
 }
 function updateHud() {
   const h = $('#hud'); if (!h) return;
-  h.innerHTML = `🔥${St.streak()} <b>⭐${St.S().game.xp}</b>`;
+  h.innerHTML = `${flame()}${St.streak()} <b>⭐${St.S().game.xp}</b>`;
 }
 let badgeTimer;
 St.onXP((n, why, froze) => {
@@ -3590,6 +3599,136 @@ function Rewards() {
     </details>`;
 }
 Rewards.tab = 'stats';
+
+// ---------------------------------------------------------------- DESPRE, SUSȚINERE, FELICITĂRI
+const sup = () => St.S().game.support;
+const flame = () => (Sup.tierOf(sup()) ? '<span class="gold">🔥</span>' : '🔥');
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cs = ['#f2b705', '#d2364b', '#1f6fd1', '#1c9a52', '#8e5bd0'];
+  box.innerHTML = Array.from({ length: 60 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cs[i % cs.length]};animation-delay:${(Math.random() * 0.9).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.6).toFixed(2)}s"></i>`).join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 4600);
+}
+function About() {
+  setTitle('Despre');
+  const on = Sup.available();
+  view.innerHTML = `<div class="card">${STORY.map((p) => `<p>${esc(p)}</p>`).join('')}${on ? `<p>${esc(STORY_ASK)}</p>` : ''}
+      <div class="row"><a class="btn ghost" href="${CONTACT}" target="_blank" rel="noopener">💬 Scrie-mi</a>${on ? '<button id="sup" class="primary">☕ Susține aplicația</button>' : ''}</div></div>
+    ${THANKS.length ? `<div class="card"><h3>❤️ Mulțumiri</h3><p>${THANKS.map(esc).join(' · ')}</p></div>` : ''}
+    <p class="muted small center">Deutsch Lernen ${APP_VERSION}</p>`;
+  const b = $('#sup'); if (b) b.onclick = () => go(Support);
+}
+About.tab = 'stats';
+function Support() {
+  if (!Sup.available()) return About();
+  setTitle('Susține aplicația');
+  const mine = Sup.tierOf(sup()); const shop = KOFI.replace(/\/$/, '') + '/shop';
+  view.innerHTML = `
+    ${mine ? `<div class="card center"><div class="big-emoji">${mine.icon}</div><h2>Ești ${esc(mine.name)}. Danke!</h2>
+      ${mine.id !== 'brezel' ? `<p class="small">🧪 Laborator: ${LABS.filter((l) => !Sup.labOn(l.id)).map((l) => esc(l.name)).join(', ') || 'acum nu e nimic în testare; funcțiile noi îți apar automat, cu 2 săptămâni înainte.'}</p>` : ''}</div>` : ''}
+    <div class="card"><p>${esc(STORY_SHORT)}</p><p>Cu susținerea ta fac următoarea funcție: <b>${esc(NEXT_FEATURE)}</b>.</p>
+      <p class="muted small">Plătești o singură dată, doar dacă vrei. Toate lecțiile rămân gratuite pentru toți.</p></div>
+    ${TIERS.map((t) => `<a class="step tier ${t.top ? 'top' : ''}" href="${esc(t.url || shop)}" target="_blank" rel="noopener"><span class="ic">${t.icon}</span>
+      <span class="st"><b>${esc(t.name)} · ${t.price}${t.top ? ' <span class="toptag">recomandat</span>' : ''}</b><span class="muted">${esc(t.gives)}</span></span><span class="chev">›</span></a>`).join('')}
+    <div class="card form"><h3>Am un cod de susținător</h3>
+      <p class="muted small">Îl găsești în fișierul primit de la Ko-fi după plată.</p>
+      <input id="code" placeholder="ex. KAFFEE-XXXXX-XXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="row"><button id="codeok" class="primary">Activează</button></div><div id="coderes" class="small"></div></div>`;
+  $('#codeok').onclick = async () => {
+    const t = await Sup.tierByCode($('#code').value);
+    if (!t) { const r = $('#coderes'); if (r) r.textContent = '❌ Codul nu e bun. Verifică-l în fișierul de la Ko-fi.'; return; }
+    Sup.applyTier(sup(), t); St.save(true); updateHud(); checkBadges(true);
+    stack.pop(); go(ThankYou);
+  };
+}
+Support.tab = 'stats';
+function ThankYou() {
+  setTitle('Danke!');
+  const t = Sup.tierOf(sup());
+  view.innerHTML = `<div class="card center"><div class="big-emoji">${t.icon}</div><h2>Vielen herzlichen Dank!</h2>
+      <p class="say" data-say="Du bist großartig! Mit deiner Hilfe wird die App noch besser.">Du bist großartig! Mit deiner Hilfe wird die App noch besser.</p>
+      <p class="muted small">Ești grozav! Cu ajutorul tău, aplicația devine și mai bună.</p>
+      <p>${t.icon} Insigna <b>„${esc(t.name)}”</b> · <span class="gold">🔥</span> flacără aurie${t.id !== 'brezel' ? ' · 🧪 Laborator' : ''}</p>
+      ${t.id === 'schnitzel' ? '<p class="small">Vrei numele tău pe pagina „Mulțumiri”? Trimite-mi-l printr-un mesaj pe Ko-fi.</p>' : ''}</div>
+    <button id="fin" class="primary wide">Gern geschehen!</button>`;
+  $('#fin').onclick = back; confetti();
+}
+ThankYou.tab = 'stats';
+
+const chPassed = (c) => (St.S().chapters?.[c.id]?.best || 0) >= 0.8;
+function reached() {
+  return Sup.milestones({ streak: St.streak(), levels: levelProgress().filter((l) => l.tot >= 0.8).map((l) => l.lv).reverse(),
+    examPassed: (St.S().exams || []).some((e) => e.pass), chapters: CHAPTERS.filter(chPassed).map((c) => c.id) });
+}
+function celebrate() {
+  const g = St.S().game; const seen = g.cel; const t = St.today();
+  if (!g.celInit) { for (const m of reached()) seen[m.id] = 1; g.celInit = 1; St.save(); } // ce era deja atins (progres sau backup vechi) nu se mai sărbătorește
+  if (t.words === undefined) { t.words = Gen.learnedWords().length; St.save(); } // pentru „acum 30 de zile”
+  const all = reached(); const m = all.find((x) => !seen[x.id]); if (!m) return;
+  const now = Date.now(); seen[m.id] = now;
+  if (m.kind === 'streak') for (const [n] of Sup.STREAKS) if (n < m.n) seen['s' + n] = seen['s' + n] || now;
+  if (m.kind === 'level') for (const x of all) if (x.kind === 'chapter') seen[x.id] = seen[x.id] || now; // nivelul acoperă și capitolul lui
+  const ask = m.ask && Sup.available() && Sup.canAsk(sup());
+  if (ask) sup().asked = now;
+  St.save(true); go(Celebrate, m, ask);
+}
+// Capitolul propus după felicitare: mereu mai departe de ce tocmai a terminat.
+function nextAfter(m) {
+  const open = (c) => !chPassed(c) && chPct(c) < 0.8;
+  if (m.kind === 'chapter') return CHAPTERS.slice(CHAPTERS.indexOf(CHAPTER[m.ch]) + 1).find(open) || curChapter();
+  if (m.kind === 'level') return CHAPTERS.find((c) => LEVEL_ORDER.indexOf(c.level) > LEVEL_ORDER.indexOf(m.lv) && open(c)) || curChapter();
+  return curChapter();
+}
+function Celebrate(m, ask) {
+  setTitle('Felicitări!');
+  const s = St.S(); const D = s.days; const key = m.kind === 'streak' ? m.id : m.kind;
+  const total = Object.values(D).reduce((a, d) => ({ sec: a.sec + (d.time || 0), ok: a.ok + (d.ok || 0), bad: a.bad + (d.bad || 0) }), { sec: 0, ok: 0, bad: 0 });
+  const n = m.id === 's7' ? 7 : 30; const last = Pr.period(D, n); const when = `în ultimele ${n === 7 ? '7 zile' : '30 de zile'}`;
+  const words = Gen.learnedWords().length; const old = m.id === 's7' ? null : Pr.wordsMonthAgo(D, words);
+  const cheer = CHEERS[key][Math.floor((s.game.cel[m.id] || 0) / 1000) % CHEERS[key].length];
+  const tile = (top, sub) => `<div class="tile"><span class="tn">${top}</span>${sub}</div>`;
+  const acc = Pr.accOf(total); const gain = Pr.accGain(D, n); const tiles = []; let extra = '';
+  if (m.kind === 'chapter') {
+    const ch = CHAPTER[m.ch]; const c = chStats(ch); const lv = CHAPTERS.filter((x) => x.level === ch.level); const done = lv.filter(chPassed).length;
+    tiles.push(tile(`🏁 ${Math.round(s.chapters[m.ch].best * 100)}%`, 'la testul de capitol'));
+    if (c.words) tiles.push(tile(`📚 ${c.learned}/${c.words}`, 'cuvinte din capitol'));
+    if (c.les) tiles.push(tile(`📘 ${c.lesDone}/${c.les}`, 'lecții din capitol'));
+    tiles.push(tile(`🔥 ${St.streak()}`, 'zile la rând'));
+    extra = `<p class="small">Capitole terminate la ${ch.level}: <b>${done} din ${lv.length}</b></p><div class="bar"><div style="width:${Math.round(100 * done / lv.length)}%"></div></div>`;
+  } else {
+    const les = LESSONS.filter((l) => s.lessons[l.id]?.done).length;
+    tiles.push(tile(`📚 ${words}`, `cuvinte învățate${Math.min(last.newc, words) ? `<br><b class="okc">+${Math.min(last.newc, words)}</b> ${when}` : ''}`));
+    tiles.push(tile(`📘 ${les}`, `lecții terminate din ${LESSONS.length}`));
+    tiles.push(tile(`⏱️ ${Pr.duration(total.sec)}`, `de studiu${last.active ? `<br>cam ${Math.round(last.sec / 60 / last.active)} min pe zi activă` : ''}`));
+    if (acc !== null) tiles.push(tile(`🎯 ${acc}%`, `răspunsuri corecte${gain ? `<br><b class="okc">+${gain}</b> față de ${n === 7 ? 'săptămâna' : 'luna'} dinainte` : ''}`));
+    tiles.push(tile(`🔥 ${St.streak()}`, `zile la rând · record ${streakBest()}`), tile(`⭐ ${s.game.xp}`, `puncte · nivelul ${St.levelOf(s.game.xp).n}`));
+    if (m.kind === 'exam') {
+      const e = s.exams.find((x) => x.pass);
+      extra = `<p><b>Examen ${e.level}: ${e.total}%</b></p>${Object.entries(e.sec || {}).map(([k, v]) => `<div class="row-line"><span>${EX_SECT[k]}</span><b>${v}%</b></div>`).join('')}`;
+    } else if (old !== null && old < words) extra = `<p>Acum o lună știai <b>${Pr.nr(old, 'cuvânt', 'cuvinte')}</b>, azi știi <b>${words}</b>.</p>`;
+  }
+  const weak = m.kind === 'chapter' ? null : weakRules()[0];
+  const nx = nextAfter(m); const nxN = CHAPTERS.filter((c) => c.level === nx.level).indexOf(nx) + 1;
+  const ic = m.kind === 'streak' ? flame() : { level: '🏆', exam: '🎓', chapter: '🎉' }[m.kind];
+  view.innerHTML = `<div class="card center"><div class="big-emoji">${ic}</div><h2>${esc(TITLES[key].replace('{x}', m.lv || CHAPTER[m.ch]?.title || ''))}</h2>
+      <p>${esc(cheer)}</p>${extra}</div>
+    <h3 class="sec">Performanța ta</h3><div class="tiles stiles">${tiles.join('')}</div>
+    <h3 class="sec">Mergi mai departe 💪</h3>
+    <button class="step" id="nxt"><span class="ic">${nx.icon || '📘'}</span><span class="st"><b>${nx.level} · capitolul ${nxN}</b><span class="muted">${esc(nx.title)}</span></span><span class="chev">›</span></button>
+    ${weak ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Antrenament țintit</b><span class="muted">de întărit: ${esc(ruleTitle(weak.rule))} (${Math.round(weak.acc * 100)}%)</span></span><span class="chev">›</span></button>` : ''}
+    ${ask ? `<div class="card center"><p class="muted small">${esc(STORY_SHORT)}</p><h3>Am meritat o cafea? ☕</h3><p>(Poți zice și nu, nu mă supăr 😄)</p>
+      <p>Cu ea fac următoarea funcție: <b>${esc(NEXT_FEATURE)}</b>.</p>
+      <div class="row eq"><button id="yes" class="primary">☕ Da, cu plăcere!</button><button id="no" class="ghost">😊 Poate altă dată</button></div></div>`
+    : '<button id="no" class="primary wide">Continuă</button>'}`;
+  const leave = (fn, ...a) => { stack.pop(); go(fn, ...a); };
+  $('#no').onclick = back;
+  $('#nxt').onclick = () => leave(Chapter, nx.id);
+  const w = $('#weak'); if (w) w.onclick = () => leave(Targeted, null);
+  const y = $('#yes'); if (y) y.onclick = () => leave(Support);
+  if (Celebrate.done !== m) { Celebrate.done = m; confetti(); }
+}
+Celebrate.tab = 'home';
 
 // ---- reamintiri zilnice (notificări locale)
 function rescheduleReminders() {
