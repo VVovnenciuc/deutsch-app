@@ -1,5 +1,5 @@
 // Vocabular IT — A2 (administrare baze de date, sisteme, birou tehnic)
-export default { level: 'A2', pack: 'it', text: `
+export default { level: 'A2', pack: 'it', general: ['Comunicare la birou'], text: `
 #Baze de date
 die Datenbankabfrage|Datenbankabfragen|interogarea bazei de date|Die Datenbankabfrage dauert zu lange.|Interogarea bazei de date durează prea mult.
 der Index|Indizes|indexul|Wir brauchen einen Index auf dieser Spalte.|Avem nevoie de un index pe coloana asta.
@@ -97,12 +97,12 @@ veraltet||învechit|Die Version ist veraltet.|Versiunea e învechită.
 stabil||stabil|Das System läuft stabil.|Sistemul merge stabil.
 ausgefallen||căzut (nefuncțional)|Der Server ist ausgefallen.|Serverul a căzut.
 fehlerhaft||cu erori|Die Datei ist fehlerhaft.|Fișierul are erori.
-#Comunicare la birou IT
+#Comunicare la birou
 die Rückmeldung|Rückmeldungen|feedback-ul / răspunsul|Ich warte auf Ihre Rückmeldung.|Aștept răspunsul dumneavoastră.
 Bescheid geben|er gibt Bescheid · hat Bescheid gegeben|a anunța / a da de știre|Gib mir Bescheid, wenn du fertig bist.|Anunță-mă când ești gata.
 die Rücksprache|—|consultarea|Nach Rücksprache mit dem Team …|După consultarea cu echipa …
 der Ansprechpartner|Ansprechpartner|persoana de contact|Wer ist der Ansprechpartner?|Cine e persoana de contact?
-zuständig||responsabil / competent|Wer ist für die Datenbanken zuständig?|Cine răspunde de bazele de date?
+zuständig||responsabil / competent|Wer ist für die Rechnungen zuständig?|Cine răspunde de facturi?
 die Videokonferenz|Videokonferenzen|videoconferința|Die Videokonferenz beginnt um zehn.|Videoconferința începe la zece.
 teilen|er teilt · hat geteilt|a partaja / a împărți|Kannst du deinen Bildschirm teilen?|Poți să-ți partajezi ecranul?
 weiterleiten|er leitet weiter · hat weitergeleitet|a redirecționa (forward)|Ich leite dir die E-Mail weiter.|Îți dau forward la e-mail.

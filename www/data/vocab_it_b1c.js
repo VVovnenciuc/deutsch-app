@@ -1,5 +1,5 @@
 // Vocabular IT — B1 (partea 3)
-export default { level: 'B1', pack: 'it', text: `
+export default { level: 'B1', pack: 'it', general: ['Comunicare profesională'], text: `
 #Arhitectură și baze de date
 die Datenbankmigration|Datenbankmigrationen|migrarea bazei de date|Die Datenbankmigration ist für Samstag geplant.|Migrarea bazei de date e planificată sâmbătă.|Nach der Datenbankmigration testen wir alles.|După migrare testăm totul.
 die Aktualisierung|Aktualisierungen|actualizarea|Die Aktualisierung auf Version 17 ist fertig.|Actualizarea la versiunea 17 e gata.|Die Aktualisierung dauert eine Stunde.|Actualizarea durează o oră.

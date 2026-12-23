@@ -2,7 +2,7 @@
 export default { pack: 'it', text: `
 der Computer|Ich schalte den Computer aus.|Închid calculatorul.
 der Rechner|Der Rechner ist sehr alt.|Calculatorul e foarte vechi.
-der Laptop|Mein Laptop hat 16 GB RAM.|Laptopul meu are 16 GB RAM.
+der Laptop|Der Laptop ist sehr leicht.|Laptopul e foarte ușor.
 der Bildschirm|Ich habe zwei Bildschirme.|Am două monitoare.
 die Tastatur|Die Tastatur ist deutsch.|Tastatura e germană.
 die Maus|Ich brauche eine neue Maus.|Am nevoie de un mouse nou.
@@ -17,14 +17,14 @@ das Gerät|Das Gerät funktioniert nicht.|Dispozitivul nu funcționează.
 die Software|Die Software ist kostenlos.|Software-ul e gratuit.
 das Programm|Das Programm startet nicht.|Programul nu pornește.
 die App|Die App ist sehr praktisch.|Aplicația e foarte practică.
-die Anwendung|Die Anwendung läuft auf dem Server.|Aplicația rulează pe server.
+die Anwendung|Die Anwendung ist einfach.|Aplicația e simplă.
 das Betriebssystem|Das Betriebssystem ist Ubuntu.|Sistemul de operare e Ubuntu.
 die Datei|Ich lösche die Datei.|Șterg fișierul.
 der Ordner|Der Ordner ist leer.|Folderul e gol.
 das Dokument|Das Dokument ist fertig.|Documentul e gata.
 die Version|Die neue Version ist da.|Versiunea nouă a apărut.
 das Update|Das Update dauert eine Stunde.|Actualizarea durează o oră.
-der Fehler|Der Fehler ist im Code.|Eroarea e în cod.
+der Fehler|Das ist mein Fehler.|E greșeala mea.
 die Fehlermeldung|Ich bekomme eine Fehlermeldung.|Primesc un mesaj de eroare.
 das Problem|Kein Problem!|Nicio problemă!
 die Lösung|Die Lösung ist einfach.|Soluția e simplă.
@@ -33,7 +33,7 @@ löschen|Bitte nichts löschen!|Te rog nu șterge nimic!
 drucken|Ich drucke den Bericht.|Printez raportul.
 klicken|Klick hier!|Dă click aici!
 installieren|Hast du das Update installiert?|Ai instalat actualizarea?
-starten|Der Server startet.|Serverul pornește.
+starten|Der Computer startet langsam.|Calculatorul pornește încet.
 neu starten|Der Computer muss neu starten.|Calculatorul trebuie repornit.
 herunterladen|Ich habe die Datei heruntergeladen.|Am descărcat fișierul.
 hochladen|Kannst du das Foto hochladen?|Poți încărca poza?
@@ -46,9 +46,9 @@ prüfen|Prüf bitte die Verbindung.|Verifică te rog conexiunea.
 testen|Hast du das getestet?|Ai testat asta?
 schicken|Schick mir bitte den Link.|Trimite-mi te rog link-ul.
 senden|Ich sende dir die Datei.|Îți trimit fișierul.
-benutzen|Ich benutze Linux.|Folosesc Linux.
+benutzen|Darf ich dein Telefon benutzen?|Pot să folosesc telefonul tău?
 ändern|Ich ändere die Einstellungen.|Schimb setările.
-reparieren|Der Techniker repariert den Server.|Tehnicianul repară serverul.
+reparieren|Der Techniker repariert die Heizung.|Tehnicianul repară încălzirea.
 das Internet|Ich habe kein Internet.|Nu am internet.
 das Netzwerk|Das Netzwerk ist langsam.|Rețeaua e lentă.
 das WLAN|Das WLAN funktioniert nicht.|Wi-fi-ul nu funcționează.

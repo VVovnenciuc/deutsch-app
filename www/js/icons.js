@@ -85,6 +85,7 @@ export const ICONS = {
   '💶': 'bani',
   '🚆': 'tren',
   '📊': 'statistici',
+  '🧰': 'domenii',
 };
 const key = (s) => s.replace(/\uFE0F/g, '').trim();
 const MAP = Object.fromEntries(Object.entries(ICONS).map(([e, n]) => [key(e), n]));

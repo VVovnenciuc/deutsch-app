@@ -1,15 +1,17 @@
 // Încărcarea și indexarea conținutului (vocabular, lecții, verbe).
-import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA } from '../data/index.js';
+import { VOCAB_SOURCES, LESSON_SOURCES, VERBS, LEVELS, EX2_SOURCES, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA, DOMAINS } from '../data/index.js';
 
-export { EXTRA, VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
+export { DOMAINS, EXTRA, VERBS, LEVELS, CHAPTERS, TEXTS, EXAMS, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON };
 
 export const WORDS = [];
 export const WORD = {};
+const BY_DE = {}; // forma germană (cu nota de sens) → primul cuvânt
 const ARTS = { der: 'm', die: 'f', das: 'n' };
 
 for (const src of VOCAB_SOURCES) {
   let topic = 'General';
   let order = 0;
+  const isDomFile = DOMAINS.some((d) => d.id === src.pack && d.id !== 'it');
   for (const raw of src.text.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
@@ -19,13 +21,17 @@ for (const src of VOCAB_SOURCES) {
     // „der Haushalt (Budget)” → cuvântul + o notă de sens (nota nu se tastează)
     const sense = de.match(/^(.*?)\s*\(([^)]+)\)$/);
     const fullDe = de;
+    const pack = src.general?.includes(topic) ? 'daily' : src.pack;
+    // cuvânt de domeniu care există deja: nu îl dublăm, îl legăm de domeniu (se învață mai devreme dacă domeniul e bifat)
+    if (isDomFile && BY_DE[fullDe]) { const e = BY_DE[fullDe]; e.doms = { ...e.doms, [src.pack]: src.level }; continue; }
     if (sense) de = sense[1];
     const first = de.split(' ')[0];
     // idiomurile cu verb („die Daumen drücken”) nu sunt substantive
     const g = !/^(er|es) /.test(info) && /\p{Lu}/u.test(de.slice(first.length)) ? ARTS[first] : null;
     const w = {
       id: `${src.pack}:${fullDe}`,
-      level: src.level, pack: src.pack, topic, order: order++,
+      level: src.level, pack, topic, order: order++,
+      doms: pack === 'daily' ? null : { [pack]: src.level }, // domeniu → nivelul la care se învață acolo
       de, info, ro, ex, exRo, ex2, ex2Ro,
       gender: g || null,
       noun: g ? de.slice(first.length + 1) : null,
@@ -33,9 +39,16 @@ for (const src of VOCAB_SOURCES) {
     };
     if (WORD[w.id]) w.id += '#' + order;
     WORD[w.id] = w;
-    WORDS.push(w);
+    WORDS.push(w); BY_DE[fullDe] ||= w;
   }
 }
+
+// Domenii la alegere: cuvintele fiecăruia, pe niveluri
+export const DOMAIN = {};
+DOMAINS.forEach((d) => {
+  DOMAIN[d.id] = d;
+  d.words = WORDS.filter((w) => w.doms?.[d.id]).sort((a, b) => a.doms[d.id].localeCompare(b.doms[d.id]));
+});
 
 // A doua propoziție exemplu pentru cuvintele mai vechi (fișiere separate: germană|exemplu|traducere)
 for (const src of (EX2_SOURCES || [])) {
@@ -129,7 +142,7 @@ export const WORD_CH = {};
 CHAPTERS.forEach((ch, i) => {
   ch.idx = i;
   CHAPTER[ch.id] = ch;
-  ch.words = WORDS.filter((w) => w.level === ch.level && ch.topics.includes(w.topic));
+  ch.words = WORDS.filter((w) => w.level === ch.level && w.pack === 'daily' && ch.topics.includes(w.topic));
   ch.words.forEach((w) => { if (WORD_CH[w.id] === undefined) WORD_CH[w.id] = i; });
 });
 export const LESSON_CH = {};

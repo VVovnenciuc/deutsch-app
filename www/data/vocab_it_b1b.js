@@ -1,5 +1,5 @@
 // Vocabular IT — B1 (partea 2)
-export default { level: 'B1', pack: 'it', text: `
+export default { level: 'B1', pack: 'it', general: ['Comunicare profesională'], text: `
 #Arhitectură și baze de date
 die Datenbankinstanz|Datenbankinstanzen|instanța de bază de date|Auf dem Server laufen drei Datenbankinstanzen.|Pe server rulează trei instanțe.|Die Instanz startet nicht.|Instanța nu pornește.
 das Schema|Schemata|schema|Ich lege ein neues Schema an.|Creez o schemă nouă.|Das Schema hat 200 Tabellen.|Schema are 200 de tabele.

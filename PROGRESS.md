@@ -3,8 +3,8 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.4** (vorbire cu înregistrare și recunoaștere, dialoguri cu rol, ascultare pe drum, examene complete, de trei ori mai multe texte, pictograme ca fișiere).
-- Conținut: 4841 cuvinte (A1 614 · A2 844 · B1 1128 · B2 1521 · C1 734) · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
+- Ultimul release: **v2.0.5** (vocabular general pentru toți + 10 domenii la alegere, aplicație nepersonalizată).
+- Conținut: 5148 cuvinte (A1 645 · A2 924 · B1 1224 · B2 1621 · C1 734), din care 4358 generale și 790 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
 ## Reguli fixe (de la Victor)
@@ -25,10 +25,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), trap, cult, pron, feat, right, b1, warm, variants.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), trap, cult, pron, feat, right, b1, warm, variants.
   `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py` și `speak.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py` și `domains.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -51,6 +51,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `irregular.js`: `inf|ro|er|prt|perf|level|group|k2`, `·` = verb separabil
   - texte noi `texts2_*` (format compact, `textdsl.js`), exerciții `ex3_*` (`ex3dsl.js`), `oral.js`, `phrases2.js`
   - grammar_*, texts_*, exams, chapters, tables, speaking, traps, culture, pronunciation.
+- **Domenii de vocabular** (cerința lui Victor: general pentru toți + domenii bifate de fiecare): lista în `data/domains.js`, cuvintele în `data/dom_*.js` (A1–B2) și `vocab_it_*.js` (A1–C1). `w.pack` = `daily` (general, mereu activ) sau id de domeniu; `settings.packs[id] === true` = bifat; la instalare nouă niciunul.
+  - Un cuvânt din `dom_*` care există deja nu se dublează: se leagă prin `w.doms[id] = nivel`. Alt sens → notă în paranteză (`der Maler (Handwerker)`).
+  - `general: [teme]` în `vocab_it_*` = teme mutate în vocabularul general; id-urile rămân `it:…` (progresul vechi).
+  - Capitolele au doar vocabular general. `unseenWords(scope)`: fără scope amestecă domeniile după `itShare` %, fără să treacă de nivelul la care e vocabularul general; `dom:id` = doar domeniul.
 - CSS: `www/css/app.css`.
 
 ## Capcane cunoscute
@@ -67,6 +71,8 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - Export progres ca PDF.
 - Încă ~650 de cuvinte uzuale A2–B1 (candidați după comparația cu lista Goethe, din care s-a putut citi doar A–„Gegenteil”).
 - Mai mult vocabular C1 (tranșa 4).
+- Domenii: mai multe cuvinte (cele 9 noi au 42–50 fiecare, fără C1), texte și role-play pe domeniu.
+- Exemplele cu servere / baze de date din lecțiile de gramatică și din câteva texte și sarcini de scriere, înlocuite cu exemple generale.
 
 ## Istoric release-uri
 | Versiune | Conținut |
@@ -83,3 +89,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.2 | pronunția: începutul cuvântului nu se mai taie după răspuns |
 | v2.0.3 | repetări aleatorii cu altă variantă după greșeală, regulile der/die/das la exersare, exerciții noi A1–C1, capcane, cultură |
 | v2.0.4 | înregistrare și „Am fost înțeles?”, vorbire zilnică, dialoguri cu rol și două voci, ascultare pe drum, întrebări orale, cuvinte înainte de text, recapitulări, „Pot deja…”, 2 seturi de examen cu Sprechen, plasare până la C1, +565 cuvinte, +104 texte, +409 exerciții, pictograme ca fișiere, voce în exercițiile cu AI |
+| v2.0.5 | vocabular general mereu activ + 10 domenii de bifat (9 noi + IT), ecran „Domeniile mele”, +307 cuvinte, profesor AI și capitole fără accent pe IT |

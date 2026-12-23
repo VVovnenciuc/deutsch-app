@@ -1,7 +1,7 @@
 import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
-import { WORDS, WORD, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
+import { WORDS, WORD, DOMAINS, DOMAIN, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
 import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission } from './native.js';
 import { dialogLines, plainLines, compareSpeech } from './speech.js';
 import { watchIcons } from './icons.js';
@@ -124,7 +124,15 @@ function exampleHTML(w) {
   return (w.ex ? one(w.ex, w.exRo) : '') + (w.ex2 ? one(w.ex2, w.ex2Ro) : '');
 }
 const articleHint = Gen.articleHint;
-const packOn = (w) => St.settings().packs[w.pack] !== false;
+// Vocabularul general e mereu activ; domeniile doar dacă sunt bifate
+const domOn = (id) => St.settings().packs[id] === true;
+const myDomains = () => DOMAINS.filter((d) => domOn(d.id));
+const packOn = (w) => w.pack === 'daily' || Object.keys(w.doms).some(domOn);
+const inPack = (w, p) => (p === 'all' ? packOn(w) : p === 'daily' ? w.pack === 'daily' : !!w.doms?.[p]);
+const packLevel = (w, p) => w.doms?.[p] || w.level;
+const packOpts = (sel) => `<option value="all">Vocabularul meu</option><option value="daily" ${sel === 'daily' ? 'selected' : ''}>General</option>${[...DOMAINS].sort((a, b) => domOn(b.id) - domOn(a.id)).map((d) => `<option value="${d.id}" ${sel === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}`;
+const tagOf = (w) => (w.pack === 'daily' ? w.topic : DOMAIN[w.pack].short);
+const topicOf = (w) => (w.pack === 'daily' ? w.topic : `${DOMAIN[w.pack].short} · ${w.topic}`);
 const now = () => Date.now();
 
 function dueWords() {
@@ -136,23 +144,35 @@ function dueGrammar() {
   const c = St.S().cards; const t = now();
   return Object.keys(GITEM).filter((id) => c[id] && c[id].reps && c[id].due <= t);
 }
-function unseenWords(chapterId) {
-  const c = St.S().cards;
-  const avail = LEVELS.filter((l) => l.vocab).map((l) => l.id);
-  const ch = chapterId ? CHAPTER[chapterId] : null;
-  const inCh = ch ? new Set(ch.words.map((w) => w.id)) : null;
-  const si = ch ? 0 : startIdx();
-  const list = WORDS.filter((w) => packOn(w) && avail.includes(w.level) && LEVEL_ORDER.indexOf(w.level) >= si && (!inCh || inCh.has(w.id)) && !(c[w.id] && (c[w.id].reps || c[w.id].known)));
+// scope: nimic = vocabularul meu (general + domeniile bifate), id de capitol sau „dom:med”
+function unseenWords(scope) {
+  const c = St.S().cards; const si = startIdx(); const li = (l) => LEVEL_ORDER.indexOf(l);
+  const unseen = (w) => !(c[w.id] && (c[w.id].reps || c[w.id].known));
+  if (scope?.startsWith('dom:')) return DOMAIN[scope.slice(4)].words.filter(unseen);
   // ordinea: nivel → capitol (ca în manual) → ordinea din listă
   const chi = (w) => (WORD_CH[w.id] ?? 999);
-  const byLevel = (a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level) || chi(a) - chi(b) || a.order - b.order;
-  const daily = list.filter((w) => w.pack !== 'it').sort(byLevel);
-  const it = list.filter((w) => w.pack === 'it').sort(byLevel);
+  const byLevel = (a, b) => li(a.level) - li(b.level) || chi(a) - chi(b) || a.order - b.order;
+  if (scope) return CHAPTER[scope].words.filter(unseen).sort(byLevel);
+  const used = new Set();
+  const queues = myDomains().map((d) => d.words
+    .filter((w) => unseen(w) && Math.max(li(w.level), li(w.doms[d.id])) >= si && !used.has(w.id) && used.add(w.id))
+    .map((w) => ({ w, lv: li(w.doms[d.id]) })));
+  const general = WORDS.filter((w) => w.pack === 'daily' && unseen(w) && li(w.level) >= si && !used.has(w.id)).sort(byLevel);
   const share = Math.max(0, Math.min(100, St.settings().itShare ?? 25));
-  const out = []; let acc = 0;
-  while (daily.length || it.length) {
-    acc += share;
-    if ((acc >= 100 && it.length) || !daily.length) { out.push(it.shift()); acc -= 100; } else out.push(daily.shift());
+  // domeniile se amestecă pe rând, dar nu trec înaintea nivelului la care a ajuns vocabularul general
+  const out = []; let acc = 0; let turn = 0; let gi = 0;
+  const nextDom = () => {
+    const max = gi < general.length ? Math.max(li(general[gi].level), si) : 99;
+    for (let k = 0; k < queues.length; k++) {
+      const q = queues[(turn + k) % queues.length];
+      if (q.length && q[0].lv <= max) { turn = (turn + k + 1) % queues.length; return q.shift().w; }
+    }
+    return null;
+  };
+  for (;;) {
+    acc = Math.min(100, acc + share);
+    const d = acc >= 100 || gi >= general.length ? nextDom() : null;
+    if (d) { out.push(d); acc = 0; } else if (gi < general.length) out.push(general[gi++]); else break;
   }
   return out;
 }
@@ -479,12 +499,14 @@ function Home() {
     ${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
       <span class="st"><b>${i + 1}. ${esc(b.t)}</b><span class="muted">${esc(b.s)}</span></span><span class="chev">›</span></button>`).join('')}
     ${sk && sk.v < 0.8 ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Punctul tău slab: ${esc(sk.name)}</b><span class="muted">${Math.round(sk.v * 100)}% — atinge ca să exersezi</span></span><span class="chev">›</span></button>` : ''}
+    ${!myDomains().length && !st.domSeen ? `<button class="step" id="dompick"><span class="ic">🧰</span><span class="st"><b>Înveți germana pentru muncă?</b><span class="muted">alege vocabular pe domenii: medicină, construcții, IT …</span></span><span class="chev">›</span></button>` : ''}
     <p class="muted small center">Restul exercițiilor: Curs (capitolele) · Antrenament (pe abilități)</p>`;
   $$('[data-b]').forEach((el) => el.onclick = () => blocks[+el.dataset.b].run());
   if (next) $('#go').onclick = () => next.run();
   else $('#more').onclick = () => { const l = nextLesson(); if (l) go(Lesson, l.id); else go(NewWords, 10); };
   $$('[data-g]').forEach((b) => b.onclick = () => { st.dailyGoal = +b.dataset.g; St.save(); Home(); });
   const w = $('#weak'); if (w) w.onclick = () => sk.go();
+  const dp = $('#dompick'); if (dp) dp.onclick = () => { st.domSeen = true; St.save(); go(Domains); };
 }
 Home.tab = 'home';
 
@@ -514,6 +536,7 @@ function Cards() {
       <button class="tile" id="gen"><span class="tn">🧩</span>Plural · conjugare</button>
     </div>
     ${practiceRow('list', '📋', 'Lista cuvintelor', 'caută, ascultă, marchează „Știu sigur”')}
+    ${practiceRow('doms', '🧰', 'Domeniile mele', myDomains().map((d) => d.short).join(' · ') || 'alege vocabular pentru munca ta')}
     <details class="card"><summary><b>Progres vocabular pe niveluri</b></summary>
     ${lv.map((l) => `<div class="lvp"><div class="row-sb"><b>${l.id}</b><span class="muted">${l.known + l.learning}/${l.total}</span></div>
         <div class="bar2"><div class="b-known" style="width:${100 * l.known / Math.max(1, l.total)}%"></div><div class="b-learn" style="width:${100 * l.learning / Math.max(1, l.total)}%"></div></div>
@@ -531,14 +554,14 @@ function Cards() {
     <h3 class="sec">✍️ Exprimare</h3>
     ${practiceRow('allwr', '📝', 'Scriere', `${WRITING.length} sarcini + scriere liberă${AI.configured() ? ' · corectare AI' : ''}`)}
     ${practiceRow('speak', '🗣️', 'Vorbire', 'zilnic, dialoguri cu roluri, întrebări orale, examen oral')}
-    ${practiceRow('tchr', '🧑‍🏫', 'Conversație cu Profesorul AI', AI.configured() ? 'IT sau zi cu zi, cu corectură' : 'necesită cheie API (Setări)')}
+    ${practiceRow('tchr', '🧑‍🏫', 'Conversație cu Profesorul AI', AI.configured() ? 'viața de zi cu zi sau domeniul tău, cu corectură' : 'necesită cheie API (Setări)')}
     <h3 class="sec">🎯 Puncte slabe</h3>
     ${practiceRow('tgt', '🎯', 'Antrenament țintit', weak.length ? `${esc(ruleTitle(weak[0].rule))}${mist ? ` · ${mist} greșeli din scriere/dictare` : ''}` : 'exerciții alese după greșelile tale')}
     ${practiceRow('traps', '🪤', 'Capcane RO→DE', `falși prieteni + ${TRAP_LESSONS.length} greșeli tipice ale românilor`)}
     <h3 class="sec">🎓 Examen și cultură</h3>
     ${practiceRow('exams', '🎓', 'Examen și test de plasare', lastExam ? `ultima simulare: ${lastExam.level} · ${lastExam.total}% ${lastExam.pass ? '✅' : '❌'}` : 'simulare Goethe A1–C1 · află-ți nivelul')}
     ${practiceRow('cult', '🇩🇪', 'Cultură DE · AT · CH', `${CULTURE.length} teme practice + cuvinte regionale`)}`;
-  const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(ArticleTrainer), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList),
+  const on = { rev: () => go(VocabReview), new: () => go(NewWords, 0), typ: () => go(TypingPractice), art: () => go(ArticleTrainer), deck: () => go(DeckSetup), gen: () => go(GenPractice), list: () => go(WordList), doms: () => go(Domains),
     allgram: () => go(GrammarList), gtab: () => go(GrammarTables), grev: () => go(GrammarReview), tenses: () => go(TenseHub), irv: () => go(IrregHub), alltx: () => go(TextList), drive: () => go(DriveHub), pron: () => go(PronHub),
     allwr: () => go(WritingList), speak: () => go(SpeakHub), tchr: () => root(Teacher), tgt: () => go(Targeted, null), traps: () => go(TrapHub), exams: () => go(ExamHub), cult: () => go(CultureHub) };
   for (const [id, fn] of Object.entries(on)) $('#' + id).onclick = fn;
@@ -558,7 +581,7 @@ function flashcard(tok, w, c, prog, canPrev) {
     ${progressHTML(prog)}
     <div class="card flash" id="fc">
       <button class="spk say" data-say="${esc(w.de)}" ${roDe ? 'hidden' : ''}>🔊</button>
-      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)} · ${roDe ? 'RO → DE' : 'DE → RO'}</div>
+      <div class="lvl muted">${w.level} · ${esc(tagOf(w))} · ${roDe ? 'RO → DE' : 'DE → RO'}</div>
       ${front}
       <div id="backside" hidden>
         <hr>
@@ -596,7 +619,7 @@ function historyCard(tok, w, cur, choices, prog, canPrev) {
     ${progressHTML(prog)}
     <div class="card flash hist">
       <button class="spk say" data-say="${esc(w.de)}">🔊</button>
-      <div class="lvl muted">↩ Cuvânt anterior · ${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      <div class="lvl muted">↩ Cuvânt anterior · ${w.level} · ${esc(tagOf(w))}</div>
       ${wordHTML(w)}<div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}
     </div>
     <div class="card"><div class="muted small">Răspunsul tău: <b>${esc(GRADE_LABEL[cur] || '—')}</b> · îl poți schimba:</div>
@@ -612,7 +635,7 @@ function learnScreen(tok, w, prog, canPrev) {
     ${progressHTML(prog)}
     <div class="card flash">
       <button class="spk say" data-say="${esc(w.de)}">🔊</button>
-      <div class="lvl muted">Cuvânt nou · ${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      <div class="lvl muted">Cuvânt nou · ${w.level} · ${esc(tagOf(w))}</div>
       ${wordHTML(w)}
       <hr>
       <div class="ro">${esc(w.ro)}</div>
@@ -860,11 +883,11 @@ function WordList(level = 'A1', pack = 'all', q = '') {
   const levels = [...new Set(WORDS.map((w) => w.level))];
   const draw = () => {
     const ql = q.trim().toLowerCase();
-    const ws = WORDS.filter((w) => w.level === level && (pack === 'all' || w.pack === pack) &&
+    const ws = WORDS.filter((w) => packLevel(w, pack) === level && inPack(w, pack) &&
       (!ql || w.de.toLowerCase().includes(ql) || w.ro.toLowerCase().includes(ql)));
-    const topics = [...new Set(ws.map((w) => (w.pack === 'it' ? 'IT · ' : '') + w.topic))];
+    const topics = [...new Set(ws.map((w) => topicOf(w)))];
     $('#wl').innerHTML = topics.map((tp) => {
-      const tw = ws.filter((w) => ((w.pack === 'it' ? 'IT · ' : '') + w.topic) === tp);
+      const tw = ws.filter((w) => (topicOf(w)) === tp);
       return `<div class="topic"><div class="row-sb"><h3>${esc(tp)} <span class="muted small">(${tw.length})</span></h3>
         <button class="ghost small" data-all="${esc(tp)}">✓ toate știute</button></div>
         ${tw.map((w) => {
@@ -877,14 +900,14 @@ function WordList(level = 'A1', pack = 'all', q = '') {
     $$('[data-all]').forEach((b) => b.onclick = (e) => {
       e.stopPropagation();
       if (!confirm('Marchezi toate cuvintele din această temă ca „știute sigur”? Nu vor mai apărea la repetare.')) return;
-      ws.filter((w) => ((w.pack === 'it' ? 'IT · ' : '') + w.topic) === b.dataset.all).forEach((w) => St.markKnown(w.id));
+      ws.filter((w) => (topicOf(w)) === b.dataset.all).forEach((w) => St.markKnown(w.id));
       draw();
     });
   };
   view.innerHTML = `
     <div class="filters">
       <select id="lv">${levels.map((l) => `<option ${l === level ? 'selected' : ''}>${l}</option>`).join('')}</select>
-      <select id="pk"><option value="all">Toate</option><option value="daily" ${pack === 'daily' ? 'selected' : ''}>Zi cu zi</option><option value="it" ${pack === 'it' ? 'selected' : ''}>IT</option></select>
+      <select id="pk">${packOpts(pack)}</select>
       <input id="q" placeholder="Caută…" value="${esc(q)}" autocomplete="off">
     </div>
     <div id="wl"></div>`;
@@ -900,7 +923,7 @@ function wordSheet(w, onChange) {
   ov.className = 'overlay';
   ov.innerHTML = `<div class="sheet card flash">
     <button class="spk say" data-say="${esc(w.de)}">🔊</button>
-    <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+    <div class="lvl muted">${w.level} · ${esc(tagOf(w))}</div>
     ${wordHTML(w)}<hr><div class="ro">${esc(w.ro)}</div>${infoHTML(w)}${exampleHTML(w)}
     ${c?.reps ? `<div class="muted small">Repetat de ${c.reps} ori · greșeli: ${c.lapses || 0} · următoarea: ${new Date(c.due).toLocaleDateString('ro-RO')}</div>` : ''}
     <div class="row">
@@ -998,7 +1021,7 @@ function articleCard(tok, w, prog, mode = 'art') {
   return screen(tok, `
     ${progressHTML(prog)}
     <div class="card flash art-card">
-      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      <div class="lvl muted">${w.level} · ${esc(tagOf(w))}</div>
       <div class="word" id="aw">${esc(f.q(w.noun))}</div>
       <div class="muted">${esc(w.ro)}</div>
       ${mode === 'art' ? '' : `<div class="muted small">${f.ask}</div>`}
@@ -1041,7 +1064,7 @@ function DeckSetup() {
   const st = St.settings(); const c = St.S().cards;
   const d = st.deck || (st.deck = { level: 'A1', pack: 'all', topic: 'all', set: 'all', dir: 'dero', count: 20, shuffle: true });
   const levels = [...new Set(WORDS.map((w) => w.level))];
-  const pool = () => WORDS.filter((w) => (d.level === 'all' || w.level === d.level) && (d.pack === 'all' || w.pack === d.pack));
+  const pool = () => WORDS.filter((w) => (d.level === 'all' || packLevel(w, d.pack) === d.level) && inPack(w, d.pack));
   const topics = () => [...new Set(pool().map((w) => w.topic))];
   const filtered = () => pool().filter((w) => (d.topic === 'all' || w.topic === d.topic) && (
     d.set === 'all' ? !c[w.id]?.known :
@@ -1058,7 +1081,7 @@ function DeckSetup() {
           <button data-v="rode" class="${d.dir === 'rode' ? 'on' : ''}">RO → DE</button>
         </div>
         <label>Nivel <select id="lv"><option value="all">Toate</option>${levels.map((l) => `<option ${l === d.level ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-        <label>Pachet <select id="pk"><option value="all">Toate</option><option value="daily" ${d.pack === 'daily' ? 'selected' : ''}>Zi cu zi</option><option value="it" ${d.pack === 'it' ? 'selected' : ''}>IT</option></select></label>
+        <label>Vocabular <select id="pk">${packOpts(d.pack)}</select></label>
         <label>Temă <select id="tp"><option value="all">Toate temele</option>${topics().map((t) => `<option ${t === d.topic ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
         <label>Ce cuvinte <select id="set">
           <option value="all" ${d.set === 'all' ? 'selected' : ''}>Toate (fără cele „știute sigur”)</option>
@@ -1137,7 +1160,7 @@ function deckCard(tok, w, prog, canPrev) {
     <div class="row-sb"><span></span><button id="flipdir" class="ghost small">⇄ ${roDe ? 'RO → DE' : 'DE → RO'}</button></div>
     <div class="card flash deck" id="fc">
       <button class="spk say" data-say="${esc(w.de)}" ${roDe ? 'hidden' : ''}>🔊</button>
-      <div class="lvl muted">${w.level} · ${w.pack === 'it' ? 'IT' : esc(w.topic)}</div>
+      <div class="lvl muted">${w.level} · ${esc(tagOf(w))}</div>
       ${front}
       <div id="backside" hidden><hr>
         ${roDe ? wordHTML(w) : wordHTML(w) + `<div class="ro">${esc(w.ro)}</div>`}
@@ -1227,7 +1250,7 @@ function Lessons(lvArg) {
       return `<button class="step chap ${done ? 'done' : ''} ${ch === nextCh ? 'next' : ''}" data-id="${ch.id}">
           <span class="ic">${done ? '✅' : ch.icon || i + 1}</span>
           <span class="st"><b>${i + 1}. ${esc(ch.title)}</b>
-            <span class="muted">📚 ${s.learned}/${s.words}${s.les ? ` · 📘 ${s.lesDone}/${s.les}` : ''}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
+            <span class="muted">${s.words ? `📚 ${s.learned}/${s.words}` : ''}${s.les ? `${s.words ? ' · ' : ''}📘 ${s.lesDone}/${s.les}` : ''}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
             <span class="bar thin"><span style="width:${Math.round(pct * 100)}%"></span></span></span>
           <span class="chev">›</span></button>${recapHTML(ch)}`;
     }).join('')}
@@ -1250,10 +1273,10 @@ function Chapter(id) {
     <div class="card"><h2>${ch.icon || ''} ${esc(ch.title)}</h2>
       <div class="muted small">În acest capitol înveți:</div>
       <ul class="goals">${ch.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-    <h3 class="sec">${N()} · Vocabular <span class="muted small">${s.learned}/${s.words}</span></h3>
+    ${s.words ? `<h3 class="sec">${N()} · Vocabular <span class="muted small">${s.learned}/${s.words}</span></h3>
     <div class="card"><div class="bar"><div style="width:${s.words ? Math.round(100 * s.learned / s.words) : 0}%"></div></div>
       <div class="muted small">Teme: ${ch.topics.map(esc).join(' · ')}</div>
-      <div class="row"><button id="cnew" class="primary">✨ Cuvinte noi</button><button id="cdeck" class="ghost">🃏 Cartonașe</button><button id="clist" class="ghost">📚 Listă</button></div></div>
+      <div class="row"><button id="cnew" class="primary">✨ Cuvinte noi</button><button id="cdeck" class="ghost">🃏 Cartonașe</button><button id="clist" class="ghost">📚 Listă</button></div></div>` : ''}
     ${s.les ? `<h3 class="sec">${N()} · Gramatică <span class="muted small">${s.lesDone}/${s.les}</span></h3>` : ''}
     ${ch.lessons.filter((x) => LESSON[x]).map((lid) => { const l = LESSON[lid]; const r = ls[lid];
       return `<button class="step ${r?.done ? 'done' : ''}" data-l="${lid}"><span class="ic">${r?.done ? '✅' : '📘'}</span>
@@ -1272,9 +1295,9 @@ function Chapter(id) {
       ${ch.goals.map((g, i) => `<label class="chk"><input type="checkbox" data-can="${i}" ${St.S().cando?.[id]?.[i] ? 'checked' : ''}> ${esc(g)}</label>`).join('')}</div>`;
   $$('[data-can]').forEach((b) => b.onchange = () => { const all = St.S().cando || (St.S().cando = {}); (all[id] || (all[id] = {}))[b.dataset.can] = b.checked; St.save(); });
   const co = $('#coral'); if (co) co.onclick = () => go(OralRun, id);
-  $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
-  $('#cdeck').onclick = () => { const ids = shuffle(ch.words.filter(packOn)).slice(0, 30).map((w) => w.id); if (ids.length) go(DeckRun, ids); };
-  $('#clist').onclick = () => go(ChapterWords, id);
+  if (s.words) $('#cnew').onclick = () => go(NewWords, newLeft ? 0 : 10, id);
+  if (s.words) $('#cdeck').onclick = () => { const ids = shuffle(ch.words.filter(packOn)).slice(0, 30).map((w) => w.id); if (ids.length) go(DeckRun, ids); };
+  if (s.words) $('#clist').onclick = () => go(ChapterWords, id);
   $$('[data-l]').forEach((b) => b.onclick = () => go(Lesson, b.dataset.l));
   $('#cph').onclick = () => go(PhrasePractice, id);
   $('#ctest').onclick = () => go(ChapterTest, id);
@@ -1332,7 +1355,7 @@ async function ChapterTest(id) {
   if (vocab.length < nv) vocab.push(...shuffle(words.filter((w) => !learned.includes(w))).slice(0, nv - vocab.length).map(meaningItem));
   const gram = shuffle(ch.lessons.filter((x) => LESSON[x]).flatMap((x) => LESSON[x].exercises)).slice(0, 8).map((e) => ({ ...e, tag: ruleTitle(e.rule) }));
   const items = shuffle([...vocab, ...gram, ...phraseItems(ch, 4)]);
-  await screen(tok, `<div class="card"><h2>🏁 Test: ${esc(ch.title)}</h2><p>${items.length} întrebări: ${vocab.length} vocabular${gram.length ? `, ${gram.length} gramatică` : ''}, 4 fraze.</p>
+  await screen(tok, `<div class="card"><h2>🏁 Test: ${esc(ch.title)}</h2><p>${items.length} întrebări: ${[vocab.length && `${vocab.length} vocabular`, gram.length && `${gram.length} gramatică`, '4 fraze'].filter(Boolean).join(', ')}.</p>
     <p class="muted small">Greșelile revin la „Antrenament țintit”.</p></div><button id="go" class="primary wide">Începe</button>`, (d) => { $('#go').onclick = d; });
   const sum = await runSession(tok, items, {
     label: 'Test de capitol',
@@ -1381,7 +1404,7 @@ function lookupSheet(token, sentence) {
     const cd = c[w.id]; const stt = cd?.known ? '✓ știut sigur' : cd?.reps ? '📗 în învățare' : cd ? '🆕 adăugat, de învățat' : '';
     return `<div class="lk"><div class="row-sb"><b class="big">${esc(w.de)}</b><button class="ghost small say" data-say="${esc(w.de)}">🔊</button></div>
       <div class="ro">${esc(w.ro)}</div>
-      <div class="muted small">${[w.noun ? pluralOf(w) : '', w.type === 'v' ? w.info : '', w.level, w.pack === 'it' ? 'IT' : w.topic].filter(Boolean).map(esc).join(' · ')}</div>
+      <div class="muted small">${[w.noun ? pluralOf(w) : '', w.type === 'v' ? w.info : '', w.level, tagOf(w)].filter(Boolean).map(esc).join(' · ')}</div>
       ${w.ex ? `<div class="small ex1"><i>${esc(w.ex)}</i></div>` : ''}
       <div class="row lkb">${stt ? `<span class="muted small">${stt}</span>` : `<button class="primary" data-add="${i}">➕ Învață-l</button>`}${!cd?.known ? `<button class="ghost" data-known="${i}">✓ Îl știu</button>` : ''}</div></div>`;
   };
@@ -2634,7 +2657,7 @@ function Teacher() {
   const s = St.S();
   if (!AI.configured()) {
     view.innerHTML = `<div class="card"><h2>🧑‍🏫 Profesorul AI</h2>
-      <p>Profesorul AI îți analizează progresul, îți explică greșelile în română, îți corectează textele, face conversație cu tine (IT sau zi cu zi) și îți creează exerciții noi exact pe ce nu știi.</p>
+      <p>Profesorul AI îți analizează progresul, îți explică greșelile în română, îți corectează textele, face conversație cu tine (viața de zi cu zi sau domeniul tău) și îți creează exerciții noi exact pe ce nu știi.</p>
       <p>Are nevoie de internet și de o cheie API proprie: <b>Claude</b> (console.anthropic.com) sau <b>Gemini</b> (aistudio.google.com). Costul e după tariful furnizorului.</p>
       <p class="muted">Fără cheie, aplicația funcționează complet: motorul adaptiv offline îți alege oricum exercițiile după greșeli („Antrenament țintit”).</p>
       <button id="set" class="primary wide">Setează cheia API</button></div>`;
@@ -2646,7 +2669,7 @@ function Teacher() {
     <div class="quick">
       <button data-a="analyze">📊 Analizează-mi progresul</button>
       <button data-a="ex">🎯 Exerciții noi pe greșeli</button>
-      <button data-a="conv-it">💬 Conversație IT</button>
+      ${myDomains().map((d) => `<button data-a="conv:${d.id}">💬 Conversație: ${esc(d.short)}</button>`).join('')}
       <button data-a="conv-day">☕ Conversație zi cu zi</button>
       <button data-a="fix">✍️ Corectează-mi textul</button>
       <button data-a="clear" class="ghost">🗑 Șterge discuția</button>
@@ -2683,7 +2706,7 @@ async function send(text, { hidden = false } = {}) {
   try {
     const msgs = s.ai.chat.slice(-16).map((m) => ({ role: m.role, content: m.content }));
     while (msgs.length && msgs[0].role !== 'user') msgs.shift();
-    const reply = await AI.ask(AI.teacherSystem({ level: currentLevel(), summary: progressSummary() }), msgs);
+    const reply = await AI.ask(AI.teacherSystem({ level: currentLevel(), domains: myDomains().map((d) => d.name).join(', '), summary: progressSummary() }), msgs);
     s.ai.chat.push({ role: 'assistant', content: reply }); St.save();
     if (tok === navToken) { $('#typing')?.remove(); $('#chat').insertAdjacentHTML('beforeend', bubble({ role: 'assistant', content: reply })); window.scrollTo(0, document.body.scrollHeight); }
   } catch (e) {
@@ -2695,7 +2718,7 @@ async function action(a) {
   const s = St.S();
   if (a === 'clear') { if (confirm('Ștergi discuția?')) { s.ai.chat = []; St.save(); draw(); } return; }
   if (a === 'analyze') return send('Analizează-mi progresul (vezi contextul din aplicație): ce merge bine, ce e slab și de ce, apoi dă-mi un plan concret pentru următoarele 3 zile (1,5 ore pe zi). Explică pe scurt regula la care greșesc cel mai des, cu exemple.');
-  if (a === 'conv-it') return send('Hai să facem o conversație scrisă în germană despre munca mea de DBA / IT (servere, baze de date, backup, ședințe), la nivelul meu. Tu începi cu o întrebare simplă. După fiecare răspuns al meu: 1) corectează-mi greșelile (pe scurt, în română), 2) apoi continuă conversația cu o nouă întrebare în germană.');
+  if (a.startsWith('conv:')) { const d = DOMAIN[a.slice(5)]; return send(`Hai să facem o conversație scrisă în germană despre munca în domeniul „${d.name}” (${d.work}), la nivelul meu. Tu începi cu o întrebare simplă. După fiecare răspuns al meu: 1) corectează-mi greșelile (pe scurt, în română), 2) apoi continuă conversația cu o nouă întrebare în germană.`); }
   if (a === 'conv-day') return send('Hai să facem o conversație scrisă în germană despre viața de zi cu zi (cumpărături, familie, timp liber, oraș), la nivelul meu. Tu începi cu o întrebare simplă. După fiecare răspuns al meu: 1) corectează-mi greșelile (pe scurt, în română), 2) apoi continuă conversația cu o nouă întrebare în germană.');
   if (a === 'fix') { const m = $('#msg'); m.value = 'Corectează-mi textul și explică fiecare greșeală:\n'; m.focus(); return; }
   if (a === 'ex') return aiExercises();
@@ -2711,7 +2734,7 @@ async function aiExercises() {
 Răspunde DOAR cu JSON valid, fără alt text, în formatul:
 {"exercises":[{"q":"instrucțiunea în română + propoziția germană cu ___ dacă e cazul","a":["răspunsul corect exact","altă variantă acceptată"],"hint":"indiciu scurt","ex":"explicația regulii în română, 1-2 propoziții","topic":"numele regulii"}]}
 Răspunsurile trebuie să fie scurte (1–6 cuvinte) și să se poată verifica exact.`;
-    const txt = await AI.ask(AI.teacherSystem({ level: currentLevel(), summary: progressSummary() }), [{ role: 'user', content: prompt }], { json: true });
+    const txt = await AI.ask(AI.teacherSystem({ level: currentLevel(), domains: myDomains().map((d) => d.name).join(', '), summary: progressSummary() }), [{ role: 'user', content: prompt }], { json: true });
     data = AI.parseJSON(txt);
   } catch (e) {
     if (tok === navToken) { $('#typing')?.remove(); box.insertAdjacentHTML('beforeend', `<div class="msg err">⚠️ ${esc(e.message)}</div>`); }
@@ -2783,7 +2806,7 @@ function skillProfile() {
 function levelProgress() {
   const s = St.S(); const lset = new Set(Gen.learnedWords().map((w) => w.id));
   return LEVEL_ORDER.map((lv) => {
-    const ws = WORDS.filter((w) => w.level === lv); const ls = LESSONS.filter((l) => l.level === lv);
+    const ws = WORDS.filter((w) => w.level === lv && packOn(w)); const ls = LESSONS.filter((l) => l.level === lv);
     const ts = TEXTS.filter((t) => t.level === lv); const chs = CHAPTERS.filter((c) => c.level === lv);
     const parts = [
       ['📚', ws.filter((w) => lset.has(w.id)).length, ws.length], ['📘', ls.filter((l) => s.lessons[l.id]?.done).length, ls.length],
@@ -2878,6 +2901,38 @@ function Stats() {
 }
 Stats.tab = 'stats';
 
+// ---------------------------------------------------------------- DOMENII (vocabular la alegere)
+function domainPicker() {
+  const share = St.settings().itShare ?? 25;
+  return `<p class="muted small">Vocabularul general e pentru toți și e mereu activ. Bifează în plus domeniile în care vrei să-ți dezvolți vocabularul.</p>
+    ${DOMAINS.map((d) => `<label class="chk"><input type="checkbox" data-dom="${d.id}" ${domOn(d.id) ? 'checked' : ''}><span>${d.icon} ${esc(d.name)} <span class="muted small">· ${d.words.length} cuvinte</span></span></label>`).join('')}
+    <label>Cât din cuvintele noi vin din domenii <select id="dshare">${[...new Set([15, 25, 35, 50, 75, share])].sort((a, b) => a - b).map((v) => `<option value="${v}" ${v === share ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
+    <p class="muted small">Dacă debifezi un domeniu, cuvintele lui nu mai apar, dar progresul rămâne salvat.</p>`;
+}
+function bindDomainPicker(onChange) {
+  const st = St.settings();
+  $$('[data-dom]').forEach((el) => el.onchange = () => { st.packs[el.dataset.dom] = el.checked; St.save(); if (onChange) onChange(); });
+  $('#dshare').onchange = (e) => { st.itShare = +e.target.value; St.save(); };
+}
+function Domains() {
+  setTitle('Domeniile mele');
+  const c = St.S().cards; const mine = myDomains();
+  const seen = (w) => c[w.id]?.reps || c[w.id]?.known;
+  view.innerHTML = `
+    ${mine.map((d) => { const n = d.words.filter(seen).length;
+      return `<div class="card" data-d="${d.id}"><div class="row-sb"><b>${d.icon} ${esc(d.name)}</b><span class="muted">${n}/${d.words.length}</span></div>
+        <div class="bar"><div style="width:${Math.round(100 * n / d.words.length)}%"></div></div>
+        <div class="row"><button class="primary" data-k="new">✨ Cuvinte noi</button><button class="ghost" data-k="deck">🃏 Cartonașe</button><button class="ghost" data-k="list">📚 Listă</button></div></div>`; }).join('')}
+    <div class="card form"><h3>${mine.length ? 'Alege domeniile' : 'În ce domeniu vrei să înveți?'}</h3>${domainPicker()}</div>`;
+  $$('[data-d]').forEach((el) => {
+    const d = DOMAIN[el.dataset.d];
+    const run = { new: () => go(NewWords, 10, 'dom:' + d.id), deck: () => go(DeckRun, shuffle(d.words).slice(0, 30).map((w) => w.id)), list: () => go(WordList, 'A1', d.id) };
+    el.querySelectorAll('[data-k]').forEach((b) => b.onclick = run[b.dataset.k]);
+  });
+  bindDomainPicker(Domains);
+}
+Domains.tab = 'cards';
+
 // ---------------------------------------------------------------- SETĂRI
 function Settings() {
   setTitle('Setări');
@@ -2886,9 +2941,6 @@ function Settings() {
     <div class="card form">
       <h3>Învățare</h3>
       <label>Cuvinte noi pe zi <input id="npd" type="number" min="5" max="80" value="${st.newPerDay}"></label>
-      <label>Proporția cuvintelor IT în cele noi <select id="its">${[0, 15, 25, 35, 50].map((v) => `<option value="${v}" ${v === st.itShare ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
-      <label class="chk"><input id="pd" type="checkbox" ${st.packs.daily !== false ? 'checked' : ''}> Pachet „Zi cu zi”</label>
-      <label class="chk"><input id="pi" type="checkbox" ${st.packs.it !== false ? 'checked' : ''}> Pachet „IT”</label>
       <label>Încep de la nivelul <select id="slev">${LEVEL_ORDER.map((l) => `<option ${(st.startLevel || 'A1') === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label>Direcția la repetare <select id="rdir"><option value="rode" ${(st.reviewDir || 'rode') === 'rode' ? 'selected' : ''}>RO → DE (vezi româna, spui germana)</option><option value="dero" ${st.reviewDir === 'dero' ? 'selected' : ''}>DE → RO</option></select></label>
       <label>Exercițiul RO → DE la cuvinte noi <select id="nmode">
@@ -2896,6 +2948,10 @@ function Settings() {
         ${[['type', 'Tastare'], ['mc', 'Alegere multiplă'], ['sentence', 'Traducere propoziție'], ['mix', 'Mix']].map(([v, t]) => `<option value="${v}" ${st.newModeRemember && st.newMode === v ? 'selected' : ''}>${t}</option>`).join('')}
       </select></label>
       <label>Repetări puse ca tastare RO→DE <select id="tir">${[0, 20, 35, 50, 75].map((v) => `<option value="${v}" ${v === st.typingInReview ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
+    </div>
+    <div class="card form">
+      <h3>Vocabular</h3>
+      ${domainPicker()}
     </div>
     <div class="card form">
       <h3>Audio</h3>
@@ -2932,9 +2988,7 @@ function Settings() {
     <p class="muted small center">Deutsch Lernen ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții · ${Object.keys(GITEM).length} exerciții de gramatică</p>`;
   const num = (v, d) => (isNaN(+v) ? d : +v);
   $('#npd').onchange = (e) => { st.newPerDay = Math.max(5, Math.min(80, num(e.target.value, 20))); St.save(); };
-  $('#its').onchange = (e) => { st.itShare = +e.target.value; St.save(); };
-  $('#pd').onchange = (e) => { st.packs.daily = e.target.checked; St.save(); };
-  $('#pi').onchange = (e) => { st.packs.it = e.target.checked; St.save(); };
+  bindDomainPicker();
   $('#nmode').onchange = (e) => { const v = e.target.value; if (v === 'ask') st.newModeRemember = false; else { st.newMode = v; st.newModeRemember = true; } St.save(); };
   $('#rdir').onchange = (e) => { st.reviewDir = e.target.value; St.save(); };
   $('#slev').onchange = (e) => { st.startLevel = e.target.value; St.save(); };

@@ -1,7 +1,7 @@
 // Teste de integritate: conținut, FSRS, verificarea răspunsurilor, generatoare.
 globalThis.localStorage = { _s: {}, getItem(k) { return this._s[k] ?? null; }, setItem(k, v) { this._s[k] = String(v); } };
 globalThis.structuredClone ??= (x) => JSON.parse(JSON.stringify(x));
-const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA, pluralOnly } = await import('../www/js/data.js');
+const { WORDS, LESSONS, GITEM, VERBS, clozeOf, CHAPTERS, LESSON_CH, WORD_CH, TEXTS, CHAPTER, EXAMS, LESSON, WRITING, FRIENDS, TRAP_LESSONS, CULTURE, REGIONAL, PRON, EXTRA, pluralOnly, DOMAINS } = await import('../www/js/data.js');
 const { schedule, retrievability } = await import('../www/js/fsrs.js');
 const { check, dictCheck, norm } = await import('../www/js/check.js');
 const Gen = await import('../www/js/gen.js');
@@ -16,6 +16,7 @@ const wrn = (m) => { warn++; if (process.env.V) console.log('⚠️', m); };
 const ids = new Set();
 for (const w of WORDS) {
   if (ids.has(w.id)) err('id duplicat ' + w.id); ids.add(w.id);
+  if (/\uFFFD/.test(Object.values(w).join())) err('caractere stricate: ' + w.id);
   if (!w.ex || !w.exRo) err('fără exemplu: ' + w.de);
   if (w.noun && w.noun[0] !== w.noun[0].toUpperCase()) err('substantiv fără majusculă: ' + w.de);
   if (w.type === 'v' && !/ · |^er möchte$/.test(w.info)) err('verb fără forme: ' + w.de);
@@ -63,7 +64,7 @@ for (const ch of CHAPTERS) {
   for (const p of ch.phrases) if (!p.ro) err('frază fără traducere ' + p.de);
 }
 for (const l of LESSONS) if (!lessonUse[l.id]) err('lecție în niciun capitol: ' + l.id); else if (lessonUse[l.id] > 1) err('lecție în mai multe capitole: ' + l.id);
-const orphan = WORDS.filter((w) => WORD_CH[w.id] === undefined);
+const orphan = WORDS.filter((w) => w.pack === 'daily' && WORD_CH[w.id] === undefined);
 if (orphan.length) err(`${orphan.length} cuvinte în niciun capitol, ex: ` + [...new Set(orphan.map((w) => w.level + ':' + w.topic))].slice(0, 10).join(', '));
 console.log(`Capitole: ${CHAPTERS.length}`);
 
@@ -217,6 +218,20 @@ console.log(`Generate OK: ${gens.length}`);
   for (const [lv, E] of Object.entries(EXAMS)) for (const id of E.sets.flatMap((x) => x.sprechen)) if (!SPRECHEN.some((x) => x.id === id && x.level === lv && x.model)) err(`Sprechen lipsă: ${id}`);
   for (const l of Object.values(LESSON)) if (l.exercises.length < 20) err(`sub 20 de exerciții: ${l.id}`);
   console.log(`Vorbire: ${n} întrebări orale, ${TEXTS.filter((t) => dialogLines(t.de)).length} dialoguri cu personaje`);
+}
+
+// domenii la alegere: fiecare are cuvinte pe niveluri, fără dubluri cu vocabularul general; implicit niciunul nu e bifat
+{
+  const D = new Set(DOMAINS.map((d) => d.id));
+  for (const w of WORDS) if (w.pack !== 'daily' && !D.has(w.pack)) err(`domeniu necunoscut: ${w.id}`);
+  for (const d of DOMAINS) {
+    if (d.words.length < 35) err(`prea puține cuvinte în domeniul ${d.id}: ${d.words.length}`);
+    for (const lv of ['A1', 'A2', 'B1', 'B2']) if (!d.words.some((w) => w.doms[d.id] === lv)) err(`domeniul ${d.id} nu are cuvinte de ${lv}`);
+    if (new Set(d.words.map((w) => w.id)).size !== d.words.length) err(`cuvânt dublat în domeniul ${d.id}`);
+  }
+  if (Object.keys(St.settings().packs).length) err('la instalare nouă nu trebuie să fie bifat niciun domeniu');
+  for (const ch of CHAPTERS) if (ch.words.some((w) => w.pack !== 'daily')) err(`capitolul ${ch.id} conține cuvinte de domeniu`);
+  console.log(`Domenii: ${DOMAINS.map((d) => `${d.short} ${d.words.length}`).join(' · ')}`);
 }
 
 // pictograme: fiecare emoji are fișierul lui

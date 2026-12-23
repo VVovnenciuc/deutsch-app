@@ -1,5 +1,5 @@
 // Vocabular IT — B1 (baze de date, arhitectură, procese, securitate)
-export default { level: 'B1', pack: 'it', text: `
+export default { level: 'B1', pack: 'it', general: ['Comunicare profesională'], text: `
 #Arhitectură și baze de date
 die Datenbankverwaltung|—|administrarea bazelor de date|Ich bin für die Datenbankverwaltung zuständig.|Răspund de administrarea bazelor de date.|Die Datenbankverwaltung wird automatisiert.|Administrarea bazelor de date e automatizată.
 das Datenbanksystem|Datenbanksysteme|sistemul de baze de date|Wir nutzen mehrere Datenbanksysteme.|Folosim mai multe sisteme de baze de date.|Welches Datenbanksystem empfiehlst du?|Ce sistem de baze de date recomanzi?

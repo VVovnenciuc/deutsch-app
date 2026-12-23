@@ -1,6 +1,6 @@
 // Capitole tematice (structură ca în manualele Menschen / Netzwerk neu / Schritte):
 // fiecare capitol = temă + obiective + vocabular (teme din pachete) + gramatică (lecții) + fraze utile (Redemittel).
-// topics: numele temelor din fișierele de vocabular (zi cu zi și IT) ale aceluiași nivel.
+// topics: numele temelor din fișierele de vocabular ale aceluiași nivel. Doar vocabular general; domeniile (medicină, IT …) se învață separat.
 const P = (text) => text.trim().split('\n').map((l) => { const [de, ro] = l.split('|'); return { de: de.trim(), ro: (ro || '').trim() }; });
 
 export default [
@@ -94,15 +94,15 @@ Mein Bauch tut weh.|Mă doare burta.
 Ich brauche einen Termin beim Arzt.|Am nevoie de o programare la doctor.
 Gute Besserung!|Însănătoșire grabnică!
 Ich bin heute krank.|Azi sunt bolnav.`) },
-{ id: 'k-a1-9', level: 'A1', title: 'Muncă și IT', icon: '💻',
-  goals: ['să spui ce lucrezi', 'să povestești ce ai făcut (Perfekt)', 'vocabular IT de bază'],
-  topics: ['Muncă și școală', 'Cuvinte de legătură', 'Calculator și hardware', 'Software și fișiere', 'Verbe IT', 'Internet și comunicare', 'Securitate și acces', 'Baze de date și servere', 'La birou IT'],
+{ id: 'k-a1-9', level: 'A1', title: 'Muncă și calculator', icon: '💻',
+  goals: ['să spui ce lucrezi', 'să povestești ce ai făcut (Perfekt)', 'să folosești cuvintele pentru calculator, telefon și internet'],
+  topics: ['Muncă și școală', 'Cuvinte de legătură', 'Cuvinte utile la muncă', 'Calculator și telefon', 'Programe și fișiere', 'Verbe pentru calculator', 'Internet și comunicare', 'Cont și parolă'],
   lessons: ['a1-19'],
   phrases: P(`
 Was sind Sie von Beruf?|Ce profesie aveți?
-Ich arbeite als Softwareentwickler.|Lucrez ca dezvoltator de software.
-Ich arbeite bei einer IT-Firma.|Lucrez la o firmă de IT.
-Der Server funktioniert nicht.|Serverul nu funcționează.
+Ich arbeite als Verkäuferin.|Lucrez ca vânzătoare.
+Ich arbeite bei einer großen Firma.|Lucrez la o firmă mare.
+Der Drucker funktioniert nicht.|Imprimanta nu funcționează.
 Ich habe das Passwort vergessen.|Am uitat parola.
 Kannst du mir helfen?|Mă poți ajuta?
 Ich schicke dir die Datei per E-Mail.|Îți trimit fișierul pe e-mail.`) },
@@ -159,14 +159,14 @@ Ich habe meinen Anschluss verpasst.|Am pierdut legătura.
 Wie wird das Wetter morgen?|Cum va fi vremea mâine?
 Können Sie mir sagen, wo die Haltestelle ist?|Îmi puteți spune unde e stația?`) },
 { id: 'k-a2-6', level: 'A2', title: 'Muncă și carieră', icon: '💼',
-  goals: ['să vorbești despre job și sarcini', 'să motivezi (weil / dass)', 'vocabular IT de bază'],
-  topics: ['Muncă și carieră', 'Baze de date', 'Sisteme și infrastructură', 'Incidente și suport', 'Comunicare la birou IT'],
+  goals: ['să vorbești despre job și sarcini', 'să motivezi (weil / dass)', 'să comunici politicos la birou'],
+  topics: ['Muncă și carieră', 'Comunicare la birou'],
   lessons: ['a2-09', 'a2-02', 'a2-20'],
   phrases: P(`
-Ich bin für die Datenbanken zuständig.|Răspund de bazele de date.
-Ich arbeite seit zehn Jahren in der IT.|Lucrez de zece ani în IT.
+Ich bin für die Bestellungen zuständig.|Răspund de comenzi.
+Ich arbeite seit zehn Jahren in diesem Beruf.|Lucrez de zece ani în meseria asta.
 Ich habe heute viel zu tun.|Am mult de lucru azi.
-Der Server ist ausgefallen, weil die Festplatte voll war.|Serverul a căzut pentru că discul era plin.
+Ich komme später, weil der Bus Verspätung hat.|Vin mai târziu pentru că autobuzul are întârziere.
 Ich gebe dir Bescheid, wenn ich fertig bin.|Te anunț când termin.
 Können wir das morgen besprechen?|Putem discuta asta mâine?`) },
 { id: 'k-a2-7', level: 'A2', title: 'Comunicare și media', icon: '📱',
@@ -220,14 +220,14 @@ Wie sieht ein typischer Arbeitstag aus?|Cum arată o zi tipică de lucru?
 Ich würde gern über das Gehalt sprechen.|Aș vrea să discutăm despre salariu.
 Für Rückfragen stehe ich Ihnen gern zur Verfügung.|Pentru întrebări vă stau cu plăcere la dispoziție.`) },
 { id: 'k-b1-3', level: 'B1', title: 'Tehnică și procese', icon: '⚙️',
-  goals: ['să descrii procese (pasiv)', 'să explici o procedură tehnică', 'vocabular IT B1'],
-  topics: ['Tehnică și internet', 'Arhitectură și baze de date', 'Procese și management IT', 'Securitate și conformitate'],
+  goals: ['să descrii procese (pasiv)', 'să explici o procedură pas cu pas', 'să vorbești despre aparate și internet'],
+  topics: ['Tehnică și internet'],
   lessons: ['b1-03', 'b1-04'],
   phrases: P(`
-Zuerst wird ein Backup erstellt.|Mai întâi se face un backup.
-Danach wird das Update eingespielt.|Apoi se aplică actualizarea.
-Das System wurde erfolgreich migriert.|Sistemul a fost migrat cu succes.
-Die Ursache muss noch analysiert werden.|Cauza trebuie încă analizată.
+Zuerst wird das Gerät ausgeschaltet.|Mai întâi se oprește aparatul.
+Danach wird der Filter gewechselt.|Apoi se schimbă filtrul.
+Die Maschine wurde erfolgreich repariert.|Utilajul a fost reparat cu succes.
+Die Ursache muss noch gefunden werden.|Cauza trebuie încă găsită.
 Wir halten Sie auf dem Laufenden.|Vă ținem la curent.`) },
 { id: 'k-b1-4', level: 'B1', title: 'Oameni și viața de zi cu zi', icon: '🤝',
   goals: ['să descrii persoane și lucruri (propoziții relative)', 'să vorbești despre obiceiuri', 'să rezolvi conflicte'],
@@ -290,7 +290,7 @@ Komm doch mal vorbei!|Mai treci pe la noi!`) },
   goals: ['să discuți despre carieră și schimbări la locul de muncă', 'să scrii în stil formal (nominalizare)', 'să folosești expresii verbale fixe'],
   topics: ['Muncă și carieră B2'], lessons: ['b2-05', 'b2-06'],
   phrases: P(`
-Ich verfüge über umfangreiche Erfahrung im Bereich Datenbanken.|Am o experiență vastă în domeniul bazelor de date.
+Ich verfüge über umfangreiche Erfahrung im Kundenservice.|Am o experiență vastă în relația cu clienții.
 Die Arbeitsbedingungen haben sich deutlich verbessert.|Condițiile de muncă s-au îmbunătățit considerabil.
 Wir sollten eine Entscheidung treffen.|Ar trebui să luăm o decizie.
 Die Firma stellt uns die nötigen Ressourcen zur Verfügung.|Firma ne pune la dispoziție resursele necesare.
@@ -316,15 +316,15 @@ Der Umsatz ist im Vergleich zum Vorjahr gestiegen.|Cifra de afaceri a crescut fa
 Das lässt sich nicht so einfach lösen.|Asta nu se poate rezolva atât de simplu.
 Die Investition hat sich gelohnt.|Investiția a meritat.`) },
 { id: 'k-b2-4', level: 'B2', title: 'Știință și tehnologie', icon: '🔬',
-  goals: ['să descrii procese tehnice în stil formal', 'să înțelegi atribute extinse', 'vocabular IT avansat: cloud, DevOps, securitate'],
-  topics: ['Știință și tehnologie', 'Arhitectură și cloud', 'DevOps și automatizare', 'Securitate avansată', 'Management IT'],
+  goals: ['să descrii procese tehnice în stil formal', 'să înțelegi atribute extinse', 'să vorbești despre cercetare și inovație'],
+  topics: ['Știință și tehnologie'],
   lessons: ['b2-04', 'b2-12'],
   phrases: P(`
-Die von uns entwickelte Lösung ist skalierbar.|Soluția dezvoltată de noi e scalabilă.
+Die von uns entwickelte Lösung ist umweltfreundlich.|Soluția dezvoltată de noi e ecologică.
 Die Daten werden verschlüsselt übertragen.|Datele sunt transmise criptat.
-Das System scheint überlastet zu sein.|Sistemul pare supraîncărcat.
-Wir haben die Ursache anhand der Protokolle ermittelt.|Am stabilit cauza pe baza log-urilor.
-Die Infrastruktur wird vollständig automatisiert.|Infrastructura e complet automatizată.`) },
+Das Stromnetz scheint überlastet zu sein.|Rețeaua electrică pare supraîncărcată.
+Wir haben die Ursache anhand der Messdaten ermittelt.|Am stabilit cauza pe baza datelor măsurate.
+Die Produktion wird vollständig automatisiert.|Producția e complet automatizată.`) },
 { id: 'k-b2-5', level: 'B2', title: 'Societate și politică', icon: '🏛️',
   goals: ['să redai afirmațiile altora (vorbire indirectă)', 'să exprimi presupuneri și zvonuri', 'să discuți teme sociale'],
   topics: ['Societate și politică'], lessons: ['b2-02', 'b2-11'],
@@ -452,9 +452,9 @@ Das ist eine Frage der Abwägung.|E o chestiune de cântărire.
 Man muss zwischen … und … unterscheiden.|Trebuie făcută distincția între … și …
 Darüber lässt sich trefflich streiten.|Despre asta se poate discuta mult.
 Letztlich geht es um die Frage, ob …|În cele din urmă e vorba de întrebarea dacă …`) },
-{ id: 'k-c1-9', level: 'C1', title: 'IT la nivel C1', icon: '🛡️',
-  goals: ['să explici arhitecturi și planuri de continuitate', 'să discuți conformitatea (GDPR) și securitatea', 'să scrii o analiză post-incident'],
-  topics: ['IT C1: arhitectură și operare'], lessons: ['c1-09'],
+{ id: 'k-c1-9', level: 'C1', title: 'Riscuri și siguranță digitală', icon: '🛡️',
+  goals: ['să explici riscuri și planuri de urgență', 'să discuți protecția datelor', 'să scrii un raport după un incident'],
+  topics: [], lessons: ['c1-09'],
   phrases: P(`
 Nach aktuellem Kenntnisstand …|Conform informațiilor actuale …
 Die Ursache konnte eingegrenzt werden.|Cauza a putut fi delimitată.
@@ -506,9 +506,9 @@ Das ist nicht wörtlich gemeint.|Nu e spus la propriu.
 Im übertragenen Sinne bedeutet das …|În sens figurat înseamnă …
 Auf Rumänisch würde man sagen …|În română s-ar spune …
 Das ist eine typisch österreichische Redewendung.|E o expresie tipic austriacă.`) },
-{ id: 'k-c1-15', level: 'C1', title: 'IT C1: date, IA și management', icon: '🤖',
-  goals: ['să discuți arhitecturi de date și performanță', 'să argumentezi despre IA și datele de antrenare', 'să scrii o evaluare tehnică pentru management'],
-  topics: ['IT C1: date, IA și management'], lessons: ['c1-15'],
+{ id: 'k-c1-15', level: 'C1', title: 'Date și inteligență artificială', icon: '🤖',
+  goals: ['să discuți avantaje și dezavantaje ale unei soluții', 'să argumentezi despre inteligența artificială', 'să scrii o evaluare pentru conducere'],
+  topics: [], lessons: ['c1-15'],
   phrases: P(`
 Aus technischer Sicht spricht vieles dafür, …|Din punct de vedere tehnic, multe pledează pentru …
 Der Engpass liegt eindeutig bei …|Blocajul e clar la …

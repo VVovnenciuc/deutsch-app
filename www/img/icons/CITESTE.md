@@ -23,6 +23,7 @@ Iconița aplicației și ecranul de pornire sunt în `assets/`.
 | `puzzle.svg` | 🧩 |
 | `articole.svg` | 🎨 |
 | `lista.svg` | 📋 |
+| `domenii.svg` | 🧰 |
 | `lectie.svg` | 📘 |
 | `timpuri.svg` | ⏱️ |
 | `verbe.svg` | 🔤 |

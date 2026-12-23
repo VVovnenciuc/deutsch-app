@@ -14,8 +14,8 @@ const DEFAULTS = {
   game: { xp: 0, freezes: 0, freezeMark: '', badges: {}, perfect: 0, init: 0 }, // puncte, protecții de serie, insigne
   settings: {
     newPerDay: 20,
-    itShare: 25,        // % din cuvintele noi din pachetul IT
-    packs: { daily: true, it: true },
+    itShare: 25,        // % din cuvintele noi care vin din domeniile bifate (numele e vechi, păstrat pentru progresul salvat)
+    packs: {},          // domeniile bifate: { med: true, it: true … }; vocabularul general e mereu activ
     reviewDir: 'rode',
     artPerDay: 20,      // substantive noi pe zi la antrenamentul de articole  // repetare: RO→DE (implicit) sau DE→RO
     typingInReview: 35, // % din repetări puse ca tastare RO→DE
