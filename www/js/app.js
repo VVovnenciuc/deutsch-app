@@ -277,24 +277,33 @@ function askItem(tok, item, prog) {
       fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
+    // „Nu știu” la alegere și ordonare (item.dunno): se notează ca greșit, fără să fie nevoie să ghicești
+    const dkBtn = item.dunno ? '<button id="dk" class="ghost wide">🤷 Nu știu</button>' : '';
+    const bindDk = (lock) => {
+      const b = $('#dk'); if (!b) return;
+      b.onclick = () => { if (finished) return; b.disabled = true; if (!item.exam) lock(); finish('', { res: 'wrong', expected: item.a[0] }); };
+    };
     if (item.t === 'mc') {
       const opts = item.fixedOrder ? item.opts : shuffle(item.opts);
-      ans.innerHTML = `<div class="opts">${opts.map((o) => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+      ans.innerHTML = `<div class="opts">${opts.map((o) => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>${dkBtn}`;
       $$('.opt', ans).forEach((b) => b.onclick = () => {
         if (finished) return;
         const o = b.dataset.o; const ok = o === item.a[0];
         if (!item.exam) {
+          if ($('#dk')) $('#dk').disabled = true;
           $$('.opt', ans).forEach((x) => { x.disabled = true; if (x.dataset.o === item.a[0]) x.classList.add('good'); });
           if (!ok) b.classList.add('bad');
         }
         finish(o, { res: ok ? 'ok' : 'wrong', expected: item.a[0] });
       });
+      bindDk(() => $$('.opt', ans).forEach((x) => { x.disabled = true; if (x.dataset.o === item.a[0]) x.classList.add('good'); }));
     } else if (item.t === 'order') {
       const words = shuffle(item.a[0].replace(/[.!?]$/, '').split(' '));
       const chosen = [];
       ans.innerHTML = `<div class="built" id="built"><span class="muted">Atinge cuvintele în ordinea corectă</span></div>
         <div class="chips" id="chips">${words.map((w, i) => `<button class="chip" data-i="${i}">${esc(w)}</button>`).join('')}</div>
-        <div class="row"><button id="clr" class="ghost">Șterge</button><button id="chk" class="primary">Verifică</button></div>`;
+        <div class="row"><button id="clr" class="ghost">Șterge</button><button id="chk" class="primary">Verifică</button></div>${dkBtn}`;
+      bindDk(() => { $('#chk').disabled = true; $('#clr').disabled = true; });
       const renderBuilt = () => {
         $('#built').innerHTML = chosen.length ? chosen.map((i, k) => `<button class="chip in" data-k="${k}">${esc(words[i])}</button>`).join('') : '<span class="muted">Atinge cuvintele în ordinea corectă</span>';
         $$('#chips .chip').forEach((b) => b.hidden = chosen.includes(+b.dataset.i));
@@ -307,7 +316,7 @@ function askItem(tok, item, prog) {
         const given = chosen.map((i) => words[i]).join(' ');
         const r = check(given, item.a);
         if (r.res === 'almost' && !/mari\/mici/.test(r.why || '')) r.res = 'wrong';
-        $('#chk').disabled = true; $('#clr').disabled = true;
+        $('#chk').disabled = true; $('#clr').disabled = true; if ($('#dk')) $('#dk').disabled = true;
         finish(given, r);
       };
     } else { // type
@@ -745,6 +754,18 @@ function roDeItem(w, mode, final) {
   return final ? (clozeItem(w, Math.random() < 0.5) || clozeItem(w) || Gen.vocabTypingItem(w)) : Gen.vocabTypingItem(w);
 }
 
+// Repetarea cuvintelor în modul ales în Setări (settings.reviewMode); „cards” = cartonașe + o parte tastate.
+const REVIEW_MODES = [['cards', 'Cartonașe + tastare'], ['type', 'Tastare'], ['mc', 'Alegere multiplă'], ['sentence', 'Traducere propoziție'], ['mix', 'Mix']];
+const REVIEW_LABEL = { type: 'tastare', mc: 'alegere multiplă', order: 'propoziție' };
+// Ce ai greșit revine în același mod, dar altfel întrebat; la alegere multiplă varianta de rezervă e DE → RO.
+function reviewItem(w, mode, used) {
+  const m = mode === 'mix' ? oneOf(['type', 'mc', 'sentence']) : mode;
+  const main = m === 'mc' ? [mcDeItem(w)] : m === 'sentence' ? [orderItem(w), orderItem(w, true)] : typedForms(w);
+  const spare = m === 'mc' ? meaningForms(w) : [];
+  const it = Gen.pickVariant(main, used, true) || Gen.pickVariant(spare, used, true) || Gen.pickVariant([...main, ...spare], used) || oneOf(main);
+  return { ...it, dunno: true, mainKey: m === 'mc' ? Gen.itemKey(main[0]) : null };
+}
+
 async function NewWords(extra, chapterId) {
   setTitle('Cuvinte noi');
   const tok = navToken; const st = St.settings(); const t = St.today();
@@ -834,16 +855,19 @@ async function VocabReview() {
     const w = queue[0]; const c = St.card(w.id);
     // cartonașul la care ai apăsat „Nu știu” nu revine identic: data viitoare cuvântul vine ca exercițiu
     const failed = St.isMissed('fc|' + w.id);
-    const typing = failed || (c.reps >= 2 && Math.random() * 100 < (st.typingInReview ?? 35));
+    const mode = REVIEW_MODES.some(([v]) => v === st.reviewMode) ? st.reviewMode : 'cards';
+    const picked = mode !== 'cards' ? reviewItem(w, mode, used) : null;
+    const typing = !!picked || failed || (c.reps >= 2 && Math.random() * 100 < (st.typingInReview ?? 35));
     let g; let key;
-    const prog = { i: Math.min(hist.length, total), n: total, label: failed ? 'Repetare · altă variantă' : typing ? 'Repetare · tastare' : 'Repetare' };
+    const prog = { i: Math.min(hist.length, total), n: total, label: picked ? `Repetare · ${REVIEW_LABEL[picked.t]}` : failed ? 'Repetare · altă variantă' : typing ? 'Repetare · tastare' : 'Repetare' };
     if (typing) {
-      const it = { ...(Gen.pickVariant(failed ? roDeForms(w) : typedForms(w), used) || Gen.vocabTypingItem(w)), canPrev: hist.length > 0 };
+      const it = { ...(picked || Gen.pickVariant(failed ? roDeForms(w) : typedForms(w), used) || Gen.vocabTypingItem(w)), canPrev: hist.length > 0 };
       const r = await askItem(tok, it, prog);
       if (r.prev) { await browse(); continue; }
       key = Gen.itemKey(it); used.add(key);
       g = grade(r.res);
       if (failed && g !== 1) St.noteMiss('fc|' + w.id, false);
+      if (it.mainKey && g !== 1) St.noteMiss(it.mainKey, false);
       St.recordAttempt('vocab', r.res !== 'wrong', r.res === 'wrong' ? { q: w.ro, given: r.given || '(gol)', exp: w.de } : null);
     } else {
       g = await flashcard(tok, w, c, prog, hist.length > 0);
@@ -2036,7 +2060,7 @@ async function Placement() {
     <button id="go" class="primary wide">Încep</button>`, (done) => { $('#go').onclick = () => done(); });
   const res = {};
   for (const lv of LEVEL_ORDER) {
-    const mark = (it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare' });
+    const mark = (it) => ({ ...it, tag: `Test de plasare · ${lv}`, rule: 'ex:plasare', dunno: true });
     const items = shuffle([...examGrammarItems(lv, 5), ...examVocabItems(lv, 3)]).map(mark);
     let sum = await runSession(tok, items, { label: `🧭 ${lv}`, exam: true });
     // două texte scurte pe care nu le-ai făcut încă: unul de citit, unul de ascultat
@@ -2979,12 +3003,13 @@ function Settings(restoredText = null) {
       <h3>Învățare</h3>
       <label>Cuvinte noi pe zi <input id="npd" type="number" min="5" max="80" value="${st.newPerDay}"></label>
       <label>Încep de la nivelul <select id="slev">${LEVEL_ORDER.map((l) => `<option ${(st.startLevel || 'A1') === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label>Direcția la repetare <select id="rdir"><option value="rode" ${(st.reviewDir || 'rode') === 'rode' ? 'selected' : ''}>RO → DE (vezi româna, spui germana)</option><option value="dero" ${st.reviewDir === 'dero' ? 'selected' : ''}>DE → RO</option></select></label>
+      <label>Modul de repetare a cuvintelor <select id="rmode">${REVIEW_MODES.map(([v, t]) => `<option value="${v}" ${(st.reviewMode || 'cards') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="cardopt">Direcția la cartonașe <select id="rdir"><option value="rode" ${(st.reviewDir || 'rode') === 'rode' ? 'selected' : ''}>RO → DE (vezi româna, spui germana)</option><option value="dero" ${st.reviewDir === 'dero' ? 'selected' : ''}>DE → RO</option></select></label>
       <label>Exercițiul RO → DE la cuvinte noi <select id="nmode">
         <option value="ask" ${!st.newModeRemember ? 'selected' : ''}>Întreabă de fiecare dată</option>
         ${[['type', 'Tastare'], ['mc', 'Alegere multiplă'], ['sentence', 'Traducere propoziție'], ['mix', 'Mix']].map(([v, t]) => `<option value="${v}" ${st.newModeRemember && st.newMode === v ? 'selected' : ''}>${t}</option>`).join('')}
       </select></label>
-      <label>Repetări puse ca tastare RO→DE <select id="tir">${[0, 20, 35, 50, 75].map((v) => `<option value="${v}" ${v === st.typingInReview ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
+      <label class="cardopt">Repetări puse ca tastare RO→DE <select id="tir">${[0, 20, 35, 50, 75].map((v) => `<option value="${v}" ${v === st.typingInReview ? 'selected' : ''}>${v}%</option>`).join('')}</select></label>
     </div>
     <div class="card form">
       <h3>Vocabular</h3>
@@ -3032,6 +3057,10 @@ function Settings(restoredText = null) {
   bindDomainPicker();
   $('#about').onclick = () => go(About);
   $('#nmode').onchange = (e) => { const v = e.target.value; if (v === 'ask') st.newModeRemember = false; else { st.newMode = v; st.newModeRemember = true; } St.save(); };
+  // direcția și procentul de tastare contează doar la cartonașe
+  const cardOpts = () => $$('.cardopt').forEach((el) => { el.hidden = (st.reviewMode || 'cards') !== 'cards'; });
+  $('#rmode').onchange = (e) => { st.reviewMode = e.target.value; St.save(); cardOpts(); };
+  cardOpts();
   $('#rdir').onchange = (e) => { st.reviewDir = e.target.value; St.save(); };
   $('#slev').onchange = (e) => { st.startLevel = e.target.value; St.save(); };
   $('#tir').onchange = (e) => { st.typingInReview = +e.target.value; St.save(); };

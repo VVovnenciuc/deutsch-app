@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.9** (numele VV Deutsch, pagina „Despre aplicație”, încurajări la final de lecție / capitol / examen).
+- Ultimul release: **v2.0.10** (modul de repetare la alegere, „Nu știu” la testul de plasare).
 - Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
@@ -25,10 +25,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), about („Despre aplicație”, ecranele de final), trap, cult, pron, feat, right, b1, warm, variants.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), about („Despre aplicație”, ecranele de final), reviewmode (modul de repetare, „Nu știu” la plasare), trap, cult, pron, feat, right, b1, warm, variants.
   `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `domains.py`, `support.py`, `backup.py` și `about.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `domains.py`, `support.py`, `backup.py`, `about.py` și `reviewmode.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -43,6 +43,8 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - **Examene**: `data/examsets.js` (seturi: lesen, hoeren cu `plays`, schreiben, sprechen), textele în `exams.js` + `exams2.js`. De câte ori se aud textele: B1 și C1 verificate la Goethe; A1, A2, B2 neverificate în sursă.
 - Recapitulare: `recapGroup` (câte 3 capitole pe nivel). „Cuvinte de știut înainte”: `preTeach`.
 - **Variante la repetare** (regula lui Victor: aleatoriu, dar nu exact exercițiul greșit, decât dacă nu există altul): `itemKey` identifică un exercițiu; `St.noteMiss` ține în `state.miss` ce a fost greșit ultima dată; `siblings(it)` din app.js dă alte exerciții pe același cuvânt / regulă / text; `Gen.pickVariant` și `Gen.pickFresh` aleg. `runSession` le aplică automat tuturor sesiunilor (nu la examene). Un tip nou de exerciții cu întrebare identică (ex. audio) are nevoie de `key` propriu și de o ramură în `siblings`.
+- **Modul de repetare** (`settings.reviewMode`, Setări → „Modul de repetare a cuvintelor”): `cards` (implicit: cartonașe + `typingInReview` % tastate), `type`, `mc`, `sentence`, `mix`. `reviewItem` din app.js alege exercițiul; ce ai greșit revine în același mod, altfel întrebat (la `mc`, rezerva e DE → RO). Direcția și procentul de tastare apar doar la `cards`.
+- **„Nu știu” la alegere / ordonare**: `item.dunno = true` pune butonul `#dk` în `askItem`; se notează ca greșit. Folosit la testul de plasare și la repetare, nu la examene.
 - Sesiuni: lecție 12 exerciții, capcană 8, quiz cultură 6 (`LESSON_N`, `TRAP_N`, `QUIZ_N`), alese din toate, întâi cele nefăcute.
 - Articole: `data/article_rules.js` (indicii după terminație + fereastra „Reguli”), forme der/dieser/er în `Gen.ART_FORMS`; `pluralOnly(w)` exclude cuvintele doar la plural.
 - Exerciții suplimentare: `data/extra_*.js`, id lecție → listă, adăugate după cele de bază. Se adaugă doar la final (id-urile depind de poziție).
@@ -110,3 +112,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.7 | felicitări la serie, nivel, examen și capitol, cu statistică, încurajare și pasul următor; „Despre aplicație”; susținerea Ko-fi pregătită, inactivă până la link |
 | v2.0.8 | backup și restaurare prin fișier (plugin Android nativ), confirmare cu ce e în fișier și ce e acum, mesaj clar la fiecare eroare; backupurile vechi ca text merg în continuare |
 | v2.0.9 | numele VV Deutsch, „Despre aplicație” cu poveste, 3 butoane de email și ghid, încurajări la lecție / capitol / examen, „Bine ai revenit” |
+| v2.0.10 | modul de repetare a cuvintelor la alegere (tastare, alegere multiplă, traducere propoziție, mix sau cartonașe), „Nu știu” la testul de plasare și la repetare |

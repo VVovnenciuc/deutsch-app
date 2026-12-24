@@ -16,6 +16,7 @@ const DEFAULTS = {
     newPerDay: 20,
     itShare: 25,        // % din cuvintele noi care vin din domeniile bifate (numele e vechi, păstrat pentru progresul salvat)
     packs: {},          // domeniile bifate: { med: true, it: true … }; vocabularul general e mereu activ
+    reviewMode: 'cards', // repetarea cuvintelor: cards | type | mc | sentence | mix
     reviewDir: 'rode',
     artPerDay: 20,      // substantive noi pe zi la antrenamentul de articole  // repetare: RO→DE (implicit) sau DE→RO
     typingInReview: 35, // % din repetări puse ca tastare RO→DE

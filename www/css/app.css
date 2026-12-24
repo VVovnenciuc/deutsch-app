@@ -164,6 +164,7 @@ s { color: var(--bad); }
 .rule { padding: 6px 0; cursor: pointer; }
 .tapw { color: var(--primary); cursor: pointer; }
 .form label { display: block; margin: 10px 0; font-size: 14px; color: var(--muted); }
+.form label[hidden] { display: none; }
 .form label input:not([type=checkbox]), .form label select { margin-top: 4px; color: var(--text); }
 .form label.chk { display: flex; gap: 10px; align-items: center; color: var(--text); font-size: 16px; }
 .form label.chk input { width: 22px; height: 22px; }
