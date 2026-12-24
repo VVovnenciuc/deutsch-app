@@ -2,8 +2,9 @@ import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
 import { WORDS, WORD, DOMAINS, DOMAIN, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
-import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, checkRecording, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, saveFile, openFile, onRestoredFile } from './native.js';
+import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, checkRecording, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, saveFile, openFile, onRestoredFile, whenNoVoice } from './native.js';
 import { dialogLines, plainLines, compareSpeech } from './speech.js';
+import { langOf, roSpoken } from './lang.js';
 import { watchIcons } from './icons.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
@@ -29,9 +30,11 @@ function toast(msg) {
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const strip = (h) => String(h || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const view = $('#view');
-const say = (t) => sayAt(t, St.settings().ttsRate || 0.9);
+const say = (t, lang) => sayAt(t, St.settings().ttsRate || 0.9, lang);
 // Dialogurile („Nume: replică”) se aud cu voci diferite, fără numele vorbitorilor; restul, cu vocea obișnuită.
-async function sayAt(t, rate) {
+// Textul românesc se citește cu voce românească; lang lipsă = se deduce din text.
+async function sayAt(t, rate, lang = langOf(t)) {
+  if (lang === 'ro') return speakSeq([{ text: roSpoken(t), lang: 'ro-RO', rate: 1, pause: 0 }]);
   const d = dialogLines(t);
   if (!d) return speak(t, rate);
   const v = await dialogVoices();
@@ -50,7 +53,11 @@ async function dialogVoices() {
   if (!a || !b || a === b) return [{ pitch: 1.12 }, { pitch: 0.82 }, { pitch: 1.3 }];
   return [{ voice: a }, { voice: b }, { voice: a, pitch: 0.8 }];
 }
-const sayAuto = (t) => { if (St.settings().autoAudio !== false) say(t); };
+let toldNoVoice = false;
+whenNoVoice(() => { if (!toldNoVoice) { toldNoVoice = true; toast('Telefonul nu are voce românească. O poți instala din Setări → Voce.'); } });
+const sayAuto = (t, lang) => { if (St.settings().autoAudio !== false) say(t, lang); };
+// Ce se aude la un exercițiu și în ce limbă: la „Ce înseamnă?” răspunsul corect e în română.
+const answerLang = (item) => (item.say || item.t !== 'mc' ? 'de' : item.aLang || langOf(item.a[0], item.opts));
 const { shuffle } = Gen;
 const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
 
@@ -242,7 +249,7 @@ function askItem(tok, item, prog) {
       fb.innerHTML = `
         <div class="fb ${r.res}">
           <div class="fb-h">${label}</div>
-          ${r.res !== 'ok' || item.t !== 'mc' ? `<div>Corect: <b class="say" data-say="${esc(item.say || r.expected)}">${esc(r.expected)}</b> 🔊</div>` : ''}
+          ${r.res !== 'ok' || item.t !== 'mc' ? `<div>Corect: <b class="say" data-say="${esc(item.say || r.expected)}" data-lang="${answerLang(item)}">${esc(r.expected)}</b> 🔊</div>` : ''}
           ${r.why ? `<div class="why">${esc(r.why)}</div>` : ''}
           ${item.ex ? `<div class="expl">${esc(item.ex)}</div>` : ''}
         </div>
@@ -251,7 +258,7 @@ function askItem(tok, item, prog) {
           <button id="cont" class="primary">Continuă →</button>
         </div>
         ${r.res !== 'ok' && item.t !== 'mc' ? '<button id="right" class="linkbtn">Răspunsul meu era tot corect (ex. sinonim)…</button>' : ''}`;
-      if (item.say || r.res !== 'ok') sayAuto(item.say || r.expected);
+      if (item.say || r.res !== 'ok') sayAuto(item.say || r.expected, answerLang(item));
       $('#cont').onclick = () => done({ res: r.res, given });
       const xpl = $('#xpl');
       if (xpl) xpl.onclick = () => explainMistake(item, given, r.expected, xpl);
@@ -440,7 +447,7 @@ function endScreen(tok, sum, { title = 'Gata!', note = '', againItems = true, cm
     ${extra}
     ${sum.mist.length ? `<div class="card"><h3>De reținut</h3>${sum.mist.map((m) => `
       <div class="mist"><div class="muted">${esc(strip(m.it.q))}</div>
-      <div><s>${esc(m.given || '—')}</s> → <b class="say" data-say="${esc(m.it.say || m.it.a[0])}">${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
+      <div><s>${esc(m.given || '—')}</s> → <b class="say" data-say="${esc(m.it.say || m.it.a[0])}" data-lang="${answerLang(m.it)}">${esc(m.it.a[0])}</b></div></div>`).join('')}</div>` : ''}
     <div class="row">
       ${sum.mist.length && againItems ? '<button id="again" class="ghost">Repetă greșelile</button>' : ''}
       <button id="fin" class="${next ? 'ghost' : 'primary'}">Gata</button>
@@ -681,7 +688,7 @@ function meaningItem(w) {
   const pool = WORDS.filter((x) => x.level === w.level && x.ro !== w.ro && x.id !== w.id);
   const same = pool.filter((x) => x.topic === w.topic);
   const distract = shuffle(same.length >= 3 ? same : pool).slice(0, 3).map((x) => x.ro);
-  return { t: 'mc', rule: null, wid: w.id, q: `Ce înseamnă?<br>${wordHTML(w)}`, opts: [w.ro, ...distract], a: [w.ro], sayFirst: w.de };
+  return { t: 'mc', rule: null, wid: w.id, q: `Ce înseamnă?<br>${wordHTML(w)}`, opts: [w.ro, ...distract], a: [w.ro], aLang: 'ro', sayFirst: w.de };
 }
 // Același cuvânt, întrebat altfel (DE → RO)
 function meaningForms(w) {
@@ -3021,8 +3028,8 @@ function Settings(restoredText = null) {
       <label>Viteză voce <select id="rate">${[0.6, 0.75, 0.9, 1.0, 1.1].map((v) => `<option value="${v}" ${v === st.ttsRate ? 'selected' : ''}>${v}×</option>`).join('')}</select></label>
       <label>Vocea 1 în dialoguri <select id="vA"><option value="">automat</option></select></label>
       <label>Vocea 2 în dialoguri <select id="vB"><option value="">automat</option></select></label>
-      <div class="row"><button id="ttsd" class="ghost">🎭 Test dialog</button><button id="tts" class="ghost">🔊 Test voce</button>${isNative ? '<button id="inst" class="ghost">Instalează voce germană</button>' : ''}</div>
-      <p class="muted small">Dacă nu se aude nimic: Setări Android → Sistem → Limbi → Ieșire text-în-vorbire → descarcă limba germană.</p>
+      <div class="row"><button id="ttsd" class="ghost">🎭 Test dialog</button><button id="tts" class="ghost">🔊 Test germană</button><button id="ttsro" class="ghost">🔊 Test română</button>${isNative ? '<button id="inst" class="ghost">Instalează voci</button>' : ''}</div>
+      <p class="muted small">Dacă nu se aude nimic: Setări Android → Sistem → Limbi → Ieșire text-în-vorbire → descarcă limba germană și limba română.</p>
     </div>
     <div class="card form">
       <h3>Profesor AI</h3>
@@ -3070,6 +3077,7 @@ function Settings(restoredText = null) {
   germanVoices().then((vs) => { for (const [k, key] of [['vA', 'voiceA'], ['vB', 'voiceB']]) { const el = $('#' + k); if (!el) return;
     el.insertAdjacentHTML('beforeend', vs.map((v) => `<option value="${esc(v.name)}" ${st[key] === v.name ? 'selected' : ''}>${esc(v.name)}${v.local ? '' : ' (internet)'}</option>`).join(''));
     el.onchange = () => { st[key] = el.value; St.save(); const v = vs.find((x) => x.name === el.value); if (v) speakSeq([{ text: 'Guten Tag, so klinge ich.', voice: v }]); }; } });
+  $('#ttsro').onclick = () => { toldNoVoice = false; say('Bună ziua! Învăț limba germană.', 'ro'); };
   $('#ttsd').onclick = () => say('Anna: Hallo, wie geht es dir?\nBen: Danke, gut. Und dir?\nAnna: Auch gut, danke!');
   const inst = $('#inst'); if (inst) inst.onclick = openVoiceInstall;
   $('#prov').onchange = (e) => { st.aiProvider = e.target.value; St.save(); $('#model').placeholder = AI.DEFAULT_MODELS[st.aiProvider]; };
@@ -3372,8 +3380,8 @@ DialogHub.tab = 'cards';
 // ---- ascultare pe drum: română → pauză (spui tu) → germană de două ori → exemplu, fără să atingi telefonul
 function driveItems(src) {
   const rate = St.settings().ttsRate || 0.9; const c = St.S().cards; const ch = curChapter();
-  const word = (w) => ({ top: w.ro, main: w.de, sub: w.ex, seq: [{ text: strip(w.ro).replace(/\([^)]*\)/g, ''), lang: 'ro-RO', rate: 1, pause: 2800 }, { text: w.de, rate, pause: 1200 }, { text: w.de, rate, pause: 700 }, ...(w.ex ? [{ text: w.ex, rate, pause: 1500 }] : [])] });
-  const phr = (p) => ({ top: p.ro, main: p.de, sub: '', seq: [{ text: p.ro.replace(/…/g, ''), lang: 'ro-RO', rate: 1, pause: 1500 + p.de.length * 60 }, { text: p.de, rate, pause: 1500 }, { text: p.de, rate, pause: 1500 }] });
+  const word = (w) => ({ top: w.ro, main: w.de, sub: w.ex, seq: [{ text: roSpoken(w.ro), lang: 'ro-RO', rate: 1, pause: 2800 }, { text: w.de, rate, pause: 1200 }, { text: w.de, rate, pause: 700 }, ...(w.ex ? [{ text: w.ex, rate, pause: 1500 }] : [])] });
+  const phr = (p) => ({ top: p.ro, main: p.de, sub: '', seq: [{ text: roSpoken(p.ro), lang: 'ro-RO', rate: 1, pause: 1500 + p.de.length * 60 }, { text: p.de, rate, pause: 1500 }, { text: p.de, rate, pause: 1500 }] });
   if (src === 'words') {
     const l = shuffle(WORDS.filter((w) => packOn(w) && c[w.id]?.reps && !c[w.id].known));
     return (l.length >= 10 ? l : [...l, ...shuffle(ch.words.filter((w) => packOn(w) && !l.includes(w)))]).slice(0, 40).map(word);
@@ -3852,7 +3860,7 @@ function rescheduleReminders() {
 // ---------------------------------------------------------------- pornire
 document.addEventListener('click', (e) => {
   const el = e.target.closest('.say');
-  if (el && !el.closest('.lesson')) { e.stopPropagation(); const t = el.dataset.say || el.textContent; if (el.dataset.rate) sayAt(t, +el.dataset.rate); else say(t); }
+  if (el && !el.closest('.lesson')) { e.stopPropagation(); const t = el.dataset.say || el.textContent; if (el.dataset.rate) sayAt(t, +el.dataset.rate); else say(t, el.dataset.lang); }
 }, true);
 
 let lastAct = Date.now();

@@ -2,6 +2,6 @@
   "name": "deutsch-voice-check",
   "version": "1.0.0",
   "private": true,
-  "description": "Plugin Capacitor local: înregistrează vocea și recunoaște textul din aceeași înregistrare",
+  "description": "Plugin Capacitor local: înregistrează vocea și recunoaște textul din aceeași înregistrare; citește textul românesc cu voce românească",
   "capacitor": { "android": { "src": "android" } }
 }

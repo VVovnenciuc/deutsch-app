@@ -3,6 +3,10 @@ import { Capacitor, registerPlugin } from './vendor/capacitor-core.js';
 
 export const isNative = Capacitor.isNativePlatform();
 const TTS = isNative ? registerPlugin('TextToSpeech') : null;
+// alt motor pentru română: cel german poate rămâne pe vocea germană dacă româna lipsește
+const SL = isNative ? registerPlugin('SpeakLang') : null;
+let onNoVoice = () => {};
+export const whenNoVoice = (f) => { onNoVoice = f; };
 const App = isNative ? registerPlugin('App') : null;
 
 // ---- ieșirea audio „trează”
@@ -53,7 +57,10 @@ async function utter(my, text, { rate = 0.9, lang = 'de-DE', pitch = 1, voice = 
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   if (my !== seq) return false;
   let run;
-  if (TTS) {
+  const foreign = !/^de/i.test(lang);
+  if (SL && foreign) {
+    run = SL.speak({ text: t, lang, rate }).then((r) => { if (r?.missing) onNoVoice(lang); return true; }, (e) => { console.warn('SpeakLang', e); return true; });
+  } else if (TTS) {
     const o = { text: t, lang, rate, pitch, volume: 1.0, category: 'playback' };
     if (voice && Number.isInteger(voice.i)) o.voice = voice.i;
     run = TTS.speak(o).then(() => true, (e) => { console.warn('TTS', e); return true; });
@@ -62,7 +69,7 @@ async function utter(my, text, { rate = 0.9, lang = 'de-DE', pitch = 1, voice = 
       const u = new SpeechSynthesisUtterance(t);
       u.lang = lang; u.rate = rate; u.pitch = pitch;
       const vs = speechSynthesis.getVoices(); const v = (voice && vs[voice.i]) || vs.find((x) => x.lang && x.lang.startsWith(lang.slice(0, 2)));
-      if (v) u.voice = v;
+      if (v) u.voice = v; else if (foreign && vs.length) { onNoVoice(lang); r(true); return; } // mai bine nimic decât cu accent german
       u.onend = () => r(true); u.onerror = () => r(true);
       speechSynthesis.speak(u);
       if (!vs.length) setTimeout(() => r(true), 300 + t.length * 20); // browser fără voci: nu rămânem blocați
@@ -71,7 +78,7 @@ async function utter(my, text, { rate = 0.9, lang = 'de-DE', pitch = 1, voice = 
   return (await Promise.race([run, cancelled])) && my === seq;
 }
 async function hush() {
-  try { if (TTS) await TTS.stop(); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  try { if (TTS) await Promise.all([TTS.stop(), SL.stop()].map((p) => p.catch(() => {}))); else if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
 
 export async function speak(text, rate = 0.9) {
