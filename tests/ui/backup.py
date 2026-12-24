@@ -33,7 +33,8 @@ async def main():
             pg.on('pageerror', lambda e: errs.append(str(e)))
             for s in init: await pg.add_init_script(s)
             await pg.goto(U); await pg.wait_for_selector('#nav'); await pg.wait_for_timeout(400); return pg
-        res = lambda pg: pg.inner_text('#bkres')
+        # emoji-urile din text sunt imagini cu alt; se citesc la un loc cu textul
+        res = lambda pg: pg.evaluate("() => { const c = document.querySelector('#bkres').cloneNode(true); c.querySelectorAll('img').forEach((i) => i.replaceWith(i.alt)); return c.textContent; }")
         async def says(pg, t):
             for _ in range(40):
                 if t in await res(pg): return

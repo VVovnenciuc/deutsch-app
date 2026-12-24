@@ -1,5 +1,7 @@
 # Pictogramele aplicației
 
+**Din v2.0.13** pe ecran apar seturile din `www/img/sets/` (alese în Setări → Aspect). Fișierele de aici rămân doar rezervă, dacă un set nu se încarcă, și numele lor leagă emoji-ul de pictogramă.
+
 Ca să schimbi o imagine: înlocuiește fișierul `.svg` cu altul **cu același nume** (format pătrat, ideal 48×48 sau mai mare, fundal inclus). Merge orice SVG; pentru PNG schimbă și extensia în `www/js/icons.js`.
 
 - `nav-*.svg` = bara de jos (Azi, Curs, Antrenament, Profesor, Progres)

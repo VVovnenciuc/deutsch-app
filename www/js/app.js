@@ -6,6 +6,7 @@ import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, s
 import { dialogLines, plainLines, compareSpeech } from './speech.js';
 import { langOf, roSpoken } from './lang.js';
 import { watchIcons } from './icons.js';
+import { initLook, lookCard } from './look.js';
 import * as AI from './ai.js';
 import * as Gen from './gen.js';
 import * as C from './conj.js';
@@ -17,7 +18,7 @@ import { ROLEPLAYS, SPRECHEN } from '../data/speaking.js';
 import * as Sup from './support.js';
 import * as Pr from './progress.js';
 import { TITLES, CHEERS } from '../data/cheers.js';
-import { CONTACT, FEEDBACK, HOWTO, PRIVACY } from '../data/about.js';
+import { CONTACT, FEEDBACK, HOWTO, PRIVACY, CREDITS } from '../data/about.js';
 import { STORY, STORY_ASK, STORY_SHORT, TIERS, KOFI, NEXT_FEATURE, THANKS, LABS } from '../data/support.js';
 const { IRREG } = C;
 
@@ -3057,11 +3058,13 @@ function Settings(restoredText = null) {
         <button id="impt" class="ghost wide">Restaurează din text</button></details>
       <button id="reset" class="danger wide">Șterge tot progresul</button>
     </div>
+    <div id="lookset"></div>
     <button class="step" id="about"><span class="ic">👋</span><span class="st"><b>Despre aplicație</b><span class="muted">cum o folosești · scrie-mi o sugestie${Sup.available() ? ' · ☕ susține aplicația' : ''}</span></span><span class="chev">›</span></button>
     <p class="muted small center">VV Deutsch ${APP_VERSION} · ${WORDS.length} cuvinte · ${LESSONS.length} lecții · ${Object.keys(GITEM).length} exerciții de gramatică</p>`;
   const num = (v, d) => (isNaN(+v) ? d : +v);
   $('#npd').onchange = (e) => { st.newPerDay = Math.max(5, Math.min(80, num(e.target.value, 20))); St.save(); };
   bindDomainPicker();
+  lookCard($('#lookset'));
   $('#about').onclick = () => go(About);
   $('#nmode').onchange = (e) => { const v = e.target.value; if (v === 'ask') st.newModeRemember = false; else { st.newMode = v; st.newModeRemember = true; } St.save(); };
   // direcția și procentul de tastare contează doar la cartonașe
@@ -3733,6 +3736,7 @@ function About() {
     ${HOWTO.map(([ic, t, x], i) => `<div class="card tip1"><h3>${i + 1}. ${ic} ${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}
     ${THANKS.length ? `<div class="card"><h3>❤️ Mulțumiri</h3><p>${THANKS.map(esc).join(' · ')}</p></div>` : ''}
     <p class="muted small center">${esc(PRIVACY)}</p>
+    <p class="muted small center">${esc(CREDITS)}</p>
     <p class="muted small center">VV Deutsch ${APP_VERSION}</p>`;
   const b = $('#sup'); if (b) b.onclick = () => go(Support);
   $('#cpm').onclick = async () => { try { await navigator.clipboard.writeText(CONTACT); toast('✅ Adresa a fost copiată'); } catch (e) { toast('Ține apăsat pe adresă ca s-o copiezi'); } };
@@ -3893,6 +3897,7 @@ onBackButton(() => {
   return false;
 });
 watchIcons(view);
+await initLook();
 root(Home);
 if (sessionStorage.getItem('restored')) { sessionStorage.removeItem('restored'); toast(`✅ Progres restaurat: ⭐ ${St.S().game.xp} puncte, 🔥 serie ${St.streak()}`); }
 onRestoredFile({ opened: (t) => go(Settings, t), failed: (m) => toast('❌ ' + m), content: () => St.exportData(APP_VERSION), saved: () => toast('✅ Backup salvat') });

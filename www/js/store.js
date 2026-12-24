@@ -22,6 +22,7 @@ const DEFAULTS = {
     typingInReview: 35, // % din repetări puse ca tastare RO→DE
     autoAudio: true,
     ttsRate: 0.9,
+    look: { bg: 'live', color: 'negru', custom: '#7aa7e8', town: 1, scene: 'ilustratie', city: 'auto', weather: 'auto', time: 'auto', icons: 'glass', nav: 'island', nanim: 'ios' }, // aspectul (js/look.js)
     aiProvider: 'claude',
     aiKey: '',
     aiModel: '',

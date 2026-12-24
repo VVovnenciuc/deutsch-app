@@ -38,7 +38,7 @@ async def main():
             await pg.click('#yes'); await pg.wait_for_timeout(200)
             assert await pg.locator('a.tier').count() == 3 and (await pg.locator('a.tier').first.get_attribute('href')).startswith('https://ko-fi.com/test')
             await pg.screenshot(path=f'{SHOTS}/sup_niveluri.png', full_page=True)
-            await pg.fill('#code', 'greșit'); await pg.click('#codeok'); await pg.wait_for_timeout(200); assert '❌' in await pg.inner_text('#coderes')
+            await pg.fill('#code', 'greșit'); await pg.click('#codeok'); await pg.wait_for_timeout(200); assert await pg.locator('#coderes img[alt="❌"]').count() == 1
             await pg.fill('#code', 'kaffee test'); await pg.click('#codeok'); await pg.wait_for_timeout(600)
             assert 'Vielen herzlichen Dank' in await txt(pg); await pg.screenshot(path=f'{SHOTS}/sup_danke.png', full_page=True)
             await pg.click('#fin'); await pg.wait_for_timeout(200); assert 'Sesiunea de azi' in await txt(pg)

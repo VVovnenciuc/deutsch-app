@@ -1,0 +1,1188 @@
+/* Aspectul aplicației, peste css/app.css. Atributele data-* de pe <html> le pune js/look.js. */
+[data-look='on'] {
+  background: var(--base);
+  color: var(--text);
+}
+[data-look='on'] body {
+  background: transparent;
+  color: var(--text);
+}
+#lookbg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+[data-look='on'] body.driving {
+  background: #000;
+}
+[data-tone='light'] {
+  color-scheme: light;
+  --text: #141a24;
+  --muted: #4b5567;
+  --line: rgba(20, 30, 55, 0.13);
+  --card: rgba(255, 255, 255, 0.74);
+  --bg: rgba(255, 255, 255, 0.62);
+  --solid: #fff;
+  --ok: #158049;
+  --mid: #a86a00;
+  --bad: #c22f2f;
+  --okbg: #d9f3e4;
+  --midbg: #fdf0cb;
+  --badbg: #fbdfdf;
+  --m: #1b62bd;
+  --f: #c42a4c;
+  --n: #157a45;
+  --edge: rgba(255, 255, 255, 0.95);
+  --under: rgba(30, 45, 85, 0.13);
+}
+[data-tone='dark'] {
+  color-scheme: dark;
+  --text: #f4f6fb;
+  --muted: #c3cbdb;
+  --line: rgba(255, 255, 255, 0.17);
+  --card: rgba(255, 255, 255, 0.1);
+  --bg: rgba(255, 255, 255, 0.09);
+  --solid: color-mix(in srgb, var(--base) 82%, #fff);
+  --ok: #4bd08c;
+  --mid: #f0b941;
+  --bad: #ff8585;
+  --okbg: rgba(48, 190, 116, 0.24);
+  --midbg: rgba(240, 180, 50, 0.2);
+  --badbg: rgba(255, 90, 90, 0.22);
+  --m: #8bbcff;
+  --f: #ff93a6;
+  --n: #6be0a0;
+  --edge: rgba(255, 255, 255, 0.34);
+  --under: rgba(0, 0, 0, 0.32);
+}
+[data-look='on'] {
+  --primary: var(--link);
+  --radius: 20px;
+}
+
+/* bara de sus */
+[data-look='on'] #top {
+  background: color-mix(in srgb, var(--base) 62%, transparent);
+  color: var(--text);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+[data-look='on'] .hud {
+  background: var(--card);
+  color: var(--text);
+}
+[data-look='on'][data-tone='light'] #top .icon img {
+  filter: brightness(0) opacity(0.75);
+}
+
+/* suprafețe */
+[data-look='on'] .card,
+[data-look='on'] .tile,
+[data-look='on'] .step,
+[data-look='on'] .topic,
+[data-look='on'] .gtile {
+  box-shadow: 0 6px 20px -10px var(--under);
+}
+[data-look='on'] .sheet {
+  background: var(--solid);
+}
+[data-look='on'] .step.next {
+  border: 2px solid var(--btn);
+  box-shadow: 0 8px 24px -10px var(--btn);
+}
+[data-look='on'][data-tone='dark'] .step.next {
+  border-color: var(--link);
+}
+[data-look='on'] .step.done {
+  opacity: 0.82;
+}
+[data-look='on'] .msg.assistant {
+  background: var(--card);
+}
+[data-look='on'] .composer {
+  background: color-mix(in srgb, var(--base) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+[data-look='on'] .streakwarn {
+  color: var(--mid);
+}
+[data-look='on'] select option {
+  background: var(--solid);
+  color: var(--text);
+}
+[data-look='on'] #toast {
+  background: var(--text);
+  color: var(--base);
+}
+[data-look='on'] .colbar {
+  background: var(--btn);
+}
+[data-look='on'] .colbar.mid {
+  background: #e09a20;
+}
+[data-look='on'] .colbar.bad {
+  background: #d84545;
+}
+[data-look='on'] .b-learn {
+  background: var(--btn);
+}
+[data-look='on'][data-tone='dark'] :is(.formula, .bdg.on) {
+  background: var(--bg);
+}
+[data-look='on'][data-tone='dark'] :is(.heat i:not([class]), .heatleg i:not([class])) {
+  background: rgba(255, 255, 255, 0.13);
+}
+[data-look='on'][data-tone='dark'] :is(.okc) {
+  color: var(--ok);
+}
+[data-look='on'][data-tone='dark'] :is(.badc, .gtab .hi) {
+  color: var(--bad);
+}
+[data-look='on'][data-tone='dark'] :is(.tx.rich.hl .w.n, .hlk.n) {
+  background: rgba(250, 220, 80, 0.3);
+}
+[data-look='on'][data-tone='dark'] :is(.ab-m, .big-btn.r4) {
+  background: #2f6fd0;
+}
+[data-look='on'][data-tone='dark'] .ab-f {
+  background: #c43a56;
+}
+[data-look='on'][data-tone='dark'] .ab-n {
+  background: #1d8550;
+}
+[data-look='on'] .r1 {
+  background: #c23535;
+}
+[data-look='on'] .r2 {
+  background: #a86a00;
+}
+[data-look='on'] .r3 {
+  background: #177f49;
+}
+[data-look='on'] .r4 {
+  background: var(--btn);
+}
+
+/* butoane */
+[data-look='on'] :is(.primary, .ghost, .danger, .opt, .chip, .rate button, .ab, .ab-r, .big-btn, .tile, .step, .mode, .seg button, .hud) {
+  transition:
+    transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1),
+    background 0.25s,
+    border-color 0.25s;
+}
+[data-look='on'] :is(button.primary, .ghost, .danger, .opt, .chip, .rate button, .ab, .ab-r, .big-btn, button.tile, .step, .mode, .hud):active:not(:disabled) {
+  transform: scale(0.965);
+}
+[data-look='on'] :is(.primary, .chip.on, .seg button.on, .msg.user) {
+  background: var(--btn);
+  color: #fff;
+  border-color: transparent;
+}
+[data-look='on'] :is(.primary, .ghost, .danger) {
+  border-radius: 16px;
+}
+[data-look='on'] .chip {
+  border-radius: 999px;
+}
+[data-look='on'] .ghost {
+  background: var(--bg);
+}
+/* sticlă lichidă: muchie luminoasă sus, muchie închisă jos, lumină care alunecă */
+[data-btn='glass'] {
+  --rim:
+    inset 0 1.2px 0.6px var(--edge), inset 1px 0 0.6px color-mix(in srgb, var(--edge) 55%, transparent),
+    inset 0 -1px 1px color-mix(in srgb, var(--edge) 45%, transparent), inset 0 -7px 12px -8px var(--under);
+}
+[data-btn='glass'] :is(.card, .tile, .step, .topic, .gtile):not(.sheet) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--card) 100%, #fff 6%), var(--card) 45%);
+  box-shadow:
+    var(--rim),
+    0 8px 24px -12px var(--under);
+}
+[data-btn='glass'] :is(.ghost, .chip, .opt, .mode, .seg, .hud) {
+  border-color: transparent;
+  box-shadow:
+    var(--rim),
+    0 3px 10px -5px var(--under);
+}
+[data-btn='glass'] :is(.primary, .chip.on, .seg button.on) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--btn) 88%, #fff), var(--btn) 55%, color-mix(in srgb, var(--btn) 90%, #000));
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1.4px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 24px -10px var(--btn);
+}
+[data-btn='glass'] .primary {
+  border-radius: 999px;
+}
+[data-btn='glass'] .ghost {
+  border-radius: 999px;
+}
+[data-btn='glass'] .primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.2) 50%, transparent 58%);
+  translate: -100% 0;
+  animation: glint 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes glint {
+  0%,
+  72% {
+    translate: -100% 0;
+  }
+  100% {
+    translate: 100% 0;
+  }
+}
+[data-btn='glass'] .opt.good {
+  background: var(--okbg);
+  border-color: var(--ok);
+}
+[data-btn='glass'] .opt.bad {
+  background: var(--badbg);
+  border-color: var(--bad);
+}
+
+/* bara de jos. Sticla stă pe ::before, ca lentila să poată îndoi și pictogramele, nu doar pagina din spate */
+[data-look='on'] #nav {
+  touch-action: none;
+  user-select: none;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+[data-look='on'] #nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-look='on'] #nav button {
+  position: relative;
+  z-index: 1;
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 6px 0 5px;
+  min-width: 0;
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+[data-look='on'] #nav button:is(.on, .hot) {
+  color: var(--link);
+}
+[data-look='on'] #nav button.on {
+  font-weight: 650;
+}
+[data-look='on'] #nav button > img {
+  display: none;
+}
+.nvi {
+  width: 25px;
+  height: 25px;
+  display: block;
+  position: relative;
+  margin-bottom: 1px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.nvi svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  transition: opacity 0.2s;
+}
+.nvi svg + svg {
+  opacity: 0;
+}
+:is(.on, .hot) .nvi svg {
+  opacity: 0;
+}
+:is(.on, .hot) .nvi svg + svg {
+  opacity: 1;
+}
+[data-look='on'][data-tone='dark'] #nav button:is(.on, .hot) {
+  color: #fff;
+}
+#lens,
+#lens2 {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  display: block;
+  will-change: transform;
+}
+#lens {
+  z-index: 0;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+[data-tone='dark'] #lens {
+  background: rgba(255, 255, 255, 0.17);
+}
+#lens2 {
+  z-index: 2;
+  opacity: 0;
+}
+[data-nav='island'] #nav {
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: min(calc(100% - 28px), 440px);
+  padding: 5px;
+  border-radius: 999px;
+  transition:
+    width 0.42s cubic-bezier(0.3, 1.2, 0.4, 1),
+    scale 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+[data-nav='island'] #nav::before {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--solid) 58%, transparent);
+  -webkit-backdrop-filter: blur(9px) saturate(1.7);
+  backdrop-filter: blur(9px) saturate(1.7);
+  box-shadow:
+    inset 0 1.2px 0.6px var(--edge),
+    inset 0 -1px 0.8px color-mix(in srgb, var(--edge) 60%, transparent),
+    inset 0 0 0 0.8px var(--under),
+    0 12px 32px -8px rgba(10, 15, 35, 0.35);
+}
+[data-nav='island'][data-btn='glass'] #nav.refr::before {
+  background: color-mix(in srgb, var(--solid) 42%, transparent);
+  backdrop-filter: blur(5px) url(#lgf) saturate(1.8);
+}
+[data-nav='island'] #view {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+[data-nav='island'] .sticky {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+[data-nav='island'] #toast {
+  bottom: 104px;
+}
+[data-nav='island'] .composer {
+  bottom: 0;
+  padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
+[data-nav='full'] #nav::before {
+  background: color-mix(in srgb, var(--solid) 80%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  border-top: 1px solid var(--line);
+}
+/* 1. iOS 27: la atingere pastila se ridică și devine picătură de sticlă care mărește ce e sub ea */
+[data-nanim='ios'][data-nav='island'] #nav.press {
+  scale: 1.025;
+}
+[data-nanim='ios'] #lens {
+  opacity: calc(1 - 0.8 * var(--u, 0));
+}
+[data-nanim='ios'] #lens2 {
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02) 40%, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: saturate(1.3) brightness(1.06);
+  backdrop-filter: saturate(1.3) brightness(1.06);
+  box-shadow:
+    inset 0 1.4px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1.2px 1px rgba(255, 255, 255, 0.7),
+    inset 1.5px 0 2px rgba(120, 200, 255, 0.45),
+    inset -1.5px 0 2px rgba(255, 150, 200, 0.4),
+    inset 0 0 0 0.7px rgba(20, 30, 60, 0.22),
+    0 8px 22px -4px rgba(10, 15, 40, 0.38);
+}
+[data-lg][data-nanim='ios'] #lens2 {
+  backdrop-filter: url(#lgl) saturate(1.35) brightness(1.05);
+}
+[data-mini][data-nav='island'] #nav {
+  width: min(calc(100% - 120px), 300px);
+}
+[data-nanim='ios'] #nav button {
+  transition:
+    color 0.25s,
+    font-size 0.3s;
+}
+[data-mini] #nav button {
+  font-size: 0;
+  padding: 8px 0 6px;
+}
+/* 2. jeleu */
+[data-nanim='jelly'] #lens {
+  background: color-mix(in srgb, var(--btn) 24%, transparent);
+}
+[data-tone='dark'][data-nanim='jelly'] #lens {
+  background: rgba(255, 255, 255, 0.22);
+}
+[data-nanim='jelly'] .on .nvi {
+  transform: scale(1.1);
+}
+[data-nanim='jelly'][data-nav='full'] #lens {
+  bottom: auto;
+  height: 32px;
+  top: 3px;
+}
+/* 3. bulă care sare */
+[data-nanim='bounce'] #lens {
+  width: 54px;
+  height: 54px;
+  top: -17px;
+  bottom: auto;
+  background: var(--btn);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.6),
+    0 0 0 5px color-mix(in srgb, var(--solid) 70%, transparent),
+    0 10px 20px -6px var(--btn);
+}
+[data-nanim='bounce'] #nav .on .nvi {
+  transform: translateY(-19px) scale(1.12);
+  color: #fff;
+}
+[data-nanim='bounce'] .nvi {
+  transition: transform 0.5s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+[data-nanim='bounce'][data-nav='full'] #lens {
+  top: -19px;
+}
+/* 4. reflector */
+[data-nanim='glow'] #lens {
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+  background: radial-gradient(60% 75% at 50% 0, color-mix(in srgb, var(--link) 55%, transparent), transparent);
+}
+[data-nanim='glow'] #lens::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24%;
+  right: 24%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--link);
+  box-shadow: 0 0 12px 1px var(--link);
+}
+[data-tone='dark'][data-nanim='glow'] #lens {
+  background: radial-gradient(60% 75% at 50% 0, rgba(255, 255, 255, 0.4), transparent);
+}
+[data-tone='dark'][data-nanim='glow'] #lens::after {
+  background: #fff;
+  box-shadow: 0 0 14px 2px #fff;
+}
+/* 5. pastila cu nume */
+[data-nanim='label'] #nav button {
+  flex: 1 1 0;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0;
+  font-size: 0;
+  min-height: 46px;
+  padding: 0;
+  transition:
+    flex-grow 0.42s cubic-bezier(0.3, 1.2, 0.4, 1),
+    color 0.25s;
+}
+[data-nanim='label'] #nav button.on {
+  flex-grow: 2.5;
+  font-size: 14px;
+  gap: 7px;
+  color: #fff;
+}
+[data-nanim='label'] .nvi {
+  margin: 0;
+  flex: none;
+}
+[data-nanim='label'] #lens {
+  background: var(--btn);
+  box-shadow:
+    inset 0 1.4px 1px rgba(255, 255, 255, 0.5),
+    0 6px 16px -6px var(--btn);
+}
+
+/* pictograme */
+.emo {
+  width: 1.25em;
+  height: 1.25em;
+  display: inline-block;
+  vertical-align: -0.27em;
+  margin: 0 0.08em;
+}
+.big-emoji .emo {
+  width: 1.5em;
+  height: 1.5em;
+}
+.tn > .emo {
+  width: 34px;
+  height: 34px;
+}
+[data-look='on']:not([data-icons='flat']) :is(.primary, .chip.on, .msg.user, .rate, .ab-r) .emo {
+  filter: brightness(0) invert(1);
+}
+[data-look='on'] .step .ic {
+  width: 38px;
+}
+[data-look='on'] .step .pic {
+  width: 38px;
+  height: 38px;
+}
+[data-look='on'] .tn .pic {
+  width: 38px;
+  height: 38px;
+}
+
+/* fără bară de derulare */
+[data-look='on'],
+[data-look='on'] * {
+  scrollbar-width: none;
+}
+[data-look='on']::-webkit-scrollbar,
+[data-look='on'] *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* titlul ca Dynamic Island */
+[data-look='on'] #title {
+  cursor: pointer;
+  flex: 0 1 auto;
+  margin-right: auto;
+  padding: 5px 24px 5px 12px;
+  margin-left: -4px;
+  border-radius: 99px;
+  background: var(--card);
+  font-size: 16px;
+  position: relative;
+}
+[data-look='on'] #back:not([hidden]) + #title {
+  margin-left: -6px;
+}
+[data-look='on'] #srch {
+  margin-left: 0;
+  padding: 2px 4px;
+}
+[data-look='on'] #title::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border: solid;
+  border-width: 0 1.8px 1.8px 0;
+  rotate: 45deg;
+  translate: 0 -70%;
+  opacity: 0.6;
+}
+[data-look='on'][data-btn='glass'] #title {
+  box-shadow: var(--rim);
+}
+
+.fly {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* aplicația mai vie: orașul */
+.scene {
+  margin: -16px -16px 14px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  height: 214px;
+  background: #9fc4ff;
+  -webkit-tap-highlight-color: transparent;
+}
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.scene > p {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  pointer-events: none;
+  z-index: 2;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.12);
+}
+.scene small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.s-3d {
+  cursor: grab;
+  height: 250px;
+}
+.dio,
+.dio canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.scgh {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.scgh p {
+  display: none;
+}
+.scene .ly {
+  transform: translate(calc(var(--px, 0) * var(--d) * 1px), calc(var(--py, 0) * (1 - var(--d)) * 1px));
+  transition: transform 0.3s ease-out;
+}
+.scene .hartie .ly {
+  filter: drop-shadow(0 -1.5px 3px rgba(20, 20, 60, 0.28));
+}
+.scene .neon .ly {
+  filter: drop-shadow(0 0 2.5px rgba(130, 170, 255, 0.75));
+}
+#train {
+  transition: transform 2.6s cubic-bezier(0.3, 0, 0.15, 1);
+}
+.rum {
+  animation: rum 0.5s steps(2) infinite;
+}
+@keyframes rum {
+  50% {
+    transform: translateY(0.4px);
+  }
+}
+.wh {
+  animation: sp 1.1s linear infinite;
+}
+@keyframes sp {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cl {
+  animation: drift linear infinite;
+}
+@keyframes drift {
+  from {
+    transform: translateX(-90px);
+  }
+  to {
+    transform: translateX(440px);
+  }
+}
+.tw {
+  animation: tw 2.6s ease-in-out infinite;
+}
+@keyframes tw {
+  50% {
+    opacity: 0.22;
+  }
+}
+.ping {
+  animation: ping 1.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes ping {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.met {
+  opacity: 0;
+  animation: met 11s linear infinite 2s;
+}
+@keyframes met {
+  0%,
+  90% {
+    transform: translate(60px, 12px);
+    opacity: 0;
+  }
+  91% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: translate(250px, 70px);
+    opacity: 0;
+  }
+}
+.sway {
+  animation: sway 5s ease-in-out infinite;
+}
+@keyframes sway {
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.flag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: flag 1.6s ease-in-out infinite;
+}
+@keyframes flag {
+  50% {
+    transform: skewY(8deg) scaleX(0.88);
+  }
+}
+.wv {
+  animation: wv 5s ease-in-out infinite;
+}
+@keyframes wv {
+  50% {
+    transform: translateX(16px);
+    opacity: 0.1;
+  }
+}
+.sail {
+  animation: sail 46s linear infinite;
+}
+.sail.b2 {
+  animation-duration: 64s;
+  animation-delay: -30s;
+}
+@keyframes sail {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(430px);
+  }
+}
+.bob {
+  animation: bob 3.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(2.4px) rotate(0.7deg);
+  }
+}
+.ball {
+  animation: ball 70s linear infinite alternate;
+}
+@keyframes ball {
+  from {
+    transform: translate(120px, 62px);
+  }
+  to {
+    transform: translate(330px, 22px);
+  }
+}
+.cable {
+  animation: cab 26s ease-in-out infinite alternate;
+}
+@keyframes cab {
+  from {
+    transform: translate(20px, 92px);
+  }
+  to {
+    transform: translate(370px, 45px);
+  }
+}
+.trol {
+  animation: trol 9s ease-in-out infinite alternate;
+}
+@keyframes trol {
+  to {
+    transform: translateX(26px);
+  }
+}
+.rad {
+  animation: sp 48s linear infinite;
+}
+.gon {
+  animation: sp 48s linear infinite reverse;
+}
+.brd {
+  animation: brd 38s linear infinite;
+}
+@keyframes brd {
+  from {
+    transform: translate(-50px, 78px);
+  }
+  50% {
+    transform: translate(200px, 48px);
+  }
+  to {
+    transform: translate(450px, 70px);
+  }
+}
+.rn {
+  animation: rn 0.8s linear infinite;
+}
+@keyframes rn {
+  to {
+    transform: translate(-70px, 250px);
+  }
+}
+.sn {
+  animation: sn 8s linear infinite;
+}
+@keyframes sn {
+  50% {
+    transform: translate(14px, 112px);
+  }
+  to {
+    transform: translate(-6px, 224px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+.opt.good {
+  animation: pop 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.opt.bad {
+  animation: shake 0.4s;
+}
+.fb {
+  animation: rise 0.35s both;
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.04);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.hero .bar > div {
+  background: linear-gradient(90deg, var(--ok), color-mix(in srgb, var(--ok) 60%, #fff), var(--ok));
+  background-size: 200% 100%;
+  animation: flow 3s linear infinite;
+}
+@keyframes flow {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* cardul din Setări */
+.lkset .seg {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 6px 0 14px;
+}
+.lkset .seg button {
+  font-size: 14px;
+  padding: 10px 4px;
+}
+.sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.sw > * {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  padding: 0;
+}
+.sw .on {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+.sw input {
+  appearance: none;
+  overflow: hidden;
+  background: conic-gradient(#f77, #fd6, #7e8, #6cf, #a8f, #f77);
+}
+.sw input::-webkit-color-swatch-wrapper {
+  padding: 9px;
+}
+.sw input::-webkit-color-swatch {
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-look='on'] *,
+  [data-look='on'] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-look='on'] ::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+[data-look='on'] body {
+  overflow-x: clip;
+}
+#iscr {
+  position: fixed;
+  inset: 0;
+  z-index: 69;
+  background: rgba(4, 6, 14, 0.34);
+  backdrop-filter: blur(5px);
+}
+#isle {
+  position: fixed;
+  z-index: 70;
+  overflow: hidden;
+  border-radius: 34px;
+  background: #000;
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.13),
+    0 26px 60px -14px rgba(0, 0, 0, 0.75);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+[data-isle='glass'] #isle {
+  background: linear-gradient(160deg, rgba(40, 48, 78, 0.62), rgba(12, 16, 34, 0.72));
+  backdrop-filter: blur(26px) saturate(1.9);
+  box-shadow:
+    inset 0 1.4px 0.8px rgba(255, 255, 255, 0.6),
+    inset 1px 0 0.8px rgba(255, 255, 255, 0.22),
+    inset 0 -1.2px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -16px 24px -18px rgba(255, 255, 255, 0.3),
+    0 26px 60px -14px rgba(0, 0, 0, 0.6);
+}
+.isb {
+  padding: 18px 22px 12px;
+  display: grid;
+  gap: 15px;
+}
+.ist {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.isi {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+}
+.isi svg {
+  width: 23px;
+  height: 23px;
+}
+#isle small {
+  display: block;
+  color: #bcc5da;
+  font-size: 13px;
+  line-height: 1.3;
+}
+#isle h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  text-wrap: balance;
+  transform-origin: 0 50%;
+  color: #fff;
+}
+.ism {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #ccd4e6;
+}
+.ism strong {
+  color: #fff;
+  font-size: 16px;
+}
+#isle .ring {
+  flex: none;
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+}
+.ring svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.ring circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 6;
+}
+.ring .rp {
+  stroke: #5fe0a0;
+  stroke-linecap: round;
+}
+#isle .ring b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.isw {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  color: #bcc5da;
+}
+.isw i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.13);
+}
+.isw .on i {
+  background: linear-gradient(160deg, #ffc45c, #ff7a3d);
+}
+.isw .td {
+  color: #fff;
+  font-weight: 700;
+}
+.isw .td i {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.isa {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+.isa button {
+  min-height: 48px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+}
+.isa button:first-child {
+  background: var(--btn);
+  box-shadow: inset 0 1px 0.6px rgba(255, 255, 255, 0.45);
+}
+.isa button:active {
+  scale: 0.96;
+}
+.isg {
+  width: 38px;
+  height: 4px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.34);
+  margin: 0 auto;
+}
+.isi svg:not(:last-child) {
+  display: none;
+}
+
+/* culoarea butonului ales, slab, în sticla de sus */
+#tint {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 190px;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 42%, transparent), color-mix(in srgb, var(--tc) 16%, transparent) 45%, transparent);
+}
+[data-look='on'] :is(#title, .hud) {
+  transition:
+    background-color 0.45s ease-out,
+    box-shadow 0.45s ease-out;
+}
+[data-tint] :is(#title, .hud) {
+  background: color-mix(in srgb, var(--tc) 46%, var(--card));
+  box-shadow:
+    var(--rim),
+    0 0 14px -2px color-mix(in srgb, var(--tc) 60%, transparent);
+  transition-duration: 0.12s;
+}
+[data-look='on'] .hud.pop {
+  animation-name: hudpop2;
+}
+@keyframes hudpop2 {
+  40% {
+    transform: scale(1.09);
+  }
+}
+
+/* Setări: mostrele de pictograme și orașul mic */
+.lkset > b {
+  display: block;
+  margin-top: 16px;
+}
+.lkset > b + .seg {
+  margin-top: 6px;
+}
+.lkprev .scene {
+  margin: 0 0 6px;
+  border-radius: 16px;
+  height: 190px;
+}
+.lkprev .s-3d {
+  height: 210px;
+}
+.lkico {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.lkico button {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 10px 6px;
+  font-size: 14px;
+  min-height: 76px;
+}
+.lkico button.on {
+  border-color: var(--link);
+  box-shadow: 0 0 0 1px var(--link);
+}
+.lkico span {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  min-height: 28px;
+  margin-bottom: 6px;
+}
+.lkico img {
+  width: 28px;
+  height: 28px;
+}

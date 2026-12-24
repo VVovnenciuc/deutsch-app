@@ -89,7 +89,7 @@ export const ICONS = {
 };
 const key = (s) => s.replace(/\uFE0F/g, '').trim();
 const MAP = Object.fromEntries(Object.entries(ICONS).map(([e, n]) => [key(e), n]));
-const img = (n, cls) => { const i = new Image(); i.src = `img/icons/${n}.svg`; i.alt = ''; i.className = cls; return i; };
+const img = (n, cls) => { const i = new Image(); i.src = `img/icons/${n}.svg`; i.alt = ''; i.className = cls; i.dataset.n = n; return i; };
 // Înlocuiește emoji-urile din locurile de pictogramă cu imaginile din fișiere (dacă nu există imagine, rămâne emoji-ul).
 export function decorate(root) {
   root.querySelectorAll('.ic, .tn, .big-emoji').forEach((el) => {

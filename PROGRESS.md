@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.12** (textul românesc se citește cu voce românească).
+- Ultimul release: **v2.0.13** (aspectul nou: sticlă, fundal viu, orașul de pe Azi, cardul „Aspect” din Setări).
 - Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
@@ -25,10 +25,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 ## Teste
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
-  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, voices (română / germană la citit), speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), about („Despre aplicație”, ecranele de final), reviewmode (modul de repetare, „Nu știu” la plasare), trap, cult, pron, feat, right, b1, warm, variants.
+  Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, voices (română / germană la citit), speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), about („Despre aplicație”, ecranele de final), look (aspectul: bara trasă cu degetul, insula, culoarea la notare, cardul „Aspect”), reviewmode (modul de repetare, „Nu știu” la plasare), trap, cult, pron, feat, right, b1, warm, variants.
   `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `voices.py`, `domains.py`, `support.py`, `backup.py`, `about.py` și `reviewmode.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `voices.py`, `domains.py`, `support.py`, `backup.py`, `about.py`, `look.py` și `reviewmode.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
@@ -45,6 +45,10 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `compareSpeech`: terminațiile contează; numerele, „zu Hause/zuhause”, „geht's” și cuvintele care sună la fel (seid/seit) nu sunt greșeli; „halb neun” = „8:30 Uhr” (telefonul scrie orele cu cifre).
   - Probat pe emulator Android 14 (GitHub Actions, voce sintetică): `com.google.android.tts` recunoaște corect în sub 1 s și păstrează greșelile de gramatică; merge doar cu `EXTRA_SEGMENTED_SESSION`. Neverificat: telefonul și vocea lui Victor.
   - Permisiunile de microfon se adaugă în workflow după `cap add android`.
+- **Aspect** (`js/look.js`, `css/look.css` peste `app.css`): alegerile stau în `settings().look`; `initLook()` se așteaptă înainte de primul ecran, `lookCard()` face cardul din Setări. Paleta (text, butoane, contrast) se calculează din culoarea fundalului. `MutationObserver` pune pictogramele, orașul și stelele la fiecare ecran nou.
+  - Reguli de la Victor: nimic nou la aspect fără aprobarea lui; în Setări doar ce cere explicit; fără animație între meniuri; butoane doar din sticlă; fără bară de derulare; valorile de pornire sunt cele din `store.js`.
+  - Orașul: `js/look/scene2d.js` (ilustrație, hârtie, neon) și `js/vendor/scene3d.js` (three.js, încărcat doar la „Machetă 3D”; sursa în `tools/scene3d.src.js`, se face cu esbuild `--bundle --minify --format=esm`).
+  - Seturi: `img/sets/*.json` (SVG brut, `l`/`d`/`t`/`td` = deschis, întunecat, în text; `.m` = partea care se mișcă). Emoji-urile din text devin `img.emo` cu `alt`, deci `innerText` din teste nu le mai conține.
 - **Pictograme**: `www/img/icons/*.svg` (lista în `CITESTE.md`), legătura emoji → fișier în `js/icons.js`; `watchIcons` le pune automat în `.ic`, `.tn`, `.big-emoji` și titlurile `h3.sec`. Victor le poate înlocui cu același nume. Iconița aplicației: `assets/`.
 - **Examene**: `data/examsets.js` (seturi: lesen, hoeren cu `plays`, schreiben, sprechen), textele în `exams.js` + `exams2.js`. De câte ori se aud textele: B1 și C1 verificate la Goethe; A1, A2, B2 neverificate în sursă.
 - Recapitulare: `recapGroup` (câte 3 capitole pe nivel). „Cuvinte de știut înainte”: `preTeach`.
@@ -121,3 +125,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.10 | modul de repetare a cuvintelor la alegere (tastare, alegere multiplă, traducere propoziție, mix sau cartonașe), „Nu știu” la testul de plasare și la repetare |
 | v2.0.11 | vorbire: un singur buton de înregistrare care arată imediat ce s-a înțeles, cu greșelile marcate; recunoaștere din înregistrare, cu mai multe motoare; comparare mai precisă |
 | v2.0.12 | răspunsurile și propozițiile în română se citesc cu voce românească (învățare, repetare, exerciții, „Ascultare pe drum”); test de voce română în Setări |
+| v2.0.13 | aspect nou: fundal animat cu 20 de culori, butoane de sticlă, bara de jos cu 5 animații care se trage cu degetul, insula din titlu, 6 orașe în 4 stiluri, 4 seturi de pictograme, culoarea notei în sticla de sus; totul în Setări → Aspect |

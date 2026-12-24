@@ -60,8 +60,8 @@ async def main():
                     if await pg.locator('#fix').count(): break
                     await pg.click('#go'); await wait()
                 return await txt()
-            v = await exam(40); assert 'Încă nu' in v and 'De lucrat: ✍️ Schreiben (40%)' in v and await pg.locator('.cmp').count() == 0, v
-            v = await exam(80); assert 'Promovat!' in v and '📈' in v and await pg.locator('.confetti').count() == 1, v
+            v = await exam(40); assert 'Încă nu' in v and 'De lucrat:' in v and 'Schreiben (40%)' in v and await pg.locator('.cmp').count() == 0, v
+            v = await exam(80); assert 'Promovat!' in v and await pg.locator('.confetti').count() == 1, v
             await pg.wait_for_timeout(4700); await shot('examen_final'); await pg.click('#fix'); await wait(); assert 'Promovat' not in await txt() and errs == [], errs
             # după o pauză de 3 zile
             await pg.evaluate("()=>{const t=window.__t;const s=t.St.S();s.days={[t.St.dayKey(Date.now()-4*864e5)]:{time:900,xp:40,ok:20,bad:2,steps:{}}};s.game.freezes=0;s.cards['x']=undefined;delete s.cards['x'];t.CHAPTERS[0].words.slice(0,5).forEach(w=>s.cards[w.id]={reps:3,s:20,due:Date.now()+9e8,last:Date.now()-4e8,ivl:9});t.root(t.Home)}"); await wait()
