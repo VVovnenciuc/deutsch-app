@@ -13,6 +13,7 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.util.Locale;
+import java.util.MissingResourceException;
 import java.util.Set;
 
 /**
@@ -124,7 +125,16 @@ public class SpeakLangPlugin extends Plugin {
     }
 
     private static boolean speaks(Voice v, Locale l) {
-        return v != null && v.getLocale() != null && new Locale(v.getLocale().getLanguage()).getISO3Language().equals(l.getISO3Language());
+        return v != null && v.getLocale() != null && iso3(v.getLocale()).equals(iso3(l));
+    }
+
+    // unele motoare scriu „ron”, altele „ro”
+    private static String iso3(Locale l) {
+        try {
+            return l.getISO3Language();
+        } catch (MissingResourceException e) {
+            return l.getLanguage();
+        }
     }
 
     private void ended(String id) {
