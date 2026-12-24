@@ -26,9 +26,8 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - `node tests/run.mjs`: conținut + logică (obligatoriu înainte de push).
 - `tests/ui/*.py`: Playwright (`pip install playwright --break-system-packages && playwright install chromium`). Fiecare pornește singur un server pe `www/`. Capturile ajung în `$SHOTS` (implicit `/tmp/uishots/`). AI-ul e simulat prin rutarea `api.anthropic.com`. Rulează-le doar la schimbări de interfață.
   Suite: ui, chap, swipe, wr, tx, tgt2, gram2, c1g, c1x, st, nav, xp, lib, srch, sp, voices (română / germană la citit), speak (vorbire, examen complet, plasare, recapitulare; plugin-uri native simulate), domains (vocabular la alegere), support (susținere, felicitări), backup (salvare/restaurare din fișier, plugin simulat), about („Despre aplicație”, ecranele de final), look (aspectul: bara trasă cu degetul, insula, culoarea la notare, cardul „Aspect”), reviewmode (modul de repetare, „Nu știu” la plasare), trap, cult, pron, feat, right, b1, warm, variants.
-  `right.py` pică din v2.0.2 sau mai devreme: selectorul `.step[data-i]` nu mai există pe ecranul Azi (testul e vechi, nu aplicația).
   Suitele vechi folosesc porturi fixe (8096–8111), unele comune: nu le rula în paralel dacă au același port.
-  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `voices.py`, `domains.py`, `support.py`, `backup.py`, `about.py`, `look.py` și `reviewmode.py` acceptă `CHROME=/cale/chrome`.
+  Alt Chromium decât cel al Playwright: doar `warm.py`, `variants.py`, `speak.py`, `voices.py`, `domains.py`, `support.py`, `backup.py`, `about.py`, `look.py`, `right.py` și `reviewmode.py` acceptă `CHROME=/cale/chrome`.
 
 ## Arhitectură (pe scurt)
 - `www/index.html`: nav cu 5 tab-uri, Azi / Curs / Antrenament (`cards`) / Profesor / Progres; în header `#srch` și `#hud`.
