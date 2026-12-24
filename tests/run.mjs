@@ -204,6 +204,18 @@ console.log(`Generate OK: ${gens.length}`);
   if (St.isMissed(itemKey(bad))) err('răspunsul corect nu șterge greșeala');
 }
 
+// limba în care se citește un text: tot ce e german rămâne german, traducerile se citesc în română
+{
+  const { langOf, roSpoken } = await import('../www/js/lang.js');
+  const P = CHAPTERS.flatMap((c) => c.phrases);
+  const de = [...WORDS.flatMap((w) => [w.de, w.ex, w.ex2]), ...TEXTS.flatMap((t) => t.de.split('\n')), ...P.map((p) => p.de), ...CHAPTERS.flatMap((c) => c.oral).flatMap((q) => [q.de, q.model])].filter(Boolean);
+  const ro = [...WORDS.flatMap((w) => [w.exRo, w.ex2Ro]), ...P.map((p) => p.ro)].filter(Boolean);
+  const a = de.filter((x) => langOf(x) !== 'de'), b = ro.filter((x) => langOf(x) !== 'ro');
+  if (a.length) err(`text german citit în română: ${a.slice(0, 5).join(' | ')}`);
+  if (b.length) err(`text românesc citit în germană: ${b.slice(0, 5).join(' | ')}`);
+  if (roSpoken('a merge / a se duce (pe jos)') !== 'a merge, a se duce') err('roSpoken: ' + roSpoken('a merge / a se duce (pe jos)'));
+}
+
 // vorbire: dialoguri cu personaje, compararea a ceea ce s-a auzit, întrebări orale
 {
   const { dialogLines, compareSpeech } = await import('../www/js/speech.js');
