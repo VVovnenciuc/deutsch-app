@@ -213,6 +213,17 @@ console.log(`Generate OK: ${gens.length}`);
   if (compareSpeech('Ich möchte einen Kaffee, bitte.', ['ich möchte einen kaffee bitte']).score !== 1) err('compareSpeech: punctuația nu trebuie să conteze');
   const c = compareSpeech('Ich möchte einen Kaffee.', ['ich möchte einen tee']);
   if (c.score >= 1 || c.words.filter((w) => !w.ok).map((w) => w.w.replace(/\W/g, '')).join() !== 'Kaffee') err('compareSpeech: cuvântul greșit nu e marcat');
+  const same = [['Ich bin zu Hause.', 'ich bin zuhause'], ['Der Zug fährt um 8:30 Uhr.', 'der Zug fährt um 8.30 Uhr'], ['Ich bin fünfunddreißig Jahre alt.', 'ich bin 35 Jahre alt'],
+    ['Das kostet 15 Euro.', 'das kostet fünfzehn €'], ['Seit wann seid ihr hier?', 'seid wann seit ihr hier'], ['Wie geht es dir?', "wie geht's dir"], ['Ich habe einen Bruder.', 'ich habe 1 Bruder'],
+    ['Heute ist der dritte Mai.', 'heute ist der 3. Mai'], ['Herr Meyer wohnt hier.', 'Herr Maier wohnt hier'], ['Ich muss um halb neun in Hamburg sein.', 'ich muss um 8:30 Uhr in Hamburg sein'], ['Es ist Viertel vor acht.', 'es ist 19:45 Uhr'], ['Der Zug kommt um zehn nach drei.', 'der Zug kommt um 3:10 Uhr'], ['Der Film beginnt um zwanzig Uhr.', 'der Film beginnt um 20:00 Uhr'],
+    ['Er ist 1990 geboren.', 'er ist neunzehnhundertneunzig geboren']];
+  for (const [a, b] of same) if (compareSpeech(a, [b]).score !== 1) err(`compareSpeech: „${b}” trebuia acceptat pentru „${a}”`);
+  const bad = (x) => x.filter((w) => !w.ok).map((w) => w.w.replace(/[^\p{L}]/gu, '')).join();
+  for (const [a, b, ma, mb] of [['Ich mache einen langen Spaziergang.', 'ich mache eine lange Spaziergang', 'einen,langen', 'eine,lange'], ['Es ist schön.', 'es ist schon', 'schön', 'schon'],
+    ['Ich gehe nach Hause.', 'ich gehe jetzt nach Hause', '', 'jetzt'], ['Ich gehe heute ins Kino.', 'ich gehe ins Kino', 'heute', ''], ['Ich komme um halb neun.', 'ich komme um 9:30 Uhr', 'neun', 'zehn'], ['Ich arbeite hier.', 'ich arbeiten hier', 'arbeite', 'arbeiten']]) {
+    const r = compareSpeech(a, [b]); if (r.score >= 1 || bad(r.words) !== ma || bad(r.said) !== mb) err(`compareSpeech: greșeli marcate greșit la „${b}”: ${bad(r.words)} / ${bad(r.said)}`);
+  }
+  if (compareSpeech('Guten Tag!', ['guten Tag', 'guter Tag']).score !== 1 || compareSpeech('Guten Tag!', ['guter Tag', 'guten Tag']).score !== 1) err('compareSpeech: nu alege cea mai bună variantă');
   let n = 0;
   for (const ch of CHAPTERS) { if ((ch.oral || []).length < 2) err(`capitol fără întrebări orale: ${ch.id}`); for (const q of ch.oral || []) { n++; if (!q.de || !q.ro || !q.model) err(`întrebare orală incompletă: ${ch.id}`); } }
   for (const [lv, E] of Object.entries(EXAMS)) for (const id of E.sets.flatMap((x) => x.sprechen)) if (!SPRECHEN.some((x) => x.id === id && x.level === lv && x.model)) err(`Sprechen lipsă: ${id}`);

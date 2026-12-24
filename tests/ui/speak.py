@@ -1,4 +1,4 @@
-# Vorbire și ecranele noi din v2.0.4: înregistrare, „Am fost înțeles?”, dialog cu rol, pe drum, cuvinte înainte de text,
+# Vorbire și ecranele noi din v2.0.4: înregistrare cu verificare, dialog cu rol, pe drum, cuvinte înainte de text,
 # recapitulare, examen complet (setul 2), plasare, role-play cu voce. Pluginurile native și AI-ul sunt simulate.
 import asyncio, os, http.server, threading, functools, json
 from playwright.async_api import async_playwright
@@ -9,18 +9,24 @@ class H(http.server.SimpleHTTPRequestHandler):
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=WWW))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 INIT = """
-window.heardNext = null; window.spoken = [];
+window.heardNext = null; window.spoken = []; window.voice = { heard: null, old: false, engines: [] };
 window.CapacitorCustomPlatform = { name: 'android' };
 const H = (name, ...ms) => ({ name, methods: ms.map((m) => ({ name: m, rtype: m === 'addListener' ? 'callback' : 'promise' })) });
 window.Capacitor = {
   PluginHeaders: [H('TextToSpeech', 'speak', 'stop', 'getSupportedVoices'), H('App', 'addListener', 'exitApp'),
     H('LocalNotifications', 'checkPermissions', 'requestPermissions', 'cancel', 'schedule'),
+    H('VoiceCheck', 'start', 'stop', 'recognize'),
     H('SpeechRecognition', 'available', 'start', 'stop', 'checkPermissions', 'requestPermissions', 'addListener')],
   nativeCallback: async () => 'cb',
   nativePromise: async (plugin, m, o) => {
     if (plugin === 'TextToSpeech' && m === 'speak') { spoken.push(o); await new Promise((r) => setTimeout(r, 20)); return {}; }
     if (plugin === 'TextToSpeech' && m === 'getSupportedVoices') return { voices: [{ lang: 'de-DE', name: 'de-a', voiceURI: 'de-a' }, { lang: 'de-DE', name: 'de-b', voiceURI: 'de-b' }] };
     if (plugin === 'SpeechRecognition') { if (m === 'available') return { available: true }; if (m === 'start') { await new Promise((r) => setTimeout(r, 60)); if (heardNext === null) throw new Error('No match'); return { matches: [heardNext] }; } return { speechRecognition: 'granted' }; }
+    if (plugin === 'VoiceCheck') {
+      if (m === 'stop') return { audio: 'UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=' };
+      if (m === 'recognize') { await new Promise((r) => setTimeout(r, 60)); if (voice.old) return { unsupported: true }; voice.engines.push(o.engine); return { matches: voice.heard[o.engine], error: 0, next: o.engine + 1 < voice.heard.length ? o.engine + 1 : -1 }; }
+      return {};
+    }
     return { display: 'denied' };
   } };
 """
@@ -47,12 +53,23 @@ async def main():
         await pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html'); await pg.wait_for_timeout(500)
         async def shot(k): await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}sp_{k}.png', full_page=True)
         T = lambda t: pg.click(f'#nav [data-tab={t}]')
-        # 1. dialog: am fost înțeles?
+        # 1. dialog: te înregistrezi, te poți asculta și vezi greșelile
         await T('cards'); await pg.click('#speak'); await pg.click('#dlg'); await pg.click('[data-dl] >> nth=0'); await pg.click('#who button >> nth=1'); await pg.click('#go'); await pg.wait_for_timeout(400)
-        assert await pg.locator('[data-v=ear]').count(), 'lipsește butonul „Am fost înțeles?”'
-        await pg.evaluate("heardNext = 'ja bitte ich bin'"); await pg.click('[data-v=ear]'); await shot('heard')
-        print('înțeles:', (await pg.locator('.vres').first.inner_text()).replace('\n', ' | ')[:200])
-        await pg.evaluate('heardNext = null'); await pg.click('[data-v=ear]'); await pg.wait_for_timeout(300)
+        assert not await pg.locator('[data-v=ear], [data-v=cmp]').count(), 'butoanele vechi au rămas'
+        mine = await pg.locator('.card .big').first.inner_text(); words = mine.split()
+        async def record(heard, old=False):
+            await pg.evaluate('([h, o]) => { voice.heard = h; voice.old = o; voice.engines = []; }', [heard, old])
+            await pg.click('[data-v=rec]'); await pg.wait_for_timeout(100); assert 'Oprește' in await pg.locator('[data-v=rec]').inner_text()
+            await pg.click('[data-v=rec]'); await pg.wait_for_timeout(500)
+            assert await pg.locator('[data-v=me]').is_visible(), 'nu te poți asculta'
+            return (await pg.locator('.vres').inner_text()).replace('\n', ' | ')
+        r = await record([[' '.join(['falsch'] + words[1:])]]); print('cu greșeală:', r); await shot('heard')
+        assert await pg.locator('[data-h=said] .miss').all_inner_texts() == ['falsch'] and await pg.locator('[data-h=model] .miss').all_inner_texts() == [words[0]], r
+        r = await record([['falsch'], [mine]]); print('al doilea motor:', r); assert 'Perfect' in r and await pg.evaluate('voice.engines') == [0, 1], r
+        r = await record([[]]); assert 'Nu am înțeles nimic' in r, r
+        r = await record([], old=True); await pg.evaluate('(t) => { heardNext = t; }', mine); await pg.click('[data-v=ear]'); await pg.wait_for_timeout(300)
+        assert 'Perfect' in await pg.locator('.vres').inner_text(), 'Android vechi: verificarea separată'
+        await pg.evaluate('heardNext = null')
         # 2. două voci la un dialog
         await pg.evaluate('spoken.length = 0'); await T('lessons'); await pg.click('.chap >> nth=0'); 
         await pg.locator('[data-tx]', has_text='Im Deutschkurs').first.click(); await pg.click('#m-read'); await shot('preteach')

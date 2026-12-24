@@ -112,21 +112,56 @@ export async function germanVoices() {
 // ---- microfonul: înregistrare (rămâne doar în memoria telefonului) și recunoașterea vorbirii
 let rec = null;
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
-export async function startRecording() {
+const VC = isNative ? registerPlugin('VoiceCheck') : null;
+// check = înregistrarea va fi și verificată (checkRecording): pe Android merge prin pluginul local, care păstrează sunetul brut
+export async function startRecording({ check = false } = {}) {
   await stopSpeech(); stopPlayback();
   if (rec) await stopRecording();
+  if (VC && check) { await VC.start(); rec = { vc: true }; return; }
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const mr = new MediaRecorder(stream); const chunks = [];
   mr.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
   rec = { mr, stream, chunks }; mr.start();
+  webHeard = check && WebSR ? webListen() : null;
 }
 export function stopRecording() {
   const r = rec; rec = null;
   if (!r) return Promise.resolve(null);
+  if (r.vc) {
+    return VC.stop().then(({ audio }) => (audio ? URL.createObjectURL(new Blob([Uint8Array.from(atob(audio), (c) => c.charCodeAt(0))], { type: 'audio/wav' })) : null)).catch(() => null);
+  }
+  webHeard?.stop();
   return new Promise((res) => {
     r.mr.onstop = () => { r.stream.getTracks().forEach((t) => t.stop()); res(r.chunks.length ? URL.createObjectURL(new Blob(r.chunks, { type: r.mr.mimeType || 'audio/webm' })) : null); };
     try { r.mr.stop(); } catch (e) { r.stream.getTracks().forEach((t) => t.stop()); res(null); }
   });
+}
+// în browser: recunoașterea merge în paralel cu înregistrarea
+let webHeard = null;
+function webListen(lang = 'de-DE') {
+  const r = new WebSR(); r.lang = lang; r.maxAlternatives = 5; r.continuous = true;
+  let out = [], bad = false;
+  r.onresult = (e) => { out = [[...e.results].map((x) => x[0].transcript.trim()).join(' ')]; };
+  r.onerror = (e) => { if (e.error !== 'no-speech') bad = true; };
+  const done = new Promise((res) => { r.onend = () => res(bad && !out.length ? null : out); });
+  try { r.start(); } catch (e) { return null; }
+  return { done, stop: () => { try { r.stop(); } catch (e) { /* oprit deja */ } } };
+}
+// Ce s-a recunoscut în ultima înregistrare: lista de variante, [] dacă nu s-a auzit nimic,
+// null dacă telefonul nu poate recunoaște dintr-o înregistrare (Android sub 13). enough(variante) = nu mai întreba alt motor.
+export async function checkRecording(enough = () => true) {
+  if (!VC) return webHeard ? webHeard.done : null;
+  let all = [], error = 0, worked = false;
+  for (let engine = 0, tries = 0; engine >= 0 && tries < 3; tries++) {
+    const r = await VC.recognize({ engine, language: 'de-DE' });
+    if (r.unsupported) break;
+    if (r.error) error = r.error; else worked = true;
+    all = all.concat(r.matches || []);
+    if (all.length && enough(all)) break;
+    engine = r.next;
+  }
+  if (!worked && !all.length && (error === 1 || error === 2)) throw new Error('Verificarea are nevoie de internet sau de limba germană descărcată pe telefon. Înregistrarea o poți asculta.');
+  return worked || all.length ? all : null;
 }
 let player = null;
 export function stopPlayback() { if (player) { player.pause(); const f = player._end; player = null; if (f) f(); } }

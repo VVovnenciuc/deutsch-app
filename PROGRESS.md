@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.10** (modul de repetare la alegere, „Nu știu” la testul de plasare).
+- Ultimul release: **v2.0.11** (vorbire: înregistrarea se verifică singură, recunoaștere mai precisă).
 - Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
@@ -38,7 +38,12 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 - `conj.js`: motor de conjugare (11 timpuri + pasiv). `lexicon.js`: formă flexionată → cuvânt (dicționar la atingere).
 - `ai.js`: `AI.ask(system, msgs, {json,maxTokens})`, `AI.parseJSON`, `AI.configured()`; Claude sau Gemini cu cheia utilizatorului.
 - `native.js`: TTS, notificări (`@capacitor/local-notifications`). `warmAudio()` ține ieșirea audio trează (zgomot inaudibil prin WebAudio, 20 s după ultima atingere); la pornire „rece” `speak()` așteaptă până la 350 ms (`WARM_MS`).
-- **Voce** (`native.js`): `speak`, `speakSeq` (replici cu voci/pauze), `startRecording/stopRecording/playRecording` (getUserMedia + MediaRecorder; înregistrarea stă doar în memorie), `listen()` (`@capacitor-community/speech-recognition`), `keepAwake`. `speech.js` = funcții pure: `dialogLines` (format `Nume: replică`), `compareSpeech`. În app.js, `voiceBox(el, {text})` pune butoanele de înregistrare oriunde. Permisiunile de microfon se adaugă în workflow după `cap add android`.
+- **Voce** (`native.js`): `speak`, `speakSeq` (replici cu voci/pauze), `startRecording/stopRecording/playRecording` (înregistrarea stă doar în memorie), `checkRecording()` (ce s-a recunoscut în ultima înregistrare), `listen()` (`@capacitor-community/speech-recognition`: dictare, role-play, telefoane cu Android sub 13), `keepAwake`. `speech.js` = funcții pure: `dialogLines` (format `Nume: replică`), `compareSpeech`. În app.js, `voiceBox(el, {text})` pune butoanele de înregistrare oriunde. 
+  - Un singur buton „Înregistrează-te” (cerința lui Victor, v2.0.11): la oprire apar „Ascultă-te” și, dacă există `text`, ce s-a înțeles, cu greșelile marcate. Fără „Model, apoi eu” și fără „Am fost înțeles?”.
+  - Pluginul local `plugins/voice-check`: Android nu dă microfonul la două procese deodată, deci înregistrează PCM 16 kHz, apoi trimite aceeași înregistrare la recunoaștere (`EXTRA_AUDIO_SOURCE`, Android 13+), întâi la motoarele Google; dacă primul găsește greșeli, întreabă și alt motor. Sub Android 13 apare „Spune-o pentru verificare”. Fără `text` (întrebări orale, examen) rămâne MediaRecorder.
+  - `compareSpeech`: terminațiile contează; numerele, „zu Hause/zuhause”, „geht's” și cuvintele care sună la fel (seid/seit) nu sunt greșeli; „halb neun” = „8:30 Uhr” (telefonul scrie orele cu cifre).
+  - Probat pe emulator Android 14 (GitHub Actions, voce sintetică): `com.google.android.tts` recunoaște corect în sub 1 s și păstrează greșelile de gramatică; merge doar cu `EXTRA_SEGMENTED_SESSION`. Neverificat: telefonul și vocea lui Victor.
+  - Permisiunile de microfon se adaugă în workflow după `cap add android`.
 - **Pictograme**: `www/img/icons/*.svg` (lista în `CITESTE.md`), legătura emoji → fișier în `js/icons.js`; `watchIcons` le pune automat în `.ic`, `.tn`, `.big-emoji` și titlurile `h3.sec`. Victor le poate înlocui cu același nume. Iconița aplicației: `assets/`.
 - **Examene**: `data/examsets.js` (seturi: lesen, hoeren cu `plays`, schreiben, sprechen), textele în `exams.js` + `exams2.js`. De câte ori se aud textele: B1 și C1 verificate la Goethe; A1, A2, B2 neverificate în sursă.
 - Recapitulare: `recapGroup` (câte 3 capitole pe nivel). „Cuvinte de știut înainte”: `preTeach`.
@@ -113,3 +118,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.8 | backup și restaurare prin fișier (plugin Android nativ), confirmare cu ce e în fișier și ce e acum, mesaj clar la fiecare eroare; backupurile vechi ca text merg în continuare |
 | v2.0.9 | numele VV Deutsch, „Despre aplicație” cu poveste, 3 butoane de email și ghid, încurajări la lecție / capitol / examen, „Bine ai revenit” |
 | v2.0.10 | modul de repetare a cuvintelor la alegere (tastare, alegere multiplă, traducere propoziție, mix sau cartonașe), „Nu știu” la testul de plasare și la repetare |
+| v2.0.11 | vorbire: un singur buton de înregistrare care arată imediat ce s-a înțeles, cu greșelile marcate; recunoaștere din înregistrare, cu mai multe motoare; comparare mai precisă |

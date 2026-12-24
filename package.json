@@ -15,7 +15,8 @@
     "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
     "@capacitor/local-notifications": "^8.3.1",
-    "deutsch-backup-file": "file:plugins/backup-file"
+    "deutsch-backup-file": "file:plugins/backup-file",
+    "deutsch-voice-check": "file:plugins/voice-check"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5"

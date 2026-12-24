@@ -2,7 +2,7 @@ import * as St from './store.js';
 import { schedule, preview } from './fsrs.js';
 import { check, grade, dictCheck } from './check.js';
 import { WORDS, WORD, DOMAINS, DOMAIN, LESSONS, LESSON, GITEM, LEVELS, pluralOf, pluralOnly, ruleTitle, clozeOf, CHAPTERS, CHAPTER, WORD_CH, LESSON_CH, TEXTS, TEXT, EXAMS, WRITING, WRITE, FRIENDS, TRAP_LESSONS, TRAP, CULTURE, REGIONAL, CULT, PRON, PRONL } from './data.js';
-import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, saveFile, openFile, onRestoredFile } from './native.js';
+import { speak, speakSeq, stopSpeech, germanVoices, canRecord, startRecording, stopRecording, playRecording, stopPlayback, canListen, checkRecording, listen, stopListening, keepAwake, onBackButton, openVoiceInstall, isNative, scheduleReminders, reminderPermission, saveFile, openFile, onRestoredFile } from './native.js';
 import { dialogLines, plainLines, compareSpeech } from './speech.js';
 import { watchIcons } from './icons.js';
 import * as AI from './ai.js';
@@ -3160,13 +3160,13 @@ function shadowPool(level, chId) {
   for (const ch of CHAPTERS.filter((c) => c.level === level && (!chId || c.id === chId))) for (const p of ch.phrases || []) if (!/…/.test(p.de) && p.de.split(/\s+/).length >= 3) out.push({ de: p.de, ro: p.ro });
   return out;
 }
-// O propoziție de repetat: ascultă → repetă → înregistrează-te → compară. Întoarce 1–3 (greu / bine / ușor).
+// O propoziție de repetat: ascultă → repetă → înregistrează-te → vezi greșelile. Întoarce 1–3 (greu / bine / ușor).
 function shadowStep(tok, it, prog) {
   say(it.de);
   return screen(tok, `${progressHTML(prog)}
       <div class="card center"><div class="tag">Ascultă → repetă cu voce tare</div>
         <div class="row playbar"><button class="primary say" data-say="${esc(it.de)}">▶ Din nou</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="0.6">🐢</button><button class="ghost say" data-say="${esc(it.de)}" data-rate="1.15">⚡</button></div>
-        <p class="muted small">Ascultă fără să citești și repetă imediat, imitând melodia. Apoi înregistrează-te și compară.</p>
+        <p class="muted small">Ascultă fără să citești și repetă imediat, imitând melodia. Apoi înregistrează-te: te poți asculta și vezi ce s-a înțeles.</p>
         <button id="show" class="linkbtn">👁 Arată textul</button>
         <div id="txt" hidden><p class="big">${esc(it.de)}</p><p class="muted">${esc(it.ro)}</p></div>
         <div id="vb"></div></div>
@@ -3191,49 +3191,65 @@ async function ShadowRun(level) {
 }
 ShadowRun.tab = 'cards';
 
-// ---- microfonul: te înregistrezi și te compari cu modelul; „Am fost înțeles?” = recunoașterea vocală a telefonului
+// ---- microfonul: te înregistrezi, te asculți și vezi ce a înțeles telefonul, cu greșelile marcate
 const micMsg = (e) => (/denied|notallowed|permission/i.test(`${e?.name} ${e?.message}`) ? 'Permite accesul la microfon în setările telefonului.' : /notfound/i.test(String(e?.name)) ? 'Nu găsesc niciun microfon.' : e?.message || 'Microfonul nu merge.');
+// ce s-a recunoscut (cuvintele greșite cu roșu) și, dacă diferă, propoziția corectă cu ce a lipsit
+function heardHTML(r) {
+  const pct = Math.round(r.score * 100); const perfect = r.score === 1;
+  const verdict = perfect ? '🏆 Perfect' : pct >= 80 ? '✅ Aproape perfect' : pct >= 50 ? '🟡 Înțeles pe jumătate' : '❌ Greu de înțeles';
+  return `<p><b class="${pct >= 80 ? 'okc' : pct >= 50 ? '' : 'badc'}">${verdict} · ${pct}%</b></p>
+    <p class="muted">Ce s-a înțeles:</p><p class="heard" data-h="said">${r.said.map((w) => `<span class="${w.ok ? 'okc' : 'miss'}">${esc(w.w)}</span>`).join(' ')}</p>
+    ${perfect ? '' : `<p class="muted">Corect (atinge un cuvânt subliniat ca să-l auzi):</p><p class="heard" data-h="model">${r.words.map((w) => (w.ok ? esc(w.w) : `<span class="miss say" data-say="${esc(w.w.replace(/[^\p{L}\d-]/gu, ''))}">${esc(w.w)}</span>`)).join(' ')}</p>`}`;
+}
 function voiceBox(el, { text = '', onHeard } = {}) {
-  let url = null, on = false;
+  let url = null, on = false, turn = 0;
+  const check = !!text && canListen();
   el.className = 'vbox';
-  el.innerHTML = `<div class="row">${canRecord() ? '<button class="ghost" data-v="rec">🎙 Înregistrează-te</button>' : ''}<button class="ghost" data-v="me" hidden>▶ Eu</button>${text ? '<button class="ghost" data-v="cmp" hidden>⇄ Model, apoi eu</button>' : ''}</div>
-    ${text && canListen() ? '<button class="ghost wide" data-v="ear">👂 Am fost înțeles?</button>' : ''}<div class="vres small"></div>`;
+  el.innerHTML = `<div class="row">${canRecord() ? '<button class="ghost" data-v="rec">🎙 Înregistrează-te</button>' : ''}<button class="ghost" data-v="me" hidden>▶ Ascultă-te</button></div><div class="vres small"></div>`;
   const b = (k) => $(`[data-v="${k}"]`, el); const res = $('.vres', el);
   const rb = b('rec');
+  const show = (heard) => {
+    if (!heard.length) { res.innerHTML = '<p>Nu am înțeles nimic. Vorbește mai aproape de telefon și încearcă din nou.</p>'; return; }
+    const r = compareSpeech(text, heard);
+    const s = spStat(); s.said = (s.said || 0) + 1; St.save();
+    res.innerHTML = heardHTML(r);
+    if (onHeard) onHeard(r);
+  };
+  // telefoane cu Android sub 13: recunoașterea cere să mai spui o dată propoziția
+  const live = () => {
+    res.innerHTML = '<p>Telefonul acesta nu poate verifica înregistrarea. Mai spune propoziția o dată, ca să vezi greșelile.</p><button class="ghost wide" data-v="ear">👂 Spune-o pentru verificare</button>';
+    const eb = b('ear');
+    eb.onclick = async () => {
+      if (eb.classList.contains('recording')) { stopListening(); return; }
+      const my = ++turn;
+      eb.classList.add('recording'); eb.textContent = '👂 Vorbește acum…';
+      try { const heard = await listen(); if (el.isConnected && my === turn) show(heard); }
+      catch (e) { if (el.isConnected && my === turn) res.innerHTML = `<p>⚠️ ${esc(e.message)}</p>`; }
+    };
+  };
+  const verify = async () => {
+    const my = turn; res.innerHTML = '<p class="muted">⏳ Verific ce ai spus…</p>';
+    try {
+      const heard = await checkRecording((h) => compareSpeech(text, h).score === 1);
+      if (!el.isConnected || my !== turn) return;
+      if (heard) show(heard); else live();
+    } catch (e) { if (el.isConnected && my === turn) res.innerHTML = `<p>⚠️ ${esc(e.message)}</p>`; }
+  };
   if (rb) rb.onclick = async () => {
     rb.disabled = true;
     try {
       if (!on) {
-        await startRecording(); if (!el.isConnected) { stopRecording(); return; }
-        on = true; rb.textContent = '⏹ Oprește'; rb.classList.add('recording');
+        turn++; stopListening(); res.innerHTML = '';
+        await startRecording({ check }); if (!el.isConnected) { stopRecording(); return; }
+        on = true; b('me').hidden = true; rb.textContent = '⏹ Oprește'; rb.classList.add('recording');
       } else {
         url = await stopRecording(); on = false; rb.textContent = '🎙 Din nou'; rb.classList.remove('recording');
-        if (url) { b('me').hidden = false; if (b('cmp')) b('cmp').hidden = false; if (!text) playRecording(url); else b('cmp').click(); }
+        if (url) { b('me').hidden = false; if (check) verify(); else playRecording(url); }
       }
     } catch (e) { on = false; rb.textContent = '🎙 Înregistrează-te'; rb.classList.remove('recording'); toast('⚠️ ' + micMsg(e)); }
     rb.disabled = false;
   };
   b('me').onclick = () => { if (url) { stopSpeech(); playRecording(url); } };
-  if (b('cmp')) b('cmp').onclick = async () => { stopPlayback(); if (await say(text) && el.isConnected && url && !on) playRecording(url); };
-  const eb = b('ear');
-  if (eb) eb.onclick = async () => {
-    if (eb.classList.contains('recording')) { stopListening(); return; }
-    if (on && rb) { stopRecording(); on = false; rb.textContent = '🎙 Înregistrează-te'; rb.classList.remove('recording'); }
-    eb.classList.add('recording'); eb.textContent = '👂 Vorbește acum…'; res.innerHTML = '';
-    try {
-      const heard = await listen(); if (!el.isConnected) return;
-      if (!heard.length) res.innerHTML = '<p>Nu am auzit nimic. Vorbește mai aproape de telefon și încearcă din nou.</p>';
-      else {
-        const r = compareSpeech(text, heard); const pct = Math.round(r.score * 100);
-        const s = spStat(); s.said = (s.said || 0) + 1; St.save();
-        res.innerHTML = `<p><b class="${pct >= 80 ? 'okc' : pct >= 50 ? '' : 'badc'}">${pct >= 95 ? '🏆 Perfect înțeles' : pct >= 80 ? '✅ Înțeles bine' : pct >= 50 ? '🟡 Înțeles pe jumătate' : '❌ Greu de înțeles'} · ${pct}%</b></p>
-          <p class="heard">${r.words.map((w) => (w.ok ? `<span class="okc">${esc(w.w)}</span>` : `<span class="miss say" data-say="${esc(w.w.replace(/[^\p{L}\d-]/gu, ''))}">${esc(w.w)}</span>`)).join(' ')}</p>
-          <p class="muted">Telefonul a auzit: „${esc(r.heard)}”.${pct < 95 ? ' Atinge un cuvânt roșu ca să-l auzi, apoi mai încearcă.' : ''}</p>`;
-        if (onHeard) onHeard(r);
-      }
-    } catch (e) { if (el.isConnected) res.innerHTML = `<p>⚠️ ${esc(e.message)}</p>`; }
-    eb.classList.remove('recording'); eb.textContent = '👂 Încă o dată';
-  };
   return { url: () => url };
 }
 // Dictează într-un câmp de text (recunoașterea telefonului, fără AI). once = o singură replică.
