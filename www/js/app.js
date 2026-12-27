@@ -246,7 +246,7 @@ function askItem(tok, item, prog) {
       if (finished) return; finished = true;
       view._swipe = null;
       if (item.exam) { done({ res: r.res, given }); return; }
-      const label = r.res === 'ok' ? '✅ Corect!' : r.res === 'almost' ? '🟡 Aproape corect' : '❌ Greșit';
+      const label = r.res === 'ok' ? '✅ Corect' : r.res === 'almost' ? '🟡 Aproape corect' : '❌ Greșit';
       fb.innerHTML = `
         <div class="fb ${r.res}">
           <div class="fb-h">${label}</div>
@@ -522,13 +522,13 @@ function Home() {
       </div>
       <div class="bar"><div style="width:${Math.min(100, Math.round((t.xp || 0) / xpGoal() * 100))}%"></div></div>
       ${lost ? `<p class="small center streakwarn">👋 Bine ai revenit! ${nWords === 1 ? 'Cuvântul învățat a rămas' : `Cele ${Pr.nr(nWords, 'cuvânt', 'cuvinte')} învățate au rămas`}.${dueWords().length ? ' Începe cu o repetare scurtă.' : ' Continuă de unde ai rămas.'}</p>` : !St.isActive(t) ? `<p class="small center streakwarn">${St.streak() ? `🔥 Adună 10 puncte azi ca să-ți păstrezi seria de ${St.streak()} zile.` : '🔥 Adună 10 puncte azi și începi o serie nouă.'}</p>` : ''}
-      ${next ? `<button id="go" class="primary wide big">▶ ${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
+      ${next ? `<button id="go" class="primary wide big">${started ? 'Continuă' : 'Începe'} sesiunea<span class="sub">pasul ${blocks.indexOf(next) + 1}/${blocks.length} · ${esc(next.t)}</span></button>`
     : `<div class="center"><p>🎉 Sesiunea de azi e gata!</p><button id="more" class="primary wide">+ Încă puțin: următoarea lecție</button></div>`}
       <div class="chips goal">${GOALS.map((g) => `<button class="chip ${g === goal ? 'on' : ''}" data-g="${g}">${g} min</button>`).join('')}</div>
     </div>
     <h3 class="sec">Sesiunea de azi <span class="muted small">${doneN}/${blocks.length}</span></h3>
-    ${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
-      <span class="st"><b>${i + 1}. ${esc(b.t)}</b><span class="muted">${esc(b.s)}</span></span><span class="chev">›</span></button>`).join('')}
+    <div class="path">${blocks.map((b, i) => `<button class="step ${b.done ? 'done' : ''} ${b === next ? 'next' : ''}" data-b="${i}"><span class="ic">${b.done ? '✅' : b.ic}</span>
+      <span class="st"><b>${esc(b.t)}</b><span class="muted">${esc(b.s)}</span></span><span class="chev">›</span></button>`).join('')}</div>
     ${sk && sk.v < 0.8 ? `<button class="step" id="weak"><span class="ic">🎯</span><span class="st"><b>Punctul tău slab: ${esc(sk.name)}</b><span class="muted">${Math.round(sk.v * 100)}% — atinge ca să exersezi</span></span><span class="chev">›</span></button>` : ''}
     ${!myDomains().length && !st.domSeen ? `<button class="step" id="dompick"><span class="ic">🧰</span><span class="st"><b>Înveți germana pentru muncă?</b><span class="muted">alege vocabular pe domenii: medicină, construcții, IT …</span></span><span class="chev">›</span></button>` : ''}
     <p class="muted small center">Restul exercițiilor: Curs (capitolele) · Antrenament (pe abilități)</p>`;
@@ -559,10 +559,10 @@ function Cards() {
   view.innerHTML = `
     <h3 class="sec">📚 Vocabular</h3>
     <div class="tiles">
-      <button class="tile" id="rev"><span class="tn">${dueV}</span>🔁 Repetare</button>
-      <button class="tile" id="new"><span class="tn">${Math.max(0, st.newPerDay - t.newc)}</span>✨ Cuvinte noi</button>
+      <button class="tile" id="rev"><span class="tn">${dueV}</span>Repetare</button>
+      <button class="tile" id="new"><span class="tn">${Math.max(0, st.newPerDay - t.newc)}</span>Cuvinte noi</button>
       <button class="tile" id="typ"><span class="tn">⌨️</span>Tastare liberă</button>
-      <button class="tile" id="art"><span class="tn">${articleTodo()}</span>🎨 der · die · das</button>
+      <button class="tile" id="art"><span class="tn">${articleTodo()}</span>der · die · das</button>
       <button class="tile" id="deck"><span class="tn">🃏</span>Cartonașe libere</button>
       <button class="tile" id="gen"><span class="tn">🧩</span>Plural · conjugare</button>
     </div>
@@ -1084,7 +1084,7 @@ function articleCard(tok, w, prog, mode = 'art') {
       const chosen = b.dataset.a; const correct = chosen === right;
       $('#aw').outerHTML = wordHTML(w);
       say(w.de);
-      $('#afb').innerHTML = `<div class="fb ${correct ? 'ok' : 'wrong'}"><div class="fb-h">${correct ? '✅ Corect!' : `❌ Greșit — ai ales „${b.textContent}”`}</div>
+      $('#afb').innerHTML = `<div class="fb ${correct ? 'ok' : 'wrong'}"><div class="fb-h">${correct ? '✅ Corect' : `❌ Greșit — ai ales „${b.textContent}”`}</div>
         ${articleHint(w) ? `<div class="expl">${articleHint(w)}</div>` : ''}</div>${infoHTML(w)}${exampleHTML(w)}`;
       if (correct) {
         $('#aact').innerHTML = `
@@ -1138,7 +1138,7 @@ function DeckSetup() {
         <label>Câte <select id="cnt">${[10, 20, 50, 100, 0].map((n) => `<option value="${n}" ${n === d.count ? 'selected' : ''}>${n || 'Toate'}</option>`).join('')}</select></label>
         <label class="chk"><input id="shf" type="checkbox" ${d.shuffle ? 'checked' : ''}> Ordine aleatorie</label>
         <div class="muted small">${filtered().length} cuvinte disponibile</div>
-        <button id="go" class="primary wide">▶ Începe</button>
+        <button id="go" class="primary wide">Începe</button>
       </div>
       <p class="muted small">Aici exersezi liber, fără să schimbi programul de repetare. „✓ Știu sigur” scoate totuși cuvântul din repetări.</p>`;
     $$('#dir button').forEach((b) => b.onclick = () => { d.dir = b.dataset.v; St.save(); render(); });
@@ -1296,7 +1296,7 @@ function Lessons(lvArg) {
       return `<button class="step chap ${done ? 'done' : ''} ${ch === nextCh ? 'next' : ''}" data-id="${ch.id}">
           <span class="ic">${done ? '✅' : ch.icon || i + 1}</span>
           <span class="st"><b>${i + 1}. ${esc(ch.title)}</b>
-            <span class="muted">${s.words ? `📚 ${s.learned}/${s.words}` : ''}${s.les ? `${s.words ? ' · ' : ''}📘 ${s.lesDone}/${s.les}` : ''}${s.test ? ` · 🏁 ${Math.round(s.test.best * 100)}%` : ''}</span>
+            <span class="muted">${[s.words && `${s.learned}/${s.words} cuvinte`, s.les && `${s.lesDone}/${s.les} lecții`, s.test && `test ${Math.round(s.test.best * 100)}%`].filter(Boolean).join(' · ')}</span>
             <span class="bar thin"><span style="width:${Math.round(pct * 100)}%"></span></span></span>
           <span class="chev">›</span></button>${recapHTML(ch)}`;
     }).join('')}
@@ -1322,7 +1322,7 @@ function Chapter(id) {
     ${s.words ? `<h3 class="sec">${N()} · Vocabular <span class="muted small">${s.learned}/${s.words}</span></h3>
     <div class="card"><div class="bar"><div style="width:${s.words ? Math.round(100 * s.learned / s.words) : 0}%"></div></div>
       <div class="muted small">Teme: ${ch.topics.map(esc).join(' · ')}</div>
-      <div class="row"><button id="cnew" class="primary">✨ Cuvinte noi</button><button id="cdeck" class="ghost">🃏 Cartonașe</button><button id="clist" class="ghost">📚 Listă</button></div></div>` : ''}
+      <div class="row"><button id="cnew" class="primary">Cuvinte noi</button><button id="cdeck" class="ghost">Cartonașe</button><button id="clist" class="ghost">Listă</button></div></div>` : ''}
     ${s.les ? `<h3 class="sec">${N()} · Gramatică <span class="muted small">${s.lesDone}/${s.les}</span></h3>` : ''}
     ${ch.lessons.filter((x) => LESSON[x]).map((lid) => { const l = LESSON[lid]; const r = ls[lid];
       return `<button class="step ${r?.done ? 'done' : ''}" data-l="${lid}"><span class="ic">${r?.done ? '✅' : '📘'}</span>
@@ -2991,7 +2991,7 @@ function Domains() {
     ${mine.map((d) => { const n = d.words.filter(seen).length;
       return `<div class="card" data-d="${d.id}"><div class="row-sb"><b>${d.icon} ${esc(d.name)}</b><span class="muted">${n}/${d.words.length}</span></div>
         <div class="bar"><div style="width:${Math.round(100 * n / d.words.length)}%"></div></div>
-        <div class="row"><button class="primary" data-k="new">✨ Cuvinte noi</button><button class="ghost" data-k="deck">🃏 Cartonașe</button><button class="ghost" data-k="list">📚 Listă</button></div></div>`; }).join('')}
+        <div class="row"><button class="primary" data-k="new">Cuvinte noi</button><button class="ghost" data-k="deck">Cartonașe</button><button class="ghost" data-k="list">Listă</button></div></div>`; }).join('')}
     <div class="card form"><h3>${mine.length ? 'Alege domeniile' : 'În ce domeniu vrei să înveți?'}</h3>${domainPicker()}</div>`;
   $$('[data-d]').forEach((el) => {
     const d = DOMAIN[el.dataset.d];
@@ -3337,7 +3337,7 @@ async function DialogRole(id) {
   const pick = await screen(tok, `<div class="card"><h2>${esc(t.title)}</h2><p>Telefonul spune celelalte replici, tu le spui pe ale tale.</p>
       <h4>Cine ești?</h4><div class="seg" id="who">${names.map((n, i) => `<button data-n="${i}" class="${i ? '' : 'on'}">${esc(n)}</button>`).join('')}</div>
       <h4>Ce vezi?</h4><div class="seg" id="mode"><button data-m="de" class="on">Replica în germană</button><button data-m="ro">Doar traducerea</button></div></div>
-    <button id="go" class="primary wide">▶ Începe</button>`, (done) => {
+    <button id="go" class="primary wide">Începe</button>`, (done) => {
     let n = 0, m = 'de';
     $$('#who button').forEach((b) => b.onclick = () => { n = +b.dataset.n; $$('#who button').forEach((x) => x.classList.toggle('on', x === b)); });
     $$('#mode button').forEach((b) => b.onclick = () => { m = b.dataset.m; $$('#mode button').forEach((x) => x.classList.toggle('on', x === b)); });
@@ -3446,7 +3446,7 @@ function RolePlay(id) {
       <h4>Obiectivele tale</h4><ul>${r.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
       <h4>Fraze utile</h4><div class="phr">${r.phrases.map((p) => `<span class="chip say" data-say="${esc(p)}">${esc(p)}</span>`).join('')}</div>
       <p class="muted small">Răspunzi vorbind (telefonul scrie ce ai spus) sau tastând. Partenerul îți răspunde cu voce. La final primești o evaluare strictă.</p></div>
-    ${ai ? '<button id="go" class="primary wide">▶ Începe conversația</button>' : '<div class="card muted small">Pentru conversație ai nevoie de cheia API: Setări → Profesor AI.</div>'}`;
+    ${ai ? '<button id="go" class="primary wide">Începe conversația</button>' : '<div class="card muted small">Pentru conversație ai nevoie de cheia API: Setări → Profesor AI.</div>'}`;
   if (ai) $('#go').onclick = () => { back(); go(RolePlayChat, id); };
 }
 RolePlay.tab = 'cards';

@@ -25,7 +25,7 @@ async def main():
         look = lambda: pg.evaluate("async () => (await import('./js/store.js')).settings().look")
         root = lambda k: pg.evaluate("(k) => document.documentElement.dataset[k]", k)
         # valorile de pornire alese de Victor
-        l = await look(); assert (l['color'], l['bg'], l['town'], l['scene'], l['city'], l['weather'], l['time'], l['icons'], l['nav'], l['nanim']) == ('negru', 'live', 1, 'ilustratie', 'auto', 'auto', 'auto', 'glass', 'island', 'ios'), l
+        l = await look(); assert (l['color'], l['bg'], l['town'], l['scene'], l['city'], l['weather'], l['time'], l['icons'], l['nav'], l['nanim'], l['glass']) == ('negru', 'live', 1, 'ilustratie', 'auto', 'auto', 'auto', 'glass', 'island', 'ios', 1), l
         assert await pg.locator('.hero .scene svg').count() == 1 and await pg.evaluate("getComputedStyle(document.documentElement).scrollbarWidth") == 'none'
         # degetul tras pe bară: se deschide meniul deasupra căruia e lăsat
         cdp = await cx.new_cdp_session(pg); touch = lambda t, pts: cdp.send('Input.dispatchTouchEvent', {'type': t, 'touchPoints': [{'x': x, 'y': y} for x, y in pts]})
@@ -41,16 +41,28 @@ async def main():
         assert await pg.locator('#isle, #iscr').count() == 0
         # cartonaș: sticla de sus ia culoarea butonului, apoi revine
         await pg.click('.hero .primary'); await pg.click('#show'); await pg.click('.rate .r3'); await pg.wait_for_timeout(200)
-        assert await root('tint') == '1' and await pg.evaluate("document.documentElement.style.getPropertyValue('--tc')") == 'rgb(23, 127, 73)'; await pg.screenshot(path=SHOTS / 'notare.png')
+        assert await root('tint') == '1' and await pg.evaluate("document.documentElement.style.getPropertyValue('--tc')") == '#58bf87'; await pg.screenshot(path=SHOTS / 'notare.png')
         await pg.wait_for_timeout(900); assert await root('tint') is None
         assert await pg.locator('#hud img.emo').count() == 2, 'toate emoji-urile din contor devin pictograme'
         # Setări: cardul e ultimul, alegerile se aplică și rămân după repornire
         await pg.click('#gear'); await pg.wait_for_timeout(300); assert (await pg.locator('#view h3').all_inner_texts())[-1] == 'Aspect'
+        # fără imaginea orașului în Setări; sticla se alege la sfârșitul cardului, sub animația barei
+        assert await pg.locator('.lkset .scene, .lkset .lkprev').count() == 0
+        assert await pg.evaluate("[...document.querySelectorAll('.lkset [data-k]')].slice(-3).map((x) => x.dataset.k).join()") == 'nanim,glass,glass'
+        blur = lambda: pg.evaluate("getComputedStyle(document.querySelector('#nav'), '::before').backdropFilter")
+        assert await root('glass') == '1' and 'blur' in await blur()
+        await pg.evaluate("scrollTo(0, 0)"); await pg.wait_for_timeout(200); await pg.evaluate("scrollTo(0, 1e6)"); await pg.wait_for_timeout(700); assert await root('mini') == '1'
+        await pg.evaluate("document.querySelector('.lkset [data-k=glass][data-v=\\'0\\']').click()"); await pg.wait_for_timeout(700); assert await root('glass') == '0' and await blur() == 'none'
+        a, z = [await pg.locator(q).bounding_box() for q in ('#lens', '#nav .on')]; assert abs(a['x'] - z['x']) < 3, 'lentila stă pe meniul ales'
+        await pg.evaluate("document.querySelector('#nav [data-tab=home]').click()"); await pg.wait_for_timeout(300)
+        # stațiile: pașii zilei pe aceeași linie, accentul e galben cu text închis
+        assert await pg.locator('.path > .step[data-b]').count() >= 3 and await pg.evaluate("getComputedStyle(document.querySelector('#go')).backgroundColor") == 'rgb(240, 185, 58)'
+        await pg.click('#gear'); await pg.wait_for_timeout(200)
         for k, v in (('scene', 'neon'), ('city', 'koln'), ('weather', 'ploua'), ('time', 'noapte'), ('nanim', 'label')): await pg.select_option(f'.lkset [data-k={k}]', v); await pg.wait_for_timeout(150)
         assert [await b2.get_attribute('data-v') for b2 in await pg.locator('.lkico button').all()] == ['glass', 'grad', 'solar', 'flat']
         for k, v in (('icons', 'grad'), ('color', 'cer'), ('nav', 'full')): await pg.click(f'.lkset [data-k={k}][data-v={v}]'); await pg.wait_for_timeout(250)
         await pg.screenshot(path=SHOTS / 'aspect.png'); await pg.wait_for_timeout(500); await pg.reload(); await pg.wait_for_timeout(700)
-        l = await look(); assert (l['scene'], l['city'], l['weather'], l['time'], l['nanim'], l['icons'], l['color'], l['nav']) == ('neon', 'koln', 'ploua', 'noapte', 'label', 'grad', 'cer', 'full'), l
+        l = await look(); assert (l['scene'], l['city'], l['weather'], l['time'], l['nanim'], l['icons'], l['color'], l['nav'], l['glass']) == ('neon', 'koln', 'ploua', 'noapte', 'label', 'grad', 'cer', 'full', 0), l
         assert await root('tone') == 'light' and 'Köln' in await pg.inner_text('.scene')
         await pg.click('.scene'); await pg.wait_for_timeout(300); assert 'Köln' not in await pg.inner_text('.scene') and (await look())['city'] == 'koln', 'atingerea nu schimbă alegerea'
         await pg.click('#gear'); await pg.wait_for_timeout(200); await pg.click('.lkset [data-k=town][data-v="0"]'); await pg.wait_for_timeout(200); await pg.click('#nav [data-tab=home]'); await pg.wait_for_timeout(300)

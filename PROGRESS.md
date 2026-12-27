@@ -3,7 +3,7 @@
 Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele de care ai nevoie. Actualizează-l la fiecare release.
 
 ## Stare actuală
-- Ultimul release: **v2.0.13** (aspectul nou: sticlă, fundal viu, orașul de pe Azi, cardul „Aspect” din Setări).
+- Ultimul release: **v2.0.14** (aspectul adaptat după unslop: un singur accent galben, linia de tren, literele Barlow, sticlă la alegere).
 - Conținut: 6175 cuvinte (A1 652 · A2 1338 · B1 1651 · B2 1705 · C1 829), din care 5040 generale și 1135 de domeniu · 96 lecții de gramatică · 1998 exerciții de gramatică (20–22 pe lecție) + 178 capcane + 102 cultură · 156 texte (3 pe capitol, 60 dialoguri) · 37 capitole + 15 C1 · 104 întrebări orale · 118 perechi minimale · 182+29 verbe · 16 tabele · 12 role-play · 20 sarcini Sprechen · examene A1–C1, 2 seturi pe nivel.
 - Toate testele node și UI trec.
 
@@ -44,10 +44,11 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
   - `compareSpeech`: terminațiile contează; numerele, „zu Hause/zuhause”, „geht's” și cuvintele care sună la fel (seid/seit) nu sunt greșeli; „halb neun” = „8:30 Uhr” (telefonul scrie orele cu cifre).
   - Probat pe emulator Android 14 (GitHub Actions, voce sintetică): `com.google.android.tts` recunoaște corect în sub 1 s și păstrează greșelile de gramatică; merge doar cu `EXTRA_SEGMENTED_SESSION`. Neverificat: telefonul și vocea lui Victor.
   - Permisiunile de microfon se adaugă în workflow după `cap add android`.
-- **Aspect** (`js/look.js`, `css/look.css` peste `app.css`): alegerile stau în `settings().look`; `initLook()` se așteaptă înainte de primul ecran, `lookCard()` face cardul din Setări. Paleta (text, butoane, contrast) se calculează din culoarea fundalului. `MutationObserver` pune pictogramele, orașul și stelele la fiecare ecran nou.
-  - Reguli de la Victor: nimic nou la aspect fără aprobarea lui; în Setări doar ce cere explicit; fără animație între meniuri; butoane doar din sticlă; fără bară de derulare; valorile de pornire sunt cele din `store.js`.
+- **Aspect** (`js/look.js`, `css/look.css` peste `app.css`): alegerile stau în `settings().look`; `initLook()` se așteaptă înainte de primul ecran, `lookCard()` face cardul din Setări. Tonul (deschis / întunecat) și petele de lumină se calculează din culoarea fundalului; accentul e mereu galben (`ACCENT`), cu text închis (`--on`). `MutationObserver` pune pictogramele, orașul și stelele la fiecare ecran nou.
+  - Reguli de la Victor: nimic nou la aspect fără aprobarea lui; în Setări doar ce cere explicit; fără animație între meniuri; fără bară de derulare; fără imaginea orașului în Setări, doar opțiunile; valorile de pornire sunt cele din `store.js`.
+  - Din v2.0.14 (aprobat de Victor), după skillul [unslop](https://github.com/heydamir/unslop) (CC BY 4.0, creditul e în `CREDITS`): un accent, fără strălucire și fără etichete cu majuscule, litere Barlow (`www/fonts`, OFL), `.path > .step` = stații pe linia de tren (pașii zilei, capitolele). `look.glass`: 1 = cu sticlă (implicit), 0 = suprafețe pline (`[data-glass='0']`).
   - Orașul: `js/look/scene2d.js` (ilustrație, hârtie, neon) și `js/vendor/scene3d.js` (three.js, încărcat doar la „Machetă 3D”; sursa în `tools/scene3d.src.js`, se face cu esbuild `--bundle --minify --format=esm`).
-  - Seturi: `img/sets/*.json` (SVG brut, `l`/`d`/`t`/`td` = deschis, întunecat, în text; `.m` = partea care se mișcă). Emoji-urile din text devin `img.emo` cu `alt`, deci `innerText` din teste nu le mai conține.
+  - Seturi: `img/sets/*.json` (SVG brut, `glass` = „Un ton”, fără plăcuțe, `l`/`d`/`t`/`td` = deschis, întunecat, în text; `.m` = partea care se mișcă). Emoji-urile din text devin `img.emo` cu `alt`, deci `innerText` din teste nu le mai conține.
 - **Pictograme**: `www/img/icons/*.svg` (lista în `CITESTE.md`), legătura emoji → fișier în `js/icons.js`; `watchIcons` le pune automat în `.ic`, `.tn`, `.big-emoji` și titlurile `h3.sec`. Victor le poate înlocui cu același nume. Iconița aplicației: `assets/`.
 - **Examene**: `data/examsets.js` (seturi: lesen, hoeren cu `plays`, schreiben, sprechen), textele în `exams.js` + `exams2.js`. De câte ori se aud textele: B1 și C1 verificate la Goethe; A1, A2, B2 neverificate în sursă.
 - Recapitulare: `recapGroup` (câte 3 capitole pe nivel). „Cuvinte de știut înainte”: `preTeach`.
@@ -125,3 +126,4 @@ Fișier de stare pentru chat-uri noi. Citește-l întâi, apoi doar fișierele d
 | v2.0.11 | vorbire: un singur buton de înregistrare care arată imediat ce s-a înțeles, cu greșelile marcate; recunoaștere din înregistrare, cu mai multe motoare; comparare mai precisă |
 | v2.0.12 | răspunsurile și propozițiile în română se citesc cu voce românească (învățare, repetare, exerciții, „Ascultare pe drum”); test de voce română în Setări |
 | v2.0.13 | aspect nou: fundal animat cu 20 de culori, butoane de sticlă, bara de jos cu 5 animații care se trage cu degetul, insula din titlu, 6 orașe în 4 stiluri, 4 seturi de pictograme, culoarea notei în sticla de sus; totul în Setări → Aspect |
+| v2.0.14 | aspect după unslop: galben de semnal ca singur accent, pașii zilei și capitolele ca stații pe linia de tren, orașul curat cu numele sub el, litere Barlow, pictograme fără plăcuțe; Setări: „Cu sticlă / Fără sticlă”, fără imaginea orașului |

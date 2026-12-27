@@ -18,6 +18,6 @@ export const HOWTO = [
   ['📊', 'Uită-te la „Progres” o dată pe săptămână', 'Vezi ce a crescut și ce a rămas în urmă.'],
 ];
 
-// Licențele cer să fie numiți autorii (Solar: CC BY 4.0)
-export const CREDITS = 'Pictograme: Phosphor Icons (MIT), Solar de 480 Design (CC BY 4.0), Fluent Emoji de Microsoft (MIT). Macheta 3D folosește three.js (MIT).';
+// Licențele cer să fie numiți autorii (Solar și unslop: CC BY 4.0; Barlow: OFL, textul în fonts/OFL.txt)
+export const CREDITS = 'Pictograme: Phosphor Icons (MIT), Solar de 480 Design (CC BY 4.0), Fluent Emoji de Microsoft (MIT). Litere: Barlow de Jeremy Tribby (OFL). Aspect adaptat după unslop de Damir Sokolovsky, github.com/heydamir/unslop (CC BY 4.0). Macheta 3D folosește three.js (MIT).';
 export const PRIVACY = 'Progresul tău rămâne pe telefon. Fă din când în când un backup din Setări.';

@@ -6,34 +6,33 @@ import { Capacitor, SystemBars } from './vendor/capacitor-core.js';
 import { scene2d, HI, CITY } from './look/scene2d.js';
 
 const PAL = [
-  { id: 'cer', name: 'Cer', base: '#e2ecfd', blobs: ['#9fc4ff', '#c9b8ff', '#a4e4f4', '#f6dcff'], btn: '#1f5fbf' },
-  { id: 'lavanda', name: 'Lavandă', base: '#ede7fc', blobs: ['#c3abff', '#ffbfe2', '#a9c6ff', '#ffe3f3'], btn: '#6a45d0' },
-  { id: 'menta', name: 'Mentă', base: '#dff5ec', blobs: ['#92e2c2', '#abd9ff', '#d9f29c', '#c9fff0'], btn: '#0e7a58' },
-  { id: 'piersica', name: 'Piersică', base: '#ffeade', blobs: ['#ffb78c', '#ffa9b8', '#ffdf90', '#ffd0e6'], btn: '#c1431c' },
-  { id: 'nisip', name: 'Nisip', base: '#f4efe5', blobs: ['#ecd6a6', '#f4c6ab', '#d6dfba', '#fff6df'], btn: '#87560f' },
-  { id: 'alb', name: 'Alb', base: '#f5f6f8', blobs: ['#dbe4f2', '#e9e2f3', '#dcecee', '#ffffff'], btn: '#2a5fb0' },
-  { id: 'noapte', name: 'Noapte', base: '#0f1534', blobs: ['#3449d6', '#7a37c9', '#0f7fb0', '#28308f'], btn: '#4059e0' },
-  { id: 'grafit', name: 'Grafit', base: '#15171c', blobs: ['#39435a', '#2a3c58', '#463850', '#2d3440'], btn: '#3567cf' },
-  { id: 'padure', name: 'Pădure', base: '#0b2420', blobs: ['#13805f', '#256f92', '#5d8a2a', '#0f5a4a'], btn: '#147a57' },
-  { id: 'visina', name: 'Vișină', base: '#2a0d1c', blobs: ['#ab255e', '#67309c', '#bf5230', '#6d1a44'], btn: '#c02f64' },
-  { id: 'negru', name: 'Negru curat', base: '#000000', blobs: ['#1b2340', '#2a1840', '#0d2a38', '#1a1a24'], btn: '#3f5be0' },
-  { id: 'abis', name: 'Abis', base: '#04121f', blobs: ['#0a4f86', '#0b6f7c', '#123a8c', '#073048'], btn: '#1573b8' },
-  { id: 'petrol', name: 'Petrol', base: '#06191c', blobs: ['#0c6a70', '#14506e', '#1c7d62', '#0a3a42'], btn: '#0f7680' },
-  { id: 'aurora', name: 'Auroră', base: '#070f1e', blobs: ['#0f8f74', '#4b2fb0', '#1a6fb8', '#137a5a'], btn: '#4c54dc' },
-  { id: 'pruna', name: 'Prună', base: '#1a0b2e', blobs: ['#6a2bc4', '#a32a92', '#3b38c0', '#4a1c86'], btn: '#8040d8' },
-  { id: 'rubin', name: 'Rubin', base: '#24080c', blobs: ['#a51f35', '#7a1f5c', '#b8462a', '#5c1220'], btn: '#c22c42' },
-  { id: 'jar', name: 'Jar', base: '#1c0f08', blobs: ['#a8481a', '#8a2430', '#a87416', '#5a2810'], btn: '#b84d1a' },
-  { id: 'cafea', name: 'Cafea', base: '#1a1310', blobs: ['#6b4630', '#7a5a2c', '#5a3340', '#3d2a20'], btn: '#96592f' },
-  { id: 'masline', name: 'Măslin', base: '#12160a', blobs: ['#5a6e1c', '#2c6a40', '#7d6a1c', '#33401a'], btn: '#5f7420' },
-  { id: 'otel', name: 'Oțel', base: '#0f151b', blobs: ['#34566e', '#46507a', '#2c6470', '#2a3744'], btn: '#3a74a6' },
+  { id: 'cer', name: 'Cer', base: '#e2ecfd', blobs: ['#9fc4ff', '#c9b8ff', '#a4e4f4', '#f6dcff'] },
+  { id: 'lavanda', name: 'Lavandă', base: '#ede7fc', blobs: ['#c3abff', '#ffbfe2', '#a9c6ff', '#ffe3f3'] },
+  { id: 'menta', name: 'Mentă', base: '#dff5ec', blobs: ['#92e2c2', '#abd9ff', '#d9f29c', '#c9fff0'] },
+  { id: 'piersica', name: 'Piersică', base: '#ffeade', blobs: ['#ffb78c', '#ffa9b8', '#ffdf90', '#ffd0e6'] },
+  { id: 'nisip', name: 'Nisip', base: '#f4efe5', blobs: ['#ecd6a6', '#f4c6ab', '#d6dfba', '#fff6df'] },
+  { id: 'alb', name: 'Alb', base: '#f5f6f8', blobs: ['#dbe4f2', '#e9e2f3', '#dcecee', '#ffffff'] },
+  { id: 'noapte', name: 'Noapte', base: '#0f1534', blobs: ['#3449d6', '#7a37c9', '#0f7fb0', '#28308f'] },
+  { id: 'grafit', name: 'Grafit', base: '#15171c', blobs: ['#39435a', '#2a3c58', '#463850', '#2d3440'] },
+  { id: 'padure', name: 'Pădure', base: '#0b2420', blobs: ['#13805f', '#256f92', '#5d8a2a', '#0f5a4a'] },
+  { id: 'visina', name: 'Vișină', base: '#2a0d1c', blobs: ['#ab255e', '#67309c', '#bf5230', '#6d1a44'] },
+  { id: 'negru', name: 'Negru curat', base: '#000000', blobs: ['#1b2340', '#2a1840', '#0d2a38', '#1a1a24'] },
+  { id: 'abis', name: 'Abis', base: '#04121f', blobs: ['#0a4f86', '#0b6f7c', '#123a8c', '#073048'] },
+  { id: 'petrol', name: 'Petrol', base: '#06191c', blobs: ['#0c6a70', '#14506e', '#1c7d62', '#0a3a42'] },
+  { id: 'aurora', name: 'Auroră', base: '#070f1e', blobs: ['#0f8f74', '#4b2fb0', '#1a6fb8', '#137a5a'] },
+  { id: 'pruna', name: 'Prună', base: '#1a0b2e', blobs: ['#6a2bc4', '#a32a92', '#3b38c0', '#4a1c86'] },
+  { id: 'rubin', name: 'Rubin', base: '#24080c', blobs: ['#a51f35', '#7a1f5c', '#b8462a', '#5c1220'] },
+  { id: 'jar', name: 'Jar', base: '#1c0f08', blobs: ['#a8481a', '#8a2430', '#a87416', '#5a2810'] },
+  { id: 'cafea', name: 'Cafea', base: '#1a1310', blobs: ['#6b4630', '#7a5a2c', '#5a3340', '#3d2a20'] },
+  { id: 'masline', name: 'Măslin', base: '#12160a', blobs: ['#5a6e1c', '#2c6a40', '#7d6a1c', '#33401a'] },
+  { id: 'otel', name: 'Oțel', base: '#0f151b', blobs: ['#34566e', '#46507a', '#2c6470', '#2a3744'] },
 ];
 const $ = (s, r = document) => r.querySelector(s),
   R = document.documentElement;
 let L = null,
   P = null;
 const S = () => St.settings().look; // ce a ales omul
-// restul e fix (hotărât de Victor): butoane din sticlă, insula din sticlă, se mișcă doar pictogramele care contează
-const FIXED = { btn: 'glass', isle: 'glass', imove: 'soft' };
+const ACCENT = '#f0b93a'; // galbenul de semnal din gări: singura culoare de accent, oricare ar fi fundalul
 // ---------- culori
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (h) => {
@@ -60,13 +59,7 @@ const toHex = (h, s, l) => {
   };
   return '#' + f(0) + f(8) + f(4);
 };
-// scade luminozitatea până când textul alb se citește (contrast 4,5)
-const forWhite = (h, s) => {
-  let l = 50;
-  while (l > 12 && 1.05 / (lum(toHex(h, s, l)) + 0.05) < 4.6) l--;
-  return toHex(h, s, l);
-};
-// orice culoare aleasă → toată paleta: ton (text închis / deschis), pete de lumină, butoane, linkuri
+// orice culoare aleasă → paleta fundalului: ton (text închis / deschis) și pete de lumină
 function palette(id, custom) {
   const p = PAL.find((x) => x.id === id),
     raw = p ? p.base : custom || '#7aa7e8',
@@ -79,8 +72,6 @@ function palette(id, custom) {
   let [h, s, l] = hsl(raw);
   if (!p) l = fit(h, s, l, 0.075, 0.5);
   const base = p ? raw : toHex(h, s, l);
-  const S = Math.max(s, 12),
-    g = s < 14 ? 220 : h;
   const blobs = p
     ? p.blobs
     : (light
@@ -101,13 +92,7 @@ function palette(id, custom) {
           Q = Math.min(90, s);
         return toHex(H, Q, fit(H, Q, b, 0.105, 0.42));
       });
-  const btn = p?.btn || forWhite(g, Math.max(45, Math.min(80, S)));
-  let ll = light ? 40 : 74;
-  let link = toHex(g, 72, ll);
-  const bl = lum(base);
-  if (light) while (ll > 8 && (bl + 0.05) / (lum(link) + 0.05) < 4.7) link = toHex(g, 72, --ll);
-  else while (ll < 96 && (lum(link) + 0.05) / (bl + 0.05) < 5.5) link = toHex(g, 72, ++ll);
-  return { base, light, blobs, btn, link, deep: light ? toHex(g, Math.min(50, S), 17) : toHex(g, Math.min(45, S), 6) };
+  return { base, light, blobs, btn: ACCENT, link: light ? '#5f4300' : '#f0c45c' };
 }
 // ---------- fundal viu: pete de lumină desenate foarte mic și mărite, deci difuze fără filtru blur (ușor pentru telefon)
 const cv = document.createElement('canvas');
@@ -177,7 +162,7 @@ const chromium = /Chrom(e|ium)\//.test(navigator.userAgent);
 function refr() {
   const nav = $('#nav');
   nav.classList.remove('refr');
-  if (!chromium || L.nav !== 'island') return;
+  if (!chromium || !L.glass || L.nav !== 'island') return;
   const w = nav.offsetWidth,
     h = nav.offsetHeight;
   if (!w || !h) return;
@@ -297,7 +282,7 @@ function lens(jump) {
     N.vl = N.vr = N.up = N.vu = 0;
     put();
   }
-  N.until = performance.now() + (L.nanim === 'label' ? 450 : 0);
+  N.until = Math.max(N.until || 0, performance.now() + (L.nanim === 'label' ? 450 : 0));
   if (!N.raf && !still.matches) {
     N.t = performance.now();
     N.raf = requestAnimationFrame(step);
@@ -418,9 +403,9 @@ addEventListener(
       if (m) R.dataset.mini = 1;
       else delete R.dataset.mini;
       const t0 = performance.now();
-      N.until = t0 + 420;
+      N.until = t0 + 450;
       lens();
-      N.until = t0 + 420;
+      N.until = t0 + 450;
     }
     closeIsle();
   },
@@ -501,22 +486,7 @@ const uri = (id, svg, e, mv) =>
             `><style>.m{transform-box:fill-box;transform-origin:${/flick|grow/.test(MOV[e]) ? '50% 100%' : '50% 50%'};animation:k ${MOV[e] === 'flick' ? 1.1 : 3.6}s ease-in-out infinite}.draw *{stroke-dasharray:1;animation:d 4.2s ease-in-out infinite}@keyframes k{${KF[MOV[e]] || KF.bob}}@keyframes d{0%{stroke-dashoffset:1}26%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}</style>`,
           ),
     ));
-// pictogramele de sticlă iau puțin din culoarea fundalului
-const mixHex = (a, b, q) => {
-  const x = hex(a),
-    y = hex(b);
-  return (
-    '#' +
-    x
-      .map((v, i) =>
-        Math.round(v + (y[i] - v) * q)
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')
-  );
-};
-const tint = (svg) => svg.replace(/#(c9d2e6|eef2fb)/g, (c) => mixHex(c, P.link, 0.38)).replace(/#(33415f|131b2e)/g, (c) => mixHex(c, P.link, 0.45));
+// se mișcă doar pictogramele care contează
 const HOT = '.step.next, .big-emoji, .hero, #hud, #toast, .fb, .xpwin, .bdg.on, .tn, .now';
 const src = (e, el) => {
   if (FLAG[e]) return FLAG[e];
@@ -526,8 +496,8 @@ const src = (e, el) => {
     v = tx ? (dk && set.td ? 'td' : set.t ? 't' : dk && set.d ? 'd' : 'l') : dk && set.d ? 'd' : 'l',
     s = set[v]?.[e] || set.l[e];
   if (!s) return null;
-  const mv = !still.matches && (L.imove === 'all' || (L.imove === 'soft' && !!el.closest(HOT)));
-  return uri([L.icons, v, e, mv, L.icons === 'glass' ? L.color + L.custom : ''].join(), L.icons === 'glass' ? tint(s) : s, e, mv);
+  const mv = !still.matches && !!el.closest(HOT);
+  return uri([L.icons, v, e, mv].join(), s, e, mv);
 };
 function icons(root) {
   if (!set) return;
@@ -596,7 +566,7 @@ const nextCity = () => {
     old = $('.scene');
   if (old) {
     const g = old.cloneNode(true);
-    g.className = 'scgh';
+    g.className = 'scgh' + (g.matches('.s-3d') ? ' g3' : '');
     g.querySelectorAll('[id]').forEach((x) => {
       if (x.id !== 'train') return;
       x.removeAttribute('id');
@@ -610,7 +580,7 @@ const nextCity = () => {
 };
 let sgh = null;
 function addScene() {
-  const h = $('.card.hero') || $('.lkprev'),
+  const h = $('.card.hero'),
     old = $('.scene');
   if (!h || !L.town) {
     old?.remove();
@@ -637,9 +607,7 @@ function addScene() {
   d.className = 'scene s-' + o.style;
   d.dataset.k = k;
   d.title = 'Atinge pentru alt oraș';
-  let ink = '#fff';
   if (o.style === '3d') {
-    ink = o.time === 'seara' || o.time === 'noapte' || o.weather === 'ploua' ? '#fff' : '#10294a';
     const b = document.createElement('div');
     b.className = 'dio';
     d.append(b);
@@ -655,7 +623,6 @@ function addScene() {
       });
   } else {
     const r = scene2d({ ...o, from: tx !== null && txc === o.city ? tx : -160 });
-    ink = r.ink;
     d.innerHTML = r.svg;
     d.onclick = nextCity;
     h.prepend(d);
@@ -668,10 +635,8 @@ function addScene() {
       }),
     );
   }
-  d.insertAdjacentHTML(
-    'beforeend',
-    `<p style="color:${ink}">${HI[o.time]}<small>${!h.matches('.hero') ? CITY[o.city] : done >= n ? 'Ai ajuns la destinație' : `${CITY[o.city]} · stația ${done} din ${n}`}</small></p>`,
-  );
+  // numele stă sub imagine, ca pe peron
+  d.insertAdjacentHTML('beforeend', `<div class="stn">${CITY[o.city]}<small>${done >= n ? 'ai ajuns la destinație' : `stația ${done} din ${n}`}</small></div>`);
   if (sgh) {
     d.append(sgh);
     const g = sgh;
@@ -951,10 +916,7 @@ function stars(fb) {
 let tk = 0;
 const RATE = '.rate button, .big-btn, .ab-r, #known, #sure, #kn';
 function glow(b) {
-  const c = getComputedStyle(b),
-    m = c.backgroundColor.match(/[\d.]+/g) || [],
-    solid = m.length === 3 || +m[3] > 0.9;
-  R.style.setProperty('--tc', solid ? c.backgroundColor : 'var(--ok)');
+  R.style.setProperty('--tc', getComputedStyle(b).getPropertyValue('--c') || 'var(--ok)');
   R.dataset.tint = 1;
   clearTimeout(tk);
   tk = setTimeout(() => {
@@ -1024,8 +986,12 @@ const OPT = {
     ['seara', 'Seară'],
     ['noapte', 'Noapte'],
   ],
+  glass: [
+    [1, 'Cu sticlă'],
+    [0, 'Fără sticlă'],
+  ],
   icons: [
-    ['glass', 'Sticlă, un ton'],
+    ['glass', 'Un ton'],
     ['grad', 'Gradient'],
     ['solar', 'Solar'],
     ['flat', 'Microsoft plat'],
@@ -1053,9 +1019,10 @@ export function lookCard(box) {
     <b class="small">Fundal</b>${seg('bg')}
     <b class="small">Culoarea fundalului</b><div class="sw">${sw}<input type="color" id="lkc" class="${L.color === 'custom' ? 'on' : ''}" aria-label="Culoarea ta" title="Culoarea ta" value="${L.custom}"></div>
     <b class="small">Orașul de pe Azi</b>${seg('town')}
-    ${L.town ? `<div class="lkprev"></div>${sel('scene', 'Stilul orașului')}${sel('city', 'Locul')}${sel('weather', 'Vremea')}${sel('time', 'Ora')}` : ''}
+    ${L.town ? `${sel('scene', 'Stilul orașului')}${sel('city', 'Locul')}${sel('weather', 'Vremea')}${sel('time', 'Ora')}` : ''}
     <b class="small">Pictograme</b><div class="lkico">${OPT.icons.map(([v, t]) => `<button data-k="icons" data-v="${v}" class="${L.icons === v ? 'on' : ''}" aria-pressed="${L.icons === v}"><span data-s="${v}"></span>${t}</button>`).join('')}</div>
-    <b class="small">Bara de jos</b>${seg('nav')}${sel('nanim', 'Animația barei de jos')}`;
+    <b class="small">Bara de jos</b>${seg('nav')}${sel('nanim', 'Animația barei de jos')}
+    <b class="small">Sticla</b>${seg('glass')}`;
   const save = (p) => {
     Object.assign(S(), p);
     if ('city' in p) peek = '';
@@ -1065,7 +1032,7 @@ export function lookCard(box) {
     });
   };
   box.querySelectorAll('button[data-k]').forEach((b) => {
-    b.onclick = () => save({ [b.dataset.k]: b.dataset.k === 'town' ? +b.dataset.v : b.dataset.v });
+    b.onclick = () => save({ [b.dataset.k]: /^(town|glass)$/.test(b.dataset.k) ? +b.dataset.v : b.dataset.v });
   });
   box.querySelectorAll('select[data-k]').forEach((b) => {
     b.onchange = () => save({ [b.dataset.k]: b.value });
@@ -1075,7 +1042,7 @@ export function lookCard(box) {
     (d) =>
       box.querySelectorAll('[data-s]').forEach((s) => {
         const n = s.dataset.s;
-        s.innerHTML = d[n][P.light ? 'l' : 'd'].map((x) => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(n === 'glass' ? tint(x) : x)}">`).join('');
+        s.innerHTML = d[n][P.light ? 'l' : 'd'].map((x) => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(x)}">`).join('');
       }),
     () => {},
   );
@@ -1113,14 +1080,14 @@ function refresh(ms) {
 let n = 0;
 async function apply() {
   const my = ++n;
-  L = { ...S(), ...FIXED };
+  L = { ...S() };
   if (!OPT.icons.some(([v]) => v === L.icons)) L.icons = 'glass';
   const D = R.dataset;
   P = palette(L.color, L.custom);
-  Object.assign(D, { look: 'on', tone: P.light ? 'light' : 'dark', btn: L.btn, nav: L.nav, nanim: L.nanim, isle: L.isle });
+  Object.assign(D, { look: 'on', tone: P.light ? 'light' : 'dark', glass: L.glass, nav: L.nav, nanim: L.nanim });
   delete D.mini;
   if (L.nanim === 'ios') lensMap();
-  for (const k of ['base', 'btn', 'link', 'deep']) R.style.setProperty('--' + k, P[k]);
+  for (const k of ['base', 'btn', 'link']) R.style.setProperty('--' + k, P[k]);
   $('meta[name=theme-color]').content = P.base;
   if (Capacitor.isNativePlatform()) SystemBars.setStyle({ style: P.light ? 'LIGHT' : 'DARK' }).catch(() => {});
   bg();
@@ -1133,6 +1100,7 @@ async function apply() {
   refresh();
   requestAnimationFrame(() => {
     lens(1);
+    N.until = performance.now() + 450; // bara își schimbă lățimea în timpul acesta
     refr();
   });
 }
